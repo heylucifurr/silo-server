@@ -32,9 +32,14 @@ const BASE_CLIENT_FEATURES_V3 = [FEATURE_PLAYBACK_PLAN_V3];
 /**
  * The features the video watch page adds: it executes the realtime
  * `plan_invalidated` command (see `VideoPlayer`) and replans off the plan the
- * server names.
+ * server names, and it leaves with its own notice when the server ends a
+ * session paused too long (410 `playback_session_paused_timeout`).
  */
-export const VIDEO_CLIENT_FEATURES_V3 = [FEATURE_PLAN_INVALIDATED_V3, "marker_thumbnails_v1"];
+export const VIDEO_CLIENT_FEATURES_V3 = [
+  FEATURE_PLAN_INVALIDATED_V3,
+  "marker_thumbnails_v1",
+  "paused_timeout_v1",
+];
 
 /**
  * `client_features` is the contract's single advertisement location, and a
@@ -89,6 +94,12 @@ export interface ReplanOptions {
   /** Present only on `track_change`; `null` clears the subtitle selection. */
   audio?: TrackIdentityV3;
   subtitle?: TrackIdentityV3 | null;
+  /**
+   * The stored subtitle `subtitle` picks, when the caller knows it. Never
+   * sent: it keeps a queued pick on that subtitle when a deletion moves the
+   * ordinals before the pick goes out.
+   */
+  storedSubtitleId?: number;
   failure?: FailureV3;
 }
 

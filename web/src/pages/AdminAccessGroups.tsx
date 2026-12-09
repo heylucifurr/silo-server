@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router";
 import { toast } from "sonner";
 
+import { ClampedText } from "@/components/ClampedText";
 import { useAuth } from "@/hooks/useAuth";
 import {
   accessGroupScope,
@@ -183,24 +184,22 @@ function AccessGroupsPage() {
         </div>
       )}
       {creating && available && (
-        <div className="surface-panel-subtle flex flex-wrap items-center gap-2 rounded-2xl p-4">
+        <form
+          className="surface-panel-subtle flex flex-wrap items-center gap-2 rounded-2xl p-4"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void create();
+          }}
+        >
           <Input
             value={newName}
             onChange={(event) => setNewName(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "Enter") void create();
-            }}
             placeholder={t("web.admin.access.groups.create.placeholder")}
             aria-label={t("web.admin.access.groups.create.nameLabel")}
             className="max-lg:basis-full lg:max-w-xs"
             autoFocus
           />
-          <Button
-            type="button"
-            className="max-lg:flex-1"
-            onClick={create}
-            disabled={createGroup.isPending}
-          >
+          <Button type="submit" className="max-lg:flex-1" disabled={createGroup.isPending}>
             {t("web.admin.access.groups.create.submit")}
           </Button>
           <Button
@@ -214,7 +213,7 @@ function AccessGroupsPage() {
           >
             {t("common.cancel")}
           </Button>
-        </div>
+        </form>
       )}
 
       {groups.isLoading && (
@@ -277,17 +276,24 @@ function AccessGroupCard({ group, onClick }: { group: AccessGroup; onClick: () =
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <h2 className="truncate text-base font-semibold tracking-tight max-lg:line-clamp-2 max-lg:whitespace-normal">
-              {group.name}
-            </h2>
+            <ClampedText
+              as="h2"
+              kind="name"
+              text={group.name}
+              className="truncate text-base font-semibold tracking-tight max-lg:line-clamp-2 max-lg:whitespace-normal"
+            />
             {group.is_default && (
-              <span className="border-border text-muted-foreground shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-medium tracking-wide uppercase">
+              <span className="border-border text-muted-foreground shrink-0 rounded-full border px-2 py-0.5 text-[0.625rem] font-medium tracking-wide uppercase">
                 {t("web.admin.access.groups.card.default")}
               </span>
             )}
           </div>
           {group.description && (
-            <p className="text-muted-foreground mt-0.5 line-clamp-2 text-sm">{group.description}</p>
+            <ClampedText
+              kind="name"
+              text={group.description}
+              className="text-muted-foreground mt-0.5 line-clamp-2 text-sm"
+            />
           )}
         </div>
         <span className="bg-secondary text-secondary-foreground shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium">

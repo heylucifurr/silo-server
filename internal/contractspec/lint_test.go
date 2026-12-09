@@ -8,7 +8,6 @@ import (
 	"testing"
 
 	contracts "github.com/Silo-Server/silo-server/contracts/api/v2"
-	"github.com/Silo-Server/silo-server/internal/apiv2"
 )
 
 // TestCommittedArtifactPassesLint is the spec-lint gate over the committed
@@ -29,12 +28,6 @@ func TestCommittedArtifactPassesLint(t *testing.T) {
 		name, member, _ := strings.Cut(strings.TrimPrefix(where, "components.schemas."), ".")
 		if s := doc.Components.Schemas[name]; s == nil || s.Properties[member] == nil {
 			t.Errorf("%s: shapePending entry names no member", where)
-		}
-	}
-	for where := range apiv2.NullEnumWithheld {
-		name, member, _ := strings.Cut(where, ".")
-		if s := doc.Components.Schemas[name]; s == nil || s.Properties[member] == nil {
-			t.Errorf("%s: apiv2.NullEnumWithheld entry names no member", where)
 		}
 	}
 }
@@ -293,12 +286,24 @@ func TestLintSeededFailures(t *testing.T) {
 			},
 			want: "components.schemas.SystemInfo.modes.additionalProperties: nullable enum does not list null",
 		},
-		"withheld member that lists null": {
+		"oneOf variants that share a tag value": {
 			seed: func(doc map[string]any) {
-				schemas(doc)["DownloadSubscriptionPatchBody"] = map[string]any{"type": "object", "additionalProperties": false,
-					"properties": map[string]any{"quality": map[string]any{"type": []any{"string", "null"}, "enum": []any{"original", nil}}}}
+				// state is disjoint but optional, so it can't tell the variants apart.
+				variant := func(state string, kinds ...any) map[string]any {
+					return map[string]any{"type": "object", "required": []any{"kind"}, "properties": map[string]any{
+						"kind":  map[string]any{"type": "string", "enum": kinds},
+						"state": map[string]any{"type": "string", "enum": []any{state}},
+					}}
+				}
+				schemas(doc)["PathDefault"] = variant("idle", "default", "provider")
+				schemas(doc)["PathProvider"] = variant("connected", "provider")
+				props := schemas(doc)["SystemInfo"].(map[string]any)["properties"].(map[string]any)
+				props["path"] = map[string]any{"oneOf": []any{
+					map[string]any{"$ref": "#/components/schemas/PathDefault"},
+					map[string]any{"$ref": "#/components/schemas/PathProvider"},
+				}}
 			},
-			want: "components.schemas.DownloadSubscriptionPatchBody.quality: no longer a nullable enum without null; delete its apiv2.NullEnumWithheld entry",
+			want: "components.schemas.SystemInfo.path: oneOf variants share values of every tag (kind), so a response can match more than one",
 		},
 		"missing security scheme": {
 			seed: func(doc map[string]any) { delete(doc["components"].(map[string]any), "securitySchemes") },

@@ -35,6 +35,9 @@ type Claims struct {
 	// JWT sessions and unscoped keys. Never serialized into issued JWTs —
 	// it only exists on claims built for API-key requests.
 	APIKeyScopes []string `json:"-"`
+	// APIKeyProfileID is the household profile the authenticating API key is
+	// bound to; empty for JWT sessions and account keys. Never serialized.
+	APIKeyProfileID string `json:"-"`
 	// FileID is the one media file a direct-download link token authorizes;
 	// zero on every other token type.
 	FileID int `json:"file_id,omitempty"`
@@ -73,6 +76,12 @@ const (
 	// parameter, so a browser navigation that cannot send headers still
 	// carries the selected profile's limits.
 	TokenTypeDirectDownloadLink = "direct_download_link"
+	// TokenTypeStreamReference marks claims built from a playback plan's
+	// signed stream reference (`st`). It is never issued as an account JWT:
+	// only the native delivery routes accept the reference, for the one
+	// session it names, so a receiver that is handed a URL and cannot send
+	// headers (a Google Cast device) can play that session.
+	TokenTypeStreamReference = "stream_reference"
 )
 
 // DirectDownloadLinkTTL bounds how long a direct-download link may start a

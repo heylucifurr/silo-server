@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { ReactNode } from "react";
 import {
   ArrowDown,
@@ -27,8 +27,9 @@ import {
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { useLibraryRealtimeMonitoring } from "@/hooks/queries/admin/libraries";
-import { useAppLanguage, useT, type Translate } from "@/i18n";
+import { numberText, useAppLanguage, useT, type Translate } from "@/i18n";
 import { cn } from "@/lib/utils";
+import { asProvider, otherProvider, providerLabel, PROVIDERS } from "@/lib/episodeOrder";
 import { extraKindGroupLabel, PROVIDER_TRAILER_KINDS } from "@/lib/extraKinds";
 import { languageOptions } from "@/player/utils/languageNames";
 
@@ -133,7 +134,7 @@ export function GeneralFields({
                 <Icon
                   className={cn("size-5", selected ? "text-primary" : "text-muted-foreground")}
                 />
-                <span className="text-center text-xs font-medium break-words sm:text-[11px]">
+                <span className="text-center text-xs font-medium break-words sm:text-[0.6875rem]">
                   {label}
                 </span>
               </button>
@@ -165,6 +166,7 @@ export function GeneralFields({
 
 export function FolderFields({ form }: { form: LibraryFormController }) {
   const t = useT();
+  const pathIdBase = useId();
   const [browserOpen, setBrowserOpen] = useState(false);
   const browseLabel = t("web.admin.common.libraryEditor.folders.browse");
   const addPathLabel = t("web.admin.common.libraryEditor.folders.addPath");
@@ -176,6 +178,7 @@ export function FolderFields({ form }: { form: LibraryFormController }) {
           <div key={i} className="flex items-center gap-1.5">
             <FolderOpen className="text-muted-foreground/60 size-4 shrink-0" />
             <PathAutocompleteInput
+              id={`${pathIdBase}-${i}`}
               value={path}
               onValueChange={(value) => form.updatePath(i, value)}
               placeholder={FOLDER_PATH_PLACEHOLDER}
@@ -190,6 +193,8 @@ export function FolderFields({ form }: { form: LibraryFormController }) {
                 className="text-muted-foreground hover:text-destructive size-11 shrink-0 sm:size-9"
                 onClick={() => form.removePath(i)}
                 title={t("web.admin.common.libraryEditor.folders.remove")}
+                aria-label={t("web.admin.common.libraryEditor.folders.remove")}
+                aria-describedby={`${pathIdBase}-${i}`}
               >
                 <Trash2 className="size-3.5" />
               </Button>
@@ -310,6 +315,7 @@ function ProviderLevelSection({
 }) {
   // contentLevelLabel reads the interface language.
   useAppLanguage();
+  const t = useT();
   const [collapsed, setCollapsed] = useState(false);
 
   const moveItem = (index: number, direction: -1 | 1) => {
@@ -325,7 +331,8 @@ function ProviderLevelSection({
       <button
         type="button"
         onClick={() => setCollapsed(!collapsed)}
-        className="text-primary hover:text-primary/80 mb-1.5 flex min-h-11 items-center gap-1.5 text-start text-xs font-semibold tracking-wider uppercase sm:min-h-0"
+        aria-expanded={!collapsed}
+        className="text-primary mb-1.5 flex min-h-11 items-center gap-1.5 text-start text-xs font-semibold tracking-wider uppercase hover:underline sm:min-h-0"
       >
         {collapsed ? <ChevronRight className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
         {contentLevelLabel(level)}
@@ -360,6 +367,7 @@ function ProviderLevelSection({
                   className="size-11 sm:size-5"
                   disabled={i === 0}
                   onClick={() => moveItem(i, -1)}
+                  aria-label={t("web.settings.interface.moveUp", { label: item.provider_slug })}
                 >
                   <ArrowUp className="size-4 sm:size-2.5" />
                 </Button>
@@ -370,11 +378,12 @@ function ProviderLevelSection({
                   className="size-11 sm:size-5"
                   disabled={i === items.length - 1}
                   onClick={() => moveItem(i, 1)}
+                  aria-label={t("web.settings.interface.moveDown", { label: item.provider_slug })}
                 >
                   <ArrowDown className="size-4 sm:size-2.5" />
                 </Button>
               </div>
-              <span className="text-muted-foreground/70 font-mono text-[10px]">{i + 1}</span>
+              <span className="text-muted-foreground/70 font-mono text-[0.625rem]">{i + 1}</span>
             </div>
           ))}
         </div>
@@ -388,7 +397,7 @@ function boxSetMinMovieOptions(current: number): number[] {
   return [...new Set<number>([...BOX_SET_MIN_MOVIE_OPTIONS, current])].sort((a, b) => a - b);
 }
 
-export function BoxSetFields({ form }: { form: LibraryFormController }) {
+function BoxSetFields({ form }: { form: LibraryFormController }) {
   const t = useT();
   return (
     <div className="border-border bg-surface rounded-xl border p-3.5">
@@ -435,7 +444,7 @@ export function BoxSetFields({ form }: { form: LibraryFormController }) {
                         : "text-muted-foreground hover:text-foreground",
                     )}
                   >
-                    {count}
+                    {numberText(count)}
                   </button>
                 );
               })}
@@ -465,6 +474,74 @@ export function BoxSetFields({ form }: { form: LibraryFormController }) {
           </p>
         </div>
       )}
+    </div>
+  );
+}
+
+function EpisodeOrderField({ form }: { form: LibraryFormController }) {
+  const t = useT();
+  const current = form.episodeOrderProvider;
+  const provider = providerLabel(current);
+  const fallback = otherProvider(asProvider(current));
+  const other = providerLabel(fallback);
+  const episodeChain = form.remoteLevelChains["episode"] ?? [];
+  const fallbackOn =
+    episodeChain.length === 0 ||
+    episodeChain.some((item) => item.enabled && item.provider_slug.toLowerCase() === fallback);
+  return (
+    <div className="border-border bg-surface rounded-xl border p-3.5">
+      <div className="min-w-0 space-y-2.5">
+        <div className="space-y-1">
+          <Label id="episode-order-label">
+            {t("web.admin.common.libraryEditor.metadata.episodeOrder")}
+          </Label>
+          <p className="text-muted-foreground text-xs leading-relaxed">
+            {t("web.admin.common.libraryEditor.metadata.episodeOrderHelp")}
+          </p>
+        </div>
+        <div
+          role="radiogroup"
+          aria-labelledby="episode-order-label"
+          className="border-border inline-flex gap-0.5 rounded-full border p-0.5"
+        >
+          {PROVIDERS.map((option) => {
+            const selected = current === option;
+            return (
+              <button
+                key={option}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                onClick={() => form.setEpisodeOrderProvider(option)}
+                className={cn(
+                  "min-h-11 min-w-16 rounded-full px-3 py-0.5 text-xs font-medium transition-colors sm:min-h-0",
+                  selected
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {providerLabel(option)}
+              </button>
+            );
+          })}
+        </div>
+        <ul className="text-muted-foreground space-y-1 text-xs leading-relaxed">
+          <li>
+            {t(
+              fallbackOn
+                ? "web.admin.common.libraryEditor.metadata.episodeOrderFallback"
+                : "web.admin.common.libraryEditor.metadata.episodeOrderNoFallback",
+              { provider, other },
+            )}
+          </li>
+          <li>{t("web.admin.common.libraryEditor.metadata.episodeOrderOverride")}</li>
+          {form.episodeOrderChanged && (
+            <li className="text-foreground">
+              {t("web.admin.common.libraryEditor.metadata.episodeOrderChange")}
+            </li>
+          )}
+        </ul>
+      </div>
     </div>
   );
 }
@@ -508,6 +585,7 @@ export function MetadataFields({ form }: { form: LibraryFormController }) {
         />
       </div>
       {form.library && <LibraryTranslatePanel libraryId={form.library.id} />}
+      {form.library && form.settingSupport.episodeOrder && <EpisodeOrderField form={form} />}
       {form.settingSupport.boxSets && <BoxSetFields form={form} />}
       {form.settingSupport.trailers && (
         <div className="space-y-1.5">

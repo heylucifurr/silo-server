@@ -31,8 +31,7 @@ import { SETTINGS_NUMBER_WIDTH, SettingField, SettingFieldRow } from "./SettingF
 import { MARKER_SHARING_DISCLOSURE_KEY } from "@/lib/markers";
 import { providerMonogram } from "@/lib/monogram";
 import { pluginPagePath } from "@/lib/pluginPresentation";
-import { useBranding } from "@/hooks/useBranding";
-import { useT } from "@/i18n";
+import { useT, type Translate } from "@/i18n";
 
 const INTEGER_INPUT_PATTERN = /^[+-]?\d+$/;
 const CONFIDENCE_PERCENT_FORMAT = new Intl.NumberFormat("en-US", {
@@ -46,8 +45,8 @@ function markerTileID(provider: string): string {
   return `marker:${provider}`;
 }
 
-function formatRate(value: number) {
-  return `${Math.round(value * 100)}%`;
+function formatRate(t: Translate, value: number) {
+  return t("web.common.format.percent", { percent: Math.round(value * 100) });
 }
 
 /**
@@ -190,7 +189,6 @@ function MarkerProviderTile({
   result: MarkerValidation | undefined;
   onValidated: (result: MarkerValidation | undefined) => void;
 }) {
-  const { serverName } = useBranding();
   const t = useT();
   const updateProvider = useUpdateMarkerProvider();
   const validateProvider = useValidateMarkerProvider();
@@ -385,7 +383,7 @@ function MarkerProviderTile({
         <SettingFieldRow
           label={t("web.admin.settings.markers.provider.priority")}
           htmlFor={priorityID}
-          description={`${serverName} uses the marker with the highest confidence. When two providers are equally confident, it prefers the lower number.`}
+          description={t("web.admin.settings.markers.provider.priorityDescription")}
         >
           <Input
             id={priorityID}
@@ -401,7 +399,7 @@ function MarkerProviderTile({
           label={t("web.admin.settings.markers.provider.fetchMinConfidence")}
           htmlFor={fetchMinConfidenceID}
           description={t("web.admin.settings.markers.provider.fetchMinConfidenceDescription")}
-          unit="%"
+          unit={t("web.admin.common.units.percent")}
         >
           <Input
             id={fetchMinConfidenceID}
@@ -419,7 +417,7 @@ function MarkerProviderTile({
           label={t("web.admin.settings.markers.provider.contributeMinConfidence")}
           htmlFor={minConfidenceID}
           description={t("web.admin.settings.markers.provider.contributeMinConfidenceDescription")}
-          unit="%"
+          unit={t("web.admin.common.units.percent")}
         >
           <Input
             id={minConfidenceID}
@@ -467,7 +465,7 @@ function MarkerProviderTile({
               <dt className="text-muted-foreground">
                 {t("web.admin.settings.markers.provider.statsAcceptanceRate")}
               </dt>
-              <dd className="font-medium">{formatRate(stats.acceptance_rate)}</dd>
+              <dd className="font-medium">{formatRate(t, stats.acceptance_rate)}</dd>
             </div>
             <div className="flex justify-between gap-3">
               <dt className="text-muted-foreground">
@@ -490,7 +488,12 @@ function MarkerProviderTile({
             ? t("web.admin.settings.markers.provider.saving")
             : t("common.save")}
         </Button>
-        {provider.is_submitter && (
+        {/* The test checks the provider account, which needs the plugin's
+            key. Reading markers can work without one, so a keyless plugin
+            gets no test that would call a working provider broken. Until the
+            plugin's config is known the button stays hidden; a plugin that
+            declares no config reads as ready and keeps it. */}
+        {provider.is_submitter && credentialsReady === true && (
           <Button
             type="button"
             size="sm"

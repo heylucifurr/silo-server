@@ -38,7 +38,7 @@
       "id": "api",
       "entrypoint": "internal/api.NewRouter",
       "description": "Main Silo API listener: the /api/v2 handler, the retained /api/v1 probes and tombstone, and the routes mounted beside them.",
-      "route_count": 82
+      "route_count": 92
     },
     {
       "id": "api_v2",
@@ -56,12 +56,12 @@
       "id": "transcode_node",
       "entrypoint": "internal/transcodenode.(*Server).Handler",
       "description": "Transcode node listener: transcode/remux session control, artifacts, and probes.",
-      "route_count": 23
+      "route_count": 24
     }
   ],
   "totals": {
-    "routes": 277,
-    "conditional_routes": 0,
+    "routes": 288,
+    "conditional_routes": 10,
     "streaming_routes": 27,
     "websocket_routes": 0
   },
@@ -108,11 +108,83 @@
         "apimw.Metrics",
         "httpstream.CompressWithExclusions(skipNativeMediaCompression, apiv2.IdentityEncoded)",
         "activitylog.NewMiddleware(deps.ActivityLogWriter, deps.NodeID, deps.LogStreamHub) [when deps.ActivityLogWriter != nil]",
+        "apimw.Recoverer",
         "apimw.ProvideActingAdmin(actingAdmin)"
       ]
     },
     {
       "id": 5,
+      "middleware": [
+        "httpstream.NoSniff",
+        "apimw.RequestID",
+        "clientip.Middleware(deps.ClientIPResolver) [when deps.ClientIPResolver != nil]",
+        "netaccess.Middleware(deps.NetworkAccess.Registry) [when deps.NetworkAccess != nil]",
+        "apimw.RequestLogger(deps.NodeID)",
+        "middleware.Recoverer",
+        "apimw.Metrics",
+        "httpstream.CompressWithExclusions(skipNativeMediaCompression, apiv2.IdentityEncoded)",
+        "activitylog.NewMiddleware(deps.ActivityLogWriter, deps.NodeID, deps.LogStreamHub) [when deps.ActivityLogWriter != nil]",
+        "apimw.Recoverer",
+        "apimw.ProvideActingAdmin(actingAdmin)",
+        "nodecontrol.RequireNode(deps.NodeKeyRegistry)"
+      ]
+    },
+    {
+      "id": 6,
+      "middleware": [
+        "httpstream.NoSniff",
+        "apimw.RequestID",
+        "clientip.Middleware(deps.ClientIPResolver) [when deps.ClientIPResolver != nil]",
+        "netaccess.Middleware(deps.NetworkAccess.Registry) [when deps.NetworkAccess != nil]",
+        "apimw.RequestLogger(deps.NodeID)",
+        "middleware.Recoverer",
+        "apimw.Metrics",
+        "httpstream.CompressWithExclusions(skipNativeMediaCompression, apiv2.IdentityEncoded)",
+        "activitylog.NewMiddleware(deps.ActivityLogWriter, deps.NodeID, deps.LogStreamHub) [when deps.ActivityLogWriter != nil]",
+        "apimw.Recoverer",
+        "apimw.ProvideActingAdmin(actingAdmin)",
+        "nodecontrol.RequireNode(deps.NodeKeyRegistry)",
+        "nodeControl.LimitNode"
+      ]
+    },
+    {
+      "id": 7,
+      "middleware": [
+        "httpstream.NoSniff",
+        "apimw.RequestID",
+        "clientip.Middleware(deps.ClientIPResolver) [when deps.ClientIPResolver != nil]",
+        "netaccess.Middleware(deps.NetworkAccess.Registry) [when deps.NetworkAccess != nil]",
+        "apimw.RequestLogger(deps.NodeID)",
+        "middleware.Recoverer",
+        "apimw.Metrics",
+        "httpstream.CompressWithExclusions(skipNativeMediaCompression, apiv2.IdentityEncoded)",
+        "activitylog.NewMiddleware(deps.ActivityLogWriter, deps.NodeID, deps.LogStreamHub) [when deps.ActivityLogWriter != nil]",
+        "apimw.Recoverer",
+        "apimw.ProvideActingAdmin(actingAdmin)",
+        "nodecontrol.RequireNode(deps.NodeKeyRegistry)",
+        "nodeControl.LimitNodePlayback"
+      ]
+    },
+    {
+      "id": 8,
+      "middleware": [
+        "httpstream.NoSniff",
+        "apimw.RequestID",
+        "clientip.Middleware(deps.ClientIPResolver) [when deps.ClientIPResolver != nil]",
+        "netaccess.Middleware(deps.NetworkAccess.Registry) [when deps.NetworkAccess != nil]",
+        "apimw.RequestLogger(deps.NodeID)",
+        "middleware.Recoverer",
+        "apimw.Metrics",
+        "httpstream.CompressWithExclusions(skipNativeMediaCompression, apiv2.IdentityEncoded)",
+        "activitylog.NewMiddleware(deps.ActivityLogWriter, deps.NodeID, deps.LogStreamHub) [when deps.ActivityLogWriter != nil]",
+        "apimw.Recoverer",
+        "apimw.ProvideActingAdmin(actingAdmin)",
+        "nodecontrol.RequireNode(deps.NodeKeyRegistry)",
+        "nodeControl.LimitNodeRegistration"
+      ]
+    },
+    {
+      "id": 9,
       "middleware": [
         "s.requireBearer"
       ]
@@ -3641,6 +3713,304 @@
     },
     {
       "listener": "api",
+      "namespace": "legacy_unversioned",
+      "method": "GET",
+      "path": "/api/internal/nodes/self/config",
+      "route_group": "/api/internal/nodes/self",
+      "handler": "(*internal/nodecontrol.Server).HandleConfig",
+      "handler_expr": "nodeControl.HandleConfig",
+      "handler_kind": "method",
+      "handler_resolved": true,
+      "middleware_chain": 6,
+      "auth_class": "node_signed",
+      "auth_traits": [
+        "node_signed",
+        "rate_limited"
+      ],
+      "conditions": [
+        "deps.NodeKeyRegistry != nil && deps.NodeRepo != nil && settingsRepo != nil"
+      ],
+      "conditional": true,
+      "request_kind": "unknown",
+      "response_media_kind": "unknown",
+      "delegates_to": "",
+      "streams": false,
+      "upgrades_websocket": false,
+      "method_origin": "explicit",
+      "success_statuses": null,
+      "error_codes": null,
+      "source_file": "internal/api/router.go"
+    },
+    {
+      "listener": "api",
+      "namespace": "legacy_unversioned",
+      "method": "POST",
+      "path": "/api/internal/nodes/self/health-changed",
+      "route_group": "/api/internal/nodes/self",
+      "handler": "(*internal/nodecontrol.Server).HandleHealthChanged",
+      "handler_expr": "nodeControl.HandleHealthChanged",
+      "handler_kind": "method",
+      "handler_resolved": true,
+      "middleware_chain": 6,
+      "auth_class": "node_signed",
+      "auth_traits": [
+        "node_signed",
+        "rate_limited"
+      ],
+      "conditions": [
+        "deps.NodeKeyRegistry != nil && deps.NodeRepo != nil && settingsRepo != nil"
+      ],
+      "conditional": true,
+      "request_kind": "unknown",
+      "response_media_kind": "unknown",
+      "delegates_to": "",
+      "streams": false,
+      "upgrades_websocket": false,
+      "method_origin": "explicit",
+      "success_statuses": null,
+      "error_codes": null,
+      "source_file": "internal/api/router.go"
+    },
+    {
+      "listener": "api",
+      "namespace": "legacy_unversioned",
+      "method": "POST",
+      "path": "/api/internal/nodes/self/logs",
+      "route_group": "/api/internal/nodes/self",
+      "handler": "(*internal/nodecontrol.Server).HandleLogs",
+      "handler_expr": "nodeControl.HandleLogs",
+      "handler_kind": "method",
+      "handler_resolved": true,
+      "middleware_chain": 6,
+      "auth_class": "node_signed",
+      "auth_traits": [
+        "node_signed",
+        "rate_limited"
+      ],
+      "conditions": [
+        "deps.NodeKeyRegistry != nil && deps.NodeRepo != nil && settingsRepo != nil"
+      ],
+      "conditional": true,
+      "request_kind": "unknown",
+      "response_media_kind": "unknown",
+      "delegates_to": "",
+      "streams": false,
+      "upgrades_websocket": false,
+      "method_origin": "explicit",
+      "success_statuses": null,
+      "error_codes": null,
+      "source_file": "internal/api/router.go"
+    },
+    {
+      "listener": "api",
+      "namespace": "legacy_unversioned",
+      "method": "PUT",
+      "path": "/api/internal/nodes/self/registration",
+      "route_group": "/api/internal/nodes/self",
+      "handler": "(*internal/nodecontrol.Server).HandleRegistration",
+      "handler_expr": "nodeControl.HandleRegistration",
+      "handler_kind": "method",
+      "handler_resolved": true,
+      "middleware_chain": 8,
+      "auth_class": "node_signed",
+      "auth_traits": [
+        "node_signed",
+        "rate_limited"
+      ],
+      "conditions": [
+        "deps.NodeKeyRegistry != nil && deps.NodeRepo != nil && settingsRepo != nil"
+      ],
+      "conditional": true,
+      "request_kind": "unknown",
+      "response_media_kind": "unknown",
+      "delegates_to": "",
+      "streams": false,
+      "upgrades_websocket": false,
+      "method_origin": "explicit",
+      "success_statuses": null,
+      "error_codes": null,
+      "source_file": "internal/api/router.go"
+    },
+    {
+      "listener": "api",
+      "namespace": "legacy_unversioned",
+      "method": "POST",
+      "path": "/api/internal/nodes/self/report",
+      "route_group": "/api/internal/nodes/self",
+      "handler": "(*internal/nodecontrol.Server).HandleReport",
+      "handler_expr": "nodeControl.HandleReport",
+      "handler_kind": "method",
+      "handler_resolved": true,
+      "middleware_chain": 6,
+      "auth_class": "node_signed",
+      "auth_traits": [
+        "node_signed",
+        "rate_limited"
+      ],
+      "conditions": [
+        "deps.NodeKeyRegistry != nil && deps.NodeRepo != nil && settingsRepo != nil"
+      ],
+      "conditional": true,
+      "request_kind": "unknown",
+      "response_media_kind": "unknown",
+      "delegates_to": "",
+      "streams": false,
+      "upgrades_websocket": false,
+      "method_origin": "explicit",
+      "success_statuses": null,
+      "error_codes": null,
+      "source_file": "internal/api/router.go"
+    },
+    {
+      "listener": "api",
+      "namespace": "legacy_unversioned",
+      "method": "POST",
+      "path": "/api/internal/nodes/self/resolve",
+      "route_group": "/api/internal/nodes/self",
+      "handler": "(*internal/nodecontrol.Server).HandleResolve",
+      "handler_expr": "nodeControl.HandleResolve",
+      "handler_kind": "method",
+      "handler_resolved": true,
+      "middleware_chain": 7,
+      "auth_class": "node_signed",
+      "auth_traits": [
+        "node_signed",
+        "rate_limited"
+      ],
+      "conditions": [
+        "deps.NodeKeyRegistry != nil && deps.NodeRepo != nil && settingsRepo != nil"
+      ],
+      "conditional": true,
+      "request_kind": "unknown",
+      "response_media_kind": "unknown",
+      "delegates_to": "",
+      "streams": false,
+      "upgrades_websocket": false,
+      "method_origin": "explicit",
+      "success_statuses": null,
+      "error_codes": null,
+      "source_file": "internal/api/router.go"
+    },
+    {
+      "listener": "api",
+      "namespace": "legacy_unversioned",
+      "method": "POST",
+      "path": "/api/internal/nodes/self/revoke-recipes",
+      "route_group": "/api/internal/nodes/self",
+      "handler": "(*internal/nodecontrol.Server).HandleRevokeRecipes",
+      "handler_expr": "nodeControl.HandleRevokeRecipes",
+      "handler_kind": "method",
+      "handler_resolved": true,
+      "middleware_chain": 6,
+      "auth_class": "node_signed",
+      "auth_traits": [
+        "node_signed",
+        "rate_limited"
+      ],
+      "conditions": [
+        "deps.NodeKeyRegistry != nil && deps.NodeRepo != nil && settingsRepo != nil"
+      ],
+      "conditional": true,
+      "request_kind": "unknown",
+      "response_media_kind": "unknown",
+      "delegates_to": "",
+      "streams": false,
+      "upgrades_websocket": false,
+      "method_origin": "explicit",
+      "success_statuses": null,
+      "error_codes": null,
+      "source_file": "internal/api/router.go"
+    },
+    {
+      "listener": "api",
+      "namespace": "legacy_unversioned",
+      "method": "POST",
+      "path": "/api/internal/nodes/self/sources/open",
+      "route_group": "/api/internal/nodes/self",
+      "handler": "(*internal/nodecontrol.Server).HandleSourceOpen",
+      "handler_expr": "nodeControl.HandleSourceOpen",
+      "handler_kind": "method",
+      "handler_resolved": true,
+      "middleware_chain": 7,
+      "auth_class": "node_signed",
+      "auth_traits": [
+        "node_signed",
+        "rate_limited"
+      ],
+      "conditions": [
+        "deps.NodeKeyRegistry != nil && deps.NodeRepo != nil && settingsRepo != nil"
+      ],
+      "conditional": true,
+      "request_kind": "unknown",
+      "response_media_kind": "unknown",
+      "delegates_to": "",
+      "streams": false,
+      "upgrades_websocket": false,
+      "method_origin": "explicit",
+      "success_statuses": null,
+      "error_codes": null,
+      "source_file": "internal/api/router.go"
+    },
+    {
+      "listener": "api",
+      "namespace": "legacy_unversioned",
+      "method": "GET",
+      "path": "/api/internal/nodes/sources",
+      "route_group": "/",
+      "handler": "(*internal/nodecontrol.Server).HandleSource",
+      "handler_expr": "nodeControl.HandleSource",
+      "handler_kind": "method",
+      "handler_resolved": true,
+      "middleware_chain": 5,
+      "auth_class": "node_signed",
+      "auth_traits": [
+        "node_signed"
+      ],
+      "conditions": [
+        "deps.NodeKeyRegistry != nil && deps.NodeRepo != nil && settingsRepo != nil"
+      ],
+      "conditional": true,
+      "request_kind": "unknown",
+      "response_media_kind": "unknown",
+      "delegates_to": "",
+      "streams": false,
+      "upgrades_websocket": false,
+      "method_origin": "explicit",
+      "success_statuses": null,
+      "error_codes": null,
+      "source_file": "internal/api/router.go"
+    },
+    {
+      "listener": "api",
+      "namespace": "legacy_unversioned",
+      "method": "HEAD",
+      "path": "/api/internal/nodes/sources",
+      "route_group": "/",
+      "handler": "(*internal/nodecontrol.Server).HandleSource",
+      "handler_expr": "nodeControl.HandleSource",
+      "handler_kind": "method",
+      "handler_resolved": true,
+      "middleware_chain": 5,
+      "auth_class": "node_signed",
+      "auth_traits": [
+        "node_signed"
+      ],
+      "conditions": [
+        "deps.NodeKeyRegistry != nil && deps.NodeRepo != nil && settingsRepo != nil"
+      ],
+      "conditional": true,
+      "request_kind": "unknown",
+      "response_media_kind": "unknown",
+      "delegates_to": "",
+      "streams": false,
+      "upgrades_websocket": false,
+      "method_origin": "explicit",
+      "success_statuses": null,
+      "error_codes": null,
+      "source_file": "internal/api/router.go"
+    },
+    {
+      "listener": "api",
       "namespace": "api_v1",
       "method": "CONNECT",
       "path": "/api/v1",
@@ -6613,7 +6983,7 @@
       "handler_expr": "s.handleForceReload",
       "handler_kind": "method",
       "handler_resolved": true,
-      "middleware_chain": 5,
+      "middleware_chain": 9,
       "auth_class": "node_bearer",
       "auth_traits": [
         "node_bearer"
@@ -6640,7 +7010,7 @@
       "handler_expr": "s.handleReloadConfig",
       "handler_kind": "method",
       "handler_resolved": true,
-      "middleware_chain": 5,
+      "middleware_chain": 9,
       "auth_class": "node_bearer",
       "auth_traits": [
         "node_bearer"
@@ -6667,7 +7037,7 @@
       "handler_expr": "s.handleReprobeCapabilities",
       "handler_kind": "method",
       "handler_resolved": true,
-      "middleware_chain": 5,
+      "middleware_chain": 9,
       "auth_class": "node_bearer",
       "auth_traits": [
         "node_bearer"
@@ -6719,7 +7089,7 @@
       "handler_expr": "s.handleChapterThumbnailExtract",
       "handler_kind": "method",
       "handler_resolved": true,
-      "middleware_chain": 5,
+      "middleware_chain": 9,
       "auth_class": "node_bearer",
       "auth_traits": [
         "node_bearer"
@@ -6746,7 +7116,7 @@
       "handler_expr": "s.handleListDownloadArtifacts",
       "handler_kind": "method",
       "handler_resolved": true,
-      "middleware_chain": 5,
+      "middleware_chain": 9,
       "auth_class": "node_bearer",
       "auth_traits": [
         "node_bearer"
@@ -6773,7 +7143,7 @@
       "handler_expr": "s.handleDeleteDownloadArtifact",
       "handler_kind": "method",
       "handler_resolved": true,
-      "middleware_chain": 5,
+      "middleware_chain": 9,
       "auth_class": "node_bearer",
       "auth_traits": [
         "node_bearer"
@@ -6800,7 +7170,7 @@
       "handler_expr": "observeNode(s.telemetry, http.MethodGet, \"/downloads/artifacts/{artifact_id}\", s.handleDownloadArtifact)",
       "handler_kind": "method",
       "handler_resolved": true,
-      "middleware_chain": 5,
+      "middleware_chain": 9,
       "auth_class": "node_bearer",
       "auth_traits": [
         "node_bearer"
@@ -6827,7 +7197,7 @@
       "handler_expr": "observeNode(s.telemetry, http.MethodHead, \"/downloads/artifacts/{artifact_id}\", s.handleDownloadArtifact)",
       "handler_kind": "method",
       "handler_resolved": true,
-      "middleware_chain": 5,
+      "middleware_chain": 9,
       "auth_class": "node_bearer",
       "auth_traits": [
         "node_bearer"
@@ -6854,7 +7224,7 @@
       "handler_expr": "s.handleDownloadPrepare",
       "handler_kind": "method",
       "handler_resolved": true,
-      "middleware_chain": 5,
+      "middleware_chain": 9,
       "auth_class": "node_bearer",
       "auth_traits": [
         "node_bearer"
@@ -6881,7 +7251,7 @@
       "handler_expr": "s.handleDownloadPrepareProgress",
       "handler_kind": "method",
       "handler_resolved": true,
-      "middleware_chain": 5,
+      "middleware_chain": 9,
       "auth_class": "node_bearer",
       "auth_traits": [
         "node_bearer"
@@ -6908,7 +7278,7 @@
       "handler_expr": "s.handleHWCapabilities",
       "handler_kind": "method",
       "handler_resolved": true,
-      "middleware_chain": 5,
+      "middleware_chain": 9,
       "auth_class": "node_bearer",
       "auth_traits": [
         "node_bearer"
@@ -6935,7 +7305,7 @@
       "handler_expr": "s.handleMediaSample",
       "handler_kind": "method",
       "handler_resolved": true,
-      "middleware_chain": 5,
+      "middleware_chain": 9,
       "auth_class": "node_bearer",
       "auth_traits": [
         "node_bearer"
@@ -6987,7 +7357,7 @@
       "handler_expr": "observeNode(s.telemetry, http.MethodGet, \"/remux/{session_id}\", s.handleRemux)",
       "handler_kind": "method",
       "handler_resolved": true,
-      "middleware_chain": 5,
+      "middleware_chain": 9,
       "auth_class": "node_bearer",
       "auth_traits": [
         "node_bearer"
@@ -7014,7 +7384,7 @@
       "handler_expr": "observeNode(s.telemetry, http.MethodHead, \"/remux/{session_id}\", s.handleRemux)",
       "handler_kind": "method",
       "handler_resolved": true,
-      "middleware_chain": 5,
+      "middleware_chain": 9,
       "auth_class": "node_bearer",
       "auth_traits": [
         "node_bearer"
@@ -7041,7 +7411,7 @@
       "handler_expr": "s.handleStatus",
       "handler_kind": "method",
       "handler_resolved": true,
-      "middleware_chain": 5,
+      "middleware_chain": 9,
       "auth_class": "node_bearer",
       "auth_traits": [
         "node_bearer"
@@ -7068,7 +7438,7 @@
       "handler_expr": "s.handleStart",
       "handler_kind": "method",
       "handler_resolved": true,
-      "middleware_chain": 5,
+      "middleware_chain": 9,
       "auth_class": "node_bearer",
       "auth_traits": [
         "node_bearer"
@@ -7095,7 +7465,7 @@
       "handler_expr": "s.handleStop",
       "handler_kind": "method",
       "handler_resolved": true,
-      "middleware_chain": 5,
+      "middleware_chain": 9,
       "auth_class": "node_bearer",
       "auth_traits": [
         "node_bearer"
@@ -7122,7 +7492,7 @@
       "handler_expr": "observeNode(s.telemetry, http.MethodGet, \"/transcode/{session_id}/master.m3u8\", s.handleManifest)",
       "handler_kind": "method",
       "handler_resolved": true,
-      "middleware_chain": 5,
+      "middleware_chain": 9,
       "auth_class": "node_bearer",
       "auth_traits": [
         "node_bearer"
@@ -7143,13 +7513,40 @@
       "listener": "transcode_node",
       "namespace": "legacy_unversioned",
       "method": "GET",
+      "path": "/transcode/{session_id}/output-bound",
+      "route_group": "/",
+      "handler": "(*internal/transcodenode.Server).handleOutputBound",
+      "handler_expr": "s.handleOutputBound",
+      "handler_kind": "method",
+      "handler_resolved": true,
+      "middleware_chain": 9,
+      "auth_class": "node_bearer",
+      "auth_traits": [
+        "node_bearer"
+      ],
+      "conditions": [],
+      "conditional": false,
+      "request_kind": "none",
+      "response_media_kind": "json",
+      "delegates_to": "",
+      "streams": false,
+      "upgrades_websocket": false,
+      "method_origin": "explicit",
+      "success_statuses": null,
+      "error_codes": null,
+      "source_file": "internal/transcodenode/server.go"
+    },
+    {
+      "listener": "transcode_node",
+      "namespace": "legacy_unversioned",
+      "method": "GET",
       "path": "/transcode/{session_id}/segment/{name}",
       "route_group": "/",
       "handler": "(*internal/transcodenode.Server).handleSegment",
       "handler_expr": "observeNode(s.telemetry, http.MethodGet, \"/transcode/{session_id}/segment/{name}\", s.handleSegment)",
       "handler_kind": "method",
       "handler_resolved": true,
-      "middleware_chain": 5,
+      "middleware_chain": 9,
       "auth_class": "node_bearer",
       "auth_traits": [
         "node_bearer"
@@ -7176,7 +7573,7 @@
       "handler_expr": "s.handleSegmentDownloaded",
       "handler_kind": "method",
       "handler_resolved": true,
-      "middleware_chain": 5,
+      "middleware_chain": 9,
       "auth_class": "node_bearer",
       "auth_traits": [
         "node_bearer"
@@ -7203,7 +7600,7 @@
       "handler_expr": "s.handleTrickplayExtract",
       "handler_kind": "method",
       "handler_resolved": true,
-      "middleware_chain": 5,
+      "middleware_chain": 9,
       "auth_class": "node_bearer",
       "auth_traits": [
         "node_bearer"

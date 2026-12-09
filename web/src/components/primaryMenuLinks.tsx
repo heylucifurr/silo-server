@@ -29,6 +29,8 @@ export interface ResolvedPrimaryMenuLink {
   href: string;
   label: string;
   icon: ReactNode;
+  /** "auto" when the label is a library, section or collection name. */
+  dir?: "auto";
 }
 
 // Same icons the admin library-type picker shows; Library only for a type the

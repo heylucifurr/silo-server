@@ -102,6 +102,33 @@ func listIdentitiesForUser(ctx context.Context, db dbQuerier, userID int) ([]Lin
 	return identities, nil
 }
 
+// lockIdentitiesBeforeSessions locks one account's provider identities, in
+// id order. It takes a single account: an account holds at most one
+// identity at an installation, so an uninstall, which deletes an
+// installation's identities in an order of its own, meets at most one of the
+// rows locked here. Every transaction that writes an account's device sign-in
+// requests or login sessions and may meet a plugin uninstall locks the
+// account row, then calls this before touching those rows: revocation,
+// account delete, approving and collecting a device sign-in. An uninstall
+// deletes the identities first, so it waits here, or this waits for it,
+// instead of the two deadlocking on requests and sessions. forDelete takes
+// the lock that deleting them needs. Otherwise the lock only stops an
+// uninstall or unlink from deleting them meanwhile. Unlinking an identity,
+// the provider re-check and opening a provider sign-in's session
+// (lockOAuthIdentity) lock the identity FOR UPDATE and so wait for it, as
+// they already wait on the account row; account resolution's non-key update
+// of the identity after a sign-in does not.
+func lockIdentitiesBeforeSessions(ctx context.Context, db dbQuerier, userID int, forDelete bool) error {
+	lock := "FOR KEY SHARE"
+	if forDelete {
+		lock = "FOR UPDATE"
+	}
+	if _, err := db.Exec(ctx, `SELECT id FROM plugin_auth_identities WHERE user_id = $1 ORDER BY id `+lock, userID); err != nil {
+		return fmt.Errorf("locking provider identities: %w", err)
+	}
+	return nil
+}
+
 // usableIdentityCount counts links whose installation and sign-in binding
 // are enabled. A disabled provider cannot be a fallback after unlinking.
 func usableIdentityCount(ctx context.Context, db rowQuerier, userID int, excludeID int64) (int, error) {
@@ -119,17 +146,21 @@ func usableIdentityCount(ctx context.Context, db rowQuerier, userID int, exclude
 
 // insertIdentity writes a new link. signedIn records the sign-in that
 // created it, which is also a provider check that answered active; an
-// administrator link has neither yet.
-func insertIdentity(ctx context.Context, db dbQuerier, userID, installationID int, identity ExternalIdentity, signedIn bool) (*LinkedIdentity, error) {
+// administrator link has neither yet. A link the account's holder or an
+// administrator makes (fenced) takes an answer sequence value, so a sign-in
+// the provider answered before the link existed (for an earlier link of the
+// same subject, say) is not applied to it. A link a sign-in makes for itself
+// starts at 0, so an overlapping sign-in of the same person still signs in.
+func insertIdentity(ctx context.Context, db dbQuerier, userID, installationID int, identity ExternalIdentity, signedIn, fenced bool) (*LinkedIdentity, error) {
 	return scanIdentity(db.QueryRow(ctx, `
 		INSERT INTO plugin_auth_identities (
 			plugin_installation_id, external_subject, user_id, issuer, username, email, display_name,
-			linked_at, last_sign_in_at, last_checked_at, last_check_status, last_authenticated_at
+			linked_at, last_sign_in_at, last_checked_at, last_check_status, last_authenticated_at, answer_seq
 		) VALUES ($1, $2, $3, $4, $5, $6, $7, NOW(), CASE WHEN $8 THEN NOW() END, CASE WHEN $8 THEN NOW() END,
-			CASE WHEN $8 THEN $9 ELSE '' END, CASE WHEN $8 THEN NOW() END)
+			CASE WHEN $8 THEN $9 ELSE '' END, CASE WHEN $8 THEN NOW() END, CASE WHEN $10 THEN `+answerSeq+` ELSE 0 END)
 		RETURNING `+identityColumns,
 		installationID, identity.Subject, userID, identity.Issuer, identity.Username, identity.Email,
-		identity.DisplayName, signedIn, CheckStatusActive))
+		identity.DisplayName, signedIn, CheckStatusActive, fenced))
 }
 
 // recordIdentitySignIn refreshes what the provider said about the person

@@ -4,6 +4,8 @@ import (
 	"context"
 	"log/slog"
 	"strings"
+
+	"github.com/Silo-Server/silo-server/internal/fspath"
 )
 
 const (
@@ -24,10 +26,14 @@ type FFmpegLogSink interface {
 
 // FFmpegLogAttrs captures stable context for ffmpeg logs.
 type FFmpegLogAttrs struct {
-	NodeType           string
-	ExecutionMode      string
-	InputPath          string
-	OutputDir          string
+	NodeType      string
+	ExecutionMode string
+	InputPath     string
+	OutputDir     string
+	// TransportID is the process id a transcode runs under when it differs
+	// from the playback session its lines are filed under: a transcode
+	// node's transport id. Empty when they are the same.
+	TransportID        string
 	TargetResolution   string
 	TargetVideoCodec   string
 	TargetAudioCodec   string
@@ -59,7 +65,8 @@ func (s *SlogFFmpegLogSink) WriteLine(ctx context.Context, sessionID string, att
 		return
 	}
 	args := s.baseArgs(sessionID, attrs)
-	args = append(args, ffmpegLineKey, line)
+	// FFmpeg names its input in its output; a relayed input is a capability.
+	args = append(args, ffmpegLineKey, fspath.RedactRelayed(line))
 	if attrs.LineIndex > 0 {
 		args = append(args, ffmpegLineIndexKey, attrs.LineIndex)
 	}
@@ -74,9 +81,9 @@ func (s *SlogFFmpegLogSink) WriteEvent(ctx context.Context, sessionID string, at
 		return
 	}
 	args := s.baseArgs(sessionID, attrs)
-	args = append(args, ffmpegEventKey, message)
+	args = append(args, ffmpegEventKey, fspath.RedactRelayed(message))
 	if attrs.ExitError != "" {
-		args = append(args, "exit_error", attrs.ExitError)
+		args = append(args, "exit_error", fspath.RedactRelayed(attrs.ExitError))
 	}
 	if attrs.DroppedLines > 0 {
 		args = append(args, ffmpegDroppedLinesKey, attrs.DroppedLines)
@@ -100,10 +107,13 @@ func (s *SlogFFmpegLogSink) baseArgs(sessionID string, attrs FFmpegLogAttrs) []a
 		"start_segment_number", attrs.StartSegmentNumber,
 	}
 	if v := strings.TrimSpace(attrs.InputPath); v != "" {
-		args = append(args, "input_path", v)
+		args = append(args, "input_path", fspath.RedactRelayed(v))
 	}
 	if v := strings.TrimSpace(attrs.OutputDir); v != "" {
 		args = append(args, "output_dir", v)
+	}
+	if v := strings.TrimSpace(attrs.TransportID); v != "" {
+		args = append(args, "transport_id", v)
 	}
 	return args
 }

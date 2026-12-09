@@ -1,5 +1,6 @@
 import { memo, useEffect, useRef, useState } from "react";
 import { BookOpen, Check, Info, Play, Plus } from "lucide-react";
+import { LineTitle, TitleLineParts } from "@/components/TitleLine";
 import ViewTransitionLink from "@/components/ViewTransitionLink";
 import MediaCardArtwork, {
   MEDIA_CARD_CAPTION_CLASS,
@@ -31,7 +32,20 @@ import { useToggleWatchlist } from "@/hooks/queries/watchlist";
 import { FEATURED_HOVER_DELAY_MS, FEATURED_TRAILER_DELAY_MS } from "@/lib/featuredCard";
 import { mediaPlayLabel } from "@/lib/mediaPlayLabel";
 import { rankNumeral } from "@/lib/rankNumerals";
-import { numberText, useAppLanguage, useT } from "@/i18n";
+import { numberText, useAppLanguage, useT, type Translate } from "@/i18n";
+import { cn } from "@/lib/utils";
+import { hasArabicScript } from "@/lib/direction";
+
+/**
+ * A "next in series" card's book number. The server sends it as the English
+ * badge "Book 3"; the number is read back out and shown in the app language.
+ */
+function bookBadgeLabel(t: Translate, badges: string[] | undefined): string | undefined {
+  const badge = badges?.find((value) => value.startsWith("Book "));
+  if (!badge) return undefined;
+  const number = /^Book (\d+)$/.exec(badge)?.[1];
+  return number ? t("web.detail.books.bookNumber", { number: Number(number) }) : badge;
+}
 
 interface SectionItemCardProps {
   item: SectionItem;
@@ -144,7 +158,8 @@ export default memo(function SectionItemCard({
   useAppLanguage();
   const itemHref = buildItemHref({ contentId: item.content_id, libraryId });
   const upcomingEvent = item.upcoming_event;
-  const subtitle = upcomingEvent ? formatUpcomingSubtitle(upcomingEvent) : "";
+  const bookBadge = bookBadgeLabel(t, item.badges);
+  const subtitle = upcomingEvent ? formatUpcomingSubtitle(upcomingEvent, t) : "";
   const airDateLabel = upcomingEvent ? formatUpcomingDate(upcomingEvent.air_date) : "";
   const airTimeLabel = upcomingEvent ? formatUpcomingTime(upcomingEvent.air_time) : null;
   const episodeLabels = !upcomingEvent ? buildEpisodeCardLabels(item) : null;
@@ -247,6 +262,7 @@ export default memo(function SectionItemCard({
         ) : null}
         <ViewTransitionLink
           to={itemHref}
+          prefetchOn="intent"
           aria-label={displayTitle}
           /*
            * Pinned whenever this row's cards can open, not only while this one is
@@ -320,14 +336,14 @@ export default memo(function SectionItemCard({
         />
       </div>
       <div className={`${MEDIA_CARD_CAPTION_CLASS}${expanded ? "invisible" : ""}`}>
-        <ViewTransitionLink to={headingHref} className={MEDIA_CARD_TITLE_CLASS}>
+        <ViewTransitionLink to={headingHref} dir="auto" className={MEDIA_CARD_TITLE_CLASS}>
           {displayTitle}
         </ViewTransitionLink>
         {upcomingEvent ? (
           <ViewTransitionLink to={itemHref} className="block hover:underline">
             {subtitle && (
-              <div className="text-muted-foreground mt-1 truncate text-[0.6875rem] font-medium tracking-[0.14em] uppercase">
-                {subtitle}
+              <div className="text-muted-foreground mt-1 flex flex-wrap overflow-hidden text-[0.6875rem] font-medium tracking-[0.14em] uppercase">
+                <TitleLineParts>{subtitle}</TitleLineParts>
               </div>
             )}
             <div className="mt-1.5 flex min-w-0 items-center gap-1.5 text-[0.6875rem] font-medium">
@@ -340,7 +356,10 @@ export default memo(function SectionItemCard({
         ) : episodeLabels ? (
           <ViewTransitionLink to={itemHref} className="block hover:underline">
             {episodeLabels.episodeTitle ? (
-              <div className="bidi-text text-muted-foreground mt-1 truncate text-[0.75rem] font-medium">
+              <div
+                dir="auto"
+                className="bidi-text text-muted-foreground mt-1 truncate text-[0.75rem] font-medium"
+              >
                 {episodeLabels.episodeTitle}
               </div>
             ) : null}
@@ -349,10 +368,17 @@ export default memo(function SectionItemCard({
             </div>
           </ViewTransitionLink>
         ) : item.item_source === "next_in_series" && item.series_title ? (
-          <ViewTransitionLink to={itemHref} className={MEDIA_CARD_META_CLASS}>
-            {[item.badges?.find((badge) => badge.startsWith("Book ")), item.series_title]
-              .filter(Boolean)
-              .join(" · ")}
+          <ViewTransitionLink
+            to={itemHref}
+            className={cn(MEDIA_CARD_META_CLASS, "flex flex-wrap overflow-hidden")}
+            data-cursive={hasArabicScript(item.series_title) || undefined}
+          >
+            <TitleLineParts>
+              {[
+                bookBadge ? `${bookBadge} · ` : null,
+                <LineTitle key="series">{item.series_title}</LineTitle>,
+              ]}
+            </TitleLineParts>
           </ViewTransitionLink>
         ) : (
           <ViewTransitionLink to={itemHref} className={MEDIA_CARD_META_CLASS}>

@@ -105,38 +105,57 @@ func (p *LocalProvider) Authenticate(ctx context.Context, creds Credentials) (*m
 	}
 
 	if !user.Enabled {
-		return nil, ErrUserDisabled
+		return nil, &signInRefusalError{err: ErrUserDisabled, reason: "account disabled", user: user}
 	}
 
 	// The server-wide switch and a network provider's refusal are checked
 	// after the password, so a refusal does not tell a stranger which names
-	// have accounts. Break-glass admins are exempt so the server can always
-	// be recovered.
-	if !user.BreakGlass {
-		allowed, err := p.users.LocalPasswordLoginAllowed(ctx)
-		if err != nil {
-			return nil, err
+	// have accounts.
+	if err := localPasswordPolicy(ctx, p.users.pool, user); err != nil {
+		if errors.Is(err, ErrLocalLoginDisabled) {
+			return nil, &signInRefusalError{err: err, reason: "local password sign-in turned off", user: user}
 		}
-		if !allowed {
-			return nil, ErrLocalLoginDisabled
+		if errors.Is(err, ErrNotPermitted) {
+			return nil, &signInRefusalError{err: err, reason: "not permitted", user: user}
 		}
-		refused, err := networkRefused(ctx, p.users.pool, user.ID)
-		if err != nil {
-			return nil, err
-		}
-		if refused {
-			return nil, ErrNotPermitted
-		}
+		return nil, err
 	}
 
 	return user, nil
 }
 
+// localPasswordPolicy is what refuses an enabled account's correct local
+// password: ErrLocalLoginDisabled while the server-wide switch is off, and
+// ErrNotPermitted while a network identity provider refuses the account's
+// person (networkRefused). Break-glass accounts are exempt so the server can
+// always be recovered.
+func localPasswordPolicy(ctx context.Context, db rowQuerier, user *models.User) error {
+	if user.BreakGlass {
+		return nil
+	}
+	allowed, err := localPasswordLoginAllowed(ctx, db)
+	if err != nil {
+		return err
+	}
+	if !allowed {
+		return ErrLocalLoginDisabled
+	}
+	refused, err := networkRefused(ctx, db, user.ID)
+	if err != nil {
+		return err
+	}
+	if refused {
+		return ErrNotPermitted
+	}
+	return nil
+}
+
 // checkLocalPassword resolves the sign-in name (see LookupLogin) and checks
 // the password against the account's local password. Every rejection costs
-// one bcrypt comparison: a name with no account, or an account without local
-// password sign-in, is checked against placeholderPasswordHash, so the
-// response time does not tell a stranger which names have accounts. When the
+// one bcrypt comparison: a name with no account, or an account without a
+// local password (HasLocalPassword), is checked against
+// placeholderPasswordHash, so the response time does not tell a stranger
+// which names have accounts. When the
 // server is too busy to compare, every name gets the same
 // passwordhash.ErrBusy, for the same reason.
 func checkLocalPassword(ctx context.Context, users LoginDirectory, creds Credentials) (*models.User, error) {
@@ -144,18 +163,21 @@ func checkLocalPassword(ctx context.Context, users LoginDirectory, creds Credent
 	if err != nil && !IsNotFound(err) {
 		return nil, fmt.Errorf("looking up user: %w", err)
 	}
-	if err != nil || !user.LocalPasswordLoginEnabled {
+	if err != nil || !user.HasLocalPassword() {
 		if err := comparePasswordHash(ctx, placeholderPasswordHash(), []byte(creds.Password)); errors.Is(err, passwordhash.ErrBusy) {
 			return nil, err
 		}
-		return nil, ErrInvalidCredentials
+		if err != nil {
+			return nil, &signInRefusalError{err: ErrInvalidCredentials, reason: "unknown name"}
+		}
+		return nil, &signInRefusalError{err: ErrInvalidCredentials, reason: "no local password", user: user}
 	}
 	ok, err := CheckPassword(ctx, user, creds.Password)
 	if err != nil {
 		return nil, err
 	}
 	if !ok {
-		return nil, ErrInvalidCredentials
+		return nil, &signInRefusalError{err: ErrInvalidCredentials, reason: "wrong password", user: user}
 	}
 	return user, nil
 }

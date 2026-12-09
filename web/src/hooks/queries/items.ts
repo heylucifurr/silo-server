@@ -5,8 +5,14 @@ import {
   type UploadItemImageType,
 } from "@/api/v2/adminImages";
 import { getAdminItemFiles, splitAdminItem } from "@/api/v2/adminSplit";
-import { useQuery, useMutation, useQueryClient, type QueryClient } from "@tanstack/react-query";
-import { useRealtimeEvents } from "@/components/realtimeEventsContext";
+import {
+  useIsMutating,
+  useMutation,
+  useQuery,
+  useQueryClient,
+  type QueryClient,
+} from "@tanstack/react-query";
+import { useRealtimeEventsActions } from "@/components/realtimeEventsContext";
 import type {
   ApplyItemImageRequest,
   ItemDetail,
@@ -21,6 +27,7 @@ import {
   v2,
   type V2Result,
 } from "@/api/v2/request";
+import { StaleApiRequestContextError } from "@/api/client";
 import { adminTaskJobFromV2 } from "@/api/v2/adminTasks";
 import { catalogItemDetailFromV2 } from "@/api/v2/catalog";
 import { watchDetailFromV2 } from "@/api/v2/watch";
@@ -38,6 +45,7 @@ import {
   scheduleMediaSurfaceInvalidation,
   updateCatalogItemDetail,
 } from "./mediaSurfaceRefresh";
+import { PERSONAL_STATE_WRITE_KEY } from "./personalStateWrites";
 import { bumpHomeRefreshSignal } from "@/pages/homeSurfaceRefresh";
 
 /** Device pixels across the screen, capped at 1080p width, for the loading backdrop. */
@@ -70,7 +78,7 @@ export function useWatchDetail(id: string | undefined, fileId?: number, libraryI
     queryKey: itemKeys.watchDetail(id!, fileId, libraryId),
     queryFn: () => fetchWatchDetail(id!, fileId, libraryId),
     enabled: !!id,
-    staleTime: 0,
+    staleTime: 15_000,
   });
 }
 
@@ -104,12 +112,25 @@ interface ItemRefreshJobResult {
 
 interface RefreshItemMetadataContext {
   toastID: string | number;
+  startURL: string; // Path and query; onReplaced follows only while the browser is still on them.
+}
+
+const itemMetadataRefreshKey = ["items", "metadata-refresh"] as const;
+
+/** A series' seasons and episodes changed: a refresh or a renumber reloads them. */
+export function invalidateSeriesEpisodes(queryClient: QueryClient, seriesId: string) {
+  return Promise.all([
+    queryClient.invalidateQueries({ queryKey: episodeKeys.seasons(seriesId) }),
+    queryClient.invalidateQueries({ queryKey: ["catalog", "series", seriesId, "seasons"] }),
+    queryClient.invalidateQueries({ queryKey: episodeKeys.all }),
+  ]);
 }
 
 export function useRefreshItemMetadata() {
   const queryClient = useQueryClient();
-  const { awaitAdminJob } = useRealtimeEvents();
+  const { awaitAdminJob } = useRealtimeEventsActions();
   return useMutation({
+    mutationKey: itemMetadataRefreshKey,
     retry: false,
     onMutate: ({ mode }: RefreshItemMetadataVariables): RefreshItemMetadataContext => ({
       toastID: toast.loading(
@@ -117,6 +138,7 @@ export function useRefreshItemMetadata() {
           ? t("web.item.toast.refreshRunningComplete")
           : t("web.item.toast.refreshRunningQuick"),
       ),
+      startURL: window.location.pathname + window.location.search,
     }),
     mutationFn: async ({ item, mode }: RefreshItemMetadataVariables) => {
       const job = adminTaskJobFromV2(
@@ -185,13 +207,7 @@ export function useRefreshItemMetadata() {
       }
 
       if (item.type === "series") {
-        await Promise.all([
-          queryClient.invalidateQueries({ queryKey: episodeKeys.seasons(item.content_id) }),
-          queryClient.invalidateQueries({
-            queryKey: ["catalog", "series", item.content_id, "seasons"],
-          }),
-          queryClient.invalidateQueries({ queryKey: episodeKeys.all }),
-        ]);
+        await invalidateSeriesEpisodes(queryClient, item.content_id);
       } else if ((item.type === "season" || item.type === "episode") && item.series_id) {
         await Promise.all([
           queryClient.invalidateQueries({ queryKey: ["items", "detail", item.series_id] }),
@@ -220,11 +236,18 @@ export function useRefreshItemMetadata() {
         }
       }
 
-      if (detailContentID && detailContentID !== item.content_id && onReplaced) {
-        await onReplaced(detailContentID);
+      // Runs after unmount too. Check the URL, not mount: a page whose old ID 404s must follow.
+      const onStartURL = window.location.pathname + window.location.search === context?.startURL;
+      if (detailContentID && detailContentID !== item.content_id && onStartURL) {
+        await onReplaced?.(detailContentID);
       }
     },
     onError: (err, _variables, context) => {
+      // Signed out or switched account while it ran: nothing failed, so say nothing.
+      if (err instanceof StaleApiRequestContextError) {
+        toast.dismiss(context?.toastID);
+        return;
+      }
       toast.error(err instanceof Error ? err.message : t("web.item.toast.refreshFailed"), {
         id: context?.toastID,
       });
@@ -344,9 +367,51 @@ export interface UpdateItemMetadataRequest {
   locked_fields?: number[];
 }
 
+const itemMetadataWriteKey = (contentId: string) => ["items", "metadata-write", contentId] as const;
+const itemImageWriteKey = ["items", "image-write"] as const;
+
+// Merge only the metadata fields PATCH /api/v2/admin/items/{id}/metadata owns.
+// The admin PATCH runs without viewer context, so copying the whole response
+// would clear viewer-scoped fields (play_content_id, play_season_number,
+// user_data, effective playback choices) and unsized artwork URLs.
+function applySavedMetadata(current: ItemDetail, updated: ItemDetail): ItemDetail {
+  return {
+    ...current,
+    title: updated.title,
+    sort_title: updated.sort_title,
+    original_title: updated.original_title,
+    overview: updated.overview,
+    tagline: updated.tagline,
+    content_rating: updated.content_rating,
+    year: updated.year,
+    runtime: updated.runtime,
+    genres: updated.genres,
+    studios: updated.studios,
+    networks: updated.networks,
+    countries: updated.countries,
+    release_date: updated.release_date,
+    first_air_date: updated.first_air_date,
+    last_air_date: updated.last_air_date,
+    air_time: updated.air_time,
+    air_timezone: updated.air_timezone,
+    air_date: updated.air_date,
+    rating_imdb: updated.rating_imdb,
+    rating_tmdb: updated.rating_tmdb,
+    rating_rt_critic: updated.rating_rt_critic,
+    rating_rt_audience: updated.rating_rt_audience,
+    imdb_id: updated.imdb_id,
+    tmdb_id: updated.tmdb_id,
+    tvdb_id: updated.tvdb_id,
+    season_number: updated.season_number,
+    episode_number: updated.episode_number,
+    locked_fields: updated.locked_fields,
+  };
+}
+
 export function useUpdateItemMetadata(contentId: string) {
   const queryClient = useQueryClient();
   return useMutation({
+    mutationKey: itemMetadataWriteKey(contentId),
     retry: false,
     mutationFn: async (data: UpdateItemMetadataRequest) =>
       catalogItemDetailFromV2(
@@ -356,16 +421,70 @@ export function useUpdateItemMetadata(contentId: string) {
           retryAuthentication: false,
         }),
       ),
-    onSuccess: () => {
-      void invalidateMediaSurfaceQueries(queryClient, { itemId: contentId }).then(() => {
+    // Merge saved metadata fields (especially locked_fields) into cached detail
+    // entries immediately so a failed follow-up refetch cannot leave stale locks
+    // behind for the next toggle or edit. Returning the refetch keeps the save
+    // pending until the refetch finishes.
+    onSuccess: (updated) => {
+      updateCatalogItemDetail(queryClient, contentId, (current) =>
+        applySavedMetadata(current, updated),
+      );
+      toast.success(t("web.item.toast.metadataSaved"));
+      return invalidateMediaSurfaceQueries(queryClient, { itemId: contentId }).then(() => {
         bumpHomeRefreshSignal(queryClient);
       });
-      toast.success(t("web.item.toast.metadataSaved"));
     },
     onError: (err) => {
       toast.error(err instanceof Error ? err.message : t("web.item.toast.saveMetadataFailed"));
     },
   });
+}
+
+// Whether a metadata save for the item is still running, including one
+// started from an earlier opening of Edit Metadata.
+export function useItemMetadataSavePending(contentId: string) {
+  return useIsMutating({ mutationKey: itemMetadataWriteKey(contentId) }) > 0;
+}
+
+// The image and refresh mutations take the item as a variable, so these read
+// them by the item they were started for. Edit Metadata unmounts its image
+// tab and starts a new form when it closes, so a reopened dialog sees an
+// image write or a reset from an earlier opening only through these.
+function startedFor(contentId: string) {
+  return (mutation: { state: { variables: unknown } }) =>
+    (mutation.state.variables as { item?: Pick<ItemDetail, "content_id"> } | undefined)?.item
+      ?.content_id === contentId;
+}
+
+// Whether an image apply or upload for the item is still running.
+export function useItemImageWritePending(contentId: string) {
+  return useIsMutating({ mutationKey: itemImageWriteKey, predicate: startedFor(contentId) }) > 0;
+}
+
+// Whether a write to the item's lock list is still running: a metadata save
+// sends the whole list, an image apply or upload adds its slot's lock, and a
+// Reset to Provider clears it. A lock toggle waits for all three, or its stale
+// list would drop or restore a lock.
+export function useItemLockListWritePending(contentId: string) {
+  const metadataWriting = useItemMetadataSavePending(contentId);
+  const imageWriting = useItemImageWritePending(contentId);
+  const resetting = useItemMetadataResetPending(contentId);
+  return metadataWriting || imageWriting || resetting;
+}
+
+// Whether a Reset to Provider for the item is still running, until the item
+// has refetched. Only a reset clears the item's locks.
+export function useItemMetadataResetPending(contentId: string) {
+  const forItem = startedFor(contentId);
+  return (
+    useIsMutating({
+      mutationKey: itemMetadataRefreshKey,
+      predicate: (mutation) =>
+        forItem(mutation) &&
+        (mutation.state.variables as Partial<RefreshItemMetadataVariables> | undefined)?.mode ===
+          "reset",
+    }) > 0
+  );
 }
 
 type WatchedMutationItem = Pick<
@@ -377,6 +496,7 @@ export function useWatchedStateMutation(item: WatchedMutationItem) {
   const queryClient = useQueryClient();
 
   return useMutation({
+    mutationKey: PERSONAL_STATE_WRITE_KEY,
     mutationFn: (nextPlayed: boolean) =>
       // Marking a series expands to every episode server-side. keepalive
       // lets the browser finish the request after a navigation or tab close,
@@ -564,13 +684,7 @@ export function useApplyItemMatch() {
       ]);
 
       if (item.type === "series") {
-        await Promise.all([
-          queryClient.invalidateQueries({ queryKey: episodeKeys.seasons(item.content_id) }),
-          queryClient.invalidateQueries({
-            queryKey: ["catalog", "series", item.content_id, "seasons"],
-          }),
-          queryClient.invalidateQueries({ queryKey: episodeKeys.all }),
-        ]);
+        await invalidateSeriesEpisodes(queryClient, item.content_id);
       } else if ((item.type === "season" || item.type === "episode") && item.series_id) {
         await Promise.all([
           queryClient.invalidateQueries({ queryKey: ["items", "detail", item.series_id] }),
@@ -701,6 +815,7 @@ export function useApplyItemImage() {
   const queryClient = useQueryClient();
 
   return useMutation({
+    mutationKey: itemImageWriteKey,
     mutationFn: async ({
       item,
       request,
@@ -723,6 +838,7 @@ export function useUploadItemImage() {
   const queryClient = useQueryClient();
 
   return useMutation({
+    mutationKey: itemImageWriteKey,
     mutationFn: async ({
       item,
       type,

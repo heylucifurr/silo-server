@@ -29,6 +29,7 @@ import {
   QUERY_SORT_OPTIONS,
   type QuerySortOrder,
 } from "@/lib/querySortOptions";
+import { isImeComposing } from "@/lib/imeComposition";
 
 const ALPHABETICAL = new Set(["title", "author", "narrator", "series"]);
 const BY_DATE = new Set([
@@ -126,8 +127,8 @@ export function OrderBlock(props: OrderBlockProps) {
   if (props.mode !== "smart") {
     return (
       <div className="border-border/70 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t pt-4">
-        <h3 className="text-[14.5px] font-semibold">{t("web.collections.fields.order")}</h3>
-        <p className="text-muted-foreground text-[13.5px]">{manualOrderLine()}</p>
+        <h3 className="text-[0.90625rem] font-semibold">{t("web.collections.fields.order")}</h3>
+        <p className="text-muted-foreground text-[0.84375rem]">{manualOrderLine()}</p>
       </div>
     );
   }
@@ -170,7 +171,7 @@ function SmartOrder({
       aria-labelledby={`${id}-heading`}
       className="border-border/70 grid gap-3 border-t pt-4"
     >
-      <h3 id={`${id}-heading`} className="text-[14.5px] font-semibold">
+      <h3 id={`${id}-heading`} className="text-[0.90625rem] font-semibold">
         {t("web.collections.fields.order")}
       </h3>
       <div className="grid gap-2.5 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)]">
@@ -214,7 +215,7 @@ function SmartOrder({
         <MaxTitlesInput limit={rules.limit} placeholder={noLimit()} onCommit={commitLimit} />
       </div>
       {stored ? (
-        <div className="bg-muted/50 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl px-3 py-2.5 text-[13px]">
+        <div className="bg-muted/50 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl px-3 py-2.5 text-[0.8125rem]">
           <Info aria-hidden className="text-muted-foreground size-4 shrink-0" />
           <p className="min-w-0 flex-1">{storedSortLine(stored)}</p>
           <Button
@@ -228,7 +229,7 @@ function SmartOrder({
           </Button>
         </div>
       ) : null}
-      <p className="text-muted-foreground text-[13px]">{orderHelp()}</p>
+      <p className="text-muted-foreground text-[0.8125rem]">{orderHelp()}</p>
     </section>
   );
 }
@@ -248,7 +249,7 @@ function MaxTitlesInput({
 }) {
   const t = useT();
   return (
-    <label className="border-border bg-background focus-within:border-ring focus-within:ring-ring/50 flex h-11 items-center gap-3 rounded-md border px-3 text-sm shadow-xs transition-[color,box-shadow] focus-within:ring-[3px]">
+    <label className="border-input bg-background focus-within:border-ring focus-within:ring-ring/50 flex h-11 items-center gap-3 rounded-md border px-3 text-sm shadow-xs transition-[color,box-shadow] focus-within:ring-[3px]">
       <Input
         key={limit ?? ""}
         type="number"
@@ -260,7 +261,7 @@ function MaxTitlesInput({
         className="h-full min-w-0 flex-1 rounded-none border-0 bg-transparent p-0 shadow-none focus-visible:ring-0"
         onBlur={(event) => onCommit(event.currentTarget)}
         onKeyDown={(event) => {
-          if (event.key === "Enter") event.currentTarget.blur();
+          if (event.key === "Enter" && !isImeComposing(event)) event.currentTarget.blur();
         }}
       />
       <span
@@ -302,7 +303,7 @@ function SyncedOrder({
       aria-labelledby={`${id}-heading`}
       className="border-border/70 grid gap-3 border-t pt-4"
     >
-      <h3 id={`${id}-heading`} className="text-[14.5px] font-semibold">
+      <h3 id={`${id}-heading`} className="text-[0.90625rem] font-semibold">
         {t("web.collections.fields.order")}
       </h3>
       <div className="grid gap-2.5 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)]">
@@ -364,7 +365,7 @@ function SyncedOrder({
           onCommit={commitLimit}
         />
       </div>
-      <p className="text-muted-foreground text-[13px]">
+      <p className="text-muted-foreground text-[0.8125rem]">
         {syncedOrderHelp()} {orderHelp()}
       </p>
     </section>

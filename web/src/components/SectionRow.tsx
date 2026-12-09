@@ -1,7 +1,9 @@
-import { memo, useCallback, useMemo, useState, type ReactNode } from "react";
+import { memo, useCallback, useId, useMemo, useState, type ReactNode } from "react";
+import { CollectionsRow } from "@/components/CollectionsRow";
 import { ContinueWatchingRowCard } from "@/components/ContinueWatchingCard";
 import MediaCarousel, { type MediaCarouselWindowing } from "@/components/MediaCarousel";
 import SectionItemCard from "@/components/SectionItemCard";
+import { isProgressSectionType, sectionShowsWholeList } from "@/hooks/queries/homeRowLimit";
 import { useToggleSidebarPin } from "@/hooks/queries/sidebarPins";
 import { useOverlayPrefs } from "@/hooks/useOverlayPrefs";
 import { buildSectionCatalogHref } from "@/pages/catalogSearchParams";
@@ -23,6 +25,7 @@ import {
 } from "@/lib/uiCustomization";
 import { useSectionTitle } from "@/lib/sectionTitle";
 import { useT } from "@/i18n";
+import { shortcutLabel, squarePosterSize } from "@/lib/uiCustomization";
 import { initialCarouselSlideCount, visibleCarouselSlideCount } from "@/lib/carouselWindow";
 import { MAX_RANKED_CARDS } from "@/lib/rankNumerals";
 import {
@@ -52,6 +55,11 @@ interface SectionRowProps {
    */
   lead?: ReactNode;
   /**
+   * The row's stored name from the layout, saved as a pin's label. The fetched
+   * title can name this fetch's anchor, genre or subject, which goes stale.
+   */
+  pinLabel?: string;
+  /**
    * The row is on screen at first paint (the first Home row): its visible
    * cards load their artwork eagerly at high fetch priority.
    */
@@ -65,31 +73,48 @@ interface SectionRowProps {
 
 function SectionPinButton({
   sectionId,
-  sectionTitle,
+  label,
+  rowTitle,
   libraryId,
 }: {
   sectionId: string;
-  sectionTitle: string;
+  /** Stored with the pin. */
+  label: string;
+  /** The row's shown (translated) heading, which describes the button. */
+  rowTitle: string;
   libraryId: number;
 }) {
   const t = useT();
   const { togglePin, isPinned, canToggle } = useToggleSidebarPin();
   const pinned = isPinned(libraryId, "section", sectionId);
+  const labelId = useId();
 
   if (!canToggle) return null;
 
   return (
-    <button
-      onClick={() => togglePin(libraryId, { type: "section", id: sectionId, label: sectionTitle })}
-      className={`rounded-full p-1.5 transition-colors ${
-        pinned
-          ? "text-primary hover:text-primary/80"
-          : "text-muted-foreground/40 hover:bg-accent/60 hover:text-muted-foreground opacity-0 group-hover/carousel:opacity-100"
-      }`}
-      title={pinned ? t("web.home.sectionRow.unpin") : t("web.home.sectionRow.pin")}
-    >
-      {pinned ? <PinOff className="h-4 w-4" /> : <Pin className="h-4 w-4" />}
-    </button>
+    <>
+      <span id={labelId} hidden>
+        {rowTitle}
+      </span>
+      {/* Unpinned, `pointer-reveal` hides the button only under a mouse, so it
+          stays visible on touch screens and appears on keyboard focus. The
+          carousel isn't a `group/row`, so the group-hover class reveals it
+          when the row is hovered. The `after:` inset makes the 28px button a
+          44px touch target without changing its look. */}
+      <button
+        onClick={() => togglePin(libraryId, { type: "section", id: sectionId, label })}
+        className={`relative rounded-full p-1.5 transition-colors after:absolute after:-inset-2 ${
+          pinned
+            ? "text-primary hover:text-primary/80"
+            : "text-muted-foreground/70 hover:bg-accent/60 hover:text-muted-foreground pointer-reveal group-hover/carousel:opacity-100"
+        }`}
+        title={pinned ? t("web.home.sectionRow.unpin") : t("web.home.sectionRow.pin")}
+        aria-label={pinned ? t("web.home.sectionRow.unpin") : t("web.home.sectionRow.pin")}
+        aria-describedby={labelId}
+      >
+        {pinned ? <PinOff className="h-4 w-4" /> : <Pin className="h-4 w-4" />}
+      </button>
+    </>
   );
 }
 
@@ -99,12 +124,13 @@ export default memo(function SectionRow({
   presentation = "default",
   hideHeader = false,
   lead,
+  pinLabel,
   priority = false,
   onNearEnd,
 }: SectionRowProps) {
   const sectionTitle = useSectionTitle();
   // The catalog page heads itself with the link's title, so it gets the shown
-  // (translated) title. A pin stores its label, so it keeps the server's title.
+  // (translated) title. A pin stores its label, so it gets `pinLabel`.
   const shownTitle = sectionTitle(section);
   const browseHref = useMemo(
     () =>
@@ -120,7 +146,11 @@ export default memo(function SectionRow({
   );
   const { prefs: overlayPrefs, quickActionMode } = useOverlayPrefs();
   const { cardPresentation } = useUICustomization();
-  const posterSize = cardPresentation.poster_size;
+  // A row of audiobooks draws its square covers a size down (squarePosterSize).
+  const posterSize =
+    section.items.length > 0 && section.items.every((it) => it.type === "audiobook")
+      ? squarePosterSize(cardPresentation.poster_size)
+      : cardPresentation.poster_size;
   /*
    * Which card is open, and the only state an opening row keeps. The row owns it
    * rather than each card, so two tiles can never be open at the same time.
@@ -130,7 +160,7 @@ export default memo(function SectionRow({
   const isExpanding = EXPANDING_SECTION_TYPES.has(section.section_type);
   /*
    * The Featured row lays its cards out wider than an ordinary row does, so this
-   * is the width its slides take — the same width carouselWindow measures its
+   * is the width its slides take â€” the same width carouselWindow measures its
    * first commit against, or the row mounts too few of them. A row asked for
    * presentation="featured" takes the same width without the opening tile.
    */
@@ -145,7 +175,7 @@ export default memo(function SectionRow({
   // Rank 1's card is narrower than its neighbours': the "1" is the one digit the
   // shared gutter would leave floating beside the poster instead of cropped by
   // it. The other nine keep the shared gutter, and the row's windowed first
-  // commit is still measured with the shared width — one narrower slide only
+  // commit is still measured with the shared width â€” one narrower slide only
   // ever leans toward mounting one card more than fits.
   const rankedOneWidthClasses = isRanked ? rankedCarouselOneCardWidthClasses(posterSize) : "";
   const rankedOneGutterClasses = isRanked ? rankedCarouselOneGutterClasses(posterSize) : "";
@@ -154,8 +184,7 @@ export default memo(function SectionRow({
   // Read once for the row rather than once per card. A clip is bandwidth a
   // profile opts into, and this is the same gate the hero reads.
   const trailersEnabled = useHeroTrailersEnabled() === true;
-  const isProgressRow =
-    section.section_type === "continue_watching" || section.section_type === "next_up";
+  const isProgressRow = isProgressSectionType(section.section_type);
   // One spoiler lookup per row rather than one per card.
   const { hideImages, hideOverviews } = useEpisodeSpoilerPrefs({ enabled: isProgressRow });
   const spoilerPrefs = useMemo(() => ({ hideImages, hideOverviews }), [hideImages, hideOverviews]);
@@ -187,19 +216,31 @@ export default memo(function SectionRow({
   );
   const priorityCount = priority ? visibleCarouselSlideCount(slideSize, undefined, slideWidth) : 0;
   const sectionId = section.id;
+  // A Home row filtered to one library opens its cards there, as a library
+  // page does, so a detail page shows only that library's versions when
+  // catalog.scope_versions_to_library is on. The pin and See All stay Home's.
+  const cardLibraryId = libraryId ?? section.library_id;
   const handleNearEnd = useCallback(() => onNearEnd?.(sectionId), [onNearEnd, sectionId]);
 
+  if (section.collections?.length) return <CollectionsRow section={section} />;
   if (section.items.length === 0) return null;
 
   const headerActions = libraryId ? (
-    <SectionPinButton sectionId={section.id} sectionTitle={section.title} libraryId={libraryId} />
+    <SectionPinButton
+      sectionId={section.id}
+      label={shortcutLabel(pinLabel ?? section.title)}
+      rowTitle={shownTitle}
+      libraryId={libraryId}
+    />
   ) : undefined;
+  // The browse page of a row that shows its whole list holds the same cards.
+  const rowHref = sectionShowsWholeList(section) ? undefined : browseHref;
 
   return (
     <MediaCarousel
       title={shownTitle}
-      titleHref={browseHref}
-      viewAllHref={browseHref}
+      titleHref={rowHref}
+      viewAllHref={rowHref}
       headerActions={headerActions}
       hideHeader={hideHeader}
       windowing={windowing}
@@ -213,7 +254,7 @@ export default memo(function SectionRow({
             <ContinueWatchingRowCard
               key={item.content_id}
               sectionItem={item}
-              libraryId={libraryId}
+              libraryId={cardLibraryId}
               overlayPrefs={overlayPrefs}
               quickActionMode={quickActionMode}
               variant={progressCardVariant}
@@ -250,7 +291,7 @@ export default memo(function SectionRow({
                */}
               <SectionItemCard
                 item={item}
-                libraryId={libraryId}
+                libraryId={cardLibraryId}
                 overlayPrefs={overlayPrefs}
                 quickActionMode={quickActionMode}
                 priority={index < priorityCount}

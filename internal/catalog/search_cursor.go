@@ -180,7 +180,14 @@ func (r *ItemRepository) searchFTSCursorRows(ctx context.Context, parsed parsedS
 		return nil, nil, 0, err
 	}
 	total := 0
-	if includeTotal {
+	firstPage := !jump && (after == nil || len(after.Keys) == 0)
+	switch {
+	case !includeTotal:
+	case firstPage && len(items) < limit:
+		// A first page that stops short of its limit holds every match, and the
+		// count would only repeat its candidate search to find that length.
+		total = len(items)
+	default:
 		if err := tx.QueryRow(ctx, countSQL, searchPlanArgs(options.countArgs)...).Scan(&total); err != nil {
 			return nil, nil, 0, err
 		}
@@ -610,7 +617,7 @@ func (r *ItemRepository) searchCandidatesExecutor(def QueryDefinition, access Ac
 		if episode {
 			relation = episodeCatalogBaseRelation
 		}
-		branches = append(branches, "SELECT "+qualifiedItemColumns("mi")+", mi.last_air_date_at, mi."+latestAvailableAirDateColumn+", mi.content_rating_age FROM "+relation+" WHERE "+condition)
+		branches = append(branches, "SELECT "+qualifiedItemColumns("mi")+", mi.last_air_date_at, mi."+latestAvailableAirDateColumn+", mi."+latestEpisodeAddedColumn+", mi.content_rating_age FROM "+relation+" WHERE "+condition)
 	}
 	executor := &QueryExecutor{Pool: r.pool, BaseRelationSQL: "(" + strings.Join(branches, " UNION ALL ") + ") mi"}
 	// The full access/definition predicate has already been applied in the

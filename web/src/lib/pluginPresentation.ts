@@ -35,7 +35,12 @@ export function installationTier(installation: PluginInstallation): PluginTier {
  * can't be applied, so it is not offered.
  */
 export function pendingUpdateVersion(installation: PluginInstallation): string | null {
-  if (installationTier(installation) === "unverified" || installation.updates_paused) return null;
+  if (
+    installation.env_managed?.version_pin ||
+    installationTier(installation) === "unverified" ||
+    installation.updates_paused
+  )
+    return null;
   return installation.available_version || null;
 }
 
@@ -111,6 +116,19 @@ export function pluginSummary(
     capabilities.find((capability) => capability.description?.trim())?.description?.trim() ??
     t("web.admin.plugins.tile.noDescription")
   );
+}
+
+/**
+ * A verified signature's source repository as `owner/name`, from a URL like
+ * `https://github.com/owner/name`. Anything else is shown as sent.
+ */
+export function signatureRepositoryLabel(sourceRepo: string): string {
+  try {
+    const path = new URL(sourceRepo).pathname.replace(/^\/+|\/+$/g, "");
+    return path || sourceRepo;
+  } catch {
+    return sourceRepo;
+  }
 }
 
 export function safeExternalURL(rawURL?: string): string | undefined {

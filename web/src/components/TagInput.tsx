@@ -2,15 +2,17 @@ import { useState, useRef, type KeyboardEvent } from "react";
 import { X } from "lucide-react";
 import { useT } from "@/i18n";
 import { cn } from "@/lib/utils";
+import { isImeComposing } from "@/lib/imeComposition";
 
 interface TagInputProps {
+  id?: string;
   value: string[];
   onChange: (tags: string[]) => void;
   placeholder?: string;
   className?: string;
 }
 
-export function TagInput({ value, onChange, placeholder, className }: TagInputProps) {
+export function TagInput({ id, value, onChange, placeholder, className }: TagInputProps) {
   const t = useT();
   const [input, setInput] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -28,6 +30,7 @@ export function TagInput({ value, onChange, placeholder, className }: TagInputPr
   }
 
   function handleKeyDown(e: KeyboardEvent<HTMLInputElement>) {
+    if (isImeComposing(e)) return;
     if ((e.key === "Enter" || e.key === ",") && input.trim()) {
       e.preventDefault();
       addTag(input);
@@ -39,7 +42,7 @@ export function TagInput({ value, onChange, placeholder, className }: TagInputPr
   return (
     <div
       className={cn(
-        "border-border bg-background focus-within:border-ring focus-within:ring-ring/50 flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm shadow-xs transition-[color,box-shadow] focus-within:ring-[3px]",
+        "border-input bg-background focus-within:border-ring focus-within:ring-ring/50 flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm shadow-xs transition-[color,box-shadow] focus-within:ring-[3px]",
         className,
       )}
       onClick={() => inputRef.current?.focus()}
@@ -56,6 +59,7 @@ export function TagInput({ value, onChange, placeholder, className }: TagInputPr
               e.stopPropagation();
               removeTag(i);
             }}
+            aria-label={t("web.settings.interface.remove", { label: tag })}
             className="hover:bg-primary/20 rounded-full p-0.5 transition-colors"
           >
             <X className="size-3" />
@@ -63,6 +67,7 @@ export function TagInput({ value, onChange, placeholder, className }: TagInputPr
         </span>
       ))}
       <input
+        id={id}
         ref={inputRef}
         type="text"
         value={input}

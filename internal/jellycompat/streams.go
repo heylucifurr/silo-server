@@ -33,6 +33,7 @@ import (
 	"github.com/Silo-Server/silo-server/internal/nodepool"
 	"github.com/Silo-Server/silo-server/internal/noderouting"
 	"github.com/Silo-Server/silo-server/internal/playback"
+	"github.com/Silo-Server/silo-server/internal/scanner"
 	"github.com/Silo-Server/silo-server/internal/streamlocation"
 	"github.com/Silo-Server/silo-server/internal/subtitles"
 	"github.com/Silo-Server/silo-server/internal/tonemap"
@@ -128,13 +129,19 @@ func compatChildHLSRouteMatches(source PlaybackMediaSource, recipe *playback.Rec
 		assignment.Egress == string(noderouting.EgressAPI)
 }
 
+// compatChildHLSSource is the source a child HLS request names, or else the
+// version the play streams. Only the master manifest switches versions.
+func compatChildHLSSource(playSession *PlaybackSession, mediaSourceID string) *PlaybackMediaSource {
+	return playbackRouteSource(playSession, mediaSourceID, false, false)
+}
+
 func (h *PlaybackHandler) requireCompatChildHLSRoute(w http.ResponseWriter, playSession *PlaybackSession, source PlaybackMediaSource) bool {
 	if playSession == nil || playSession.Recipe == nil || playSession.RoutingAssignment == nil {
 		writeError(w, http.StatusConflict, compatPlaybackRouteUnboundCode, "Request the master manifest before child HLS resources")
 		return false
 	}
 	if playSession.UpstreamPlayMethod != string(playback.PlayTranscode) ||
-		playSession.Recipe.SessionID != playSession.UpstreamSessionID {
+		playSession.Recipe.SessionID != playSession.UpstreamSessionID || !upstreamServesSource(playSession, source) {
 		writeError(w, http.StatusServiceUnavailable, compatRoutingPolicyUnsatisfiedCode, "The child HLS request belongs to an obsolete playback route")
 		return false
 	}
@@ -242,7 +249,7 @@ func validateCompatAudioV2RouteIdentity(
 		return true
 	}
 	if playSession == nil || source == nil || routeItemID == "" || routeMediaSourceID == "" ||
-		!mediaSourceIDsEqual(playSession.RouteItemID, routeItemID) ||
+		!playbackRouteMatches(playSession, routeItemID, routeMediaSourceID) ||
 		!mediaSourceIDsEqual(source.ID, routeMediaSourceID) {
 		writeError(w, http.StatusNotFound, "NotFound", "Playback route not found")
 		return false
@@ -381,6 +388,22 @@ func compatSourceHasSurroundAudio(source PlaybackMediaSource) bool {
 		}
 	}
 	return false
+}
+
+// compatRecipeFileID is the media file the play session's transcode reads,
+// when it is the file source names, or 0.
+func compatRecipeFileID(playSession *PlaybackSession, source PlaybackMediaSource) int {
+	if playSession == nil {
+		return 0
+	}
+	fileID := playSession.UpstreamMediaFileID
+	if playSession.Recipe != nil {
+		fileID = playSession.Recipe.MediaFileID
+	}
+	if fileID == 0 || fileID != source.FileID {
+		return 0
+	}
+	return fileID
 }
 
 func compatRecipeMatchesSource(recipe *playback.RecipeCard, source PlaybackMediaSource) bool {
@@ -579,6 +602,9 @@ func (h *PlaybackHandler) HandleVideoStream(w http.ResponseWriter, r *http.Reque
 		playSession, source, err = h.createStaticPlaySession(r.Context(), session, routeID, mediaSourceID, clientPlaySessionID)
 	}
 	if err != nil {
+		if writeIfPlaySessionUnreadable(w, r, err) {
+			return
+		}
 		if errors.Is(err, errServerBitrateScopeUnavailable) {
 			writeError(w, http.StatusServiceUnavailable, "PlaybackUnavailable", "The server could not resolve the stream bitrate limit")
 			return
@@ -613,7 +639,11 @@ func (h *PlaybackHandler) HandleVideoStream(w http.ResponseWriter, r *http.Reque
 	if !validateCompatAudioV2Route(w, r, compatProgressiveRequiresAudioV2(*source, method)) {
 		return
 	}
-	attachCompatStream(r.Context(), session, playSession, source.FileID)
+	if upstreamReusable(playSession, *source, method) {
+		// A switch retires the current upstream: attributing this stream to
+		// it would keep its bytes there. The attach below takes the new one.
+		attachCompatStream(r.Context(), session, playSession, source.FileID)
+	}
 
 	playSession, err = h.ensureUpstreamPlayback(r.Context(), session, playSession.ID, *source, method)
 	if err != nil {
@@ -635,7 +665,8 @@ func (h *PlaybackHandler) HandleVideoStream(w http.ResponseWriter, r *http.Reque
 	}
 	file, err := h.fileResolver.GetByID(r.Context(), source.FileID)
 	if err != nil {
-		writeError(w, http.StatusNotFound, "NotFound", "Media file not found")
+		h.endPlayIfFileGone(r, playSession, err)
+		writeCompatFileLookupError(w, r, source.FileID, err)
 		return
 	}
 
@@ -753,6 +784,24 @@ func (h *PlaybackHandler) HandleVideoStream(w http.ResponseWriter, r *http.Reque
 	}
 }
 
+// lookupOwnPlaySession returns the play session playSessionID names when it
+// belongs to the requesting compat session. Otherwise it answers the request
+// and reports false: a retryable 503 when the playback store could not be
+// read, so a brief outage does not end playback, and 404 when the session is
+// absent or another token's.
+func (h *PlaybackHandler) lookupOwnPlaySession(w http.ResponseWriter, r *http.Request, session *Session, playSessionID string) (*PlaybackSession, bool) {
+	playSession, found, err := h.playbackStore.Lookup(playSessionID)
+	if err != nil {
+		writePlaySessionLookupFailed(w, r, playSessionID, err)
+		return nil, false
+	}
+	if !found || playSession.CompatToken != session.Token {
+		writeError(w, http.StatusNotFound, "NotFound", "Playback session not found")
+		return nil, false
+	}
+	return playSession, true
+}
+
 // HandleMasterManifest serves the compat-owned HLS manifest route.
 // It returns a full-duration VOD manifest so clients can seek to any position.
 // Segments that haven't been transcoded yet are served on-demand by the segment handler.
@@ -769,28 +818,47 @@ func (h *PlaybackHandler) HandleMasterManifest(w http.ResponseWriter, r *http.Re
 		return
 	}
 
-	playSession, ok := h.playbackStore.Get(playSessionID)
-	if !ok || playSession.CompatToken != session.Token {
-		writeError(w, http.StatusNotFound, "NotFound", "Playback session not found")
+	playSession, ok := h.lookupOwnPlaySession(w, r, session, playSessionID)
+	if !ok {
 		return
 	}
 
-	source := findMediaSource(playSession, firstNonEmpty(r.URL.Query().Get("MediaSourceId"), r.URL.Query().Get("mediaSourceId")))
+	routeID := chiURLParam(r, "id")
+	mediaSourceID := firstNonEmpty(r.URL.Query().Get("MediaSourceId"), r.URL.Query().Get("mediaSourceId"))
+	if routeID != "" && !playbackRouteMatches(playSession, routeID, mediaSourceID) {
+		writeError(w, http.StatusNotFound, "NotFound", "Playback route not found")
+		return
+	}
+	var source *PlaybackMediaSource
+	if mediaSourceID != "" && playbackSessionAcceptsSource(playSession, mediaSourceID) {
+		source = findMediaSource(playSession, mediaSourceID)
+	} else if mediaSourceID == "" && routeID != "" && playbackSessionAcceptsSource(playSession, routeID) {
+		source = findMediaSource(playSession, routeID)
+	}
 	if source == nil {
 		writeError(w, http.StatusBadRequest, "BadRequest", "Media source is required")
 		return
 	}
-	if !validateCompatAudioV2RouteIdentity(w, r, playSession, source, chiURLParam(r, "id"), firstNonEmpty(r.URL.Query().Get("MediaSourceId"), r.URL.Query().Get("mediaSourceId"))) {
+	if !validateCompatAudioV2RouteIdentity(w, r, playSession, source, routeID, mediaSourceID) {
 		return
 	}
 	if !validateCompatHLSRoute(w, r, *source) {
 		return
 	}
+	// A DLNA controller checks the URL with HEAD before handing it to a TV.
+	// Like Jellyfin's, that HEAD starts nothing; the GET that follows does.
+	if r.Method == http.MethodHead {
+		h.headMasterManifest(w, r, playSession, source.FileID)
+		return
+	}
 	// Attach BEFORE ensureUpstreamPlayback below: this route can start a
 	// transcode before it writes a byte, which is the whole reason §4.2 enrolls
 	// manifest routes. A cut has to be able to act here, not after the side
-	// effect. See the boundary note in streamtelemetry.go.
-	attachCompatStream(r.Context(), session, playSession, source.FileID)
+	// effect. See the boundary note in streamtelemetry.go. A switch retires
+	// the current upstream, so its request attaches once the new one exists.
+	if upstreamReusable(playSession, *source, "transcode") {
+		attachCompatStream(r.Context(), session, playSession, source.FileID)
+	}
 
 	playSession, err := h.ensureUpstreamPlayback(r.Context(), session, playSession.ID, *source, "transcode")
 	if err != nil {
@@ -804,12 +872,20 @@ func (h *PlaybackHandler) HandleMasterManifest(w http.ResponseWriter, r *http.Re
 	}
 	file, err := h.fileResolver.GetByID(r.Context(), source.FileID)
 	if err != nil {
-		writeError(w, http.StatusNotFound, "NotFound", "Media file not found")
+		h.endPlayIfFileGone(r, playSession, err)
+		writeCompatFileLookupError(w, r, source.FileID, err)
 		return
 	}
 	upstreamSession, err := h.sessionMgr.GetSession(playSession.UpstreamSessionID)
 	if err != nil {
 		writeCompatUpstreamError(w, err)
+		return
+	}
+	// A denied session is refused before route resolution reserves node
+	// capacity or a node job starts: the relay below forwards to the node it
+	// starts, and refusing only then would leave both behind.
+	if h.remoteCompatDenied(r.Context(), playSession) {
+		writeCompatSessionEnded(w)
 		return
 	}
 
@@ -852,7 +928,7 @@ func (h *PlaybackHandler) HandleMasterManifest(w http.ResponseWriter, r *http.Re
 		tcNode := plan.TranscodeNode
 		initialSeekSeconds, _ := compatInitialTranscodePosition(*source, h.compatSegmentDuration(), playSession.InitialSeekSeconds)
 		remoteNodeURL := tcNode.URL
-		startErr := h.startRemoteTranscodeWithToneMapMode(r.Context(), playSession.ID, playSession.UpstreamSessionID, *source, file, initialSeekSeconds, tcNode.URL, requiredToneMapMode)
+		startErr := h.startRemoteTranscodeWithToneMapMode(r.Context(), playSession.ID, playSession.UpstreamSessionID, *source, file, initialSeekSeconds, tcNode.URL, requiredToneMapMode, false)
 		if errors.Is(startErr, errRemoteStartAdoptedLocal) {
 			// Route resolution reserved the remote candidate before the concurrent
 			// local winner was observed. Neither the allowed local continuation nor
@@ -1008,12 +1084,24 @@ func writeCompatTranscodeError(w http.ResponseWriter, err error) {
 		writeError(w, http.StatusUnsupportedMediaType, "TranscodeUnsupported", "The media source changed; refresh playback information")
 	case errors.Is(err, tonemap.ErrSourcePreflightRejected):
 		writeError(w, http.StatusUnsupportedMediaType, "TranscodeUnsupported", "The media source is unsupported by the selected tone-map executor")
+	case errors.Is(err, scanner.ErrFileNotFound):
+		writeError(w, http.StatusNotFound, "NotFound", "Media file not found")
+	case errors.Is(err, errCompatFileLookupUnavailable):
+		slog.Warn("compat transcode file lookup failed", "component", "jellycompat", "error", logredact.SanitizeText(err.Error()))
+		writeSessionCheckUnavailable(w)
+	case errors.Is(err, errCompatUpstreamSessionGone):
+		// As the segment route answers a rebuild whose session is gone.
+		writeError(w, http.StatusNotFound, "NotFound", "Upstream session not found")
 	case errors.Is(err, errTranscode4KDisallowed):
 		writeError(w, http.StatusForbidden, "Forbidden", "4K video transcoding is disabled on this server")
 	case errors.Is(err, errHDRTranscodeUnsupported):
 		writeError(w, http.StatusUnsupportedMediaType, "TranscodeUnsupported", err.Error())
 	case errors.Is(err, errRemoteTranscodeStartFailed), errors.Is(err, errRemoteSoftwareToneMapStartFailed):
 		writeError(w, http.StatusBadGateway, "TranscodeStartFailed", "No remote transcode executor could start the stream")
+	case errors.Is(err, playback.ErrKeyframePlanChanged):
+		// No rebuild can serve the playlist the player holds, so the session
+		// is gone, as for one that has ended.
+		writeError(w, http.StatusNotFound, "NotFound", "Transcode session not found")
 	case errors.Is(err, playback.ErrManifestNotReady):
 		writeError(w, http.StatusServiceUnavailable, "NotReady", "Transcode playlist not ready")
 	case errors.Is(err, playback.ErrTranscodeFailed):
@@ -1038,15 +1126,11 @@ func (h *PlaybackHandler) HandleHLSManifest(w http.ResponseWriter, r *http.Reque
 		return
 	}
 	playSessionID := chiURLParam(r, "playlistId")
-	playSession, ok := h.playbackStore.Get(playSessionID)
-	if !ok || playSession.CompatToken != session.Token {
-		writeError(w, http.StatusNotFound, "NotFound", "Playback session not found")
+	playSession, ok := h.lookupOwnPlaySession(w, r, session, playSessionID)
+	if !ok {
 		return
 	}
-	source := firstMediaSource(playSession)
-	if mediaSourceID := firstNonEmpty(r.URL.Query().Get("MediaSourceId"), r.URL.Query().Get("mediaSourceId")); mediaSourceID != "" {
-		source = findMediaSource(playSession, mediaSourceID)
-	}
+	source := compatChildHLSSource(playSession, firstNonEmpty(r.URL.Query().Get("MediaSourceId"), r.URL.Query().Get("mediaSourceId")))
 	if source == nil {
 		writeError(w, http.StatusBadRequest, "BadRequest", "Media source is required")
 		return
@@ -1063,6 +1147,10 @@ func (h *PlaybackHandler) HandleHLSManifest(w http.ResponseWriter, r *http.Reque
 	// Before ensureTranscodeManifest, for the same reason as the master manifest.
 	attachCompatStream(r.Context(), session, playSession, source.FileID)
 	if playSession.Recipe != nil && playSession.Recipe.TranscodeNodeURL != "" {
+		if h.remoteCompatDenied(r.Context(), playSession) {
+			writeCompatSessionEnded(w)
+			return
+		}
 		var manifest []byte
 		local, relayErr := h.relayRemoteCompat(r.Context(), playSession, func(nodeURL string) error {
 			var err error
@@ -1109,15 +1197,15 @@ func (h *PlaybackHandler) HandleHLSSegment(w http.ResponseWriter, r *http.Reques
 	}
 
 	playSessionID := chiURLParam(r, "playlistId")
-	playSession, ok := h.playbackStore.Get(playSessionID)
-	if !ok || playSession.CompatToken != session.Token || playSession.UpstreamSessionID == "" {
+	playSession, ok := h.lookupOwnPlaySession(w, r, session, playSessionID)
+	if !ok {
+		return
+	}
+	if playSession.UpstreamSessionID == "" {
 		writeError(w, http.StatusNotFound, "NotFound", "Playback session not found")
 		return
 	}
-	source := firstMediaSource(playSession)
-	if mediaSourceID := firstNonEmpty(r.URL.Query().Get("MediaSourceId"), r.URL.Query().Get("mediaSourceId")); mediaSourceID != "" {
-		source = findMediaSource(playSession, mediaSourceID)
-	}
+	source := compatChildHLSSource(playSession, firstNonEmpty(r.URL.Query().Get("MediaSourceId"), r.URL.Query().Get("mediaSourceId")))
 	if source == nil {
 		writeError(w, http.StatusBadRequest, "BadRequest", "Media source is required")
 		return
@@ -1139,6 +1227,10 @@ func (h *PlaybackHandler) HandleHLSSegment(w http.ResponseWriter, r *http.Reques
 		return
 	}
 	if playSession.Recipe != nil && playSession.Recipe.TranscodeNodeURL != "" {
+		if h.remoteCompatDenied(r.Context(), playSession) {
+			writeCompatSessionEnded(w)
+			return
+		}
 		segmentName := chiURLParam(r, "segmentId") + "." + chiURLParam(r, "segmentContainer")
 		local, relayErr := h.relayRemoteCompat(r.Context(), playSession, func(nodeURL string) error {
 			return h.proxyRemoteCompatSegment(w, r, nodeURL, playSession.UpstreamSessionID, segmentName)
@@ -1208,120 +1300,21 @@ func (h *PlaybackHandler) HandleHLSSegment(w http.ResponseWriter, r *http.Reques
 		return
 	}
 
+	const compatLogComponent = "jellycompat"
 	segmentName := name + "." + ext
-	segmentLease, err := transcodeSession.OpenSegment(segmentName)
-	if err != nil && errors.Is(err, playback.ErrSegmentNotFound) {
-		segNum, parseErr := playback.ParseSegmentNumber(name)
-		if parseErr == nil {
-			now := time.Now()
-			decision := transcodeSession.SegmentRecoveryDecision(segNum, now)
-			lastProducedAgeMS := int64(-1)
-			if !decision.Progress.LastProducedAt.IsZero() {
-				lastProducedAgeMS = now.Sub(decision.Progress.LastProducedAt).Milliseconds()
-			}
-			slog.InfoContext(r.Context(), "transcode segment missing", "component", "jellycompat",
-				"segment", segmentName,
-				"requested_segment", segNum,
-				"produced_head", decision.Progress.ProducedHead,
-				"last_requested_segment", decision.Progress.LastRequestedSegment,
-				"start_segment_number", decision.Progress.StartSegmentNumber,
-				"last_produced_age_ms", lastProducedAgeMS,
-				"wait_timeout_ms", decision.WaitTimeout.Milliseconds(),
-				"reason", decision.Reason,
-				"play_session", playSessionFingerprint(playSessionID),
-				"session", playSession.UpstreamSessionID,
-				"playback_session_id", playSession.UpstreamSessionID,
-			)
-			if decision.Wait {
-				slog.InfoContext(r.Context(), "transcode segment wait", "component", "jellycompat",
-					"segment", segmentName,
-					"requested_segment", segNum,
-					"produced_head", decision.Progress.ProducedHead,
-					"last_requested_segment", decision.Progress.LastRequestedSegment,
-					"start_segment_number", decision.Progress.StartSegmentNumber,
-					"last_produced_age_ms", lastProducedAgeMS,
-					"wait_timeout_ms", decision.WaitTimeout.Milliseconds(),
-					"reason", decision.Reason,
-					"play_session", playSessionFingerprint(playSessionID),
-					"session", playSession.UpstreamSessionID,
-					"playback_session_id", playSession.UpstreamSessionID,
-				)
-				segmentLease, err = transcodeSession.WaitForOpenSegmentContext(r.Context(), segmentName, decision.WaitTimeout)
-				if err != nil && errors.Is(err, playback.ErrSegmentNotFound) {
-					slog.InfoContext(r.Context(), "transcode segment wait timeout", "component", "jellycompat",
-						"segment", segmentName,
-						"requested_segment", segNum,
-						"produced_head", decision.Progress.ProducedHead,
-						"last_requested_segment", decision.Progress.LastRequestedSegment,
-						"start_segment_number", decision.Progress.StartSegmentNumber,
-						"last_produced_age_ms", lastProducedAgeMS,
-						"wait_timeout_ms", decision.WaitTimeout.Milliseconds(),
-						"reason", decision.Reason,
-						"play_session", playSessionFingerprint(playSessionID),
-						"session", playSession.UpstreamSessionID,
-						"playback_session_id", playSession.UpstreamSessionID,
-					)
-				}
-			}
-
-			if err != nil && errors.Is(err, playback.ErrSegmentNotFound) && decision.RestartOnTimeout {
-				target, ok, restartErr := h.tm.RestartSegmentLocked(
-					r.Context(),
-					playSession.UpstreamSessionID,
-					transcodeSession,
-					segNum,
-				)
-				// A restart skipped because the request ended is not a failure.
-				if restartErr != nil && !errors.Is(restartErr, playback.ErrManifestNotReady) && !errors.Is(restartErr, r.Context().Err()) {
-					slog.ErrorContext(r.Context(), "restart transcode at missing segment", "component", "jellycompat",
-						"error", restartErr,
-						"segment", segmentName,
-						"play_session", playSessionFingerprint(playSessionID),
-						"session", playSession.UpstreamSessionID,
-						"playback_session_id", playSession.UpstreamSessionID,
-					)
-				}
-
-				// Copy-mode with an unresolved seek target (ok=false, no error)
-				// means the manifest can't place this segment yet. Don't restart
-				// at a fabricated position; surface ErrSegmentNotFound so the
-				// client retries while the session keeps producing manifest.
-				// Mirrors the transcode-node guard in
-				// internal/transcodenode/server.go.
-				if !ok && restartErr == nil && transcodeSession.IsCopyVideo() {
-					err = playback.ErrSegmentNotFound
-				}
-
-				if restartErr != nil {
-					err = restartErr
-				} else if ok {
-					slog.InfoContext(r.Context(), "transcode seek restart", "component", "jellycompat",
-						"segment", segmentName,
-						"requested_segment", segNum,
-						"produced_head", decision.Progress.ProducedHead,
-						"last_requested_segment", decision.Progress.LastRequestedSegment,
-						"start_segment_number", decision.Progress.StartSegmentNumber,
-						"last_produced_age_ms", lastProducedAgeMS,
-						"wait_timeout_ms", decision.WaitTimeout.Milliseconds(),
-						"reason", decision.Reason,
-						"seek_seconds", target.SeekSeconds,
-						"stream_origin_seconds", target.StreamOriginSeconds,
-						"resolved_start_segment", target.StartSegmentNumber,
-						"play_session", playSessionFingerprint(playSessionID),
-						"session", playSession.UpstreamSessionID,
-						"playback_session_id", playSession.UpstreamSessionID,
-					)
-
-					segmentLease, err = transcodeSession.WaitForOpenSegmentContext(r.Context(), segmentName, 30*time.Second)
-				}
-			}
-		} else if transcodeSession.IsRunning() {
-			// Non-numbered segment (e.g. init.mp4 for fMP4 HLS).
-			// Wait briefly — the init segment is written almost immediately.
-			segmentLease, err = transcodeSession.WaitForOpenSegmentContext(r.Context(), segmentName, 10*time.Second)
-		}
-	}
+	segmentLease, err := playback.OpenSegmentWithRecovery(r.Context(), transcodeSession, segmentName, playback.SegmentRecoveryOptions{
+		SessionID:         playSession.UpstreamSessionID,
+		Component:         compatLogComponent,
+		PlaySession:       playSessionFingerprint(playSessionID),
+		SegmentNumberName: name,
+		Restart: func(ctx context.Context, segNum int, seenGeneration time.Time) (playback.SegmentRecoveryTarget, bool, error) {
+			return h.tm.RestartSegmentLocked(ctx, playSession.UpstreamSessionID, transcodeSession, segNum, seenGeneration)
+		},
+	})
 	if err != nil {
+		if h.tm.ServePastEndOfStream(r.Context(), w, transcodeSession, compatRecipeFileID(playSession, *source), segmentName, err) {
+			return
+		}
 		if r.Context().Err() != nil {
 			// net/http also ends the context of a client that only
 			// half-closed and is still reading. Answer it as a timed-out
@@ -1366,6 +1359,55 @@ func writeCompatManifest(w http.ResponseWriter, manifest []byte, playSession *Pl
 	_, _ = w.Write(rewriteManifest(manifest, playSession.RouteItemID, playSession.ID, source.ID, compatHLSRoutePathSegment(source)))
 }
 
+// remoteCompatDenied reports whether the deny marker revokes the remote
+// transcode a relay is about to forward to. Every relay to a transcode node
+// checks it before it signs the request: the transport id, which is the
+// upstream playback session's, and the recipe's playback session when it
+// differs. A live node runtime that a failed stop left behind is thereby
+// never reached.
+func (h *PlaybackHandler) remoteCompatDenied(ctx context.Context, playSession *PlaybackSession) bool {
+	if h.StreamDeny == nil || playSession == nil {
+		return false
+	}
+	transportID := playSession.UpstreamSessionID
+	if h.StreamDeny.Denied(ctx, transportID) {
+		return true
+	}
+	if playSession.Recipe == nil {
+		return false
+	}
+	sessionID := playSession.Recipe.SessionID
+	return sessionID != "" && sessionID != transportID && h.StreamDeny.Denied(ctx, sessionID)
+}
+
+// headMasterManifest answers a HEAD on a master playlist without starting
+// playback: 410 when the play's upstream session was denied, 404 for a missing
+// file, a retryable 503 when the file lookup fails, and otherwise the
+// playlist's headers with no body.
+func (h *PlaybackHandler) headMasterManifest(w http.ResponseWriter, r *http.Request, playSession *PlaybackSession, fileID int) {
+	if h.remoteCompatDenied(r.Context(), playSession) {
+		writeCompatSessionEnded(w)
+		return
+	}
+	if h.fileResolver == nil {
+		writeError(w, http.StatusInternalServerError, "ServerError", "File resolver not available")
+		return
+	}
+	if _, err := h.fileResolver.GetByID(r.Context(), fileID); err != nil {
+		writeCompatFileLookupError(w, r, fileID, err)
+		return
+	}
+	w.Header().Set("Content-Type", "application/vnd.apple.mpegurl")
+	w.Header().Set("Cache-Control", "no-store, max-age=0")
+	w.WriteHeader(http.StatusOK)
+}
+
+// writeCompatSessionEnded answers a relay request for a denied session: 410,
+// no media bytes.
+func writeCompatSessionEnded(w http.ResponseWriter) {
+	writeError(w, http.StatusGone, "PlaybackSessionEnded", "Playback session ended")
+}
+
 func (h *PlaybackHandler) fetchRemoteCompatManifest(ctx context.Context, nodeURL, upstreamSessionID string) ([]byte, error) {
 	target := nodepool.NodeEndpoint(nodeURL, "/transcode/"+url.PathEscape(upstreamSessionID)+"/master.m3u8")
 	query := url.Values{playback.SourceTimelineQueryParam: []string{"1"}}
@@ -1374,7 +1416,10 @@ func (h *PlaybackHandler) fetchRemoteCompatManifest(ctx context.Context, nodeURL
 	if err != nil {
 		return nil, err
 	}
-	if err := nodeauth.Sign(req, nodeURL, h.JWTSecret); err != nil {
+	if err := nodeauth.SignTranscode(req, nodeURL, h.NodeKeys); err != nil {
+		if transcodeproxy.NodeUnsignable(err) {
+			transcodeproxy.WarnNodeUnsignable(ctx, "jellycompat", nodeURL, err)
+		}
 		return nil, err
 	}
 	resp, err := transcodeproxy.DoNode(transcodeproxy.NodeClient(), req, nodeURL, "stream")
@@ -1385,6 +1430,9 @@ func (h *PlaybackHandler) fetchRemoteCompatManifest(ctx context.Context, nodeURL
 	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode != http.StatusOK {
 		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 4096))
+		if transcodeproxy.NodeRefusedRelay(resp.StatusCode) {
+			transcodeproxy.WarnNodeRefusedRelay(ctx, "jellycompat", nodeURL, resp.StatusCode, h.NodeKeys)
+		}
 		return nil, fmt.Errorf("remote manifest status %d", resp.StatusCode)
 	}
 	return io.ReadAll(io.LimitReader(resp.Body, 4<<20))
@@ -1392,8 +1440,8 @@ func (h *PlaybackHandler) fetchRemoteCompatManifest(ctx context.Context, nodeURL
 
 // proxyRemoteCompatSegment relays one segment from a transcode node and writes
 // the answer. When the node cannot be reached at all it writes nothing and
-// returns the error (see nodepool.IsConnectFailure), so the caller can
-// move the transcode and retry; every other outcome is written and returns nil.
+// returns the error (see nodepool.IsConnectFailure), so the caller can move
+// the transcode and retry; every other outcome is written and returns nil.
 func (h *PlaybackHandler) proxyRemoteCompatSegment(w http.ResponseWriter, r *http.Request, nodeURL, upstreamSessionID, segmentName string) error {
 	path := "/transcode/" + url.PathEscape(upstreamSessionID) + "/segment/" + url.PathEscape(segmentName)
 	target := nodepool.NodeEndpoint(nodeURL, path)
@@ -1402,7 +1450,14 @@ func (h *PlaybackHandler) proxyRemoteCompatSegment(w http.ResponseWriter, r *htt
 		writeError(w, http.StatusInternalServerError, "ServerError", "Failed to build remote segment request")
 		return nil
 	}
-	if err := nodeauth.Sign(req, nodeURL, h.JWTSecret); err != nil {
+	if err := nodeauth.SignTranscode(req, nodeURL, h.NodeKeys); err != nil {
+		if transcodeproxy.NodeUnsignable(err) {
+			// Unavailable to this server, not moved off: a registry that is
+			// empty or stale here could sign for no node at all.
+			transcodeproxy.WarnNodeUnsignable(r.Context(), "jellycompat", nodeURL, err)
+			writeError(w, http.StatusBadGateway, "TranscodeUnavailable", "Remote transcode segment is unavailable")
+			return nil
+		}
 		writeError(w, http.StatusInternalServerError, "ServerError", "Failed to build remote segment request")
 		return nil
 	}
@@ -1417,6 +1472,11 @@ func (h *PlaybackHandler) proxyRemoteCompatSegment(w http.ResponseWriter, r *htt
 		return nil
 	}
 	defer func() { _ = resp.Body.Close() }()
+	if transcodeproxy.NodeRefusedRelay(resp.StatusCode) {
+		transcodeproxy.WarnNodeRefusedRelay(r.Context(), "jellycompat", nodeURL, resp.StatusCode, h.NodeKeys)
+		writeError(w, http.StatusBadGateway, "TranscodeUnavailable", "Remote transcode segment is unavailable")
+		return nil
+	}
 	generation := resp.Header.Get(transcodeproxy.GenerationHeader)
 	transcodeproxy.CopyResponseHeaders(w.Header(), resp.Header)
 	sw := httpstream.NewRollingDeadlineWriter(w)
@@ -1432,7 +1492,7 @@ func (h *PlaybackHandler) proxyRemoteCompatSegment(w http.ResponseWriter, r *htt
 		return nil
 	}
 	if generation != "" && r.Method == http.MethodGet && sw.CompletedFullResponse(transcodeproxy.FullRepresentationSize(resp)) {
-		if err := transcodeproxy.Acknowledge(r.Context(), transcodeproxy.NodeClient(), nodepool.NodeEndpoint(nodeURL, ""), path, h.JWTSecret, generation); err != nil {
+		if err := transcodeproxy.Acknowledge(r.Context(), transcodeproxy.NodeClient(), nodepool.NodeEndpoint(nodeURL, ""), path, h.NodeKeys, generation); err != nil {
 			slog.WarnContext(r.Context(), "acknowledge Jellyfin-compatible transcode segment", "component", "jellycompat", "error", err, "playback_session_id", upstreamSessionID)
 		}
 	}
@@ -1554,6 +1614,9 @@ func (h *PlaybackHandler) HandleSubtitleStream(w http.ResponseWriter, r *http.Re
 	// before the primary media route is selected. A proxy egress assignment
 	// therefore governs the file or HLS transport, not this sidecar resource.
 	playSession, source, err := h.resolvePlaybackRoute(r, session, chiURLParam(r, "routeItemId"), chiURLParam(r, "routeMediaSourceId"))
+	if writeIfPlaySessionUnreadable(w, r, err) {
+		return
+	}
 	if err != nil || source == nil {
 		writeError(w, http.StatusNotFound, "NotFound", "Playback session not found")
 		return
@@ -1565,7 +1628,7 @@ func (h *PlaybackHandler) HandleSubtitleStream(w http.ResponseWriter, r *http.Re
 	}
 	file, err := h.fileResolver.GetByID(r.Context(), source.FileID)
 	if err != nil {
-		writeError(w, http.StatusNotFound, "NotFound", "Media file not found")
+		writeCompatFileLookupError(w, r, source.FileID, err)
 		return
 	}
 	// Identity is fully known here. The later 400/404 branches for a bad index or
@@ -1583,6 +1646,30 @@ func (h *PlaybackHandler) HandleSubtitleStream(w http.ResponseWriter, r *http.Re
 	requestedFormat := strings.ToLower(strings.TrimSpace(chiURLParam(r, "routeFormat")))
 	if requestedFormat == "" {
 		requestedFormat = "vtt"
+	}
+
+	// A stored subtitle's issued URL names it by ID, so deleting an earlier
+	// stored subtitle cannot move the URL onto whichever one now holds its
+	// stream index. A URL without the ID (built by the client) resolves by
+	// position below.
+	if storedIDs := newCaseInsensitiveQuery(r.URL.Query()).Values(storedSubtitleIDQuery); len(storedIDs) > 0 {
+		storedID, parseErr := strconv.Atoi(storedIDs[0])
+		if parseErr != nil {
+			// The server never issues a malformed ID.
+			writeError(w, http.StatusNotFound, "NotFound", "Subtitle not found")
+			return
+		}
+		sub, lookupErr := h.findStoredSubtitle(r.Context(), file.ID, storedID)
+		if lookupErr != nil {
+			writeError(w, http.StatusInternalServerError, "ServerError", "Failed to load subtitle")
+			return
+		}
+		if sub == nil {
+			writeError(w, http.StatusNotFound, "NotFound", "Subtitle not found")
+			return
+		}
+		h.serveStoredSubtitle(w, r, *sub, requestedFormat, segmentPTSOffset)
+		return
 	}
 
 	// Check for external subtitles first.
@@ -1637,22 +1724,7 @@ func (h *PlaybackHandler) HandleSubtitleStream(w http.ResponseWriter, r *http.Re
 		baseIndex := computeDownloadedSubBaseIndex(file)
 		downloadedIndex := trackIndex - baseIndex
 		if downloadedIndex >= 0 && downloadedIndex < len(downloaded) {
-			dl := downloaded[downloadedIndex]
-			data, err := h.SubtitleBlobs.Get(r.Context(), dl.S3Key)
-			if err != nil {
-				writeError(w, http.StatusInternalServerError, "ServerError", "Failed to load subtitle from storage")
-				return
-			}
-			// Apply the stored timing correction before conversion or windowing.
-			data, err = subtitles.DeliveryBytes(&dl, data)
-			if err != nil {
-				writeError(w, http.StatusInternalServerError, "ServerError", "Failed to prepare subtitle")
-				return
-			}
-			// The correction can change behind the same URL.
-			w.Header().Set("Cache-Control", "private, no-cache")
-			h.subtitlePlayed(r, subtitles.SyncTarget{MediaFileID: file.ID, StoredID: dl.ID})
-			h.deliverTextSubtitle(w, r, string(dl.Format), data, requestedFormat, segmentPTSOffset)
+			h.serveStoredSubtitle(w, r, downloaded[downloadedIndex], requestedFormat, segmentPTSOffset)
 			return
 		}
 	}
@@ -1671,7 +1743,7 @@ func (h *PlaybackHandler) HandleSubtitleStream(w http.ResponseWriter, r *http.Re
 	if requestedFormat == "ass" && playback.IsASS(embeddedTrack.Codec) {
 		data, err := h.extractEmbeddedTextSubtitle(r.Context(), file, embeddedOrdinal, "ass")
 		if err != nil {
-			writeError(w, http.StatusInternalServerError, "ServerError", "Failed to extract subtitle")
+			writeSubtitleExtractError(w, err)
 			return
 		}
 		h.deliverSubtitle(w, r, "ass", data, segmentPTSOffset)
@@ -1680,7 +1752,7 @@ func (h *PlaybackHandler) HandleSubtitleStream(w http.ResponseWriter, r *http.Re
 
 	data, subErr := h.extractEmbeddedTextSubtitle(r.Context(), file, embeddedOrdinal, "srt")
 	if subErr != nil {
-		writeError(w, http.StatusInternalServerError, "ServerError", "Failed to extract subtitle")
+		writeSubtitleExtractError(w, subErr)
 		return
 	}
 	format := "srt"
@@ -1735,19 +1807,6 @@ func subtitleCanServeSRT(format string) bool {
 	}
 }
 
-func writeSubtitleResponse(w http.ResponseWriter, format string, data []byte) {
-	switch strings.ToLower(strings.TrimSpace(format)) {
-	case "ass", "ssa":
-		w.Header().Set("Content-Type", "text/x-ssa; charset=utf-8")
-	case "srt", "subrip":
-		w.Header().Set("Content-Type", "application/x-subrip; charset=utf-8")
-	default:
-		w.Header().Set("Content-Type", "text/vtt; charset=utf-8")
-	}
-	w.WriteHeader(http.StatusOK)
-	_, _ = w.Write(data)
-}
-
 // extractEmbeddedTextSubtitle serves one embedded text track: from the cache,
 // a kept copy, or the file's index. When only a demux can produce it, the
 // demux extracts every text track of the file at once, so switching to
@@ -1767,6 +1826,18 @@ func (h *PlaybackHandler) extractEmbeddedTextSubtitle(ctx context.Context, file 
 		func(ctx context.Context) ([]byte, error) {
 			return playback.ExtractSubtitleWithFormat(ctx, file.FilePath, trackIndex, format, h.FFmpegPath)
 		})
+}
+
+// writeSubtitleExtractError answers a failed embedded text extraction: a
+// node with no room for another demux (playback.ErrSubtitleReadsBusy) as a
+// retryable 503, anything else as a 500.
+func writeSubtitleExtractError(w http.ResponseWriter, err error) {
+	if errors.Is(err, playback.ErrSubtitleReadsBusy) {
+		w.Header().Set("Retry-After", strconv.Itoa(playback.SubtitleReadsRetryAfter))
+		writeError(w, http.StatusServiceUnavailable, "ServiceUnavailable", "The server is busy; try again in a moment")
+		return
+	}
+	writeError(w, http.StatusInternalServerError, "ServerError", "Failed to extract subtitle")
 }
 
 func (h *PlaybackHandler) extractTextSubtitleBatch(ctx context.Context, inputPath string, outputs []playback.TextSubtitleOutput) error {
@@ -1862,6 +1933,7 @@ func writeJellyfinJSONSubtitleResponse(w http.ResponseWriter, data []byte) error
 		return err
 	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.Header().Set("Content-Length", strconv.Itoa(len(payload)))
 	w.WriteHeader(http.StatusOK)
 	_, err = w.Write(payload)
 	return err
@@ -1981,12 +2053,15 @@ func (h *PlaybackHandler) teardownPlaySession(
 	}
 }
 
+// compatStopSnapshot returns the native session a stop finishes: the live one,
+// or else a copy of fallbackSession. The copy's MediaFileID is the streamed
+// file only when the play identified it. Otherwise it is 0, and the first
+// listed version goes in RequestedMediaFileID: history still has a file to
+// record, while nothing takes that guess as the streamed version (no credits).
 func (h *PlaybackHandler) compatStopSnapshot(
 	playSession *PlaybackSession,
 	fallbackSession *playback.Session,
-) (*playback.Session, string) {
-	transcodeNodeURL := ""
-	var upstreamSession *playback.Session
+) (upstreamSession *playback.Session, transcodeNodeURL string) {
 	if h.sessionMgr != nil {
 		if current, err := h.sessionMgr.GetSession(playSession.UpstreamSessionID); err == nil {
 			upstreamSession = current
@@ -1996,8 +2071,10 @@ func (h *PlaybackHandler) compatStopSnapshot(
 	if upstreamSession == nil && fallbackSession != nil {
 		copy := *fallbackSession
 		copy.ID = playSession.UpstreamSessionID
-		if source := compatScrobbleSource(playSession, &copy, nil); source != nil {
-			copy.MediaFileID = source.FileID
+		if copy.MediaFileID <= 0 {
+			if source := compatScrobbleSource(playSession, &copy, nil); source != nil {
+				copy.RequestedMediaFileID = source.FileID
+			}
 		}
 		upstreamSession = &copy
 	}
@@ -2030,22 +2107,30 @@ func (h *PlaybackHandler) cleanupPlaySession(
 			_ = h.sessionMgr.StopSession(playSession.UpstreamSessionID)
 		}
 	}
+	// A rebuild or a fresh start holds the session lifecycle lock from before it
+	// starts FFmpeg until it has registered the transcode, so the close above
+	// finds nothing while one is in flight. Wait for it and close what it
+	// registered: the play is over, and nothing else would. The close above
+	// stays outside the lock because a restart holds the lock through its hook,
+	// which can wait on its FFmpeg context. That close cancels the context at
+	// once; one under the lock would wait out restartHookTimeout first.
+	unlock := h.tm.LockSessionLifecycle(playSession.UpstreamSessionID)
+	h.tm.CloseTranscodeSession(playSession.UpstreamSessionID, "")
 	// Deliberate stop: drop the node recipe so a buffered/retrying request after
 	// a node restart cannot reconstruct a fresh ffmpeg for this stopped session.
 	// Best effort and bounded — never fail teardown on a recipe-store hiccup.
-	// The session lifecycle lock orders the delete after a transcode move that
-	// is rewriting the record (commitCompatTranscodeMove).
+	// The lock also orders the delete after a transcode move that is rewriting
+	// the record (commitCompatTranscodeMove).
 	if h.RecipeNodeStore != nil {
-		unlock := h.tm.LockSessionLifecycle(playSession.UpstreamSessionID)
 		delCtx, cancel := context.WithTimeout(context.WithoutCancel(context.Background()), 2*time.Second)
 		err := h.RecipeNodeStore.Delete(delCtx, playSession.UpstreamSessionID)
 		cancel()
-		unlock()
 		if err != nil {
 			slog.WarnContext(ctx, "delete node transcode recipe failed", "component", "jellycompat", "error", err,
 				"playback_session_id", playSession.UpstreamSessionID)
 		}
 	}
+	unlock()
 	// Clients often drop the connection right after reporting a stop, so detach
 	// the sync from request cancellation to keep the admin view accurate.
 	h.syncSessionsNow(context.WithoutCancel(ctx), "compat_stop")
@@ -2076,10 +2161,12 @@ const (
 	compatRangeDOVIWithHLG     = "DOVIWithHLG"
 	compatRangeDOVIWithHDR     = "DOVIWithHDR10"
 	compatRangeDOVIWithHDRPlus = "DOVIWithHDR10Plus"
+	compatRangeDOVIWithSDR     = "DOVIWithSDR"
 	compatRangeHDR10Plus       = "HDR10Plus"
 	compatRangeHDR10           = "HDR10"
 	compatRangeHLG             = "HLG"
 	compatRangeSDR             = "SDR"
+	compatRangeUnknown         = "Unknown"
 )
 
 const (
@@ -2540,12 +2627,22 @@ func (h *PlaybackHandler) handlePlaybackReport(w http.ResponseWriter, r *http.Re
 			positionSeconds = 0
 		}
 	}
+	// remembered is the report the series' remembered tracks follow; an audio
+	// switch the server refused leaves out its audio.
+	remembered := req
 	// Jellyfin web/mobile clients send AudioStreamIndex on every progress
 	// report, not just on track changes. Restarting ffmpeg on each report
 	// (every ~10s) tears down segments the player is still appending and
 	// causes an hls.js retry loop. Only act when the index actually changes.
 	if selectedAudioStreamIndex, ok := req.AudioStreamIndex.get(); (!stop || !unidentified) && ok && audioSelectionChanged(playSession, req.MediaSourceID, selectedAudioStreamIndex) {
-		playSession = h.applyReportedAudioSelection(r.Context(), playSession, req.MediaSourceID, selectedAudioStreamIndex, positionSeconds)
+		var accepted bool
+		playSession, accepted = h.applyReportedAudioSelection(r.Context(), playSession, req.MediaSourceID, selectedAudioStreamIndex, positionSeconds)
+		if !accepted {
+			remembered.AudioStreamIndex = compatIntValue{}
+		}
+	}
+	if !stop || !unidentified {
+		h.rememberCompatTracks(r.Context(), session, playSession, remembered, stop)
 	}
 	if positionReported && h.sessionMgr != nil {
 		err := h.applyCompatReport(
@@ -2600,10 +2697,19 @@ func (h *PlaybackHandler) handlePlaybackReport(w http.ResponseWriter, r *http.Re
 	// point, matching the native playback persistence rule.
 	if positionSeconds > 0 && h.storeProvider != nil && playSession.ItemID != "" {
 		if store, storeErr := h.storeProvider.ForUser(r.Context(), session.StreamAppUserID); storeErr == nil {
-			duration := playedSourceDuration(playSession, req.MediaSourceID)
-			completed, err := userstore.UpdateProgressReportingCompletion(r.Context(), store, session.ProfileID, playSession.ItemID, positionSeconds, duration, h.playbackThresholds(r.Context()))
+			source, identified := reportedSource(playSession, req.MediaSourceID)
+			duration := 0.0
+			if source != nil {
+				duration = float64(source.Version.Duration)
+			}
+			completed, err := userstore.UpdateProgressReportingCompletion(r.Context(), store, session.ProfileID, playSession.ItemID, positionSeconds, duration, h.sourceThresholds(r.Context(), source, identified))
 			if err == nil && completed {
 				refreshTasteProfile = true
+				// A player that never sends Stopped still finished the item;
+				// the observer takes a finished movie off the watchlist.
+				if h.completionObserver != nil {
+					h.completionObserver.HandleWatchedCompleted(r.Context(), session.StreamAppUserID, session.ProfileID, []string{playSession.ItemID})
+				}
 			}
 		}
 	}
@@ -2649,6 +2755,11 @@ func (h *PlaybackHandler) upstreamRecipeCard(ps *PlaybackSession, cs *Session, s
 		}
 	} else {
 		card = playback.NewDirectRecipeCard(ps.UpstreamSessionID, cs.StreamAppUserID, cs.ProfileID, source.FileID)
+		if method == string(playback.PlayTranscode) {
+			// A transcode whose recipe isn't saved yet still rebuilds as a
+			// transcode, so the user's transcode limit admits and counts it.
+			card.PlayMethod = playback.PlayTranscode
+		}
 	}
 	if ps != nil && !ps.CreatedAt.IsZero() {
 		card.OriginalStartedAt = ps.CreatedAt
@@ -2671,10 +2782,10 @@ func (h *PlaybackHandler) upstreamRecipeCard(ps *PlaybackSession, cs *Session, s
 // media source contradicts the report, so a stale or reused client id cannot
 // route a report (or its teardown) to the wrong play.
 func reportMatchesPlaySession(playSession *PlaybackSession, req sessionReportRequest) bool {
-	if req.ItemID != "" && !mediaSourceIDsEqual(playSession.RouteItemID, req.ItemID) {
+	if req.ItemID != "" && !playbackRouteMatches(playSession, req.ItemID, req.MediaSourceID) {
 		return false
 	}
-	if req.MediaSourceID != "" && findMediaSource(playSession, req.MediaSourceID) == nil {
+	if req.MediaSourceID != "" && !playbackSessionAcceptsSource(playSession, req.MediaSourceID) {
 		return false
 	}
 	return true
@@ -2687,14 +2798,19 @@ func (h *PlaybackHandler) reviveUpstreamForReport(ctx context.Context, session *
 	if playSession.UpstreamPlayMethod == "" {
 		return nil
 	}
-	source := playedMediaSource(playSession, mediaSourceID)
+	// A revive restores the version the play streams. A report naming another
+	// one is late or stale, and must not switch the play.
+	source := boundMediaSource(playSession)
+	if source == nil {
+		source = findMediaSource(playSession, mediaSourceID)
+	}
 	if source == nil {
 		source = firstMediaSource(playSession)
 	}
 	if source == nil {
 		return nil
 	}
-	revived, err := h.ensureUpstreamPlayback(ctx, session, playSession.ID, *source, playSession.UpstreamPlayMethod)
+	revived, err := h.ensureBoundUpstreamPlayback(ctx, session, playSession.ID, *source, playSession.UpstreamPlayMethod)
 	if err != nil {
 		slog.WarnContext(ctx, "jellycompat upstream session revive failed", "component", "jellycompat",
 			"play_session_id", playSessionFingerprint(playSession.ID),
@@ -2751,7 +2867,30 @@ func fillReconstructedClientInfo(card *playback.RecipeCard, info playback.Client
 	}
 }
 
+// ensureUpstreamPlayback returns the play's upstream session for source and
+// method, starting one, or replacing one that streams another play method or
+// version. Only the routes a client opens to start or switch a stream call it.
 func (h *PlaybackHandler) ensureUpstreamPlayback(ctx context.Context, compatSession *Session, playSessionID string, source PlaybackMediaSource, method string) (*PlaybackSession, error) {
+	return h.ensureUpstream(ctx, compatSession, playSessionID, source, method, true)
+}
+
+// ensureBoundUpstreamPlayback is ensureUpstreamPlayback for requests that
+// follow a stream already opened, such as a child HLS playlist or a progress
+// report: they never replace the play's upstream. One naming another play
+// method or version than the play now streams is late, and gets
+// errUpstreamReplaced.
+func (h *PlaybackHandler) ensureBoundUpstreamPlayback(ctx context.Context, compatSession *Session, playSessionID string, source PlaybackMediaSource, method string) (*PlaybackSession, error) {
+	return h.ensureUpstream(ctx, compatSession, playSessionID, source, method, false)
+}
+
+func (h *PlaybackHandler) ensureUpstream(
+	ctx context.Context,
+	compatSession *Session,
+	playSessionID string,
+	source PlaybackMediaSource,
+	method string,
+	mayReplace bool,
+) (*PlaybackSession, error) {
 	playSession, ok := h.playbackStore.Get(playSessionID)
 	if !ok {
 		return nil, ErrSessionNotFound
@@ -2763,98 +2902,23 @@ func (h *PlaybackHandler) ensureUpstreamPlayback(ctx context.Context, compatSess
 	if h.sessionMgr == nil {
 		return nil, fmt.Errorf("session manager not available")
 	}
-	if playSession.UpstreamSessionID != "" && playSession.UpstreamPlayMethod == method {
-		// After a restart the durable play session survives but the in-memory
-		// native session is gone; rebuild it from the recipe card so ownership and
-		// accounting are restored before the transcode is (re)started.
-		if _, err := h.sessionMgr.GetSession(playSession.UpstreamSessionID); err != nil {
-			if !errors.Is(err, playback.ErrSessionNotFound) {
-				return nil, err
-			}
-			if h.tm != nil {
-				card := h.upstreamRecipeCard(playSession, compatSession, source, method)
-				fillReconstructedClientInfo(&card, playback.ClientInfoFromContext(ctx))
-				if reconstructed := h.tm.ReconstructSession(ctx, playSession.UpstreamSessionID, compatSession.StreamAppUserID, card); reconstructed != nil {
-					if !playSession.ProgressPersistenceKnown ||
-						playSession.DisableProgressPersistence != reconstructed.DisableProgressPersistence {
-						h.recordCompatProgressPersistence(playSession.ID, reconstructed.DisableProgressPersistence)
-					}
-					_ = h.syncUpstreamAudioSelection(playSession, source)
-					h.sendCompatResumeStart(ctx, playSession, reconstructed, &source)
-					return playSession, nil
-				}
-			}
-			// The durable compat row outlived the native session and no recipe card
-			// can rebuild it. Any transcode still keyed to the stale id must go
-			// first, or a second ffmpeg would start alongside it. Then fall through
-			// to create a fresh upstream session and persist the replacement
-			// instead of serving under a stale ID.
-			if h.tm != nil {
-				h.tm.CloseTranscodeSession(playSession.UpstreamSessionID, "")
-			}
-			playSession.UpstreamSessionID = ""
-			playSession.UpstreamPlayMethod = ""
-			playSession.TranscodeStarted = false
-		} else {
-			if current, currentErr := h.sessionMgr.GetSession(playSession.UpstreamSessionID); currentErr == nil &&
-				(!playSession.ProgressPersistenceKnown ||
-					playSession.DisableProgressPersistence != current.DisableProgressPersistence) {
-				h.recordCompatProgressPersistence(playSession.ID, current.DisableProgressPersistence)
-			}
-			_ = h.syncUpstreamAudioSelection(playSession, source)
+	if upstreamReusable(playSession, source, method) {
+		if done, err := h.reuseUpstream(ctx, compatSession, playSession, source, method); err != nil {
+			return nil, err
+		} else if done {
 			return playSession, nil
 		}
+	} else if playSession.UpstreamSessionID != "" && playSession.UpstreamPlayMethod != "" && !mayReplace {
+		return nil, errUpstreamReplaced
 	}
 
-	// replaced is this replica's copy of the upstream session a method switch
-	// retires. Its play ends once the switch has moved the play off it.
+	// replaced is this replica's copy of the upstream session a switch of play
+	// method or media source retires. Its play ends once the switch has moved
+	// the play off it.
 	var replaced *playback.Session
-	var playMethod playback.PlayMethod
-	transcodeAudio := source.TranscodeAudio
-	switch method {
-	case "direct":
-		playMethod = playback.PlayDirect
-		transcodeAudio = false
-	case "remux":
-		playMethod = playback.PlayRemux
-	case "transcode":
-		playMethod = playback.PlayTranscode
-		transcodeAudio = false
-	default:
-		playMethod = playback.PlayDirect
-		transcodeAudio = false
-	}
-
-	if playSession.UpstreamSessionID != "" && playSession.UpstreamPlayMethod != "" && playSession.UpstreamPlayMethod != method {
-		oldUpstreamSessionID := playSession.UpstreamSessionID
-		transcodeNodeURL := ""
-		if current, err := h.sessionMgr.GetSession(oldUpstreamSessionID); err == nil {
-			transcodeNodeURL = current.TranscodeNodeURL
-			h.dispatchCompatScrobble(ctx, compatScrobbleStop, playSession, current, nil)
-			snapshot := *current
-			replaced = &snapshot
-		} else {
-			// The old session's copy is on another replica, or a concurrent
-			// switch already removed it here. Its play still ends once this
-			// switch moves the play off it.
-			replaced = &playback.Session{
-				ID: oldUpstreamSessionID, UserID: compatSession.StreamAppUserID, ProfileID: compatSession.ProfileID,
-				MediaFileID: playSession.UpstreamMediaFileID, IsJellyfinCompat: true, Position: playback.PositionUnknown,
-			}
-		}
-		_ = h.sessionMgr.StopSession(oldUpstreamSessionID)
-		h.tm.CloseTranscodeSession(oldUpstreamSessionID, transcodeNodeURL)
-		// Method switch discards the old upstream session: drop its node recipe so
-		// the abandoned id cannot reconstruct ffmpeg after a node restart. Best
-		// effort and bounded — never block the new method's start on a store hiccup.
-		if h.RecipeNodeStore != nil {
-			delCtx, cancel := context.WithTimeout(context.WithoutCancel(context.Background()), 2*time.Second)
-			if err := h.RecipeNodeStore.Delete(delCtx, oldUpstreamSessionID); err != nil {
-				slog.WarnContext(ctx, "delete node transcode recipe failed", "component", "jellycompat", "error", err,
-					"playback_session_id", oldUpstreamSessionID)
-			}
-			cancel()
-		}
+	if playSession.UpstreamSessionID != "" && playSession.UpstreamPlayMethod != "" {
+		// Not reusable for this request: another play method or version.
+		replaced = h.retireUpstream(ctx, compatSession, playSession)
 	}
 
 	// Every exit from here ends the replaced session's play once: the switch
@@ -2868,23 +2932,9 @@ func (h *PlaybackHandler) ensureUpstreamPlayback(ctx context.Context, compatSess
 	}
 	defer finishReplaced()
 
-	var session *playback.Session
-	var err error
-	if starter, ok := h.sessionMgr.(sessionStarterContext); ok {
-		session, err = starter.StartSessionWithContext(ctx, compatSession.StreamAppUserID, compatSession.ProfileID, source.FileID, playMethod, transcodeAudio)
-	} else {
-		session, err = h.sessionMgr.StartSession(compatSession.StreamAppUserID, compatSession.ProfileID, source.FileID, playMethod, transcodeAudio)
-	}
+	session, err := h.startCompatUpstream(ctx, compatSession, source, method)
 	if err != nil {
 		return nil, err
-	}
-	if source.StreamLocation != "" {
-		if setter, ok := h.sessionMgr.(interface{ SetStreamLocation(string, string) error }); ok {
-			if err := setter.SetStreamLocation(session.ID, source.StreamLocation); err != nil {
-				_ = h.sessionMgr.StopSession(session.ID)
-				return nil, err
-			}
-		}
 	}
 	_ = h.syncUpstreamAudioSelection(&PlaybackSession{
 		UpstreamSessionID:  session.ID,
@@ -2916,14 +2966,15 @@ func (h *PlaybackHandler) ensureUpstreamPlayback(ctx context.Context, compatSess
 			// Another request moved the play off the session this one
 			// replaced, so that session's play is over all the same.
 			finishReplaced()
-			// Adopt the winner only when it serves the same play method;
-			// otherwise a concurrent method switch made this caller's
+			// Adopt the winner only when it serves the same play method and
+			// file; otherwise a concurrent switch made this caller's
 			// negotiated stream obsolete — surface the conflict rather than
-			// continuing on a session with mismatched transcode bookkeeping.
+			// continuing on a session bound to another method or version.
 			// A winner attached on another replica has no native session here,
 			// and rebuilding one before its recipe is committed would start a
 			// second transcode under its id, so the client retries instead.
-			if winner, ok := h.playbackStore.Get(playSessionID); ok && winner.UpstreamPlayMethod == method {
+			// A winner always records its file, so no legacy zero applies.
+			if winner, ok := h.playbackStore.Get(playSessionID); ok && winner.UpstreamPlayMethod == method && winner.UpstreamMediaFileID == source.FileID {
 				if _, err := h.sessionMgr.GetSession(winner.UpstreamSessionID); err == nil {
 					return winner, nil
 				}
@@ -2937,12 +2988,168 @@ func (h *PlaybackHandler) ensureUpstreamPlayback(ctx context.Context, compatSess
 	if !ok {
 		return nil, ErrSessionNotFound
 	}
+	if updated.UpstreamSessionID != "" && updated.UpstreamSessionID != session.ID {
+		// A concurrent switch replaced the session this request just attached;
+		// serving under the newer one would stream this request's file as
+		// another version's play. The switch stopped this session only if it
+		// ran on this replica.
+		_ = h.sessionMgr.StopSession(session.ID)
+		return nil, errUpstreamReplaced
+	}
 	h.syncSessionsNow(ctx, "compat_start")
 	if announcer, ok := h.sessionMgr.(lifecycleAnnouncer); ok {
 		announcer.AnnounceStart(ctx, session.ID, "jellyfin")
 	}
 	h.sendCompatResumeStart(ctx, updated, session, &source)
 	return updated, nil
+}
+
+// startCompatUpstream starts a native session streaming source with method.
+func (h *PlaybackHandler) startCompatUpstream(ctx context.Context, compatSession *Session, source PlaybackMediaSource, method string) (*playback.Session, error) {
+	playMethod := compatPlayMethod(method)
+	// Only a remux transcodes audio on its own; a transcode encodes it anyway.
+	transcodeAudio := playMethod == playback.PlayRemux && source.TranscodeAudio
+	var session *playback.Session
+	var err error
+	if starter, ok := h.sessionMgr.(sessionStarterContext); ok {
+		session, err = starter.StartSessionWithContext(ctx, compatSession.StreamAppUserID, compatSession.ProfileID, source.FileID, playMethod, transcodeAudio)
+	} else {
+		session, err = h.sessionMgr.StartSession(compatSession.StreamAppUserID, compatSession.ProfileID, source.FileID, playMethod, transcodeAudio)
+	}
+	if err != nil {
+		return nil, err
+	}
+	if source.StreamLocation != "" {
+		if setter, ok := h.sessionMgr.(interface{ SetStreamLocation(string, string) error }); ok {
+			if err := setter.SetStreamLocation(session.ID, source.StreamLocation); err != nil {
+				_ = h.sessionMgr.StopSession(session.ID)
+				return nil, err
+			}
+		}
+	}
+	return session, nil
+}
+
+// reuseUpstream serves a request from the upstream session the play already
+// has, rebuilding its native session after a restart. done is false when the
+// upstream can't be rebuilt: playSession then has its upstream cleared, and
+// the caller starts a fresh one.
+func (h *PlaybackHandler) reuseUpstream(
+	ctx context.Context,
+	compatSession *Session,
+	playSession *PlaybackSession,
+	source PlaybackMediaSource,
+	method string,
+) (done bool, err error) {
+	current, err := h.sessionMgr.GetSession(playSession.UpstreamSessionID)
+	if err == nil {
+		if !playSession.ProgressPersistenceKnown || playSession.DisableProgressPersistence != current.DisableProgressPersistence {
+			h.recordCompatProgressPersistence(playSession.ID, current.DisableProgressPersistence)
+		}
+		_ = h.syncUpstreamAudioSelection(playSession, source)
+		return true, nil
+	}
+	if !errors.Is(err, playback.ErrSessionNotFound) {
+		return false, err
+	}
+	// After a restart the durable play session survives but the in-memory
+	// native session is gone; rebuild it from the recipe card so ownership and
+	// accounting are restored before the transcode is (re)started.
+	if h.tm != nil {
+		if rebuilt, err := h.reconstructUpstream(ctx, compatSession, playSession, source, method); err != nil || rebuilt {
+			return rebuilt, err
+		}
+		// The durable compat row outlived the native session and no recipe
+		// card can rebuild it. Any transcode still keyed to the stale id must
+		// go first, or a second ffmpeg would start alongside it.
+		h.tm.CloseTranscodeSession(playSession.UpstreamSessionID, "")
+	}
+	// The caller creates a fresh upstream session and persists the
+	// replacement instead of serving under a stale ID.
+	playSession.UpstreamSessionID = ""
+	playSession.UpstreamPlayMethod = ""
+	playSession.TranscodeStarted = false
+	return false, nil
+}
+
+// reconstructUpstream rebuilds the play's native upstream session from its
+// recipe card and reports whether it did.
+func (h *PlaybackHandler) reconstructUpstream(
+	ctx context.Context,
+	compatSession *Session,
+	playSession *PlaybackSession,
+	source PlaybackMediaSource,
+	method string,
+) (bool, error) {
+	card := h.upstreamRecipeCard(playSession, compatSession, source, method)
+	fillReconstructedClientInfo(&card, playback.ClientInfoFromContext(ctx))
+	reconstructed, admissionErr := h.tm.ReconstructSessionWithError(ctx, playSession.UpstreamSessionID, compatSession.StreamAppUserID, card)
+	if admissionErr != nil {
+		// The user's limits refused the play. Keep its upstream session
+		// id: replacing it here could detach a transcode that another
+		// API server is still starting, and a retry admits under it.
+		return false, admissionErr
+	}
+	if reconstructed == nil {
+		return false, nil
+	}
+	if !playSession.ProgressPersistenceKnown ||
+		playSession.DisableProgressPersistence != reconstructed.DisableProgressPersistence {
+		h.recordCompatProgressPersistence(playSession.ID, reconstructed.DisableProgressPersistence)
+	}
+	_ = h.syncUpstreamAudioSelection(playSession, source)
+	h.sendCompatResumeStart(ctx, playSession, reconstructed, &source)
+	return true, nil
+}
+
+// retireUpstream stops the play's upstream session for a switch of play
+// method or version and returns the session whose play the switch ends: this
+// replica's copy, or one built from the play's identity when the copy is
+// elsewhere.
+func (h *PlaybackHandler) retireUpstream(ctx context.Context, compatSession *Session, playSession *PlaybackSession) (replaced *playback.Session) {
+	oldUpstreamSessionID := playSession.UpstreamSessionID
+	transcodeNodeURL := ""
+	if current, err := h.sessionMgr.GetSession(oldUpstreamSessionID); err == nil {
+		transcodeNodeURL = current.TranscodeNodeURL
+		_ = h.dispatchCompatScrobble(ctx, compatScrobbleStop, playSession, current, nil)
+		snapshot := *current
+		replaced = &snapshot
+	} else {
+		// The old session's copy is on another replica, or a concurrent
+		// switch already removed it here. Its play still ends once this
+		// switch moves the play off it.
+		replaced = &playback.Session{
+			ID: oldUpstreamSessionID, UserID: compatSession.StreamAppUserID, ProfileID: compatSession.ProfileID,
+			MediaFileID: playSession.UpstreamMediaFileID, IsJellyfinCompat: true, Position: playback.PositionUnknown,
+		}
+	}
+	_ = h.sessionMgr.StopSession(oldUpstreamSessionID)
+	h.tm.CloseTranscodeSession(oldUpstreamSessionID, transcodeNodeURL)
+	// The switch discards the old upstream session: drop its node recipe so
+	// the abandoned id cannot reconstruct ffmpeg after a node restart. Best
+	// effort and bounded — never block the new session's start on a store hiccup.
+	if h.RecipeNodeStore != nil {
+		delCtx, cancel := context.WithTimeout(context.WithoutCancel(context.Background()), 2*time.Second)
+		if err := h.RecipeNodeStore.Delete(delCtx, oldUpstreamSessionID); err != nil {
+			slog.WarnContext(ctx, "delete node transcode recipe failed", "component", "jellycompat", "error", err,
+				"playback_session_id", oldUpstreamSessionID)
+		}
+		cancel()
+	}
+	return replaced
+}
+
+// upstreamServesSource reports whether the play's upstream session streams
+// source's file. A play stored before its upstream file was recorded counts
+// as a match.
+func upstreamServesSource(playSession *PlaybackSession, source PlaybackMediaSource) bool {
+	return playSession.UpstreamMediaFileID == 0 || playSession.UpstreamMediaFileID == source.FileID
+}
+
+// upstreamReusable reports whether a request for source with method can be
+// served by the play's current upstream session.
+func upstreamReusable(playSession *PlaybackSession, source PlaybackMediaSource, method string) bool {
+	return playSession.UpstreamSessionID != "" && playSession.UpstreamPlayMethod == method && upstreamServesSource(playSession, source)
 }
 
 // compatDetachedSnapshot is the session a Jellyfin stop records when no copy
@@ -2962,9 +3169,10 @@ func compatDetachedSnapshot(playSession *PlaybackSession, upstreamSession *playb
 	return snapshot
 }
 
-// finishReplacedUpstream records the end of an upstream session a method
-// switch replaced, after the switch has moved the play off it. The play goes
-// on under the new session, so only the admin log records the old one.
+// finishReplacedUpstream records the end of an upstream session a switch of
+// play method or version replaced, after the switch has moved the play off
+// it. The play goes on under the new session, so only the admin log records
+// the old one.
 func (h *PlaybackHandler) finishReplacedUpstream(ctx context.Context, replaced *playback.Session) {
 	if replaced == nil {
 		return
@@ -2991,6 +3199,11 @@ func (h *PlaybackHandler) ensureTranscodeManifest(ctx context.Context, compatSes
 	return h.ensureTranscodeManifestWithToneMapMode(ctx, compatSession, playSessionID, source, "")
 }
 
+// ensureTranscodeManifestWithToneMapMode starts or serves the play's local
+// transcode. It never replaces the play's upstream: its callers, a child
+// playlist and the master manifest after its own switch, act on the stream
+// already opened, and one that a newer switch overtook gets
+// errUpstreamReplaced.
 func (h *PlaybackHandler) ensureTranscodeManifestWithToneMapMode(
 	ctx context.Context,
 	compatSession *Session,
@@ -2998,7 +3211,7 @@ func (h *PlaybackHandler) ensureTranscodeManifestWithToneMapMode(
 	source PlaybackMediaSource,
 	requiredToneMapMode tonemap.Mode,
 ) ([]byte, error) {
-	playSession, err := h.ensureUpstreamPlayback(ctx, compatSession, playSessionID, source, "transcode")
+	playSession, err := h.ensureBoundUpstreamPlayback(ctx, compatSession, playSessionID, source, "transcode")
 	if err != nil {
 		return nil, err
 	}
@@ -3006,7 +3219,14 @@ func (h *PlaybackHandler) ensureTranscodeManifestWithToneMapMode(
 	transcodeSession, err := h.ensureTranscodeSessionWithToneMapMode(ctx, playSessionID, playSession.UpstreamSessionID, source, requiredToneMapMode)
 	if err != nil {
 		requestErr := ctx.Err()
-		if requestErr == nil || !errors.Is(err, requestErr) {
+		// A rebuild that found the native session gone has closed its own
+		// transcode. Either the play has already ended, or its session expired
+		// and the play can still resume, which a teardown here would prevent by
+		// deleting its row.
+		// A file lookup that failed without finding the file missing keeps the
+		// play too, so the client's retry finds it.
+		if !errors.Is(err, errCompatUpstreamSessionGone) && !errors.Is(err, errCompatFileLookupUnavailable) &&
+			(requestErr == nil || !errors.Is(err, requestErr)) {
 			h.teardownPlaySession(ctx, playSession, nil, nil)
 		}
 		return nil, err
@@ -3028,6 +3248,14 @@ func (h *PlaybackHandler) ensureTranscodeManifestWithToneMapMode(
 }
 
 var compatManifestStartupTimeout = playback.ManifestStartupTimeout
+
+// errCompatUpstreamSessionGone means a rebuilt or newly started transcode was
+// closed because the play's native session went away while it was starting.
+var errCompatUpstreamSessionGone = errors.New("upstream session ended during the transcode rebuild")
+
+// errCompatFileLookupUnavailable means the media file lookup failed for a
+// reason other than a missing file row, such as a database timeout.
+var errCompatFileLookupUnavailable = errors.New("media file lookup unavailable")
 
 func compatTranscodeSessionUsesToneMapMode(session *playback.TranscodeSession, required tonemap.Mode) bool {
 	return required == "" || (session != nil && session.Opts().ToneMapMode == required)
@@ -3064,9 +3292,14 @@ func (h *PlaybackHandler) ensureTranscodeSessionWithToneMapMode(
 			// A forced software failover must not reconstruct the stale hardware
 			// recipe that preceded it. If a concurrent caller already registered a
 			// runtime, also verify the returned process rather than trusting the card.
+			// Callers reach here only once the route runs on this server, so a
+			// recipe still naming an earlier node is rebuilt here; the manager
+			// refuses to start a card that names a node.
+			localRecipe := *ps.Recipe
+			localRecipe.TranscodeNodeURL = ""
 			if requiredToneMapMode != "" && ps.Recipe.ToneMapMode != requiredToneMapMode {
 				// Fall through to build a newly validated recipe in the required mode.
-			} else if reconstructed, reconstructErr := h.tm.ReconstructTranscodeWithError(ctx, upstreamSessionID, -1, *ps.Recipe); reconstructErr != nil && ps.Recipe.ToneMapMode != "" {
+			} else if reconstructed, reconstructErr := h.tm.ReconstructTranscodeWithError(ctx, upstreamSessionID, -1, localRecipe); reconstructErr != nil && ps.Recipe.ToneMapMode != "" {
 				// A frozen tone-map recipe must not be bypassed by a fresh plan after
 				// execution-time source validation fails.
 				return nil, reconstructErr
@@ -3075,6 +3308,15 @@ func (h *PlaybackHandler) ensureTranscodeSessionWithToneMapMode(
 				// the manager after the fast-path check. Never adopt it solely by ID.
 				if !compatLiveTranscodeMatchesAudioSource(reconstructed, source) {
 					return nil, errCompatRecipeSourceMismatch
+				}
+				// A stop, an expiry or an administrator's end that ran while this
+				// rebuild was starting found no transcode to close. With the native
+				// session gone, nothing else would close the one just registered.
+				if h.tm.CloseTranscodeSessionIfSessionGone(upstreamSessionID, reconstructed, func() bool {
+					_, err := h.sessionMgr.GetSession(upstreamSessionID)
+					return !errors.Is(err, playback.ErrSessionNotFound)
+				}) {
+					return nil, errCompatUpstreamSessionGone
 				}
 				h.recordTranscodeStreamDetails(ctx, upstreamSessionID, reconstructed.Opts())
 				return reconstructed, nil
@@ -3090,12 +3332,16 @@ func (h *PlaybackHandler) ensureTranscodeSessionWithToneMapMode(
 
 	file, err := h.fileResolver.GetByID(ctx, source.FileID)
 	if err != nil {
+		if !errors.Is(err, scanner.ErrFileNotFound) {
+			err = fmt.Errorf("%w: %w", errCompatFileLookupUnavailable, err)
+		}
 		return nil, fmt.Errorf("resolve file: %w", err)
 	}
 	if err := os.MkdirAll(h.TranscodeDir, 0o755); err != nil {
 		return nil, fmt.Errorf("prepare transcode dir: %w", err)
 	}
 	sourceVideoCodec, sourceVideoProfile, sourceVideoBitDepth := playback.SourceVideoTranscodeFacts(file)
+	sourceVideoWidth, sourceVideoHeight := playback.SourceVideoDimensions(file)
 
 	initialSeekSeconds := 0.0
 	startSegmentNumber := 0
@@ -3122,6 +3368,9 @@ func (h *PlaybackHandler) ensureTranscodeSessionWithToneMapMode(
 		SourceVideoCodec:       sourceVideoCodec,
 		SourceVideoProfile:     sourceVideoProfile,
 		SourceVideoBitDepth:    sourceVideoBitDepth,
+		SourceVideoProgressive: playback.SourceVideoProgressive(file),
+		SourceVideoWidth:       sourceVideoWidth,
+		SourceVideoHeight:      sourceVideoHeight,
 		OutputDir:              filepath.Join(h.TranscodeDir, upstreamSessionID),
 		SeekSeconds:            initialSeekSeconds,
 		StreamOriginSeconds:    streamOriginSeconds,
@@ -3138,6 +3387,7 @@ func (h *PlaybackHandler) ensureTranscodeSessionWithToneMapMode(
 		VideoSampleEntry:       compatSourceVideoSampleEntry(source),
 		FFmpegPath:             h.FFmpegPath,
 		HWAccel:                h.HWAccel,
+		HWDevice:               h.localHWDevice(),
 		AudioTrackIndex:        audioTrackIndex,
 		RequireAudioTrack:      compatRequiresAudioTrack(source),
 		SourceAudioChannels:    sourceAudioChannels,
@@ -3265,7 +3515,9 @@ func (h *PlaybackHandler) ensureTranscodeSessionWithToneMapMode(
 				return nil, fallbackErr
 			}
 		}
-	} else if autoPipeline.Enabled() {
+	} else if autoPipeline.Enabled() || playback.HardwareDecodeRetryEligible(opts) {
+		// An explicit hardware backend has no fallback order, but its decoder
+		// can still reject the source, so it is waited on too.
 		var successor *playback.TranscodeSession
 		transcodeSession, successor, err = h.awaitCompatAutoTranscode(ctx, upstreamSessionID, source, requiredToneMapMode, autoPipeline, transcodeSession)
 		if err != nil {
@@ -3298,6 +3550,16 @@ func (h *PlaybackHandler) ensureTranscodeSessionWithToneMapMode(
 		}
 		return nil, playback.ErrSessionSuperseded
 	}
+	// As for a rebuild: a stop, an expiry or an administrator's end that ran
+	// while this start was registering found no transcode to close, and with
+	// the native session gone nothing else would close it (#4130).
+	if h.sessionMgr != nil && h.tm.CloseTranscodeSessionIfSessionGoneLocked(upstreamSessionID, transcodeSession, func() bool {
+		_, err := h.sessionMgr.GetSession(upstreamSessionID)
+		return !errors.Is(err, playback.ErrSessionNotFound)
+	}) {
+		publishUnlock()
+		return nil, errCompatUpstreamSessionGone
+	}
 	effectiveOpts := transcodeSession.Opts()
 
 	// Mirror the actual encode decisions onto the upstream session before the
@@ -3313,9 +3575,7 @@ func (h *PlaybackHandler) ensureTranscodeSessionWithToneMapMode(
 		}
 		h.tm.MonitorLocalTranscodeExit(upstreamSessionID, transcodeSession)
 	})
-	if h.tm.StartThrottler != nil {
-		h.tm.StartThrottler(ctx, transcodeSession)
-	}
+	h.tm.StartInitialThrottler(ctx, transcodeSession)
 	h.tm.MonitorLocalTranscodeExit(upstreamSessionID, transcodeSession)
 
 	if err := h.persistTranscodeRecipe(ctx, playSessionID, upstreamSessionID, effectiveOpts); err != nil {
@@ -3341,6 +3601,11 @@ func (h *PlaybackHandler) newCompatAutoTranscodePipeline(ctx context.Context, op
 // deadline is kept: it is already registered for concurrent manifest requests,
 // and a second encoder would duplicate it. It returns the ready (or slow)
 // session, or the live successor another caller installed instead.
+//
+// A disabled pipeline is an explicit hardware backend. It has no safer path
+// unless the GPU decoder rejected the source, which walks
+// playback.NewSoftwareDecodeRetryPipeline. Any other early exit returns the
+// registered session as an unwaited start would, for its exit monitor to end.
 func (h *PlaybackHandler) awaitCompatAutoTranscode(
 	ctx context.Context,
 	upstreamSessionID string,
@@ -3361,7 +3626,16 @@ func (h *PlaybackHandler) awaitCompatAutoTranscode(
 			return transcodeSession, nil, nil
 		}
 		failedDevice := transcodeSession.Opts().HWDevice
-		advanced := pipeline.AdvanceAfterFailure(failedDevice)
+		advanced := true
+		if pipeline.Enabled() {
+			advanced = pipeline.RetryOnCPUComposite(readyErr) || pipeline.AdvanceAfterFailure(failedDevice)
+		} else {
+			// An explicit backend: only a decoder rejection has a safer path.
+			pipeline = playback.NewSoftwareDecodeRetryPipeline(pipeline.Current(), readyErr)
+			if !pipeline.Enabled() {
+				return transcodeSession, nil, nil
+			}
+		}
 		replaceUnlock := h.tm.LockSessionLifecycle(upstreamSessionID)
 		if live := h.tm.GetTranscodeSession(upstreamSessionID); live != transcodeSession {
 			replaceUnlock()
@@ -3543,8 +3817,9 @@ func (h *PlaybackHandler) preflightCompatAudioSelection(ctx context.Context, pla
 }
 
 // applyReportedAudioSelection switches a playback session to the audio stream a
-// progress report names and returns the session to continue with.
-func (h *PlaybackHandler) applyReportedAudioSelection(ctx context.Context, playSession *PlaybackSession, mediaSourceID string, selectedAudioStreamIndex int, positionSeconds float64) *PlaybackSession {
+// progress report names. It returns the session to continue with and whether
+// the server accepted the switch.
+func (h *PlaybackHandler) applyReportedAudioSelection(ctx context.Context, playSession *PlaybackSession, mediaSourceID string, selectedAudioStreamIndex int, positionSeconds float64) (*PlaybackSession, bool) {
 	audioTrackIndex := 0
 	updatedPlaySession, updatedSource, restarted, selectionErr := h.applyCompatAudioSelection(
 		ctx, playSession, mediaSourceID, selectedAudioStreamIndex, positionSeconds,
@@ -3558,7 +3833,9 @@ func (h *PlaybackHandler) applyReportedAudioSelection(ctx context.Context, playS
 			"audio_stream_index", selectedAudioStreamIndex,
 			"error", selectionErr,
 		)
-	} else if updatedSource != nil {
+		return playSession, false
+	}
+	if updatedSource != nil {
 		if resolvedAudioTrackIndex, ok := compatAudioTrackIndex(*updatedSource); ok {
 			audioTrackIndex = resolvedAudioTrackIndex
 		}
@@ -3570,7 +3847,7 @@ func (h *PlaybackHandler) applyReportedAudioSelection(ctx context.Context, playS
 			"transcode_restarted", restarted,
 		)
 	}
-	return playSession
+	return playSession, true
 }
 
 func (h *PlaybackHandler) applyCompatAudioSelection(
@@ -3743,10 +4020,9 @@ func (h *PlaybackHandler) restartCompatTranscodeForAudioSelection(
 		// recipe written before negotiated audio was.
 		transcodeSession.SetRequireAudioTrack(compatRequiresAudioTrack(source))
 		transcodeSession.SetSourceAudioChannels(sourceAudioChannels)
-		startSegment := 0
-		if segmentDuration := transcodeSession.Opts().SegmentDuration; segmentDuration > 0 && positionSeconds > 0 {
-			startSegment = int(positionSeconds / float64(segmentDuration))
-		}
+		// A keyframe-planned session's segments vary in length, so the
+		// session maps the position to its segment.
+		startSegment := transcodeSession.SegmentAt(positionSeconds)
 		if err := h.tm.RestartSessionLocked(ctx, playSession.UpstreamSessionID, transcodeSession, positionSeconds, startSegment); err != nil {
 			transcodeSession.SetAudioTrackIndex(previousOpts.AudioTrackIndex)
 			transcodeSession.SetRequireAudioTrack(previousOpts.RequireAudioTrack)
@@ -3770,8 +4046,9 @@ func (h *PlaybackHandler) restartCompatTranscodeForAudioSelection(
 		// rebuilds ffmpeg from the newly selected audio track rather than the
 		// stale original. SetAudioTrackIndex mutated the live opts, so read them
 		// back. Best-effort: a stale recipe only costs node-restart resilience,
-		// not the live stream.
-		opts := transcodeSession.Opts()
+		// not the live stream. A keyframe-planned session's recipe keeps its
+		// start at the beginning, so a rebuild serves the same planned playlist.
+		opts := transcodeSession.RecipeOpts()
 		if err := h.persistTranscodeRecipe(context.WithoutCancel(ctx), playSession.ID, playSession.UpstreamSessionID, opts); err != nil {
 			slog.WarnContext(ctx, "persist audio-restarted transcode recipe", "component", "jellycompat", "error", err,
 				"play_session_id", playSessionFingerprint(playSession.ID), "playback_session_id", playSession.UpstreamSessionID)
@@ -3796,7 +4073,27 @@ func (h *PlaybackHandler) restartCompatTranscodeForAudioSelection(
 	if err != nil {
 		return false, err
 	}
-	if err := h.startRemoteTranscode(context.WithoutCancel(ctx), playSession.ID, playSession.UpstreamSessionID, source, file, positionSeconds, upstreamSession.TranscodeNodeURL); err != nil {
+	// The player holds a keyframe-planned session's playlist, planned from the
+	// beginning. The node starts the replacement in a new output directory and
+	// plans only a run from the beginning, so restart from the recipe's start,
+	// as RecipeOpts keeps a local session's recipe: the node plans the same
+	// segments, and the player's next segment request restarts FFmpeg at the
+	// planned segment for its position once the from-start run has set the
+	// timeline (#4044). The recipe records whether the node planned: a session
+	// that kept FFmpeg's playlist, because the node couldn't plan it or
+	// predates the attestation, restarts at the position. A planned session's
+	// replacement must plan too: one that keeps FFmpeg's playlist, because the
+	// index has become unreadable or the plan can't be recorded, is stopped
+	// and the switch fails rather than serve segments the playlist doesn't
+	// list.
+	seekSeconds := positionSeconds
+	planned := false
+	if recipe := playSession.Recipe; recipe != nil && recipe.KeyframePlanned &&
+		recipe.SeekSeconds == 0 && recipe.StartSegmentNumber == 0 {
+		seekSeconds, planned = 0, true
+	}
+	if err := h.startRemoteTranscodeWithToneMapMode(context.WithoutCancel(ctx), playSession.ID, playSession.UpstreamSessionID,
+		source, file, seekSeconds, upstreamSession.TranscodeNodeURL, "", planned); err != nil {
 		if errors.Is(err, errRemoteStartAdoptedLocal) || errors.Is(err, errRemoteStartAdoptedRemote) {
 			return true, nil
 		}
@@ -3840,7 +4137,7 @@ func (h *PlaybackHandler) createStaticPlaySession(ctx context.Context, session *
 		if sourceFromRoute && int64(version.FileID) != routeFileID {
 			continue
 		}
-		source := h.buildPlaybackSource(routeID, playSessionID, version, DeviceProfile{}, playbackInfoRequest{serverBitrateCapKbps: serverBitrateCapKbps, streamLocation: string(streamlocation.FromContext(ctx))}, allow4KTranscode)
+		source := h.buildPlaybackSource(routeID, playSessionID, version, DeviceProfile{}, playbackInfoRequest{serverBitrateCapKbps: serverBitrateCapKbps, streamLocation: string(streamlocation.FromContext(ctx)), episode: detail.Type == compatEpisodeType}, allow4KTranscode)
 		sources = append(sources, source)
 	}
 
@@ -3863,6 +4160,7 @@ func (h *PlaybackHandler) createStaticPlaySession(ctx context.Context, session *
 		if serverBitrateCapKbps > 0 && !matched.SupportsDirectPlay {
 			return nil, nil, errServerBitrateDirectUnavailable
 		}
+		ps.StaticSourceID = matched.ID
 		h.playbackStore.Put(*ps)
 	}
 	return ps, matched, nil
@@ -3870,18 +4168,91 @@ func (h *PlaybackHandler) createStaticPlaySession(ctx context.Context, session *
 
 var errPlaybackRouteMismatch = errors.New("playback session does not match requested item")
 
+// playSessionReadError is a route resolution that failed because the playback
+// store could not be read and held no cached session, not because the
+// session is absent.
+type playSessionReadError struct {
+	playSessionID string
+	err           error
+}
+
+func (e *playSessionReadError) Error() string { return "reading play session: " + e.err.Error() }
+func (e *playSessionReadError) Unwrap() error { return e.err }
+
+// endPlayIfFileGone ends a play whose file row is gone, as the other terminal
+// failures of a playback start do. Any other lookup failure keeps the play so
+// the client's retry of the retryable 503 finds it.
+func (h *PlaybackHandler) endPlayIfFileGone(r *http.Request, playSession *PlaybackSession, err error) {
+	if errors.Is(err, scanner.ErrFileNotFound) {
+		h.teardownPlaySession(context.WithoutCancel(r.Context()), playSession, nil, nil)
+	}
+}
+
+// writeCompatFileLookupError answers a media route whose file lookup failed:
+// 404 only when the file row is gone. Any other failure (a database timeout,
+// an exhausted pool) says nothing about the file, so the client gets a
+// retryable 503 instead of being told the file was removed.
+func writeCompatFileLookupError(w http.ResponseWriter, r *http.Request, fileID int, err error) {
+	if errors.Is(err, scanner.ErrFileNotFound) {
+		writeError(w, http.StatusNotFound, "NotFound", "Media file not found")
+		return
+	}
+	if r.Context().Err() == nil {
+		slog.WarnContext(r.Context(), "jellycompat: media file lookup failed; answering 503", "component", "jellycompat",
+			"path", redactHLSPlaySessionID(r.URL.Path), "file_id", fileID, "error", logredact.SanitizeText(err.Error()))
+	}
+	writeSessionCheckUnavailable(w)
+}
+
+// writeIfPlaySessionUnreadable answers the retryable 503 for a route
+// resolution that failed on an unreadable playback store, and reports whether
+// it did, so a brief outage does not end playback with a 404 (#4067).
+func writeIfPlaySessionUnreadable(w http.ResponseWriter, r *http.Request, err error) bool {
+	readErr, ok := errors.AsType[*playSessionReadError](err)
+	if !ok {
+		return false
+	}
+	writePlaySessionLookupFailed(w, r, readErr.playSessionID, readErr.err)
+	return true
+}
+
 func (h *PlaybackHandler) resolvePlaybackRoute(r *http.Request, compatSession *Session, routeID, mediaSourceID string) (*PlaybackSession, *PlaybackMediaSource, error) {
 	clientPlaySessionID := newCaseInsensitiveQuery(r.URL.Query()).Get("PlaySessionId")
 	// Only progressive routes support Jellyfin's MediaSource.Id == Item.Id
 	// convention. Subtitle and attachment routes identify an exact source.
 	allowItemAlias := chiURLParam(r, "routeMediaSourceId") == ""
 	staticRequest := strings.EqualFold(newCaseInsensitiveQuery(r.URL.Query()).Get("Static"), "true")
+	// readErr keeps a failed read of the client's PlaySessionId: the route
+	// lookup below may still find the session cached, and only when it doesn't
+	// is the request answered as unreadable rather than absent.
+	var readErr error
+	// A request authorized by a play's PlaySessionId or per-play tag is
+	// served as that play, whatever PlaySessionId it also carries: a tag
+	// request carries none, and the ID-less fallback below would pick
+	// whichever started play matches. A play that can't be read answers as
+	// retryable; one that is gone falls through.
+	if grant := playbackGrantFromContext(r.Context()); grant != nil {
+		playSession, ok, err := h.playbackStore.Lookup(grant.ID)
+		if err != nil {
+			return nil, nil, &playSessionReadError{playSessionID: grant.ID, err: err}
+		}
+		if ok && playSession.CompatToken == compatSession.Token {
+			if source, matched := resolvePlaybackSessionRouteSource(playSession, routeID, mediaSourceID, allowItemAlias, staticRequest); matched {
+				return playSession, source, nil
+			}
+		}
+	}
 	if clientPlaySessionID != "" {
-		if playSession, ok := h.playbackStore.Get(clientPlaySessionID); ok && playSession.CompatToken == compatSession.Token {
-			if !mediaSourceIDsEqual(playSession.RouteItemID, routeID) {
+		playSession, ok, err := h.playbackStore.Lookup(clientPlaySessionID)
+		if err != nil {
+			readErr = &playSessionReadError{playSessionID: clientPlaySessionID, err: err}
+		}
+		if ok && playSession.CompatToken == compatSession.Token {
+			source, matched := resolvePlaybackSessionRouteSource(playSession, routeID, mediaSourceID, allowItemAlias, staticRequest)
+			if !matched {
 				return nil, nil, errPlaybackRouteMismatch
 			}
-			return playSession, playbackRouteSource(playSession, mediaSourceID, allowItemAlias, staticRequest), nil
+			return playSession, source, nil
 		}
 		// Clients that skip PlaybackInfo reuse their own PlaySessionId on range
 		// requests. Reuse remains scoped to this token and the requested item.
@@ -3892,21 +4263,38 @@ func (h *PlaybackHandler) resolvePlaybackRoute(r *http.Request, compatSession *S
 	if clientPlaySessionID == "" && staticRequest {
 		active, err := h.playbackStore.FindUnidentifiedPlayback(compatSession.Token, routeID, mediaSourceID)
 		if err != nil {
-			return nil, nil, err
+			// Two started plays matching is an answer: the request can't be
+			// bound to either. Any other failure (an unreadable store, a write
+			// still pending, an identity that changed mid-lookup) passes, so
+			// the request is answered as retryable.
+			if errors.Is(err, errUnidentifiedPlaybackAmbiguous) {
+				return nil, nil, err
+			}
+			return nil, nil, &playSessionReadError{err: err}
 		}
 		if active != nil {
-			return active, playbackRouteSource(active, mediaSourceID, allowItemAlias, staticRequest), nil
+			source, matched := resolvePlaybackSessionRouteSource(active, routeID, mediaSourceID, allowItemAlias, staticRequest)
+			if !matched {
+				return nil, nil, errPlaybackRouteMismatch
+			}
+			return active, source, nil
 		}
 	}
 
-	playSession, _, ok := h.playbackStore.FindByRoute(compatSession.Token, routeID)
+	playSession, _, ok, err := h.playbackStore.LookupByRoute(compatSession.Token, routeID)
+	if err != nil {
+		return nil, nil, &playSessionReadError{playSessionID: clientPlaySessionID, err: err}
+	}
 	if !ok {
+		if readErr != nil {
+			return nil, nil, readErr
+		}
 		return nil, nil, ErrSessionNotFound
 	}
-	if !mediaSourceIDsEqual(playSession.RouteItemID, routeID) {
+	source, matched := resolvePlaybackSessionRouteSource(playSession, routeID, mediaSourceID, allowItemAlias, staticRequest)
+	if !matched {
 		return nil, nil, errPlaybackRouteMismatch
 	}
-	source := playbackRouteSource(playSession, mediaSourceID, allowItemAlias, staticRequest)
 	if source == nil {
 		return playSession, nil, nil
 	}
@@ -3922,6 +4310,23 @@ func (h *PlaybackHandler) resolvePlaybackRoute(r *http.Request, compatSession *S
 	return playSession, source, nil
 }
 
+// resolvePlaybackSessionRouteSource verifies that routeID names session's
+// negotiated item or one of its offered media sources (without a contradicting
+// mediaSourceID) and returns the selected source within that session.
+func resolvePlaybackSessionRouteSource(
+	session *PlaybackSession,
+	routeID, mediaSourceID string,
+	allowItemAlias, staticRequest bool,
+) (*PlaybackMediaSource, bool) {
+	if !playbackRouteMatches(session, routeID, mediaSourceID) {
+		return nil, false
+	}
+	if mediaSourceIDsEqual(session.RouteItemID, routeID) {
+		return playbackRouteSource(session, mediaSourceID, allowItemAlias, staticRequest), true
+	}
+	return findMediaSource(session, routeID), true
+}
+
 func playbackRouteSource(session *PlaybackSession, mediaSourceID string, allowItemAlias, staticRequest bool) *PlaybackMediaSource {
 	// A session keyed on a media-source id has a RouteItemID that is also a
 	// source id, so an exact source match wins over the item alias.
@@ -3929,6 +4334,12 @@ func playbackRouteSource(session *PlaybackSession, mediaSourceID string, allowIt
 		return source
 	}
 	if mediaSourceID == "" || (allowItemAlias && mediaSourceIDsEqual(mediaSourceID, session.RouteItemID)) {
+		// A request that names no version follows the one the play streams,
+		// as child HLS requests do; only a named version switches the play.
+		if bound := boundMediaSource(session); bound != nil &&
+			(!staticRequest || bound.ServerBitrateCapKbps == 0 || bound.SupportsDirectPlay) {
+			return bound
+		}
 		if staticRequest {
 			for _, source := range session.MediaSources {
 				if source.ServerBitrateCapKbps > 0 && source.SupportsDirectPlay {
@@ -3959,6 +4370,12 @@ func playedMediaSource(session *PlaybackSession, mediaSourceID string) *Playback
 	if source := findMediaSource(session, mediaSourceID); source != nil {
 		return source
 	}
+	return boundMediaSource(session)
+}
+
+// boundMediaSource returns the play's source for the file its upstream
+// session streams, or nil when none is recorded.
+func boundMediaSource(session *PlaybackSession) *PlaybackMediaSource {
 	if session == nil || session.UpstreamMediaFileID == 0 {
 		return nil
 	}
@@ -3976,20 +4393,21 @@ func mediaSourceByFileID(session *PlaybackSession, fileID int) *PlaybackMediaSou
 	return nil
 }
 
-// playedSourceDuration returns the runtime in seconds that a progress report
-// is judged against: the played version's (see playedMediaSource), which is 0
-// when that version has none, or the first listed runtime when no version can
-// be identified.
-func playedSourceDuration(session *PlaybackSession, mediaSourceID string) float64 {
+// reportedSource returns the source whose runtime and end credits a progress
+// report is judged against: the played version (see playedMediaSource), whose
+// runtime is 0 when it has none, or the first listed version with a runtime
+// when no version can be identified. identified reports which of the two it
+// is; nil when the play lists neither.
+func reportedSource(session *PlaybackSession, mediaSourceID string) (source *PlaybackMediaSource, identified bool) {
 	if source := playedMediaSource(session, mediaSourceID); source != nil {
-		return float64(source.Version.Duration)
+		return source, true
 	}
 	for _, source := range session.MediaSources {
 		if source.Version.Duration > 0 {
-			return float64(source.Version.Duration)
+			return &source, false
 		}
 	}
-	return 0
+	return nil, false
 }
 
 func findMediaSource(session *PlaybackSession, mediaSourceID string) *PlaybackMediaSource {
@@ -4087,7 +4505,8 @@ func generateCompatCopyVideoMasterManifestForVariant(source PlaybackMediaSource,
 		fmt.Sprintf("BANDWIDTH=%d", bandwidth),
 		fmt.Sprintf("AVERAGE-BANDWIDTH=%d", bandwidth),
 	}
-	if videoRange := compatMasterVideoRange(video, source.Version.HDR); videoRange != "" {
+	videoRange := compatMasterVideoRange(video, source.Version.HDR)
+	if videoRange != "" {
 		attributes = append(attributes, "VIDEO-RANGE="+videoRange)
 	}
 	if codecs := compatMasterCodecs(compatMasterVideoCodec(video), source, audio); codecs != "" {
@@ -4105,10 +4524,16 @@ func generateCompatCopyVideoMasterManifestForVariant(source PlaybackMediaSource,
 		// DV-capable players pick it over the hvc1 fallback at equal bandwidth.
 		// Only its CODECS sets it apart, so it needs a complete list.
 		if codecs := compatMasterCodecs(compatDOVICodecString(video), source, audio); codecs != "" {
+			// Dolby Vision keeps its base layer's range: HLG for AV1 10.4 and
+			// PQ for the rest.
+			doviRange := videoRange
+			if doviRange == "" {
+				doviRange = "PQ"
+			}
 			dovi := []string{
 				fmt.Sprintf("BANDWIDTH=%d", bandwidth),
 				fmt.Sprintf("AVERAGE-BANDWIDTH=%d", bandwidth),
-				"VIDEO-RANGE=PQ",
+				"VIDEO-RANGE=" + doviRange,
 				fmt.Sprintf("CODECS=%q", codecs),
 			}
 			dovi = append(dovi, shape...)
@@ -4132,9 +4557,9 @@ func compatMasterShapeAttributes(video models.VideoTrack) []string {
 	return attributes
 }
 
-// compatDOVICodecString is Jellyfin 12's Dolby Vision CODECS entry for a
-// stream without a compatible base layer: dvh1.PP.LL for HEVC, dav1.PP.LL for
-// AV1.
+// compatDOVICodecString is the Dolby Vision CODECS entry of the dvh1/dav1
+// variant (see compatDOVIVariantEligible): dvh1.PP.LL for HEVC, dav1.PP.LL
+// for AV1.
 func compatDOVICodecString(video models.VideoTrack) string {
 	fourCC := "dvh1"
 	if strings.EqualFold(strings.TrimSpace(video.Codec), "av1") {
@@ -4149,7 +4574,7 @@ func compatMasterVideoRange(video models.VideoTrack, versionHDR bool) string {
 		return compatRangeHLG
 	case compatRangeHDR10, compatRangeHDR10Plus, compatRangeDOVI, compatRangeDOVIWithHDR, compatRangeDOVIWithHDRPlus:
 		return "PQ"
-	case compatRangeSDR:
+	case compatRangeSDR, compatRangeDOVIWithSDR:
 		return compatRangeSDR
 	default:
 		return ""
@@ -4416,6 +4841,45 @@ func seekSecondsFromTicks(seekStr string) float64 {
 		return 0
 	}
 	return float64(ticks) / 10_000_000
+}
+
+// storedSubtitleIDQuery names the stored subtitle a jellycompat subtitle
+// DeliveryUrl was issued for (see storedSubtitleDeliveryURL).
+const storedSubtitleIDQuery = "StoredSubtitleId"
+
+// findStoredSubtitle looks up a stored subtitle by the ID an issued URL
+// carries, returning nil when it is not found. Only the file's own stored
+// subtitles match, so an ID from another file is not found.
+func (h *PlaybackHandler) findStoredSubtitle(ctx context.Context, fileID, id int) (*subtitles.DownloadedSubtitle, error) {
+	if h.SubtitleRepo == nil || h.SubtitleBlobs == nil {
+		return nil, nil
+	}
+	sub, err := h.SubtitleRepo.GetDownloadedSubtitle(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	if sub == nil || sub.MediaFileID != fileID {
+		return nil, nil
+	}
+	return sub, nil
+}
+
+func (h *PlaybackHandler) serveStoredSubtitle(w http.ResponseWriter, r *http.Request, dl subtitles.DownloadedSubtitle, requestedFormat string, segmentPTSOffset int64) {
+	data, err := h.SubtitleBlobs.Get(r.Context(), dl.S3Key)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "ServerError", "Failed to load subtitle from storage")
+		return
+	}
+	// Apply the stored timing correction before conversion or windowing.
+	data, err = subtitles.DeliveryBytes(&dl, data)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "ServerError", "Failed to prepare subtitle")
+		return
+	}
+	// The correction can change behind the same URL.
+	w.Header().Set("Cache-Control", "private, no-cache")
+	h.subtitlePlayed(r, subtitles.SyncTarget{MediaFileID: dl.MediaFileID, StoredID: dl.ID})
+	h.deliverTextSubtitle(w, r, string(dl.Format), data, requestedFormat, segmentPTSOffset)
 }
 
 // computeDownloadedSubBaseIndex returns the first index available for downloaded subtitles.

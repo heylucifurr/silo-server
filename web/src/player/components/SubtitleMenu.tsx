@@ -1,5 +1,5 @@
+import type { SubtitleDynamicRange } from "@/lib/subtitleBrightness";
 import { useState, useCallback, useEffect, useRef, useMemo } from "react";
-import { createPortal } from "react-dom";
 import {
   Captions,
   CaptionsOff,
@@ -35,6 +35,7 @@ import {
 
 interface SubtitleMenuProps {
   tracks: PlayerSubtitleInfo[];
+  activeDynamicRange?: SubtitleDynamicRange;
   activeIndex: number | null;
   onSelect: (index: number | null) => void;
   delayMs: number;
@@ -69,6 +70,7 @@ function formatDelay(ms: number): string {
 
 export function SubtitleMenu({
   tracks,
+  activeDynamicRange,
   activeIndex,
   onSelect,
   delayMs,
@@ -92,6 +94,7 @@ export function SubtitleMenu({
   const [onlineSearchEnabled, setOnlineSearchEnabled] = useState(true);
   const [appearanceOpen, setAppearanceOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   const [pendingDownload, setPendingDownload] = useState<{
     id: string;
@@ -201,11 +204,14 @@ export function SubtitleMenu({
     [onSelect],
   );
 
-  const handleBlur = useCallback((e: React.FocusEvent) => {
-    if (!menuRef.current?.contains(e.relatedTarget as Node)) {
-      setOpen(false);
-    }
-  }, []);
+  // A modal dialog hands focus back to whatever held it when it opened. A
+  // pointer press leaves focus on the menu item, which closing the menu removes,
+  // so focus moves to the subtitles button first.
+  const openTool = (setToolOpen: (open: boolean) => void) => {
+    triggerRef.current?.focus({ preventScroll: true });
+    setToolOpen(true);
+    setOpen(false);
+  };
 
   if (tracks.length === 0 && !mediaFileId) return null;
 
@@ -216,14 +222,16 @@ export function SubtitleMenu({
   const valueLabel = activeTrack
     ? getLanguageName(activeTrack.language)
     : t("web.subtitles.menu.off");
-  const canTranslate =
-    canAddSubtitles &&
-    ((aiEnabled && tracks.some(isTranslatableSource)) ||
-      (aiTranscribeEnabled && (audioTracks?.length ?? 0) > 0));
+  // The AI dialog translates a subtitle track when it can, and otherwise only
+  // generates subtitles from the audio; the menu item names which it will do.
+  const canTranslateTrack = aiEnabled && tracks.some(isTranslatableSource);
+  const canTranscribe = aiTranscribeEnabled && (audioTracks?.length ?? 0) > 0;
+  const canUseAi = canAddSubtitles && (canTranslateTrack || canTranscribe);
 
   return (
-    <div ref={menuRef} className="relative" onBlur={handleBlur}>
+    <div ref={menuRef} className="relative">
       <button
+        ref={triggerRef}
         type="button"
         className="hud-icon-btn hud-rail-btn"
         data-active={activeIndex !== null ? "true" : "false"}
@@ -374,10 +382,7 @@ export function SubtitleMenu({
                 role="menuitem"
                 type="button"
                 className="hud-item"
-                onClick={() => {
-                  setSearchOpen(true);
-                  setOpen(false);
-                }}
+                onClick={() => openTool(setSearchOpen)}
               >
                 <span aria-hidden="true" className="hud-item-icon">
                   <Plus />
@@ -385,20 +390,19 @@ export function SubtitleMenu({
                 {t("web.subtitles.menu.addSubtitles")}
               </button>
             )}
-            {canTranslate && (
+            {canUseAi && (
               <button
                 role="menuitem"
                 type="button"
                 className="hud-item"
-                onClick={() => {
-                  setTranslateOpen(true);
-                  setOpen(false);
-                }}
+                onClick={() => openTool(setTranslateOpen)}
               >
                 <span aria-hidden="true" className="hud-item-icon">
                   <Languages />
                 </span>
-                {t("web.subtitles.menu.translateWithAi")}
+                {canTranslateTrack
+                  ? t("web.subtitles.menu.translateWithAi")
+                  : t("web.subtitles.menu.generateWithAi")}
               </button>
             )}
             <button
@@ -406,6 +410,9 @@ export function SubtitleMenu({
               type="button"
               className="hud-item"
               onClick={() => {
+                // This item unmounts with the menu, so hand focus to the
+                // trigger first: the panel returns focus there on close.
+                triggerRef.current?.focus();
                 setAppearanceOpen(true);
                 setOpen(false);
               }}
@@ -419,41 +426,41 @@ export function SubtitleMenu({
         </PlayerMenuSurface>
       )}
 
-      <SubtitleAppearancePanel open={appearanceOpen} onClose={() => setAppearanceOpen(false)} />
+      <SubtitleAppearancePanel
+        open={appearanceOpen}
+        activeDynamicRange={activeDynamicRange}
+        onClose={() => setAppearanceOpen(false)}
+      />
 
-      {searchOpen &&
-        mediaFileId &&
-        playerConfig &&
-        createPortal(
-          <SubtitleSearchModal
-            key={sessionId}
-            mediaFileId={mediaFileId}
-            playerConfig={playerConfig}
-            isOpen={searchOpen}
-            onlineSearchEnabled={onlineSearchEnabled}
-            onClose={() => setSearchOpen(false)}
-            onDownloadStarted={() => {
-              downloadSelectionGeneration.current = downloadGeneration.current;
-            }}
-            onSubtitleDownloaded={(subtitle, source) => {
-              setSearchOpen(false);
-              if (subtitle) {
-                subtitleSync?.remember(subtitle);
-                if (
-                  source === "download" &&
-                  downloadSelectionGeneration.current === downloadGeneration.current
-                ) {
-                  setPendingDownload({
-                    id: subtitle.id,
-                    generation: downloadSelectionGeneration.current,
-                  });
-                }
+      {searchOpen && mediaFileId && playerConfig && (
+        <SubtitleSearchModal
+          key={sessionId}
+          mediaFileId={mediaFileId}
+          playerConfig={playerConfig}
+          isOpen={searchOpen}
+          onlineSearchEnabled={onlineSearchEnabled}
+          onClose={() => setSearchOpen(false)}
+          onDownloadStarted={() => {
+            downloadSelectionGeneration.current = downloadGeneration.current;
+          }}
+          onSubtitleDownloaded={(subtitle, source) => {
+            setSearchOpen(false);
+            if (subtitle) {
+              subtitleSync?.remember(subtitle);
+              if (
+                source === "download" &&
+                downloadSelectionGeneration.current === downloadGeneration.current
+              ) {
+                setPendingDownload({
+                  id: subtitle.id,
+                  generation: downloadSelectionGeneration.current,
+                });
               }
-              onRefreshSubtitles?.();
-            }}
-          />,
-          document.body,
-        )}
+            }
+            onRefreshSubtitles?.();
+          }}
+        />
+      )}
 
       {translateOpen && mediaFileId && playerConfig && (
         <SubtitleTranslateModal

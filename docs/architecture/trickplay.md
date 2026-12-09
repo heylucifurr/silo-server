@@ -29,7 +29,7 @@ manifest.
 | `pending` | Waiting for `available_at`, then for a server to claim it. |
 | `running` | Leased by `lease_owner` until `lease_expires_at`. |
 | `ready` | The last generation published. |
-| `unusable` | The file cannot yield sheets (`no_stream`, `invalid_data`); it waits until the file changes. |
+| `unusable` | The file cannot yield sheets: four permanent-cause failures in a row (`no_stream`, `invalid_data`); it waits until the file changes. Rows marked `unusable` before `damaged_failures` existed got there on one such failure; the migration leaves them, and only the usual requeues (a changed file, a newer algorithm, an administrator's regenerate) bring them back. |
 
 A row in any state may also carry a published manifest (`revision` and the
 sheet geometry): a regeneration keeps serving the previous sheets until its
@@ -40,8 +40,11 @@ own publish.
 Every server works the queue; the work per file is independent, so nothing
 serializes it across servers.
 
-- A claim takes the due `pending` row that has waited longest with
-  `FOR UPDATE SKIP LOCKED`, and leases it with a fresh attempt token stored
+- A claim takes the due `pending` row of the newest file (the highest
+  `media_file_id`) with `FOR UPDATE SKIP LOCKED`, after any rows an
+  administrator queued for regeneration, so new files get previews before
+  a backlog and a retry that has come due does not wait behind it. It
+  leases the row with a fresh attempt token stored
   in `lease_owner`. It records the file's size, hash, and duration at that
   moment (`source_*`).
 - The worker renews its lease while it runs. A lease that runs out, because
@@ -57,14 +60,23 @@ serializes it across servers.
   cannot authorize an earlier attempt. A worker that lost its lease changes
   nothing.
 - A failure backs off 15 minutes, 1 hour, 6 hours, 1 day, then a week. A
-  permanent cause marks the row `unusable`. A cause that is the server's own
-  (a shutdown, no transcode node to run on) returns the row without counting
-  a failure.
+  permanent cause counts and backs off the same way, because storage that
+  serves bad bytes during an outage looks like a damaged file to ffmpeg.
+  `damaged_failures` counts permanent causes among the row's latest
+  failures; the fourth in a row marks the row `unusable`. Any other
+  failure, an expired lease, a changed file (size, hash, or duration, as
+  the stale check compares them), a publish, or a requeue (regenerate,
+  recipe or tone-map change) starts the count again. A cause that is the
+  server's own (a shutdown, no transcode node to run on) returns the row
+  without counting a failure.
 
 `recipe_version` is the newest generation algorithm (`AlgorithmVersion`)
 that has touched a row. A server claims, requeues, and invalidates only rows
 at or below its own version, so servers on different versions during a
-rolling upgrade never undo each other's work.
+rolling upgrade never undo each other's work. The one exception is the HDR
+conversion check (reconcile step 5), which servers at the same version but
+with a different classification can repeat, at most once per walk of the
+queue.
 
 ## Reconcile
 
@@ -82,6 +94,23 @@ so a large library drains without waiting for the next scheduled task:
    algorithm, with other settings (`published_recipe`), in another store, or
    from a different file. An `unusable` row is requeued when its file
    changes.
+5. Checks the HDR conversion of the finished rows among the next 5,000 queue
+   rows, in file order from a cursor kept in the database
+   (`trickplay_tone_map_cursor`), so the whole queue is covered over successive
+   passes on whichever servers run them, at a bounded cost per pass. Rows
+   checked do not continue a pass; only a full batch of requeues does.
+   `tone_map_source` records the conversion the published sheets were made with
+   (`toneMapKey`: `none`, `best_effort`, or the `tonemap.SourceKind`). A row
+   whose file's catalog facts now call for another one is requeued: a rescan or
+   backfill rewrote its color facts without changing the file, such as an HDR10
+   file first recorded as limited range and later as full range. Requeuing,
+   here and in step 4, clears `tone_map_source`, so sheets a server that does
+   not record it republishes are adopted rather than requeued again. A row
+   without one (published before the column existed) takes the conversion its
+   facts call for, except `pq_full_range`, which arrived after sheets were
+   first published: those are made again. A server whose classification of the
+   same facts differs from another's requeues an affected file at most once per
+   walk of the queue while both run.
 
 ## Generation
 
@@ -138,7 +167,8 @@ and runs each file at idle CPU and I/O priority:
   waits that long too.
 - A file selected for local extraction that this server cannot read
   (an offline mount) is given back for an hour without counting a failure;
-  `invalid_data` and `no_stream` mark it unusable; any other failure counts and backs off.
+  `invalid_data` and `no_stream` are permanent causes, which back off until
+  the fourth in a row marks it unusable; any other failure counts and backs off.
 - ffmpeg runs are recorded under the `trickplay` subprocess workload.
 
 The Queue Seek Previews task runs a reconcile pass at startup and every 15
@@ -216,7 +246,7 @@ the lease, and the uploads; a node only decodes and tiles
   queueing it. Each run counts in the node's reported active jobs, so it
   takes one of the node's `max_jobs` slots from playback while it runs. `node_busy`, `node_unavailable`, a
   refused request, or a connection that drops moves the run to the next
-  node. A node whose ffmpeg cannot open an input that passed its path check
+  node. A node whose ffmpeg cannot open an input its source grant approved
   (such as a file its user may not read) answers `input_unreadable`, which
   does not count against the file: it moves on like `node_unavailable`.
   `unsupported` (the node's ffmpeg lacks a filter, decoder, or device the run
@@ -226,9 +256,12 @@ the lease, and the uploads; a node only decodes and tiles
   transient sampling failure also tries another node, followed by local
   extraction in `prefer_transcode_nodes` mode. In `transcode_nodes_only` mode
   it counts against the file when no node makes the sheets. Only a
-  `permanent` sampling failure marks the file unusable, as it would locally.
-- Remote extraction checks the media path on the node. It does not require
-  the API server's media mount to be readable.
+  `permanent` sampling failure ends the attempt as a permanent cause, as it
+  would locally.
+- Remote extraction opens the file through a
+  [source grant](transcode-nodes.md#source-grants). Minting the grant stats the
+  file on the API server, so the API server's media mount must be readable;
+  when it is not, the node counts as unavailable.
 - The request carries a hardware attempt and a software attempt; a node
   whose accelerator cannot decode drops the hardware attempt.
 
@@ -246,7 +279,9 @@ A manifest is served only while all of these hold:
 Sheets are stored at `trickplay/<media_files.id>/<revision>/<index>.<revision>.jpg`
 in the assets store. The revision repeats in the file name so that
 `artworkkey.Revision` reads it: the artwork route then serves sheets as
-immutable, and signed sheet URLs stay stable for a day.
+immutable, and signed sheet URLs stay stable for the 72-hour window. The
+local route and S3 objects send the public 30-day `Cache-Control`
+(`artworkkey.CacheMonth`) for a sheet whose two revisions match.
 
 ## Reading previews
 

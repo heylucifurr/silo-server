@@ -112,6 +112,7 @@ type HomeCapabilities struct {
 	IncludeItemsMax     int  `json:"include_items_max,omitzero" doc:"The largest include_items getHomeLayout accepts: the layout then also answers that many first sections with their cards in included_sections. Absent when the home sections service is not configured" example:"4"`
 	SectionItemLimitMax int  `json:"section_item_limit_max,omitzero" doc:"The largest item_limit listHomeSections and listLibrarySections accept: each section then answers at most that many cards. Absent when the home sections service is not configured" example:"100"`
 	RowItemLimitMax     int  `json:"row_item_limit_max,omitzero" doc:"The largest item_limit getHomeSectionItems and getHomeLayout accept: the section, or each section the layout includes, then answers at most that many cards. Absent when the home sections service is not configured, and on a server whose Home row reads take no item_limit" example:"100"`
+	CollectionRows      bool `json:"collection_rows,omitzero" doc:"Sections may be rows of collections (section_type collection_posters): such a section answers its cards in collections instead of items, and the section recipe gallery offers the collection_posters recipe. A client that does not show collections leaves the row out, as it leaves out any section with no items. Absent when the home sections service is not configured, and on a server that predates rows of collections" example:"true"`
 	SectionTitleKeys    bool `json:"section_title_keys,omitzero" doc:"Sections, profile section settings, admin section definitions and recommendation rows carry title_key, with title_args when its message has placeholders, for titles the server writes, so a client can translate them (a few, such as an editorial row's subject title, have none; a client shows title whenever the key is absent or unknown), and profile section settings carry default_title_key and default_title_args the same way for default_title. Request Discover rows carry title_key the same way, and the section recipe gallery's presets carry display_name_key, description_short_key and description_long_key for their text; those came later, so a server that reports this flag may not send them. Informational: clients act on each key whenever it is present. Absent when the home sections service is not configured, and on a server that predates section title keys" example:"true"`
 	// AnticipatedSupported reports whether the anticipated Home row (the
 	// admin-curated Most Anticipated list) is served. A client offers the row
@@ -422,17 +423,23 @@ func (reg *Registry) dismissHomeItem(ctx context.Context, in *HomeDismissalUpser
 	if p != nil {
 		return nil, p
 	}
-	cmd := handlers.HomeDismissalCommand{UserID: userID, ProfileID: profileID, Surface: in.Surface, ItemID: in.ItemID, SeriesID: in.Body.SeriesID}
-	if in.Body.ProgressUpdatedAt != nil {
-		// The store compares the stamp byte-for-byte with the progress
-		// row's RFC 3339 second-precision string, so the instant is
-		// rendered the way the store renders it, not as a wire instant.
-		cmd.ProgressUpdatedAt = in.Body.ProgressUpdatedAt.Time.UTC().Format(time.RFC3339)
-	}
-	if err := svc.DismissHomeItem(ctx, cmd); err != nil {
+	if err := svc.DismissHomeItem(ctx, homeDismissalCommand(userID, profileID, in.HomeDismissalInput, in.Body)); err != nil {
 		return nil, libraryProblem(err)
 	}
 	return nil, nil
+}
+
+// homeDismissalCommand is the dismissal of in for profileID on account
+// userID.
+func homeDismissalCommand(userID int, profileID string, in HomeDismissalInput, body HomeDismissal) handlers.HomeDismissalCommand {
+	cmd := handlers.HomeDismissalCommand{UserID: userID, ProfileID: profileID, Surface: in.Surface, ItemID: in.ItemID, SeriesID: body.SeriesID}
+	if body.ProgressUpdatedAt != nil {
+		// The store compares the stamp byte-for-byte with the progress
+		// row's RFC 3339 second-precision string, so the instant is
+		// rendered the way the store renders it, not as a wire instant.
+		cmd.ProgressUpdatedAt = body.ProgressUpdatedAt.Time.UTC().Format(time.RFC3339)
+	}
+	return cmd
 }
 
 func (reg *Registry) undismissHomeItem(ctx context.Context, in *HomeDismissalInput) (*struct{}, error) {
@@ -461,6 +468,7 @@ func (reg *Registry) getHomeCapabilities(_ context.Context, _ *CapabilityInput) 
 		RowItemLimitMax:      handlers.MaxSectionItemLimitCap,
 		AnticipatedSupported: reg.deps.Anticipated != nil,
 		SectionTitleKeys:     true,
+		CollectionRows:       true,
 	}}, nil
 }
 

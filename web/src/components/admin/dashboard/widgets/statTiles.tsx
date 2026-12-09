@@ -17,7 +17,7 @@ import {
   useAdminTimeseries,
 } from "@/hooks/queries/admin/dashboardInsights";
 import { classifyActivityMethod } from "@/pages/adminActivityPresentation";
-import { formatFileCount, formatMbps } from "../format";
+import { formatFileCount, formatMbps, formatPercentLabel } from "../format";
 import { latestFreshPoint } from "./timeseriesSeries";
 import { formatLocale } from "@/lib/appLocale";
 import { useT } from "@/i18n";
@@ -49,7 +49,9 @@ function StatTile({
     // loading skeleton has always reserved.
     <div className="surface-panel flex h-full flex-col justify-center overflow-hidden rounded-2xl border-0 p-4 transition-colors duration-150">
       <div className="mb-1.5 flex items-center justify-between">
-        <div className="text-muted-foreground text-[11px] leading-none font-medium">{label}</div>
+        <div className="text-muted-foreground text-[0.6875rem] leading-none font-medium">
+          {label}
+        </div>
         <div className="text-muted-foreground">{icon}</div>
       </div>
       {error ? (
@@ -58,10 +60,10 @@ function StatTile({
         </div>
       ) : (
         <>
-          <div className="mb-0.5 text-[28px] leading-none font-extrabold tracking-tight">
+          <div className="mb-0.5 text-[1.75rem] leading-none font-extrabold tracking-tight">
             {value}
           </div>
-          <div className="text-muted-foreground text-[11px]">{sub}</div>
+          <div className="text-muted-foreground text-[0.6875rem]">{sub}</div>
         </>
       )}
     </div>
@@ -127,7 +129,7 @@ export function TranscodeShareStatWidget() {
   return (
     <StatTile
       label={t("web.admin.dashboard.widgets.transcodeShare.label")}
-      value={share === null ? "—" : `${share}%`}
+      value={share === null ? "—" : formatPercentLabel(formatDecimal(share, 0))}
       sub={
         sessions.length > 0
           ? t("web.admin.dashboard.widgets.transcodeShare.detail", {
@@ -208,7 +210,7 @@ export function AdvisoryCoverageStatWidget() {
   return (
     <StatTile
       label={t("web.admin.dashboard.widgets.advisoryCoverage.label")}
-      value={stats ? (titles > 0 ? `${Math.round((covered / titles) * 100)}%` : "—") : "—"}
+      value={titles > 0 ? formatPercentLabel(formatDecimal((covered / titles) * 100, 0)) : "—"}
       sub={t("web.admin.dashboard.widgets.advisoryCoverage.detail", {
         count: titles,
         covered: covered.toLocaleString(formatLocale()),
@@ -249,7 +251,9 @@ export function StorageStatWidget() {
     const storageGB = stats.total_storage_bytes / (1024 * 1024 * 1024);
     const storageTB = storageGB / 1024;
     storageDisplay =
-      storageTB >= 1 ? `${formatDecimal(storageTB, 1)} TB` : `${formatDecimal(storageGB, 0)} GB`;
+      storageTB >= 1
+        ? t("web.common.format.size.tb", { size: formatDecimal(storageTB, 1) })
+        : t("web.common.format.size.gb", { size: formatDecimal(storageGB, 0) });
   }
   return (
     <StatTile

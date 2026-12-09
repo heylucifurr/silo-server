@@ -9,7 +9,7 @@
 package settingskeys
 
 // Revision is the manifest revision these bindings were generated from.
-const Revision = 30
+const Revision = 34
 
 // Setting keys, one constant per definition.
 const (
@@ -57,6 +57,8 @@ const (
 	PlaybackCellularMaxBitrateKbps = "playback.cellular_max_bitrate_kbps"
 	// Cellular quality
 	PlaybackCellularPreferredQuality = "playback.cellular_preferred_quality"
+	// Connection path
+	PlaybackConnectionPath = "playback.connection_path"
 	// Skip intros
 	PlaybackIntroSkipMode = "playback.intro_skip_mode"
 	// Maximum bitrate
@@ -73,6 +75,8 @@ const (
 	PlaybackShowMarkerSource = "playback.show_marker_source"
 	// Subtitle appearance
 	PlaybackSubtitleAppearance = "playback.subtitle_appearance"
+	// Subtitle brightness
+	PlaybackSubtitleBrightness = "playback.subtitle_brightness"
 	// Preferred subtitle language
 	PlaybackSubtitleLanguage = "playback.subtitle_language"
 	// Subtitles
@@ -199,6 +203,7 @@ var Remote = []string{
 	PlaybackShowMarkerConfidence,
 	PlaybackShowMarkerSource,
 	PlaybackSubtitleAppearance,
+	PlaybackSubtitleBrightness,
 	PlaybackSubtitleLanguage,
 	PlaybackSubtitleMode,
 	PlayerAudioSyncMs,
@@ -251,6 +256,7 @@ var ClientLocal = []string{
 	DownloadsKeepWatched,
 	DownloadsWifiOnly,
 	NavShowAudiobooks,
+	PlaybackConnectionPath,
 	PlayerPassoutThreshold,
 	PlayerPictureInPictureEnabled,
 	PlayerResumeRewindSeconds,

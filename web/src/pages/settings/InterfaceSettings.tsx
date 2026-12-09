@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { ArrowDown, ArrowUp, X } from "lucide-react";
 import { toast } from "sonner";
 
+import { v2ErrorText } from "@/api/v2/request";
 import { PageHeader } from "@/components/page/PageHeader";
 import { SettingsGroup } from "@/components/settings/SettingsGroup";
 import { Button } from "@/components/ui/button";
@@ -14,6 +15,7 @@ import {
 } from "@/components/ui/select";
 import { useUICustomization } from "@/hooks/useUICustomization";
 import { useUserLibraries } from "@/hooks/queries/libraries";
+import { menuItemPinRef, usePinLabel, type PinRef } from "@/hooks/queries/pinLabels";
 import { useClearSettingValue, useSetSettingValue } from "@/hooks/queries/settingValues";
 import { useT, type MessageKey, type Translate } from "@/i18n";
 import { SETTING_KEYS } from "@/lib/settingsContract";
@@ -76,18 +78,20 @@ const POSTER_SIZES: readonly { value: PosterSize; labelKey: MessageKey }[] = [
 /** Ordered as THEME_IDS lists them, so the default is offered first. */
 const THEME_OPTIONS = THEME_IDS.map((id) => ({ value: id, label: THEME_LABELS[id] }));
 
-function menuItemLabel(t: Translate, item: PrimaryMenuItem): string {
+function menuItemLabel(
+  t: Translate,
+  item: PrimaryMenuItem,
+  pinLabel: (pin: PinRef) => string,
+): string {
   if (item.type === "builtin") {
     const key = BUILTIN_LABELS[item.destination];
     return key ? t(key) : item.destination;
   }
   if (item.type === "library") return t("web.settings.interface.menuLibrary", { name: item.label });
-  if (item.type === "section") return t("web.settings.interface.menuSection", { name: item.label });
-  return t("web.settings.interface.menuCollection", { name: item.label });
-}
-
-function errorMessage(error: unknown, fallback: string) {
-  return error instanceof Error ? error.message : fallback;
+  // Named like the sidebar names the link: by the row's or collection's current title.
+  const name = pinLabel(menuItemPinRef(item));
+  if (item.type === "section") return t("web.settings.interface.menuSection", { name });
+  return t("web.settings.interface.menuCollection", { name });
 }
 
 export default function InterfaceSettings() {
@@ -113,7 +117,7 @@ export default function InterfaceSettings() {
           it leads. */}
       <div className="grid gap-x-10 @5xl:grid-cols-[minmax(0,1fr)_auto]">
         <aside className="pb-2 @5xl:order-last @5xl:pb-0">
-          <div className="@5xl:sticky @5xl:top-6 @5xl:max-h-[calc(100dvh-1.5rem)] @5xl:overflow-y-auto @5xl:pt-6">
+          <div className="@5xl:sticky @5xl:top-[calc(1.5rem+var(--impersonation-banner-height))] @5xl:max-h-[calc(100dvh-1.5rem-var(--impersonation-banner-height))] @5xl:overflow-y-auto @5xl:pt-6">
             <PosterCardPreview revealShortcuts={revealShortcuts} />
           </div>
         </aside>
@@ -224,7 +228,7 @@ function PosterSettings() {
         identity: CLIENT_SCOPE,
       });
     } catch (error) {
-      toast.error(errorMessage(error, t("web.settings.interface.posterSaveFailed")));
+      toast.error(v2ErrorText(error, t("web.settings.interface.posterSaveFailed")));
     }
   }
 
@@ -232,7 +236,7 @@ function PosterSettings() {
     try {
       await clearValue.mutateAsync({ key: SETTING_KEYS.UI_CARD_PRESENTATION, identity });
     } catch (error) {
-      toast.error(errorMessage(error, t("web.settings.interface.posterResetFailed")));
+      toast.error(v2ErrorText(error, t("web.settings.interface.posterResetFailed")));
     }
   }
 
@@ -350,6 +354,11 @@ function MenuSettings() {
     }
     return [...unique.values()];
   }, [customization.shortcuts.items, libraries, menuItems]);
+  const pinRefs = useMemo(
+    () => [...menuItems, ...availableItems].flatMap((item) => menuItemPinRef(item) ?? []),
+    [availableItems, menuItems],
+  );
+  const pinLabel = usePinLabel(pinRefs);
 
   // Writes the administrator default, so every profile without a menu of its
   // own — including a new account's — follows what is set here.
@@ -363,7 +372,7 @@ function MenuSettings() {
       toast.success("Saved the menu for every profile");
     } catch (error) {
       setSaved(null);
-      toast.error(errorMessage(error, "Couldn't save the menu"));
+      toast.error(v2ErrorText(error, t("web.settings.interface.menuSaveFailed")));
     }
   }
 
@@ -374,7 +383,7 @@ function MenuSettings() {
       await updateDefault.mutateAsync({ key: ADMIN_MENU_DEFAULT_KEY, value: "null" });
       toast.success("Reset the menu for every profile");
     } catch (error) {
-      toast.error(errorMessage(error, "Couldn't reset the menu"));
+      toast.error(v2ErrorText(error, t("web.settings.interface.menuResetFailed")));
     }
   }
 
@@ -383,13 +392,13 @@ function MenuSettings() {
     try {
       await clearValue.mutateAsync({ key: SETTING_KEYS.NAV_PRIMARY_MENU, identity: DEVICE_SCOPE });
     } catch (error) {
-      toast.error(errorMessage(error, "Couldn't clear this browser's menu"));
+      toast.error(v2ErrorText(error, t("web.settings.interface.menuResetFailed")));
     }
   }
 
   /**
    * Clears this profile's own menu row. A row wins over the default, so a
-   * profile that has one keeps its own menu however the default is set — the
+   * profile that has one keeps its own menu however the default is set â€” the
    * administrator's own profile included, which is what makes a save here look
    * like it did nothing.
    */
@@ -400,7 +409,7 @@ function MenuSettings() {
         identity: customization.primaryMenuSource === "profile" ? PROFILE_SCOPE : CLIENT_SCOPE,
       });
     } catch (error) {
-      toast.error(errorMessage(error, "Couldn't clear this profile's menu"));
+      toast.error(v2ErrorText(error, t("web.settings.interface.menuResetFailed")));
     }
   }
 
@@ -442,7 +451,7 @@ function MenuSettings() {
         ) : null}
         <ol className="space-y-2" aria-label={t("web.settings.interface.menuLinks")}>
           {menuItems.map((item, index) => {
-            const label = menuItemLabel(t, item);
+            const label = menuItemLabel(t, item, pinLabel);
             const home = item.type === "builtin" && item.destination === "home";
             return (
               <li
@@ -510,7 +519,7 @@ function MenuSettings() {
             <SelectContent>
               {availableItems.map((item) => (
                 <SelectItem key={menuItemKey(item)} value={menuItemKey(item)}>
-                  {menuItemLabel(t, item)}
+                  {menuItemLabel(t, item, pinLabel)}
                 </SelectItem>
               ))}
             </SelectContent>

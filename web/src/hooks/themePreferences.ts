@@ -3,6 +3,18 @@ import { useOptionalAuth } from "@/hooks/useAuth";
 export type TextScale = "default" | "large" | "x-large";
 export type TextWeight = "default" | "strong";
 
+/**
+ * How much each text scale enlarges the root font size: the
+ * --ui-text-scale-factor html[data-text-scale] sets in app.css. A width media
+ * query's rem doesn't follow it, so a breakpoint meant for rem-sized content
+ * is multiplied by it.
+ */
+export const TEXT_SCALE_FACTOR: Record<TextScale, number> = {
+  default: 1,
+  large: 1.125,
+  "x-large": 1.25,
+};
+
 export interface AppearanceAuth {
   loading: boolean;
   user: { id: number } | null;
@@ -55,6 +67,21 @@ export function parseTextWeight(value: string | null | undefined): TextWeight {
   return value === "strong" ? "strong" : "default";
 }
 
+/**
+ * A stored "true" or "false" is the user's own choice and always wins. With
+ * nothing stored, high contrast follows the system's "increase contrast"
+ * setting (`prefers-contrast: more`). themeBoot.js repeats this rule.
+ */
 export function parseHighContrast(value: string | null | undefined): boolean {
-  return value === "true";
+  if (value === "true") return true;
+  if (value === "false") return false;
+  return prefersMoreContrast();
+}
+
+function prefersMoreContrast(): boolean {
+  try {
+    return window.matchMedia("(prefers-contrast: more)").matches;
+  } catch {
+    return false;
+  }
 }

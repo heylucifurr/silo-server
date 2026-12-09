@@ -34,7 +34,7 @@ import {
 import { normalizeQualityPreferenceV3 } from "@/player/protocol-v3";
 import { toast } from "sonner";
 import { LearnedLimitRow, PlaybackConnection } from "./PlaybackConnection";
-import { useBranding } from "@/hooks/useBranding";
+import { NextUpPromptSetting } from "./NextUpPromptSetting";
 
 /**
  * Every preference on this screen is the profile's own choice. A device, a
@@ -50,9 +50,9 @@ import { useBranding } from "@/hooks/useBranding";
  * surfaces cannot land on different scopes.
  */
 const BASE_PLAYBACK_KEYS: SettingKey[] = [
-  SETTING_KEYS.PLAYBACK_AUTO_PLAY_NEXT_PREVIEW,
   SETTING_KEYS.PLAYBACK_AUTO_SKIP_CREDITS,
   SETTING_KEYS.PLAYBACK_AUTO_SKIP_RECAP,
+  SETTING_KEYS.PLAYBACK_NEXT_UP_PROMPT_SECONDS,
 ];
 
 const BUFFERING_MODE_SETTING = SETTING_DEFINITIONS[SETTING_KEYS.PLAYBACK_BUFFERING_QUALITY_MODE];
@@ -75,7 +75,6 @@ const NO_BITRATE_LIMIT = "__no_limit__";
  * value that means the same thing, and no longer offers it.
  */
 function QualitySetting() {
-  const { serverName } = useBranding();
   const t = useT();
   const { data: effective } = useEffectiveSettings({
     keys: [SETTING_KEYS.PLAYBACK_PREFERRED_QUALITY, SETTING_KEYS.PLAYBACK_MAX_BITRATE_KBPS],
@@ -134,8 +133,8 @@ function QualitySetting() {
       />
 
       <SettingRow
-        label="Maximum bitrate"
-        description={`Cap how much bandwidth playback may use. No limit means ${serverName} picks for the chosen resolution.`}
+        label={settingLabel(bitrateDefinition)}
+        description={t("web.settings.playback.maxBitrate.description")}
         control={(id) => (
           <Select
             value={bitrateValue === "" ? NO_BITRATE_LIMIT : bitrateValue}
@@ -396,13 +395,13 @@ function LegacyAudiobookImportRow({ prefs }: { prefs: ReturnType<typeof useSeekP
     <div className="border-border/50 grid gap-3 border-t pt-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
       <div className="min-w-0 space-y-1">
         <p className="text-sm font-medium">{t("web.settings.playback.legacy.title")}</p>
-        <p className="text-muted-foreground text-[13px] leading-relaxed">{body}</p>
+        <p className="text-muted-foreground text-[0.8125rem] leading-relaxed">{body}</p>
         {outcome ? (
           <p
             className={
               outcome.failed.length > 0
-                ? "text-destructive text-[13px] leading-relaxed"
-                : "text-muted-foreground text-[13px] leading-relaxed"
+                ? "text-destructive text-[0.8125rem] leading-relaxed"
+                : "text-muted-foreground text-[0.8125rem] leading-relaxed"
             }
             role="status"
           >
@@ -445,7 +444,6 @@ function LegacyAudiobookImportRow({ prefs }: { prefs: ReturnType<typeof useSeekP
  * check renders nothing writable rather than a guess.
  */
 function SeekControls() {
-  const { serverName } = useBranding();
   const t = useT();
   const video = useSeekPreferences("video");
   const audiobook = useSeekPreferences("audiobook");
@@ -458,9 +456,8 @@ function SeekControls() {
         <h3 className="text-base font-semibold tracking-tight">
           {t("web.settings.playback.seek.title")}
         </h3>
-        <p className="text-muted-foreground max-w-2xl text-[13px] leading-relaxed">
-          How far rewind and fast-forward jump. These belong to the active profile and follow it
-          across supported {serverName} apps.
+        <p className="text-muted-foreground max-w-2xl text-[0.8125rem] leading-relaxed">
+          {t("web.settings.playback.seek.description")}
         </p>
       </div>
 
@@ -494,7 +491,6 @@ function SeekControls() {
 }
 
 export default function PlaybackSettings() {
-  const { serverName } = useBranding();
   const t = useT();
   const capabilities = useSettingsCapabilities();
   const supportsIntroSkipMode = settingsCapabilitiesSupportKey(
@@ -634,8 +630,8 @@ export default function PlaybackSettings() {
           // its place and asserts no value at all rather than showing a switch
           // whose position would be a guess the user could act on.
           <SettingRow
-            label="Skip intros"
-            description={`Available once ${serverName} has checked what this server supports.`}
+            label={settingLabel(SETTING_DEFINITIONS[SETTING_KEYS.PLAYBACK_INTRO_SKIP_MODE])}
+            description={t("web.settings.playback.skipping.introModeUnknown")}
             control={(id) => (
               <Select disabled>
                 <SelectTrigger id={id} className="w-full sm:w-[220px]">
@@ -653,8 +649,10 @@ export default function PlaybackSettings() {
           />
         ) : (
           <SettingRow
-            label="Auto-skip intros"
-            description={`Jump past intros automatically when ${serverName} can detect them.`}
+            label={settingLabel(SETTING_DEFINITIONS[SETTING_KEYS.PLAYBACK_AUTO_SKIP_INTRO])}
+            description={settingDescription(
+              SETTING_DEFINITIONS[SETTING_KEYS.PLAYBACK_AUTO_SKIP_INTRO],
+            )}
             control={(id) => (
               <Switch
                 id={id}
@@ -707,8 +705,8 @@ export default function PlaybackSettings() {
         )}
 
         <SettingRow
-          label="Auto-skip recaps"
-          description={`Skip 'previously on…' recaps automatically when ${serverName} can detect them.`}
+          label={settingLabel(SETTING_DEFINITIONS[SETTING_KEYS.PLAYBACK_AUTO_SKIP_RECAP])}
+          description={t("web.settings.playback.skipping.recapDescription")}
           control={(id) => (
             <Switch
               id={id}
@@ -744,19 +742,10 @@ export default function PlaybackSettings() {
           than on the admin plugin page, which is server-wide. */}
 
       <SettingsGroup title={t("web.settings.playback.nextEpisode.title")}>
-        <SettingRow
-          label={t("web.settings.playback.nextEpisode.previewLabel")}
-          description={t("web.settings.playback.nextEpisode.previewDescription")}
-          control={(id) => (
-            <Switch
-              id={id}
-              checked={read<boolean>(SETTING_KEYS.PLAYBACK_AUTO_PLAY_NEXT_PREVIEW)}
-              disabled={pending}
-              onCheckedChange={(checked) =>
-                saveValue(SETTING_KEYS.PLAYBACK_AUTO_PLAY_NEXT_PREVIEW, checked)
-              }
-            />
-          )}
+        <NextUpPromptSetting
+          seconds={read<number>(SETTING_KEYS.PLAYBACK_NEXT_UP_PROMPT_SECONDS)}
+          disabled={pending}
+          onChange={(seconds) => saveValue(SETTING_KEYS.PLAYBACK_NEXT_UP_PROMPT_SECONDS, seconds)}
         />
 
         <AutoPlayNextSetting />

@@ -1,13 +1,17 @@
 import { useId, useState } from "react";
+import { joinList } from "@/lib/appLocale";
 import { ChevronRight } from "lucide-react";
 import MediaCarousel from "@/components/MediaCarousel";
 import { codeNumber, useT, type Translate } from "@/i18n";
+
 import { decodeThumbhash } from "@/lib/thumbhash";
 import type { PickerEntry } from "@/api/v2/watchTogetherPicker";
 import type { WatchTogetherRoomMember } from "@/lib/watchTogether";
 import { MemberAvatar } from "../MemberAvatar";
 import { memberTints, type MemberTint } from "../members";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import WatchProgressBar from "@/components/WatchProgressBar";
+import { cn } from "@/lib/utils";
 
 /** The subset of a catalog card the picker needs; both search and picker rows fit it. */
 export interface PickerCard {
@@ -18,6 +22,8 @@ export interface PickerCard {
   poster_url?: string;
   poster_thumbhash?: string;
   library_id?: number;
+  /** A series' episode labels: "air_date" labels its episodes by date. */
+  episode_labels?: string;
 }
 
 export function PosterTile({
@@ -40,7 +46,7 @@ export function PosterTile({
   const t = useT();
   const [loaded, setLoaded] = useState(false);
   const memberDescriptionId = useId();
-  const memberNames = who?.map((member) => member.display_name).join(", ");
+  const memberNames = who ? joinList(who.map((member) => member.display_name)) : undefined;
   const thumbhash = card.poster_thumbhash ? decodeThumbhash(card.poster_thumbhash) : "";
   const tile = (
     <button
@@ -72,7 +78,13 @@ export function PosterTile({
           </div>
         )}
         {card.type === "series" ? (
-          <span className="glass-subtle absolute end-1.5 bottom-1.5 flex items-center gap-0.5 rounded-full border border-white/15 px-1.5 py-0.5 text-[10px] font-semibold text-white/90">
+          <span
+            className={cn(
+              "glass-subtle absolute end-1.5 flex items-center gap-0.5 rounded-full border border-white/15 px-1.5 py-0.5 text-[0.625rem] font-semibold text-white/90",
+              // Sit above the progress bar rather than across it.
+              progress !== undefined ? "bottom-4" : "bottom-1.5",
+            )}
+          >
             {t("web.watchTogether.common.series")} <ChevronRight className="size-2.5" />
           </span>
         ) : null}
@@ -95,25 +107,20 @@ export function PosterTile({
                 />
               ))}
               {who.length > 2 ? (
-                <span className="pe-1 text-[11px] font-semibold text-white">
+                <span className="pe-1 text-[0.6875rem] font-semibold text-white">
                   {t("web.watchTogether.picker.moreMembers", { count: who.length - 2 })}
                 </span>
               ) : null}
             </span>
           </>
         ) : null}
-        {progress !== undefined ? (
-          <span className="absolute inset-x-0 bottom-0 h-1 bg-black/40">
-            <span
-              className="bg-foreground block h-full"
-              style={{ width: `${Math.round(progress * 100)}%` }}
-            />
-          </span>
-        ) : null}
+        {progress !== undefined ? <WatchProgressBar percent={progress * 100} /> : null}
       </div>
       <div className="px-0.5 pt-2">
-        <div className="truncate text-[13px] font-semibold">{card.title}</div>
-        <div className="text-muted-foreground mt-0.5 truncate text-[11px]">
+        <div dir="auto" className="bidi-text truncate text-[0.8125rem] font-semibold">
+          {card.title}
+        </div>
+        <div className="text-muted-foreground mt-0.5 truncate text-[0.6875rem]">
           {caption ??
             (card.year
               ? String(card.year)
@@ -178,7 +185,7 @@ export function PickerRowSection({
       skeletonCount={5}
       headerActions={
         hint ? (
-          <span className="text-muted-foreground text-[11px]">
+          <span className="text-muted-foreground text-[0.6875rem]">
             {t("web.watchTogether.picker.rowHint", { hint })}
           </span>
         ) : undefined

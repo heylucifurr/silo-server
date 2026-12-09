@@ -6,6 +6,7 @@ import {
   captureDashboardLayoutSave,
   type DashboardLayoutSaveIntent,
   useAdminDashboardLayout,
+  useDashboardLayoutWrites,
   useResetAdminDashboardLayout,
   useSaveAdminDashboardLayout,
 } from "@/hooks/queries/admin/dashboardLayout";
@@ -38,13 +39,21 @@ export function dashboardLayoutStorageKey(userId: number): string {
 // are updated synchronously, so the delay is never visible.
 export const DASHBOARD_LAYOUT_SAVE_DEBOUNCE_MS = 800;
 
-// Version 1 is still version 1 with row heights and per-widget windows in it:
-// `rows` and `range` are additive fields that older documents simply omit, and
-// sanitizing fills them from the widget's defaults. A bump would only be needed
-// for a change that makes an existing field mean something new.
+// Version 1 is still version 1 with row heights, per-widget windows and views
+// in it: `rows`, `range` and `view` are additive fields that older documents
+// simply omit, and the widget's defaults stand in for them. A bump would only
+// be needed for a change that makes an existing field mean something new.
 interface StoredLayout {
   version: 1;
   entries: DashboardLayoutEntry[];
+  /**
+   * Present while `entries` hold an edit made before the server layout was
+   * read, so it is not saved yet: the arrangement the edit started from and
+   * the profile it was made under. A later visit reconciles it the way the
+   * visit that made it would have, had the read returned first. Local only;
+   * never sent to the server.
+   */
+  pending?: { base: DashboardLayoutEntry[]; profileId: string };
 }
 
 function clampSpan(span: unknown, widget: DashboardWidgetDefinition): number {
@@ -84,6 +93,11 @@ function sanitizeRange(range: unknown, widget: DashboardWidgetDefinition): Widge
   return ranges.default;
 }
 
+/** A stored view the widget still offers, or undefined so the default applies. */
+function sanitizeView(view: unknown, widget: DashboardWidgetDefinition): string | undefined {
+  return typeof view === "string" && widget.views?.allowed.includes(view) ? view : undefined;
+}
+
 /**
  * Validates a layout document from any source — localStorage or the server —
  * and drops what this build cannot render. Returns null when the value is not
@@ -120,29 +134,68 @@ function sanitizeLayoutDocument(value: unknown): DashboardLayoutEntry[] | null {
     if (range) {
       sanitized.range = range;
     }
+    const view = sanitizeView(entry.view, widget);
+    if (view) {
+      sanitized.view = view;
+    }
     entries.push(sanitized);
   }
   return entries;
 }
 
-function readStoredLayout(userId: number | null): DashboardLayoutEntry[] | null {
+function readStoredDocument(userId: number | null): unknown {
   if (userId === null) {
     return null;
   }
-  let raw: string | null = null;
   try {
-    raw = window.localStorage.getItem(dashboardLayoutStorageKey(userId));
+    const raw = window.localStorage.getItem(dashboardLayoutStorageKey(userId));
+    return raw ? JSON.parse(raw) : null;
   } catch {
     return null;
   }
-  if (!raw) {
+}
+
+function readStoredLayout(userId: number | null): DashboardLayoutEntry[] | null {
+  return sanitizeLayoutDocument(readStoredDocument(userId));
+}
+
+type ProfileAuthority = NonNullable<ReturnType<typeof captureProfileRequestContext>>;
+
+/**
+ * An edit made before the server layout was read, not yet saved: the
+ * arrangement it started from, the profile it was made under, and that
+ * profile's authority, or null when the active profile is a different one.
+ */
+interface DashboardLayoutDraft {
+  base: DashboardLayoutEntry[];
+  profileId: string;
+  authority: ProfileAuthority | null;
+}
+
+/**
+ * The unsaved edit an earlier visit left in this account's cache, with the
+ * entries it produced. Only the profile that made it can save it; under any
+ * other the draft carries no authority and stays unsaved.
+ */
+function readStoredDraft(
+  userId: number | null,
+  authority: ProfileAuthority | null,
+): { draft: DashboardLayoutDraft; entries: DashboardLayoutEntry[] } | null {
+  const stored = readStoredDocument(userId) as Partial<StoredLayout> | null;
+  const pending = stored?.pending;
+  if (!pending || typeof pending.profileId !== "string") {
     return null;
   }
-  try {
-    return sanitizeLayoutDocument(JSON.parse(raw));
-  } catch {
+  const base = sanitizeLayoutDocument({ version: 1, entries: pending.base });
+  const entries = sanitizeLayoutDocument(stored);
+  if (!base || !entries) {
     return null;
   }
+  const profileId = pending.profileId;
+  return {
+    draft: { base, profileId, authority: authority?.profileId === profileId ? authority : null },
+    entries,
+  };
 }
 
 function loadStoredLayout(userId: number | null): DashboardLayoutEntry[] {
@@ -153,12 +206,19 @@ function toLayoutDocument(entries: DashboardLayoutEntry[]): AdminDashboardLayout
   return { version: 1, entries };
 }
 
-function persistLayout(userId: number | null, entries: DashboardLayoutEntry[]) {
+function persistLayout(
+  userId: number | null,
+  entries: DashboardLayoutEntry[],
+  draft?: DashboardLayoutDraft,
+) {
   if (userId === null) {
     return;
   }
   try {
     const stored: StoredLayout = { version: 1, entries };
+    if (draft) {
+      stored.pending = { base: draft.base, profileId: draft.profileId };
+    }
     window.localStorage.setItem(dashboardLayoutStorageKey(userId), JSON.stringify(stored));
   } catch {
     // Storage may be unavailable (private mode, quota); the layout still works in-memory.
@@ -205,6 +265,8 @@ export interface DashboardLayout {
    * part of the layout they expect to find again.
    */
   setWidgetRange: (id: WidgetId, range: WidgetRange) => void;
+  /** Change a widget's presentation; saved the same way as its window. */
+  setWidgetView: (id: WidgetId, view: string) => void;
   removeWidget: (id: WidgetId) => void;
   /**
    * Place a hidden widget with its default span, rows, and window. With a
@@ -242,6 +304,8 @@ export function useDashboardLayout(): DashboardLayout {
   useEffect(clearLegacyStoredLayout, []);
 
   const remote = useAdminDashboardLayout();
+  const { running: layoutWritesRunning, isRunning: isLayoutWriteRunning } =
+    useDashboardLayoutWrites();
   const saveLayout = useSaveAdminDashboardLayout();
   const resetRemoteLayout = useResetAdminDashboardLayout();
 
@@ -253,7 +317,18 @@ export function useDashboardLayout(): DashboardLayout {
   // The server response is adopted at most once per mount, and never over an
   // edit the admin already made in this session.
   const settledRef = useRef(false);
-  const editedRef = useRef(false);
+  // Set by the first edit made before that response arrives: the arrangement
+  // the edit started from, and the authority it was made under. The edit can
+  // only be saved once the server version is known, and only if the server
+  // still holds that arrangement. It is kept in the cache too, so an edit
+  // whose visit ended before the response arrived is reconciled by the next.
+  const draftRef = useRef<DashboardLayoutDraft | null>(null);
+  // A draft that settling left unsaved: another profile's, one made under a
+  // profile or PIN no longer active, or one the server layout has moved on
+  // from. The cache keeps marking it pending, through later edits here, so a
+  // later visit still reports it instead of adopting the server layout over
+  // it, until the admin reloads or resets the layout.
+  const heldDraftRef = useRef<DashboardLayoutDraft | null>(null);
   const pendingRef = useRef<DashboardLayoutSaveIntent | null>(null);
   const baselineRef = useRef<string | null>(null);
   const inFlightRef = useRef<DashboardLayoutSaveIntent | null>(null);
@@ -329,6 +404,8 @@ export function useDashboardLayout(): DashboardLayout {
       timerRef.current = null;
     }
     pendingRef.current = null;
+    draftRef.current = null;
+    heldDraftRef.current = null;
   }, []);
 
   // Send a queued write before this page goes away rather than dropping it.
@@ -356,7 +433,6 @@ export function useDashboardLayout(): DashboardLayout {
     accountRef.current = userId;
     cancelPendingSave();
     settledRef.current = false;
-    editedRef.current = false;
     baselineRef.current = null;
     baselineAuthorityRef.current = null;
     inFlightRef.current = null;
@@ -367,20 +443,70 @@ export function useDashboardLayout(): DashboardLayout {
 
   const remoteData = remote.data;
   const remoteSettled = remote.isSuccess;
+  const remoteFailed = remote.isError;
+  const remoteFetching = remote.isFetching;
 
   useEffect(() => {
-    if (!remoteSettled || settledRef.current) {
+    if (settledRef.current) {
       return;
     }
+    if (!remoteSettled) {
+      // Without a server version an edit made meanwhile cannot be saved yet.
+      if (remoteFailed && (draftRef.current || readStoredDraft(userId, editAuthority))) {
+        setServerSaveBlocked(true);
+      }
+      return;
+    }
+    // Another page's write may still be on its way, or the refetch it
+    // triggered still running: an Insights card's Add to dashboard is flushed
+    // as that page unmounts, in the same commit that mounts this one. The
+    // cached copy predates that write, so adopting it would drop the change
+    // and leave this page saving against a version the server no longer
+    // holds. Settle on the copy the write leaves behind instead.
+    if (remoteFetching || isLayoutWriteRunning()) {
+      return;
+    }
+    // A draft left by an earlier visit is reconciled with the entries it
+    // produced, which may be newer than this page's if another tab made it.
+    const restored = draftRef.current ? null : readStoredDraft(userId, editAuthority);
+    const draft = draftRef.current ?? restored?.draft ?? null;
+    const edited = restored?.entries ?? entries;
+    draftRef.current = null;
     settledRef.current = true;
     baselineRef.current = remoteData?.etag ?? null;
-    baselineAuthorityRef.current = editAuthority;
-    // An edit made while the query was in flight is newer than the response;
-    // its own debounced save carries it to the server.
-    if (editedRef.current) {
+    // A draft made in this page under a profile or PIN that is no longer
+    // active stays unsaved, and the baseline keeps that inactive authority so
+    // later edits here are refused too. One from an earlier visit is saved
+    // under its profile's current authority, or not at all under another
+    // profile.
+    baselineAuthorityRef.current = draft?.authority ?? editAuthority;
+    const serverEntries = sanitizeLayoutDocument(remoteData?.layout);
+    // An edit made while the query was in flight is newer than the response,
+    // so the response is not adopted over it. The edit was made to this
+    // browser's copy, so it is saved against the version just read only when
+    // the server still holds that copy, or none (as the migration below would
+    // upload it). A different server copy, saved from another browser, is not
+    // overwritten: saving stays blocked until the admin reloads it. The cache
+    // stops marking the edit pending only once it goes to the save queue.
+    if (draft) {
+      if (restored) {
+        setEntries(edited);
+      }
+      const unsaved =
+        !draft.authority ||
+        !isCapturedProfileAuthorityActive(draft.authority) ||
+        (serverEntries !== null && JSON.stringify(serverEntries) !== JSON.stringify(draft.base));
+      heldDraftRef.current = unsaved ? draft : null;
+      persistLayout(userId, edited, heldDraftRef.current ?? undefined);
+      if (unsaved) {
+        blockedRef.current = true;
+        setServerSaveBlocked(true);
+        return;
+      }
+      setServerSaveBlocked(false);
+      scheduleSave(edited);
       return;
     }
-    const serverEntries = sanitizeLayoutDocument(remoteData?.layout);
     if (serverEntries) {
       setEntries(serverEntries);
       persistLayout(userId, serverEntries);
@@ -400,7 +526,19 @@ export function useDashboardLayout(): DashboardLayout {
         flushSave();
       }
     }
-  }, [remoteSettled, remoteData, flushSave, userId, editAuthority]);
+  }, [
+    remoteSettled,
+    remoteFailed,
+    remoteData,
+    remoteFetching,
+    layoutWritesRunning,
+    isLayoutWriteRunning,
+    flushSave,
+    scheduleSave,
+    entries,
+    userId,
+    editAuthority,
+  ]);
 
   const update = useCallback(
     (updater: (prev: DashboardLayoutEntry[]) => DashboardLayoutEntry[]) => {
@@ -410,10 +548,20 @@ export function useDashboardLayout(): DashboardLayout {
         if (next === prev) {
           return prev;
         }
-        editedRef.current = true;
         editSequenceRef.current++;
-        persistLayout(userId, next);
-        scheduleSave(next);
+        if (settledRef.current) {
+          persistLayout(userId, next, heldDraftRef.current ?? undefined);
+          scheduleSave(next);
+        } else {
+          // An unsaved edit left by an earlier visit keeps its base: the server
+          // is compared with the copy that visit last read from it.
+          draftRef.current ??= readStoredDraft(userId, editAuthority)?.draft ?? {
+            base: prev,
+            profileId: editAuthority.profileId,
+            authority: editAuthority,
+          };
+          persistLayout(userId, next, draftRef.current);
+        }
         return next;
       });
     },
@@ -497,6 +645,30 @@ export function useDashboardLayout(): DashboardLayout {
     [update],
   );
 
+  const setWidgetView = useCallback(
+    (id: WidgetId, view: string) => {
+      update((prev) => {
+        const widget = findDashboardWidget(id);
+        if (!widget?.views || !sanitizeView(view, widget)) {
+          return prev;
+        }
+        const defaultView = widget.views.default;
+        let changed = false;
+        const next = prev.map((entry) => {
+          // An entry without a view is showing the default, so picking the
+          // default there changes nothing and must not save.
+          if (entry.id !== id || (entry.view ?? defaultView) === view) {
+            return entry;
+          }
+          changed = true;
+          return { ...entry, view };
+        });
+        return changed ? next : prev;
+      });
+    },
+    [update],
+  );
+
   const removeWidget = useCallback(
     (id: WidgetId) => {
       update((prev) =>
@@ -545,7 +717,6 @@ export function useDashboardLayout(): DashboardLayout {
     blockedRef.current = true;
     setServerSaveBlocked(true);
     clearStoredLayout(userId);
-    editedRef.current = true;
     settledRef.current = true;
     setEntries([...DEFAULT_LAYOUT]);
     resetMutate();
@@ -578,7 +749,6 @@ export function useDashboardLayout(): DashboardLayout {
     blockedRef.current = false;
     setServerSaveBlocked(false);
     settledRef.current = true;
-    editedRef.current = false;
   };
 
   const hiddenWidgets = useMemo(() => {
@@ -594,6 +764,7 @@ export function useDashboardLayout(): DashboardLayout {
     moveWidget,
     resizeWidget,
     setWidgetRange,
+    setWidgetView,
     removeWidget,
     addWidget,
     resetLayout,

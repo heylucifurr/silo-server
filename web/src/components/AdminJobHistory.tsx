@@ -1,12 +1,14 @@
 import { JobPageControls } from "@/components/admin/JobPageControls";
+import { joinList } from "@/lib/appLocale";
 import type { AdminJob } from "@/api/types";
 import { useAllAdminJobs } from "@/hooks/queries/admin/libraries";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { RefreshCw } from "lucide-react";
-import { formatJobProgress } from "./adminCatalogMaintenanceFormatters";
+import { formatJobProgress, jobStatusLabel } from "./adminCatalogMaintenanceFormatters";
+import { AdminCatalogImportSource } from "@/components/AdminCatalogImportSource";
 import { formatDateTime } from "@/lib/datetime";
-import { useT, type MessageKey, type Translate } from "@/i18n";
+import { numberText, useT, type MessageKey, type Translate } from "@/i18n";
 
 const JOB_TYPE_LABELS: Record<string, MessageKey> = {
   delete_library: "web.admin.common.jobHistory.jobType.deleteLibrary",
@@ -23,19 +25,6 @@ const JOB_TYPE_LABELS: Record<string, MessageKey> = {
 function jobTypeLabel(jobType: string, t: Translate) {
   const key = JOB_TYPE_LABELS[jobType];
   return key ? t(key) : jobType;
-}
-
-const JOB_STATUS_LABELS: Record<string, MessageKey> = {
-  queued: "web.admin.common.taskStatus.queued",
-  running: "web.admin.common.taskStatus.running",
-  completed: "web.admin.common.taskStatus.completed",
-  failed: "web.admin.common.taskStatus.failed",
-  cancelled: "web.admin.common.taskStatus.cancelled",
-};
-
-function jobStatusLabel(status: string, t: Translate) {
-  const key = JOB_STATUS_LABELS[status];
-  return key ? t(key) : status;
 }
 
 function statusVariant(status: string) {
@@ -80,9 +69,10 @@ function jobDescription(job: AdminJob, t: Translate) {
     }
     case "catalog_import":
       return (
-        (payload.source_label as string) ||
-        (payload.source_key as string) ||
-        t("web.admin.common.jobHistory.target.catalogSeed")
+        <AdminCatalogImportSource
+          job={job}
+          fallback={t("web.admin.common.jobHistory.target.catalogSeed")}
+        />
       );
     default:
       return "";
@@ -147,7 +137,7 @@ function jobResult(job: AdminJob, t: Translate) {
         parts.push(t("web.admin.common.jobHistory.result.cleanupQueued", countValues(cleanupDirs)));
       }
       return parts.length > 0
-        ? t("web.admin.common.jobHistory.result.deleted", { parts: parts.join(", ") })
+        ? t("web.admin.common.jobHistory.result.deleted", { parts: joinList(parts) })
         : t("web.admin.common.jobHistory.result.deletedEmpty");
     }
     case "image_cache_cleanup":
@@ -201,7 +191,7 @@ export default function AdminJobHistory() {
           {jobsQuery.isFetching ? (
             <Badge variant="outline">{t("web.admin.common.jobHistory.refreshing")}</Badge>
           ) : (
-            <Badge variant="secondary">{jobs.length}</Badge>
+            <Badge variant="secondary">{numberText(jobs.length)}</Badge>
           )}
           <Button
             variant="ghost"

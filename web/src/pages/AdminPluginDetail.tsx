@@ -9,6 +9,7 @@ import {
   ExternalLink,
   Info,
   RotateCw,
+  ShieldAlert,
   Trash2,
 } from "lucide-react";
 
@@ -20,6 +21,7 @@ import {
   PluginDetailRail,
   PluginSettingsPanels,
 } from "@/components/admin/plugins/PluginDetailSections";
+import { PluginProvisioningStatus } from "@/components/admin/plugins/PluginProvisioningStatus";
 import type { PluginPageLinkState } from "@/components/admin/plugins/PluginTile";
 import { PluginMonogram, PluginStatusLabel } from "@/components/admin/plugins/PluginVisuals";
 import {
@@ -51,6 +53,8 @@ import { Switch } from "@/components/ui/switch";
 import {
   useAdminPluginCatalog,
   useAdminPluginInstallations,
+  useAdminPluginProvisioningStatus,
+  type PluginProvisionStatus,
   useApplyPluginUpdate,
   useDeletePluginInstallation,
   useInstallPlugin,
@@ -102,11 +106,16 @@ function joinList(t: Translate, items: ReactNode[]): ReactNode {
  */
 export default function AdminPluginDetail() {
   const { serverName } = useBranding();
+  const t = useT();
   const { pluginId = "" } = useParams<{ pluginId: string }>();
   const [searchParams] = useSearchParams();
   const selectedRepository = searchParams.get("repository");
   const selectedVersion = searchParams.get("version");
   const installationsQuery = useAdminPluginInstallations();
+  const provisioningQuery = useAdminPluginProvisioningStatus();
+  const provisioning = provisioningQuery.data?.find(
+    (record) => record.plugin_id === pluginId && record.state !== "applied",
+  );
   // The service keeps one installation per plugin ID (install replaces in place).
   const installation = installationsQuery.data?.find((entry) => entry.plugin_id === pluginId);
   // The catalog is a live fetch of every repository index, so only ask for it
@@ -130,6 +139,7 @@ export default function AdminPluginDetail() {
         key={installation.id}
         installation={installation}
         catalogEntry={catalogEntry}
+        provisioning={provisioning}
       />
     );
   }
@@ -147,8 +157,18 @@ export default function AdminPluginDetail() {
     );
   }
 
-  if (catalogQuery.isLoading) return <PageLoading />;
-  if (catalogEntry) return <CatalogPluginPreview entry={catalogEntry} />;
+  if (catalogEntry)
+    return <CatalogPluginPreview entry={catalogEntry} provisioning={provisioning} />;
+  if (provisioning) {
+    return (
+      <div className="space-y-5">
+        <BackLink fallback="/admin/plugins" />
+        <PluginProvisioningStatus items={[provisioning]} />
+      </div>
+    );
+  }
+
+  if (catalogQuery.isLoading || provisioningQuery.isLoading) return <PageLoading />;
 
   if (catalogQuery.isError) {
     return (
@@ -157,6 +177,19 @@ export default function AdminPluginDetail() {
         description={`This plugin isn't installed, and ${serverName} couldn't read the catalog to look it up.`}
         onRetry={() => void catalogQuery.refetch()}
         retrying={catalogQuery.isFetching}
+      >
+        <AllPluginsLink />
+      </PageUnavailable>
+    );
+  }
+
+  if (provisioningQuery.isError) {
+    return (
+      <PageUnavailable
+        title={t("web.admin.plugins.provisioning.title")}
+        description={t("web.admin.plugins.provisioning.loadError")}
+        onRetry={() => void provisioningQuery.refetch()}
+        retrying={provisioningQuery.isFetching}
       >
         <AllPluginsLink />
       </PageUnavailable>
@@ -222,11 +255,11 @@ function PluginPageHeader({
   return (
     <div className="flex flex-wrap items-center gap-4">
       <PluginMonogram name={name} size="lg" />
-      <div className="min-w-[220px] flex-1">
-        <h1 className="text-[1.75rem] leading-[1.15] font-bold tracking-[-0.035em] text-balance sm:text-[2rem]">
+      <div className="min-w-[min(220px,100%)] flex-1">
+        <h1 className="text-[1.75rem] leading-[1.15] font-bold tracking-[-0.035em] text-balance break-words sm:text-[2rem]">
           {name}
         </h1>
-        <div className="text-muted-foreground mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13.5px]">
+        <div className="text-muted-foreground mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.84375rem]">
           {meta}
         </div>
       </div>
@@ -277,7 +310,7 @@ function TierNotice({ tier }: { tier: string }) {
 /** Stands in for the Updates menu when no update policy can apply. */
 function UpdatesState({ children }: { children: ReactNode }) {
   return (
-    <span className="text-muted-foreground inline-flex h-8 items-center text-[13px]">
+    <span className="text-muted-foreground inline-flex h-8 items-center text-[0.8125rem]">
       {children}
     </span>
   );
@@ -286,9 +319,11 @@ function UpdatesState({ children }: { children: ReactNode }) {
 function InstalledPluginPage({
   installation,
   catalogEntry,
+  provisioning,
 }: {
   installation: PluginInstallation;
   catalogEntry?: PluginCatalogEntry;
+  provisioning?: PluginProvisionStatus;
 }) {
   const { serverName } = useBranding();
   const t = useT();
@@ -312,6 +347,7 @@ function InstalledPluginPage({
   const restartDisabled = restartInstallation.isPending || runtime.state === "starting";
   const tier = installationTier(installation);
   const updateVersion = pendingUpdateVersion(installation);
+  const ownership = installation.env_managed;
   // Updates pause when the plugin's repository is disabled; the approved
   // community catalog is disabled by hiding it.
   const pausedBy =
@@ -368,7 +404,13 @@ function InstalledPluginPage({
                 repository disabled or the approved community catalog hidden,
                 checks are paused. Either way the stored policy does nothing,
                 so it is not offered. */}
-            {tier === "unverified" ? (
+            {ownership?.version_pin ? (
+              <UpdatesState>
+                {t("web.admin.plugins.provisioning.versionPinned", {
+                  version: ownership.version_pin,
+                })}
+              </UpdatesState>
+            ) : tier === "unverified" ? (
               <UpdatesState>{t("web.admin.plugins.detail.updatedByUpload")}</UpdatesState>
             ) : installation.updates_paused ? (
               <UpdatesState>{t("web.admin.plugins.detail.updatesPaused")}</UpdatesState>
@@ -386,7 +428,7 @@ function InstalledPluginPage({
                 <SelectTrigger
                   size="sm"
                   aria-label={t("web.admin.plugins.detail.updatesLabel")}
-                  className="h-8 text-[13px]"
+                  className="h-8 text-[0.8125rem]"
                 >
                   <SelectValue />
                 </SelectTrigger>
@@ -399,7 +441,7 @@ function InstalledPluginPage({
                 </SelectContent>
               </Select>
             )}
-            <label className="text-foreground/85 flex items-center gap-2 text-[13.5px]">
+            <label className="text-foreground/85 flex items-center gap-2 text-[0.84375rem]">
               <Switch
                 checked={installation.enabled}
                 aria-label={t("web.admin.plugins.detail.enabledLabel")}
@@ -453,7 +495,11 @@ function InstalledPluginPage({
                   </DropdownMenuItem>
                 ))}
                 {hasMenuActions ? <DropdownMenuSeparator /> : null}
-                <DropdownMenuItem variant="destructive" onSelect={() => setConfirmUninstall(true)}>
+                <DropdownMenuItem
+                  variant="destructive"
+                  disabled={ownership !== undefined}
+                  onSelect={() => setConfirmUninstall(true)}
+                >
                   <Trash2 aria-hidden="true" />
                   {t("web.admin.plugins.detail.uninstallMenu")}
                 </DropdownMenuItem>
@@ -462,6 +508,14 @@ function InstalledPluginPage({
           </>
         }
       />
+
+      {ownership ? (
+        <Banner tone="info" icon={<Info aria-hidden="true" className="mt-0.5 size-4 shrink-0" />}>
+          <p className="font-medium">{t("web.admin.plugins.provisioning.managed")}</p>
+          <p>{t("web.admin.plugins.provisioning.sourceManaged")}</p>
+        </Banner>
+      ) : null}
+      <PluginProvisioningStatus items={provisioning ? [provisioning] : undefined} />
 
       {runtimeProblem ? (
         <Banner
@@ -519,6 +573,15 @@ function InstalledPluginPage({
               date: formatDateTime(installation.update_failure.failed_at),
             })}
           </p>
+        </Banner>
+      ) : null}
+
+      {installation.signature.state === "invalid" ? (
+        <Banner
+          tone="warning"
+          icon={<ShieldAlert aria-hidden="true" className="text-warning mt-0.5 size-4 shrink-0" />}
+        >
+          <p>{t("web.admin.plugins.signature.invalidBanner", { name, b: bold })}</p>
         </Banner>
       ) : null}
 
@@ -609,8 +672,8 @@ function InstalledPluginPage({
                   onSuccess: () => navigate("/admin/plugins", { replace: true }),
                 })
               }
-              disabled={deleteInstallation.isPending}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              disabled={deleteInstallation.isPending || ownership !== undefined}
+              variant="destructive"
             >
               {deleteInstallation.isPending
                 ? t("web.admin.plugins.detail.uninstalling")
@@ -623,7 +686,13 @@ function InstalledPluginPage({
   );
 }
 
-function CatalogPluginPreview({ entry }: { entry: PluginCatalogEntry }) {
+function CatalogPluginPreview({
+  entry,
+  provisioning,
+}: {
+  entry: PluginCatalogEntry;
+  provisioning?: PluginProvisionStatus;
+}) {
   const t = useT();
   const installPlugin = useInstallPlugin();
   const name = pluginDisplayName(entry.plugin_id, entry.presentation);
@@ -667,6 +736,7 @@ function CatalogPluginPreview({ entry }: { entry: PluginCatalogEntry }) {
           </Button>
         }
       />
+      <PluginProvisioningStatus items={provisioning ? [provisioning] : undefined} />
       <TierNotice tier={entry.source_kind} />
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_300px] xl:items-start">
         <div className="flex min-w-0 flex-col gap-3.5">

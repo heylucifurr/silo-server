@@ -18,6 +18,7 @@ import { toast } from "sonner";
 import type { Profile } from "@/api/types";
 import { PageHeader } from "@/components/page/PageHeader";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { PathCode, PathText } from "@/components/PathText";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -27,6 +28,7 @@ import { useAccountIdentities } from "@/hooks/queries/account";
 import { useAuthProviders } from "@/hooks/queries/authProviders";
 import { useCompatConnectInfo } from "@/hooks/queries/compat";
 import { useProfiles } from "@/hooks/queries/profiles";
+import { usePublicServerURL } from "@/hooks/queries/serverConnections";
 import { copyTextToClipboard } from "@/lib/clipboard";
 import { cn } from "@/lib/utils";
 import {
@@ -36,7 +38,7 @@ import {
   jellyfinUsernameIssue,
   resolveSiloSignIn,
 } from "./connectApps";
-import { useBranding } from "@/hooks/useBranding";
+import { getInitial } from "@/lib/text";
 
 type AppKind = "silo" | "jellyfin";
 
@@ -96,7 +98,7 @@ function FieldRow({ label, icon: Icon, kind, hint, children, copyValue }: FieldR
         {label}
       </div>
       <div className="mt-1.5 flex items-center gap-2">
-        <div className="min-w-0 flex-1 text-[15px] break-all">{children}</div>
+        <div className="min-w-0 flex-1 text-[0.9375rem] break-all">{children}</div>
         {copyValue ? (
           <Button
             size="icon-sm"
@@ -114,7 +116,6 @@ function FieldRow({ label, icon: Icon, kind, hint, children, copyValue }: FieldR
 }
 
 function ScopeBanner({ kind, typedCredentials }: { kind: AppKind; typedCredentials: boolean }) {
-  const { serverName } = useBranding();
   const t = useT();
   const isJellyfin = kind === "jellyfin";
   return (
@@ -131,11 +132,13 @@ function ScopeBanner({ kind, typedCredentials }: { kind: AppKind; typedCredentia
       )}
       <div className="min-w-0 space-y-0.5">
         <p className="text-sm font-medium">
-          {isJellyfin ? "For Jellyfin-compatible apps only" : `For ${serverName}'s own apps`}
+          {isJellyfin
+            ? t("web.settings.connectApps.scope.jellyfinTitle")
+            : t("web.settings.connectApps.scope.siloTitle")}
         </p>
         <p className="text-muted-foreground text-xs leading-relaxed">
           {isJellyfin
-            ? `These credentials will not work on a ${serverName} sign-in screen.`
+            ? t("web.settings.connectApps.scope.jellyfinBody")
             : typedCredentials
               ? t("web.settings.connectApps.scope.siloBodyTyped")
               : t("web.settings.connectApps.scope.siloBody")}
@@ -179,7 +182,7 @@ function ProfilePicker({
               <Avatar className="h-6 w-6">
                 {profile.avatar_url ? <AvatarImage src={profile.avatar_url} alt="" /> : null}
                 <AvatarFallback className="text-xs font-semibold">
-                  {profile.name.charAt(0).toUpperCase()}
+                  {getInitial(profile.name)}
                 </AvatarFallback>
               </Avatar>
               {profile.name}
@@ -195,11 +198,13 @@ function ProfilePicker({
 function TroubleshootingPanel({
   accountUsername,
   compatURL,
+  directory,
 }: {
   accountUsername: string;
   compatURL: string | null;
+  // A directory sign-in never takes a PIN, so the PIN advice doesn't apply.
+  directory: boolean;
 }) {
-  const { serverName } = useBranding();
   const t = useT();
   const [open, setOpen] = useState(false);
 
@@ -210,14 +215,18 @@ function TroubleshootingPanel({
         username: accountUsername,
       }),
     },
-    {
-      q: t("web.settings.connectApps.troubleshooting.pinQuestion"),
-      a: t("web.settings.connectApps.troubleshooting.pinAnswer"),
-    },
-    {
-      q: "Your account password itself contains a #",
-      a: `Type it in full and append #PIN anyway. ${serverName} splits at the last # only.`,
-    },
+    ...(directory
+      ? []
+      : [
+          {
+            q: t("web.settings.connectApps.troubleshooting.pinQuestion"),
+            a: t("web.settings.connectApps.troubleshooting.pinAnswer"),
+          },
+          {
+            q: t("web.settings.connectApps.troubleshooting.hashPasswordQuestion"),
+            a: t("web.settings.connectApps.troubleshooting.hashPasswordAnswer"),
+          },
+        ]),
     {
       q: t("web.settings.connectApps.troubleshooting.duplicateQuestion"),
       a: t("web.settings.connectApps.troubleshooting.duplicateAnswer"),
@@ -225,8 +234,8 @@ function TroubleshootingPanel({
     ...(compatURL
       ? [
           {
-            q: `You used the ${serverName} app's address`,
-            a: `The compatibility API is a separate address: ${compatURL}`,
+            q: t("web.settings.connectApps.troubleshooting.siloAddressQuestion"),
+            a: t("web.settings.connectApps.troubleshooting.siloAddressAnswer", { url: compatURL }),
           },
         ]
       : []),
@@ -268,7 +277,6 @@ function TroubleshootingPanel({
 }
 
 export default function ConnectAppsSettings() {
-  const { serverName } = useBranding();
   const t = useT();
   const { user, profile: activeProfile } = useAuth();
   const {
@@ -288,28 +296,68 @@ export default function ConnectAppsSettings() {
     isError: authProvidersFailed,
   } = useAuthProviders();
 
+  // A failed read leaves the page address in place, so it needs no error state.
+  const { data: publicURL, isLoading: publicURLLoading } = usePublicServerURL();
+
   const [kind, setKind] = useState<AppKind>("silo");
   const [selectedProfileID, setSelectedProfileID] = useState<string | null>(null);
+
+  const accountUsername = user?.username ?? "";
+  // Absent field (older server) means the account can use a password.
+  const passwordLoginAvailable = connectInfo?.account?.password_login_available ?? true;
+  // A directory account's Jellyfin sign-in goes to the directory, under its
+  // name there. The directory never sees a PIN, so password#PIN can't open a
+  // PIN-protected profile and only the others are offered.
+  const directoryLoginAvailable = connectInfo?.account?.directory_login_available ?? false;
+  const jellyfinProfiles = useMemo(
+    () => (directoryLoginAvailable ? profiles.filter((profile) => !profile.has_pin) : profiles),
+    [directoryLoginAvailable, profiles],
+  );
+  const jellyfinSignInAvailable =
+    passwordLoginAvailable || (directoryLoginAvailable && jellyfinProfiles.length > 0);
+  const jellyfinAccountName =
+    (directoryLoginAvailable && connectInfo?.account?.directory_username?.trim()) ||
+    accountUsername;
+  // The directory is the server's credentials provider other than Silo's own.
+  const directoryProviderName = directoryLoginAvailable
+    ? authProviders?.items.find((entry) => entry.mode === "credentials" && entry.id !== "local")
+        ?.display_name
+    : undefined;
 
   // Default to the profile the user is already using — the one they're most
   // likely setting an app up for.
   const selectedProfile = useMemo<Profile | null>(() => {
     return (
-      profiles.find((candidate) => candidate.id === selectedProfileID) ??
-      profiles.find((candidate) => candidate.id === activeProfile?.id) ??
-      profiles[0] ??
+      jellyfinProfiles.find((candidate) => candidate.id === selectedProfileID) ??
+      jellyfinProfiles.find((candidate) => candidate.id === activeProfile?.id) ??
+      jellyfinProfiles[0] ??
       null
     );
-  }, [activeProfile?.id, profiles, selectedProfileID]);
+  }, [activeProfile?.id, jellyfinProfiles, selectedProfileID]);
 
-  const accountUsername = user?.username ?? "";
   const siloURL = typeof window === "undefined" ? "" : window.location.origin;
+  // Phones need the address the server publishes, which differs from the page
+  // address when this page was opened over a LAN address. That covers the
+  // Server field and the provider branch's TV-code link, which a phone user
+  // reads. The recovery links stay on siloURL because they are opened in this
+  // browser, which already reaches the page address (the text tells the user
+  // to sign in on this website). The network-only sign-in stays on it too:
+  // that account signs in only through its provider's network.
+  const siloServerURL = publicURL || siloURL;
+  // The Server row of the password, directory and provider branches waits for
+  // the public-address read, so it never offers the page address to copy first.
+  const serverCopyValue = publicURLLoading ? undefined : siloServerURL;
+  const serverValue = publicURLLoading ? (
+    <Skeleton className="h-5 w-48" />
+  ) : (
+    <code dir="ltr" className="font-mono">
+      <PathText path={siloServerURL} />
+    </code>
+  );
   const compatEnabled = connectInfo?.jellyfin.enabled ?? false;
   const compatPendingRestart = connectInfo?.jellyfin.pending_restart ?? false;
   const compatURL = connectInfo?.jellyfin.public_url?.trim() || null;
   const compatURLIsLoopback = compatURL !== null && isLoopbackURL(compatURL);
-  // Absent field (older server) means the account can use a password.
-  const passwordLoginAvailable = connectInfo?.account?.password_login_available ?? true;
   const passwordFormShown = authProviders?.password_login ?? true;
   // Discovery lists the local provider only while the server allows password
   // sign-in, which tells a switched-off server apart from a provider account.
@@ -347,10 +395,10 @@ export default function ConnectAppsSettings() {
   // Everything below the credential panel is only meaningful when we actually
   // showed credentials above it.
   const showCompatCredentials =
-    isJellyfin && !isLoading && !loadFailed && compatEnabled && passwordLoginAvailable;
+    isJellyfin && !isLoading && !loadFailed && compatEnabled && jellyfinSignInAvailable;
 
   const jellyfinUsername = selectedProfile
-    ? buildJellyfinUsername(accountUsername, selectedProfile.name)
+    ? buildJellyfinUsername(jellyfinAccountName, selectedProfile.name)
     : "";
   const usernameIssue = selectedProfile ? jellyfinUsernameIssue(selectedProfile.name) : null;
   // A directory account signs in with its directory username, which can
@@ -374,8 +422,12 @@ export default function ConnectAppsSettings() {
       >
         {(
           [
-            { id: "silo", label: `${serverName} app or website`, icon: MonitorSmartphone },
-            { id: "jellyfin", label: "Jellyfin-compatible app", icon: Cast },
+            {
+              id: "silo",
+              label: t("web.settings.connectApps.appType.silo"),
+              icon: MonitorSmartphone,
+            },
+            { id: "jellyfin", label: t("web.settings.connectApps.appType.jellyfin"), icon: Cast },
           ] as const
         ).map((option) => {
           const active = option.id === kind;
@@ -428,16 +480,20 @@ export default function ConnectAppsSettings() {
               {t("web.settings.connectApps.loadFailed.body")}
             </p>
           </div>
-        ) : isJellyfin && !passwordLoginAvailable ? (
+        ) : isJellyfin && !jellyfinSignInAvailable ? (
           <div className="border-border rounded-md border border-dashed px-3.5 py-4">
             <p className="text-sm font-medium">
               {t("web.settings.connectApps.noJellyfinSignIn.title")}
             </p>
-            <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
-              {serverPasswordSignInOff
-                ? `An administrator turned off password sign-in on this server, and the compatibility API only accepts ${serverName} passwords. Use a ${serverName} app instead.`
-                : `It signs in through an external provider rather than a ${serverName} password, and the compatibility API only accepts ${serverName} passwords. Use a ${serverName} app, or ask an administrator about an account with password sign-in.`}
-            </p>
+            {/* A directory account lands here only when every profile has a
+                PIN; neither explanation below fits it. */}
+            {directoryLoginAvailable ? null : (
+              <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
+                {serverPasswordSignInOff
+                  ? t("web.settings.connectApps.noJellyfinSignIn.passwordSignInOff")
+                  : t("web.settings.connectApps.noJellyfinSignIn.externalProvider")}
+              </p>
+            )}
           </div>
         ) : isJellyfin && !compatEnabled ? (
           <div className="border-border rounded-md border border-dashed px-3.5 py-4">
@@ -456,25 +512,19 @@ export default function ConnectAppsSettings() {
           <div className="border-border rounded-md border border-dashed px-3.5 py-4">
             <p className="text-sm font-medium">
               {passwordLoginAvailable
-                ? `${serverName}'s phone apps don't offer this account a way to sign in`
-                : "This account can't sign in to a new device yet"}
+                ? t("web.settings.connectApps.noSiloSignIn.recoveryTitle")
+                : t("web.settings.connectApps.noSiloSignIn.title")}
             </p>
             <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
-              {passwordLoginAvailable ? (
-                <>
-                  Password sign-in is off on this server, so {serverName}'s apps and TVs hide the password
-                  form. As a recovery account, this one can still use its password on this website
-                  at{" "}
-                  <span className="text-foreground font-mono break-all">
-                    {siloURL}/login?local=1
-                  </span>
-                  . On Apple TV or Android TV, sign in there, then approve the code the TV shows at{" "}
-                  <span className="text-foreground font-mono break-all">{siloURL}/activate</span>.
-                  To sign in on a phone, connect a sign-in provider in Settings → Account.
-                </>
-              ) : (
-                `${serverName}'s sign-in screens don't offer a password sign-in it can use, and it isn't connected to a sign-in provider. Connect one in Settings → Account, or ask an administrator.`
-              )}
+              {passwordLoginAvailable
+                ? t("web.settings.connectApps.noSiloSignIn.recoveryBody", {
+                    login_url: `${siloURL}/login?local=1`,
+                    activate_url: `${siloURL}/activate`,
+                    url: (chunks) => (
+                      <code className="text-foreground font-mono break-all">{chunks}</code>
+                    ),
+                  })
+                : t("web.settings.connectApps.noSiloSignIn.body")}
             </p>
           </div>
         ) : !isJellyfin && siloSignIn.kind === "network" ? (
@@ -514,9 +564,9 @@ export default function ConnectAppsSettings() {
                 label={t("web.settings.connectApps.field.server")}
                 icon={Server}
                 kind={kind}
-                copyValue={siloURL}
+                copyValue={serverCopyValue}
               >
-                <code className="font-mono">{siloURL}</code>
+                {serverValue}
               </FieldRow>
 
               <FieldRow
@@ -538,17 +588,24 @@ export default function ConnectAppsSettings() {
             </div>
 
             <div className="border-border/70 space-y-2 rounded-md border border-dashed px-3.5 py-2.5">
-              <p className="text-muted-foreground flex items-start gap-1.5 text-xs leading-relaxed">
+              {/* A div, not a p: the placeholder is a div, which a p cannot hold. */}
+              <div className="text-muted-foreground flex items-start gap-1.5 text-xs leading-relaxed">
                 <Tv className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                <span>
-                  {t("web.settings.connectApps.provider.tvCode", {
-                    activate_url: `${siloURL}/activate`,
-                    url: (chunks) => (
-                      <span className="text-foreground font-mono break-all">{chunks}</span>
-                    ),
-                  })}
-                </span>
-              </p>
+                {publicURLLoading ? (
+                  <Skeleton className="h-4 w-64 max-w-full" />
+                ) : (
+                  <span>
+                    {t("web.settings.connectApps.provider.tvCode", {
+                      activate_url: `${siloServerURL}/activate`,
+                      url: (chunks) => (
+                        <PathCode className="text-foreground font-mono break-all">
+                          {chunks}
+                        </PathCode>
+                      ),
+                    })}
+                  </span>
+                )}
+              </div>
               <p className="text-muted-foreground text-xs leading-relaxed">
                 {t("web.settings.connectApps.profilePickerNote")}
               </p>
@@ -556,9 +613,9 @@ export default function ConnectAppsSettings() {
           </>
         ) : (
           <>
-            {isJellyfin && profiles.length > 0 ? (
+            {isJellyfin && jellyfinProfiles.length > 0 ? (
               <ProfilePicker
-                profiles={profiles}
+                profiles={jellyfinProfiles}
                 selectedId={selectedProfile?.id ?? null}
                 onSelect={(profile) => setSelectedProfileID(profile.id)}
               />
@@ -574,7 +631,7 @@ export default function ConnectAppsSettings() {
                     ? compatURLIsLoopback
                       ? undefined
                       : (compatURL ?? undefined)
-                    : siloURL
+                    : serverCopyValue
                 }
                 hint={
                   isJellyfin
@@ -597,7 +654,7 @@ export default function ConnectAppsSettings() {
                     </span>
                   )
                 ) : (
-                  <code className="font-mono">{siloURL}</code>
+                  serverValue
                 )}
               </FieldRow>
 
@@ -616,7 +673,7 @@ export default function ConnectAppsSettings() {
                   isJellyfin
                     ? (usernameIssue ??
                       t("web.settings.connectApps.username.jellyfinHint", {
-                        username: accountUsername,
+                        username: jellyfinAccountName,
                       }))
                     : siloSignIn.kind === "directory"
                       ? t("web.settings.connectApps.username.directoryHint", {
@@ -626,9 +683,11 @@ export default function ConnectAppsSettings() {
                 }
               >
                 {isJellyfin && selectedProfile ? (
-                  <HashString before={accountUsername} after={selectedProfile.name} />
+                  <HashString before={jellyfinAccountName} after={selectedProfile.name} />
                 ) : (
-                  <code className="font-mono">{siloUsername}</code>
+                  <code className="font-mono">
+                    {isJellyfin ? jellyfinAccountName : siloUsername}
+                  </code>
                 )}
               </FieldRow>
 
@@ -638,7 +697,14 @@ export default function ConnectAppsSettings() {
                 kind={kind}
                 hint={
                   isJellyfin
-                    ? buildJellyfinPasswordHint(selectedProfile)
+                    ? directoryLoginAvailable
+                      ? // Its PIN profiles aren't offered, and the hint names
+                        // the directory once its name has loaded.
+                        directoryProviderName &&
+                        t("web.settings.connectApps.password.directoryHint", {
+                          provider: directoryProviderName,
+                        })
+                      : buildJellyfinPasswordHint(selectedProfile)
                     : siloSignIn.kind === "directory"
                       ? t("web.settings.connectApps.password.directoryHint", {
                           provider: siloSignIn.provider.display_name,
@@ -662,10 +728,7 @@ export default function ConnectAppsSettings() {
             {isJellyfin ? (
               <p className="text-muted-foreground flex items-start gap-1.5 text-xs leading-relaxed">
                 <X className="text-info mt-0.5 h-3.5 w-3.5 shrink-0" />
-                <span>
-                  Jellyfin apps offer only two boxes and never prompt for a profile, so the profile
-                  name and PIN are appended here. This format is rejected on a {serverName} sign-in screen.
-                </span>
+                <span>{t("web.settings.connectApps.jellyfinFormatNote")}</span>
               </p>
             ) : (
               <div className="border-border/70 rounded-md border border-dashed px-3.5 py-2.5">
@@ -679,14 +742,18 @@ export default function ConnectAppsSettings() {
       </section>
 
       {showCompatCredentials ? (
-        <TroubleshootingPanel accountUsername={accountUsername} compatURL={compatURL} />
+        <TroubleshootingPanel
+          accountUsername={jellyfinAccountName}
+          compatURL={compatURL}
+          directory={directoryLoginAvailable}
+        />
       ) : null}
 
-      {showCompatCredentials && profiles.length > 1 ? (
+      {showCompatCredentials && jellyfinProfiles.length > 1 ? (
         <section className="surface-panel rounded-md border px-4 py-4 shadow-none sm:px-5">
           <h3 className="text-sm font-semibold">{t("web.settings.connectApps.glance.title")}</h3>
           <ul className="mt-2.5 space-y-1.5">
-            {profiles.map((profile) => {
+            {jellyfinProfiles.map((profile) => {
               // Same guard as the Username field: a name containing # yields a
               // username the resolver can't parse, so don't list one here either.
               const issue = jellyfinUsernameIssue(profile.name);
@@ -703,7 +770,7 @@ export default function ConnectAppsSettings() {
                     </>
                   ) : (
                     <>
-                      <HashString before={accountUsername} after={profile.name} />
+                      <HashString before={jellyfinAccountName} after={profile.name} />
                       {profile.has_pin ? (
                         <Badge variant="outline" className="text-muted-foreground">
                           {t("web.settings.connectApps.glance.needsPin")}

@@ -1,86 +1,80 @@
 package abs
 
-import "strings"
+import (
+	"strings"
 
-// CollapseBySeries folds a flat list of LibraryItems into a deduplicated
-// list where every item belonging to a series is represented by a single
-// entry carrying a CollapsedSeriesV1 block listing every book in that
-// series. Items with no series pass through unchanged.
-//
-// The representative entry for a series is the first item in source
-// order — same convention real ABS uses. The series itself is keyed by
-// the first series.ID on each book (real ABS books rarely belong to
-// multiple series; the spec defines this as taking the first when they
-// do).
-//
-// Stable across multiple calls: input order determines output order, so
-// pagination on top of this remains deterministic.
-func CollapseBySeries(items []LibraryItem) []LibraryItem {
-	if len(items) == 0 {
-		return items
-	}
-	// Index series → representative slot (+ tracked ID list).
-	seriesSlot := make(map[string]int, len(items))
-	out := make([]LibraryItem, 0, len(items))
+	"github.com/Silo-Server/silo-server/internal/models"
+)
 
-	for _, it := range items {
-		series := primarySeries(it)
-		if series.ID == "" && series.Name == "" {
-			// Not part of a series — pass through.
-			out = append(out, it)
-			continue
-		}
-		key := seriesKey(series)
-		if slot, ok := seriesSlot[key]; ok {
-			out[slot].CollapsedSeries.NumBooks++
-			out[slot].CollapsedSeries.LibraryItemIDs = append(
-				out[slot].CollapsedSeries.LibraryItemIDs, it.ID)
-			continue
-		}
-		// First sighting — clone the item and attach a fresh
-		// CollapsedSeriesV1 with this id as the seed.
-		rep := it
-		rep.CollapsedSeries = &CollapsedSeriesV1{
-			ID:               series.ID,
-			Name:             series.Name,
-			NameIgnorePrefix: stripLeadingArticle(series.Name),
-			NumBooks:         1,
-			LibraryItemIDs:   []string{it.ID},
-		}
-		seriesSlot[key] = len(out)
-		out = append(out, rep)
-	}
-	return out
+// CollapsedAudiobook is one entry of a collapsed library page: a book, and
+// when it stands for its series, that series.
+type CollapsedAudiobook struct {
+	Item   *models.MediaItem
+	Series *CollapsedSeriesInfo
 }
 
-// primarySeries returns the first series ref on a LibraryItem, or a
-// zero-value SeriesObj when the book is unaffiliated.
-func primarySeries(it LibraryItem) SeriesObj {
-	for _, s := range it.Media.Metadata.Series {
-		if s.ID != "" || s.Name != "" {
-			return s
-		}
-	}
-	return SeriesObj{}
+// CollapsedSeriesInfo is the series a collapsed entry stands for. ID and Name
+// are the series' key and the name the series list shows for it; Sequence is
+// the entry book's place in it ("" for none). NumBooks counts the series'
+// books the viewer may see, whatever the filter; BookIDs are the books that
+// match the filter, in sequence order.
+type CollapsedSeriesInfo struct {
+	ID, Name, Sequence string
+	NumBooks           int
+	BookIDs            []string
 }
 
-// seriesKey prefers the id (stable identifier); falls back to the name
-// when the id is empty (legacy / synthesised metadata).
-func seriesKey(s SeriesObj) string {
-	if s.ID != "" {
-		return "id:" + s.ID
+// collapsedLibraryItem marks it as the entry standing for its series on a
+// collapseseries=1 page, as real ABS getFilteredLibraryItems does. A book
+// outside any series passes through.
+func collapsedLibraryItem(it MinifiedLibraryItem, e CollapsedAudiobook) MinifiedLibraryItem {
+	if e.Series == nil {
+		return it
 	}
-	return "name:" + s.Name
+	var sequence *string
+	if e.Series.Sequence != "" {
+		sequence = &e.Series.Sequence
+	}
+	it.CollapsedSeries = &CollapsedSeriesV1{
+		ID:               e.Series.ID,
+		Name:             e.Series.Name,
+		NameIgnorePrefix: titleWithoutPrefix(e.Series.Name),
+		Sequence:         sequence,
+		NumBooks:         e.Series.NumBooks,
+		LibraryItemIDs:   e.Series.BookIDs,
+	}
+	return it
 }
 
-// stripLeadingArticle produces the "ignore-prefix" sort label real ABS
-// emits for series — "The Stormlight Archive" sorts under S, not T.
-func stripLeadingArticle(name string) string {
-	lower := strings.ToLower(name)
-	for _, prefix := range []string{"the ", "a ", "an "} {
-		if strings.HasPrefix(lower, prefix) {
-			return strings.TrimSpace(name[len(prefix):])
+// absSortingPrefixes are the leading words ABS sorts past, the
+// serverSettings.sortingPrefixes Silo reports.
+var absSortingPrefixes = []string{"the", "a"}
+
+// titleParts splits a leading sorting prefix off a title, as ABS
+// getTitleParts does: "The Good Book" is ("Good Book", "The").
+func titleParts(title string) (rest, prefix string) {
+	lower := strings.ToLower(title)
+	for _, p := range absSortingPrefixes {
+		if strings.HasPrefix(lower, p+" ") {
+			return title[len(p)+1:], strings.ToUpper(p[:1]) + p[1:]
 		}
 	}
-	return name
+	return title, ""
+}
+
+// titleWithoutPrefix is ABS getTitleIgnorePrefix: "The Good Book" is
+// "Good Book". ABS stores it as a series' nameIgnorePrefix.
+func titleWithoutPrefix(title string) string {
+	rest, _ := titleParts(title)
+	return rest
+}
+
+// titleIgnorePrefix is ABS getTitlePrefixAtEnd, the titleIgnorePrefix and
+// series nameIgnorePrefix ABS sends: "The Good Book" is "Good Book, The".
+func titleIgnorePrefix(title string) string {
+	rest, prefix := titleParts(title)
+	if prefix == "" {
+		return title
+	}
+	return rest + ", " + prefix
 }

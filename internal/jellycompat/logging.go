@@ -32,7 +32,14 @@ type statusResponseWriter struct {
 	hijacked bool
 }
 
+// WriteHeader records and forwards the status, except on a hijacked
+// connection: net/http sends nothing for it there, so a recoverer's 500 after
+// a hijack must not replace the hijacked outcome here or in the activity log
+// beneath.
 func (w *statusResponseWriter) WriteHeader(status int) {
+	if w.hijacked {
+		return
+	}
 	w.status = status
 	w.ResponseWriter.WriteHeader(status)
 }
@@ -84,36 +91,39 @@ func requestLoggerMiddleware(next http.Handler) http.Handler {
 		start := time.Now()
 		ww := &statusResponseWriter{ResponseWriter: w}
 
-		next.ServeHTTP(ww, r)
+		httpstream.Serve(next, ww, r, func(aborted bool) {
+			routePattern := ""
+			if routeCtx := chi.RouteContext(r.Context()); routeCtx != nil {
+				routePattern = routeCtx.RoutePattern()
+			}
 
-		routePattern := ""
-		if routeCtx := chi.RouteContext(r.Context()); routeCtx != nil {
-			routePattern = routeCtx.RoutePattern()
-		}
-
-		//nolint:goconst // slog keys, spelled out like every other request log line
-		attrs := []any{
-			"component", "jellycompat",
-			"request_id", middleware.GetReqID(r.Context()),
-			"method", r.Method,
-			"path", redactHLSPlaySessionID(r.URL.Path),
-			"original_path", redactHLSPlaySessionID(firstNonEmpty(originalPathFromContext(r.Context()), r.URL.Path)),
-			"query", logredact.SanitizeQuery(r.URL.RawQuery),
-			"route", routePattern,
-			"status", statusOrDefault(ww.status),
-			"duration_ms", time.Since(start).Milliseconds(),
-			"remote_addr", r.RemoteAddr,
-			"user_agent", r.UserAgent(),
-			"content_length", r.ContentLength,
-			"auth_kind", authKind(r),
-		}
-		attrs = append(attrs, db.LogAttrs()...)
-		// The path and query no longer name the play, so this is what ties a
-		// request to the other log lines about it.
-		if id := firstNonEmpty(newCaseInsensitiveQuery(r.URL.Query()).Get("PlaySessionId"), chi.URLParam(r, "playlistId")); id != "" {
-			attrs = append(attrs, "play_session_id", playSessionFingerprint(id))
-		}
-		slog.InfoContext(r.Context(), "jellycompat request", attrs...)
+			//nolint:goconst // slog keys, spelled out like every other request log line
+			attrs := []any{
+				"component", "jellycompat",
+				"request_id", middleware.GetReqID(r.Context()),
+				"method", r.Method,
+				"path", redactHLSPlaySessionID(r.URL.Path),
+				"original_path", redactHLSPlaySessionID(firstNonEmpty(originalPathFromContext(r.Context()), r.URL.Path)),
+				"query", logredact.SanitizeQuery(r.URL.RawQuery),
+				"route", routePattern,
+				"status", statusOrDefault(ww.status),
+				"duration_ms", time.Since(start).Milliseconds(),
+				"remote_addr", r.RemoteAddr,
+				"user_agent", r.UserAgent(),
+				"content_length", r.ContentLength,
+				"auth_kind", authKind(r),
+			}
+			attrs = append(attrs, db.LogAttrs()...)
+			// The path and query no longer name the play, so this is what ties a
+			// request to the other log lines about it.
+			if id := firstNonEmpty(newCaseInsensitiveQuery(r.URL.Query()).Get("PlaySessionId"), chi.URLParam(r, "playlistId")); id != "" {
+				attrs = append(attrs, "play_session_id", playSessionFingerprint(id))
+			}
+			if aborted {
+				attrs = append(attrs, "outcome", "aborted")
+			}
+			slog.InfoContext(r.Context(), "jellycompat request", attrs...)
+		})
 	})
 }
 

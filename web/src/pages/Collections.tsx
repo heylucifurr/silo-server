@@ -1,4 +1,8 @@
-import { useAllowCollectionDialog } from "@/components/profiles/useAllowCollectionDialog";
+import {
+  CollectionAllowMenu,
+  useAllowCollectionDialog,
+  useAllowServerCollectionDialog,
+} from "@/components/profiles/useAllowCollectionDialog";
 import {
   fetchCollectionEditSnapshot,
   fetchCollectionOrderSnapshot,
@@ -66,6 +70,7 @@ import { cardGridClasses } from "@/lib/uiCustomization";
 import { cn } from "@/lib/utils";
 import { useT, type MessageKey, type Translate } from "@/i18n";
 import { SharedCards, SortableCollectionCard } from "./Collections.cards";
+import { useMotionScrollBehavior } from "@/hooks/usePrefersReducedMotion";
 
 /** Under this width New collection moves to a bar docked at the bottom. */
 const NARROW_QUERY = "(max-width: 1023px)";
@@ -248,7 +253,9 @@ export default function Collections() {
             onChange={changeShow}
           />
         ) : null}
-        {emptyMessage ? <p className="text-muted-foreground text-[13px]">{emptyMessage}</p> : null}
+        {emptyMessage ? (
+          <p className="text-muted-foreground text-[0.8125rem]">{emptyMessage}</p>
+        ) : null}
         {/* The personal cards' place while they load; the server's don't wait for them. */}
         {personalLoading ? <PosterGridSkeleton /> : null}
         <Wall
@@ -273,7 +280,7 @@ export default function Collections() {
         />
         {serverLoading && !personalLoading ? <PosterGridSkeleton /> : null}
         {show === "mine" && canReorder && own.length > 1 ? (
-          <p className="text-muted-foreground flex items-center gap-2 text-[13px]">
+          <p className="text-muted-foreground flex items-center gap-2 text-[0.8125rem]">
             <GripVertical aria-hidden className="size-3.5" />
             {t("web.collections.page.reorderHint")}
           </p>
@@ -531,9 +538,13 @@ function SortableCollectionGrid({
 }) {
   const t = useT();
   const ids = collections.map((collection) => collection.id);
+  const scrollBehavior = useMotionScrollBehavior();
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+      scrollBehavior,
+    }),
   );
   const blockClicks = useClickBlockAfterPointerDrag();
   function handleDragStart(event: DragStartEvent) {
@@ -620,6 +631,7 @@ function Wall({
   loadOnScroll: boolean;
 }) {
   const t = useT();
+  const allowServer = useAllowServerCollectionDialog();
   const { cards, loading, next, failed, refreshFailed, loadNext } = useServerCollectionCards(
     libraries,
     loadOnScroll,
@@ -637,6 +649,7 @@ function Wall({
   };
   return (
     <section aria-label={label} className="grid gap-4">
+      {allowServer.dialog}
       {refreshFailed.map(({ library, error, retry, retrying }) => (
         <RefreshFailedNotice
           key={library.library_id}
@@ -655,6 +668,14 @@ function Wall({
               kind="regular"
               libraryId={libraryId}
               meta={<CollectionMetaLine className="text-xs" itemCount={collection.item_count} />}
+              menu={
+                allowServer.openFor ? (
+                  <CollectionAllowMenu
+                    name={collection.title}
+                    onAllow={() => allowServer.openFor?.(collection)}
+                  />
+                ) : undefined
+              }
             />
           </li>
         ))}

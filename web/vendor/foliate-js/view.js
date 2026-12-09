@@ -7,6 +7,28 @@ const SEARCH_PREFIX = 'foliate-search:'
 
 const NOTE_PREFIX = 'foliate-note:'
 
+// Silo: bound search work so a common term in a long book cannot freeze the
+// reader. Results stop at the limit (search's `limit` option, this by default),
+// a whole-book search ends with { truncated: true } when more matches exist,
+// and long sections yield to the event loop so an aborted search stops before
+// its section is exhausted. A section yields every SEARCH_YIELD_INTERVAL
+// matches and whenever the search has run for SEARCH_TIME_BUDGET ms, so a
+// section with few or no matches cannot block the page either. A whole-book
+// search keeps one budget across sections, so many short sections cannot
+// block it between them.
+export const SEARCH_RESULT_LIMIT = 1000
+const SEARCH_YIELD_INTERVAL = 100
+const SEARCH_TIME_BUDGET = 25
+const yieldToEventLoop = () => new Promise(resolve => setTimeout(resolve))
+// Yields once `clock` has run for SEARCH_TIME_BUDGET ms, or always with
+// `force`, and resolves true when `signal` aborted meanwhile.
+const pauseSearch = async (clock, signal, force = false) => {
+    if (!force && performance.now() - clock.resumed < SEARCH_TIME_BUDGET) return false
+    await yieldToEventLoop()
+    clock.resumed = performance.now()
+    return !!signal?.aborted
+}
+
 const isZip = async file => {
     const arr = new Uint8Array(await file.slice(0, 4).arrayBuffer())
     return arr[0] === 0x50 && arr[1] === 0x4b && arr[2] === 0x03 && arr[3] === 0x04
@@ -585,28 +607,64 @@ export class View extends HTMLElement {
     goRight() {
         return this.book.dir === 'rtl' ? this.prev() : this.next()
     }
-    async * #searchSection(matcher, query, index) {
-        const doc = await this.book.sections[index].createDocument()
-        for (const { range, excerpt } of matcher(doc, query))
-            yield { cfi: this.getCFI(index, range), excerpt }
+    // Yields at most `limit` results for one section, pausing for the event
+    // loop every SEARCH_YIELD_INTERVAL matches or once `clock` has run for
+    // SEARCH_TIME_BUDGET ms; ends early once `signal` aborts.
+    async * #matchSection(matcher, query, index, doc, limit, signal,
+        clock = { resumed: performance.now() }) {
+        let count = 0
+        if (limit <= 0) return
+        for (const result of matcher(doc, query)) {
+            let pause = false
+            if (!result.checkpoint) {
+                const { range, excerpt } = result
+                yield { cfi: this.getCFI(index, range), excerpt }
+                if (++count >= limit) return
+                pause = count % SEARCH_YIELD_INTERVAL === 0
+            }
+            if (await pauseSearch(clock, signal, pause)) return
+        }
     }
-    async * #searchBook(matcher, query) {
+    async * #searchSection(matcher, query, index, limit, signal) {
+        const doc = await this.book.sections[index].createDocument()
+        if (signal?.aborted) return
+        yield* this.#matchSection(matcher, query, index, doc, limit, signal)
+    }
+    // Ends with { truncated: true } when matches run past `limit`. The match
+    // that shows it is read but neither yielded nor outlined.
+    async * #searchBook(matcher, query, limit, signal) {
         const { sections } = this.book
+        let remaining = limit
+        // One budget for the whole book: a section's document can load
+        // without a real wait (FB2 parses synchronously), so short sections
+        // would otherwise run back to back in one task.
+        const clock = { resumed: performance.now() }
         for (const [index, { createDocument }] of sections.entries()) {
             if (!createDocument) continue
             const doc = await createDocument()
-            const subitems = Array.from(matcher(doc, query), ({ range, excerpt }) =>
-                ({ cfi: this.getCFI(index, range), excerpt }))
+            if (signal?.aborted || await pauseSearch(clock, signal)) return
+            const subitems = []
+            for await (const item of this.#matchSection(
+                matcher, query, index, doc, remaining + 1, signal, clock)) subitems.push(item)
+            if (signal?.aborted || await pauseSearch(clock, signal)) return
+            const truncated = subitems.length > remaining
+            if (truncated) subitems.length = remaining
+            remaining -= subitems.length
             const progress = (index + 1) / sections.length
             yield { progress }
             if (subitems.length) yield { index, subitems }
+            if (truncated) {
+                yield { truncated }
+                return
+            }
         }
     }
     async * search(opts) {
         this.clearSearch()
         const { searchMatcher } = await import('./search.js')
         const { sections } = this.book
-        const { query, index, results } = opts
+        const { query, index, results, signal, limit = SEARCH_RESULT_LIMIT } = opts
+        if (signal?.aborted) return
         const matcher = searchMatcher(textWalker,
             { defaultLocale: this.language, ...opts })
 
@@ -623,13 +681,15 @@ export class View extends HTMLElement {
                 }
             })()
             : index != null
-                ? this.#searchSection(matcher, query, index)
-                : this.#searchBook(matcher, query)
+                ? this.#searchSection(matcher, query, index, limit, signal)
+                : this.#searchBook(matcher, query, limit, signal)
 
         const list = []
         this.#searchResults.set(index, list)
 
         for await (const result of iter) {
+            // a superseded search must not draw over the current one
+            if (signal?.aborted) return
             if (result.subitems){
                 const list = result.subitems
                     .map(({ cfi }) => ({ value: SEARCH_PREFIX + cfi }))
@@ -650,6 +710,7 @@ export class View extends HTMLElement {
                 yield result
             }
         }
+        if (signal?.aborted) return
         yield 'done'
     }
     clearSearch() {

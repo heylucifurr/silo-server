@@ -14,6 +14,7 @@ const mocks = vi.hoisted(() => ({
   useCompatConnectInfo: vi.fn(),
   useAccountIdentities: vi.fn(),
   useAuthProviders: vi.fn(),
+  usePublicServerURL: vi.fn(),
   copyTextToClipboard: vi.fn(),
 }));
 
@@ -35,6 +36,10 @@ vi.mock("@/hooks/queries/account", () => ({
 
 vi.mock("@/hooks/queries/authProviders", () => ({
   useAuthProviders: (...args: unknown[]) => mocks.useAuthProviders(...args),
+}));
+
+vi.mock("@/hooks/queries/serverConnections", () => ({
+  usePublicServerURL: (...args: unknown[]) => mocks.usePublicServerURL(...args),
 }));
 
 vi.mock("@/lib/clipboard", () => ({
@@ -181,6 +186,9 @@ describe("ConnectAppsSettings", () => {
       data: { items: [LOCAL_PROVIDER], password_login: true },
       isLoading: false,
     });
+    // No public address configured: the Server field keeps the page address.
+    mocks.usePublicServerURL.mockReset();
+    mocks.usePublicServerURL.mockReturnValue({ data: null, isLoading: false });
   });
 
   // An account whose only way in is the server's OIDC provider, with password
@@ -288,6 +296,45 @@ describe("ConnectAppsSettings", () => {
     expect(container.textContent).not.toContain("johndoe#Doe Household");
   });
 
+  // A directory account signs in to a Jellyfin app with its directory
+  // credentials, which the server routes to the directory (#2871).
+  it("gives a directory account its directory username for Jellyfin apps", async () => {
+    mocks.useCompatConnectInfo.mockReturnValue({
+      data: makeConnectInfo(
+        {},
+        {
+          password_login_available: false,
+          directory_login_available: true,
+          directory_username: "j.doe",
+        },
+      ),
+      isLoading: false,
+    });
+    mocks.useAuthProviders.mockReturnValue({
+      data: { items: [LOCAL_PROVIDER, LDAP_PROVIDER], password_login: true },
+      isLoading: false,
+    });
+
+    render();
+
+    expect(container.textContent).not.toContain("This account can't sign in to a Jellyfin app");
+    expect(container.textContent).toContain("j.doe#Doe Household");
+    // The directory password signs in, not the account's Silo one.
+    expect(container.textContent).toContain("Your Office Directory password");
+    expect(container.textContent).not.toContain("just your account password");
+    expect(container.textContent).not.toContain("johndoe#");
+    // A PIN never reaches the directory, so a PIN-protected profile can't be
+    // reached with password#PIN and isn't offered.
+    expect(findButton(container, "Kids")).toBeUndefined();
+    expect(container.textContent).not.toContain("j.doe#Kids");
+    expect(container.textContent).not.toContain("needs #PIN");
+
+    await click(findButton(container, "A Jellyfin app says my username or password is wrong"));
+    expect(container.textContent).toContain("j.doe");
+    expect(container.textContent).not.toContain("password#PIN");
+    expect(container.textContent).not.toContain("append #PIN");
+  });
+
   it("flags a loopback compat address rather than offering it for copying", () => {
     mocks.useCompatConnectInfo.mockReturnValue({
       data: makeConnectInfo({ public_url: "http://127.0.0.1:8096" }),
@@ -306,16 +353,65 @@ describe("ConnectAppsSettings", () => {
 
   it("tells an OIDC-only account to sign in through its provider on the Silo tab", () => {
     signInWithOIDCOnly();
+    // A configured public address leads both the Server row and the TV-code
+    // activation link, which a phone user reads.
+    const publicURL = "https://silo.example.test";
+    mocks.usePublicServerURL.mockReturnValue({ data: publicURL, isLoading: false });
 
     render("silo");
 
     expect(container.textContent).toContain("Choose Company SSO on the sign-in screen");
-    expect(container.textContent).toContain(`${window.location.origin}/activate`);
+    expect(container.textContent).toContain(`${publicURL}/activate`);
+    expect(container.textContent).not.toContain(window.location.origin);
+    // The Server row's own element holds the bare public address; the TV-code
+    // link's element holds the address plus /activate, and reads left to right.
+    expect(
+      Array.from(container.querySelectorAll("code")).some((code) => code.textContent === publicURL),
+    ).toBe(true);
+    expect(
+      Array.from(container.querySelectorAll("code")).find(
+        (code) => code.textContent === `${publicURL}/activate`,
+      )?.dir,
+    ).toBe("ltr");
     expect(container.textContent).not.toContain("your password");
     expect(container.textContent).not.toContain("Your account password");
     expect(container.textContent).not.toContain("Don't add a # to either field here.");
     // The profile picker still follows sign-in, whatever the method.
     expect(container.textContent).toContain("profile picker");
+  });
+
+  // The other reads can finish before the public-address read. The TV-code
+  // line must wait for it instead of showing the page address a phone can't use.
+  it("keeps the page address off the TV-code line while the public address loads", () => {
+    signInWithOIDCOnly();
+    mocks.usePublicServerURL.mockReturnValue({ data: undefined, isLoading: true });
+
+    render("silo");
+
+    expect(container.textContent).toContain("Choose Company SSO on the sign-in screen");
+    expect(container.textContent).toContain("profile picker");
+    expect(container.textContent).not.toContain("/activate");
+    expect(container.textContent).not.toContain(window.location.origin);
+  });
+
+  // Opened over a LAN address, the page must still hand phones the address
+  // the server publishes. The recovery links stay on the page address.
+  it("shows and copies the public address in the Silo Server field", async () => {
+    const publicURL = "https://silo.example.test";
+    expect(window.location.origin).not.toBe(publicURL);
+    mocks.usePublicServerURL.mockReturnValue({ data: publicURL, isLoading: false });
+
+    render("silo");
+
+    expect(container.textContent).toContain(publicURL);
+    expect(container.textContent).not.toContain(window.location.origin);
+
+    await click(
+      Array.from(container.querySelectorAll("button")).find(
+        (button) => button.getAttribute("aria-label") === "Copy Server",
+      ),
+    );
+    expect(mocks.copyTextToClipboard).toHaveBeenCalledWith(publicURL);
   });
 
   it("asks a directory account for its directory username and password", () => {
@@ -351,6 +447,11 @@ describe("ConnectAppsSettings", () => {
   it("points a break-glass account without a provider to the recovery sign-in", () => {
     mocks.useAuthProviders.mockReturnValue({
       data: { items: [OIDC_PROVIDER], password_login: false },
+      isLoading: false,
+    });
+    // A configured public address must not move the recovery links.
+    mocks.usePublicServerURL.mockReturnValue({
+      data: "https://silo.example.test",
       isLoading: false,
     });
 

@@ -2,10 +2,11 @@
 import { memo, startTransition, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSectionTitle } from "@/lib/sectionTitle";
 import { useT, type Translate } from "@/i18n";
-import { useQueryClient, type QueryClient } from "@tanstack/react-query";
+import { isCancelledError, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { Link } from "react-router";
 import { LayoutDashboard } from "lucide-react";
 import HeroBanner from "@/components/HeroBanner";
+import { loadErrorDescription } from "@/components/loadErrorDescription";
 import SectionRow from "@/components/SectionRow";
 import SeasonalHeroRow from "@/components/SeasonalHeroRow";
 import TasteSeedBanner from "@/components/TasteSeedBanner";
@@ -29,11 +30,8 @@ import { useDedupedSections } from "./sectionDedupe";
 import { useSectionRefreshSignal } from "./homeSurfaceRefresh";
 import { useUICustomization } from "@/hooks/useUICustomization";
 import { carouselIntrinsicHeight } from "@/lib/uiCustomization";
-import {
-  isFirefoxEngine,
-  isWebKitEngine,
-  prefersReducedMotion,
-} from "@/hooks/useImmediateSidebarCollapse";
+import { isFirefoxEngine, isWebKitEngine } from "@/hooks/useImmediateSidebarCollapse";
+import { prefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { SIDEBAR_DETAILS_REVEAL_DEADLINE_MS } from "@/components/sidebarItemNavigation";
 import { markCriticalContentLoaded } from "@/lib/startupPriority";
 import { isSeasonalWebRow } from "@/lib/seasonalBand";
@@ -51,7 +49,7 @@ const DESKTOP_SIDEBAR_QUERY = "(min-width: 64rem)";
 
 export default function Home() {
   const queryClient = useQueryClient();
-  const { data, isLoading, isError, refetch } = useHomeLayout();
+  const { data, isLoading, isError, error, refetch } = useHomeLayout();
   const { data: homeRefreshSignal = 0 } = useSectionRefreshSignal();
   const { cardPresentation } = useUICustomization();
   const sectionTitle = useSectionTitle();
@@ -225,8 +223,8 @@ export default function Home() {
             return next;
           });
         })
-        .catch(() => {
-          if (loadGenerationRef.current !== generation) return;
+        .catch((error: unknown) => {
+          if (loadGenerationRef.current !== generation || isCancelledError(error)) return;
 
           setFailedIds((prev) => {
             const next = new Set(prev);
@@ -362,7 +360,9 @@ export default function Home() {
       <div className="page-shell flex min-h-[50vh] items-center justify-center py-12">
         <div className="surface-panel max-w-md rounded-[1.8rem] border-0 p-6 text-center shadow-none">
           <p className="text-lg font-semibold">{t("web.home.page.loadFailedTitle")}</p>
-          <p className="text-muted-foreground mt-2 text-sm">{t("web.home.page.loadFailedBody")}</p>
+          <p className="text-muted-foreground mt-2 text-sm">
+            {loadErrorDescription(error, t("web.home.page.loadFailedBody"))}
+          </p>
           <button
             type="button"
             onClick={() => void refetch()}
@@ -647,6 +647,7 @@ function renderHeroSlot(
     return (
       <HeroBanner
         items={hero.section.items}
+        libraryId={hero.section.library_id}
         maxSlides={hero.layout.item_limit}
         onRefreshItems={() => refreshSection(hero.layout.id)}
       />

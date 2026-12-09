@@ -162,7 +162,7 @@ Canonical component values (usually the first path segment under `internal/`; `a
 
 `access`, `activitylog`, `adminjob`, `ai`, `api`, `apiv2`, `app`, `audiobooks`, `auth`,
 `autoscan`, `boxsets`, `catalog`, `chapterthumbs`, `collections`, `config`, `dashmetrics`,
-`database`, `diagnostics`, `downloads`, `ebooks`, `extrastills`, `historyimport`,
+`database`, `diagnostics`, `directconn`, `downloads`, `ebooks`, `extrastills`, `historyimport`,
 `jellycompat`, `keptsub`, `libraryingest`, `librarymonitor`, `logstream`, `manga`, `metadata`,
 `netadmin`, `nodeauth`, `nodeconfig`, `nodemetrics`, `nodepool`, `noderecipe`, `noderouting`,
 `nodesessions`, `notifications`, `opslog`, `passwordreset`, `playback`, `plugins`, `policy`,
@@ -331,10 +331,10 @@ transport.
 | Measurement | Population and limits |
 | --- | --- |
 | Go heap/runtime | This Go runtime; excludes FFmpeg, plugins and native allocations such as libvips. |
-| Process CPU/RSS/FDs/threads | This process. RSS and Go memory cannot be subtracted to measure native allocation exactly. |
+| Process CPU/RSS/FDs/threads | This process. RSS and Go memory cannot be subtracted to measure native allocation exactly. `cpu_pct` is CPU over the sample window against the same capacity as `system.cpu_pct`. |
 | Linux process I/O | Kernel process counters can include I/O of children already waited for. These overlap child lifecycle/cgroup accounting. |
 | Cgroup CPU/memory | All members of the reported leaf or visible ancestor. Memory includes cache and native/child allocations; ancestor limits outside the namespace are unavailable. |
-| Live owned children | Bounded FFmpeg sampling, validated by PID/start time. CPU is a changing sum of live lifetime totals, not a counter. RSS can count shared pages repeatedly. |
+| Live owned children | Bounded FFmpeg sampling, validated by PID/start time. CPU seconds are a changing sum of live lifetime totals, not a counter. `cpu_pct` sums per-child growth over the window on the `system.cpu_pct` scale, crediting a newly seen child's lifetime only when it started inside the window; it misses an exiting child's last partial window, a child that starts and exits between two samples, the first window of a child that starts while children are being listed, and a window in which a child could not be read. Only processes whose name contains `ffmpeg` count, not `ffprobe`. RSS can count shared pages repeatedly. |
 | Completed children | Existing process owner's Wait/ProcessState CPU and peak RSS. Peaks are distributions, not concurrent usage. Short-lived processes are counted here. |
 | Host/network/GPU | Scope and source accompany samples. Whole-device/host readings include unrelated tenants and must not be summed per container. |
 | Filesystem | Sampled capacity and inode use per bounded role. Check availability and freshness before using a value. |
@@ -431,6 +431,40 @@ instruments use `silo_`; Go/process collectors retain upstream names. One
 only GC, scheduler, memory classes, CPU classes and synchronization families.
 Audit the emitted families when upgrading Go.
 
+### Aborted responses
+
+A handler that has sent its status and cannot finish the body breaks the
+connection with `panic(http.ErrAbortHandler)`, so the client sees a truncated
+response instead of a clean end. The `/api/v2` and Jellyfin-compatible request
+recorders (the `apiv2 request` and `jellycompat request` lines, their request
+metrics and their spans) run through `httpstream.Serve`, which records the
+request while that panic unwinds and then re-raises it for net/http. While the
+client is still waiting, the request is marked aborted: the
+`jellycompat request` line keeps its `status` field and adds
+`outcome=aborted`, the `apiv2 request` line has `status_class=aborted`, the v2
+and compat `status_class` label is `aborted`, and the v2 and compat spans set
+`http.response.outcome` to `aborted` with an error status. A request whose
+client has gone, including one whose buffered write to the client failed
+(net/http cancels the request context then, a write deadline included), is
+recorded the way a returned request would be. An HTTP/1.1 body sent through
+`ReadFrom` (the sendfile path) is the exception: net/http does not cancel the
+context when that write fails, so a client that stalls there is recorded as
+aborted. The activity log still records only requests that return, so an
+aborted request has no activity row.
+
+Any other panic in a `/api/v2` handler is caught inside the v2 recorder, so it
+never reaches the listener-wide recoverer. A Huma operation's panic is caught
+where its response is buffered; a raw registration's or a v2 middleware's is
+caught by `recoverRaw` (`internal/apiv2/observe.go`). Either way the panic is
+logged once as `apiv2 handler panic`, with its value masked by
+`logredact.SanitizeText`. If nothing was written yet, the client gets the
+`internal_error` problem, recorded as a 5xx; a raw handler's representation
+headers are dropped and the listener's and route's headers (CORS, `nosniff`)
+kept. A raw response that already sent its status is broken with
+`http.ErrAbortHandler` instead and recorded as aborted. A hijacked connection
+is recorded as aborted too, but net/http leaves it open: the handler that
+hijacked it must close it.
+
 ## Jellyfin-compatible listener
 
 The Jellyfin-compatible listener runs on its own `http.Server`, so the native
@@ -449,7 +483,8 @@ fallback, the CORS preflight, or a middleware that refused the request.
   never the raw path or an ID. A request that matched no route is `unmatched`.
 - `method` is a standard method or `other`.
 - `status_class` is `1xx` to `5xx`, `hijacked` when the session socket took
-  over the connection, or `other`.
+  over the connection, `aborted` when the handler broke a response it had
+  started (see [Aborted responses](#aborted-responses)), or `other`.
 - `client` comes from the MediaBrowser `Client` field, then the User-Agent:
   `infuse`, `swiftfin`, `findroid`, `streamyfin`, `wholphin`, `fladder`,
   `moonfin`, `senplayer`, `vidhub`, `kodi`, `jellyfin-web`,
@@ -482,7 +517,8 @@ the per-scrape sample limit in the
 Latency for one client on one route lives on the trace. Each request opens a
 server span named `jellycompat <METHOD> <route>` with `http.request.method`,
 `http.route`, `http.response.status_code` (or `http.response.outcome` set to
-`hijacked`) and `jellycompat.client`. Postgres, Redis and S3 dependency spans
+`hijacked`; `aborted` is set alongside the status code once one was sent) and
+`jellycompat.client`. Postgres, Redis and S3 dependency spans
 started during the request are its children instead of separate root traces.
 The span carries no path, query, header value or body. A `/socket` span stays
 open for the life of the connection, as the native v2 socket spans do. It holds

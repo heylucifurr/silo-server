@@ -13,6 +13,7 @@ import {
 import {
   adminSignInErrorText,
   authBindingOf,
+  authBindingFieldIsManaged,
   authProviderLabel,
   networkSignInInstallations,
   savedAutoProvision,
@@ -22,8 +23,7 @@ import { pluginPagePath } from "@/lib/pluginPresentation";
 import { useT } from "@/i18n";
 
 import { FieldGroup } from "./FieldGroup";
-import { SettingFieldRow } from "./SettingField";
-import { useBranding } from "@/hooks/useBranding";
+import { SettingFieldRow, SettingFieldStatus } from "./SettingField";
 
 const GRANT_EXAMPLE = `"grants": [
   {"src": ["group:family-admins"], "dst": ["tag:silo"],
@@ -34,6 +34,9 @@ const GRANT_EXAMPLE = `"grants": [
 
 // Code quoted in the explanation: the tailnet capability and the grants' JSON.
 const CAPABILITY = "siloserver.org/cap/silo";
+const ADMIN_ROLE = `{"role":"admin"}`;
+const USER_ROLE = `{"role":"user"}`;
+
 function code(chunks: React.ReactNode[]) {
   return <code className="font-mono">{chunks}</code>;
 }
@@ -70,7 +73,6 @@ export function NetworkSignInSection({
 }
 
 function NetworkSignInRow({ installation }: { installation: PluginInstallation }) {
-  const { serverName } = useBranding();
   const t = useT();
   const updateBinding = useUpdateSignInBinding();
   const bindingWrites = useIsMutating({ mutationKey: signInBindingMutationKey });
@@ -78,16 +80,21 @@ function NetworkSignInRow({ installation }: { installation: PluginInstallation }
   const feedbackRef = useRef<HTMLParagraphElement>(null);
   const enabledId = useId();
   const autoProvisionId = useId();
+  const enabledNote = useId();
+  const autoProvisionNote = useId();
   const label = authProviderLabel(installation);
   const enabled = authBindingOf(installation)?.enabled === true;
   const autoProvision = savedAutoProvision(installation);
   const pending = bindingWrites > 0;
+  const enabledManaged = authBindingFieldIsManaged(installation, "enabled");
+  const autoProvisionManaged = authBindingFieldIsManaged(installation, "auto_provision");
+  const managed = t("web.admin.plugins.provisioning.managed");
 
   function write(change: { enabled?: boolean; auto_provision?: boolean }, success: string) {
     updateBinding.mutate(
       {
         installationId: installation.id,
-        body: signInBindingWrite(installation, { ...change, default_login: false }),
+        body: signInBindingWrite(installation, change),
       },
       {
         onSuccess: () => setFeedback({ tone: "ok", text: success }),
@@ -110,11 +117,19 @@ function NetworkSignInRow({ installation }: { installation: PluginInstallation }
         label={t("web.admin.settings.signIn.network.enableLabel", { name: label })}
         htmlFor={enabledId}
         description={t("web.admin.settings.signIn.network.enableDescription", { name: label })}
+        status={
+          enabledManaged ? (
+            <SettingFieldStatus>
+              <span id={enabledNote}>{managed}</span>
+            </SettingFieldStatus>
+          ) : null
+        }
       >
         <Switch
           id={enabledId}
           checked={enabled}
-          disabled={pending}
+          disabled={pending || enabledManaged}
+          aria-describedby={enabledManaged ? enabledNote : undefined}
           onCheckedChange={(checked) =>
             write(
               { enabled: checked },
@@ -131,11 +146,19 @@ function NetworkSignInRow({ installation }: { installation: PluginInstallation }
         description={t("web.admin.settings.signIn.network.autoProvisionDescription", {
           name: label,
         })}
+        status={
+          autoProvisionManaged ? (
+            <SettingFieldStatus>
+              <span id={autoProvisionNote}>{managed}</span>
+            </SettingFieldStatus>
+          ) : null
+        }
       >
         <Switch
           id={autoProvisionId}
           checked={autoProvision}
-          disabled={pending}
+          disabled={pending || autoProvisionManaged}
+          aria-describedby={autoProvisionManaged ? autoProvisionNote : undefined}
           onCheckedChange={(checked) =>
             write(
               { auto_provision: checked },
@@ -159,15 +182,12 @@ function NetworkSignInRow({ installation }: { installation: PluginInstallation }
             })}
           </p>
           <p>
-            Roles come from grants in your tailnet policy: a{" "}
-            <code className="font-mono">siloserver.org/cap/silo</code> grant with{" "}
-            <code className="font-mono">{`{"role":"admin"}`}</code> makes someone a {serverName} admin, and{" "}
-            <code className="font-mono">{`{"role":"user"}`}</code> a regular user. Anyone who can
-            edit the tailnet policy can make themselves a {serverName} admin. Without a grant, a
-            person&apos;s role is left as it is, so removing someone&apos;s admin grant doesn&apos;t
-            demote them: grant them <code className="font-mono">{`{"role":"user"}`}</code> instead.
-            Policy changes apply at the next sign-in or access re-check. An account that also signs
-            in through your main sign-in provider takes its role from that provider.
+            {t("web.admin.settings.signIn.network.howRoles", {
+              capability: CAPABILITY,
+              admin_role: ADMIN_ROLE,
+              user_role: USER_ROLE,
+              code,
+            })}
           </p>
           <pre className="bg-muted overflow-x-auto rounded-md p-3 font-mono">{GRANT_EXAMPLE}</pre>
           <p>

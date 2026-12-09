@@ -809,7 +809,7 @@ describe("an anticipated slide", () => {
     const item = movieSlide({
       content_id: "ext:movie-1083381",
       tmdb_id: "1083381",
-      availability: "unreleased",
+      anticipated_availability: "unreleased",
       release_date: "2026-12-18",
     });
     render(hero({ items: [item] }));
@@ -823,7 +823,7 @@ describe("an anticipated slide", () => {
     const item = movieSlide({
       content_id: "ext:movie-603",
       tmdb_id: "603",
-      availability: "released_unowned",
+      anticipated_availability: "released_unowned",
       release_date: "2026-01-01",
     });
     render(hero({ items: [item] }));
@@ -840,7 +840,7 @@ describe("an anticipated slide", () => {
   });
 
   it("keeps Play for an anticipated title the library now has", () => {
-    const item = movieSlide({ content_id: "movie-1", availability: "in_library" });
+    const item = movieSlide({ content_id: "movie-1", anticipated_availability: "in_library" });
     render(hero({ items: [item] }));
 
     expect(screen.queryByText(/Coming soon/)).not.toBeInTheDocument();

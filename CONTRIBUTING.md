@@ -116,8 +116,9 @@ code: architecture, invariants, API contracts, and development setup. Guides
 for installing, configuring, operating, or troubleshooting Silo belong in the
 [user manual](https://siloserver.org/docs), which lives in
 [Silo-Server/siloserver.org](https://github.com/Silo-Server/siloserver.org).
-This repository does not accept operator or user guides; open those pull
-requests against the website repository instead.
+This repository does not accept operator or user guides. To ask for a new
+guide or a fix to an existing one, open a docs issue in the website repository
+(see [Update the user manual](#update-the-user-manual)).
 
 Choose the repository that owns the behavior before implementation begins.
 This repository owns the backend, web app, native API, Jellyfin compatibility,
@@ -211,6 +212,13 @@ When a change makes a test redundant, delete it in the same change. Reviewers,
 human or agent, should ask for a test only when its absence lets a regression
 these rules cover go unnoticed.
 
+### Verify affected behavior in the pull request
+
+Use the [PR verification guide](docs/architecture/pr-verification.md) to choose
+cases for the behavior your change can affect. Run the relevant automated
+checks and exercise the affected cases with disposable data. Record what you
+observed in the [pull request evidence](#show-visible-changes).
+
 ## Development setup
 
 [DEVELOPMENT.md](DEVELOPMENT.md) covers prerequisites, local services, builds,
@@ -254,6 +262,7 @@ cd ..
 make test-web
 
 # Generated contracts, fixtures, and docs hygiene
+make verify-fork-pins
 make verify-settings-bindings-all
 make verify-playback-fixtures
 make verify-route-inventory
@@ -364,9 +373,15 @@ private infrastructure. Never claim a check passed or ran on a target it did not
 The user manual and feature pages on [siloserver.org](https://siloserver.org)
 live in a separate repository,
 [Silo-Server/siloserver.org](https://github.com/Silo-Server/siloserver.org),
-and nothing updates them automatically. To write or fix a guide, open a pull
-request there. When a code change here leaves the site wrong or incomplete,
-open an issue there.
+and nothing updates them automatically. To report a guide that is wrong,
+missing, or out of date, open a docs issue there instead of a pull request:
+select **Suggest a change** at the bottom of the page, or use the
+[Suggest a docs change](https://github.com/Silo-Server/siloserver.org/issues/new?template=docs.yml)
+form. For a guide that doesn't exist yet, give the closest page under
+**Page**, as [Improve these docs](https://siloserver.org/docs/improve-the-docs)
+describes. Contributors don't open pull requests in that repository;
+maintainers make the change from the issue. When a code change here leaves the
+site wrong or incomplete, open a docs issue there as well.
 
 A change needs a docs issue when it:
 
@@ -433,6 +448,16 @@ change could reach, and list the affected tasks and cases on the
 Breaking a passed case unintentionally is a regression and blocks merge. A
 deliberate change to validated behavior must say why and still meet the
 published criterion; changing the criterion itself needs a maintainer decision.
+
+A change users can notice in the web app, or a server change that clients show,
+is not done until each client the pull request leaves out (Apple, Android, Roku,
+and Web) has been handled or ruled out. For each one that needs the same change,
+open an issue in its repository at minimum, linking your pull request; search
+first and add to an existing issue when there is one. Open a pull request there
+too if you can build and verify that client and its contribution rules let you.
+List the outcome on the `Other clients:` line, or write `Other clients: N/A (no
+client-visible change)`. [Cross-client parity](AGENTS.md#cross-client-parity)
+has the details.
 
 ### Write the description
 

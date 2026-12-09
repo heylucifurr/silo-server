@@ -7,6 +7,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/Silo-Server/silo-server/internal/nodepool"
 	"github.com/Silo-Server/silo-server/internal/streamtoken"
 	"github.com/Silo-Server/silo-server/internal/tonemap"
 )
@@ -41,6 +42,16 @@ type RecipeCard struct {
 	RoutingEgress          string  `json:"routing_egress,omitempty"`
 	RoutingEgressNodeID    int     `json:"routing_egress_node_id,omitempty"`
 
+	// MediaTransport and PathGeneration mirror Session's connection
+	// attribution so a rebuilt session keeps it. Stored cards carry them;
+	// stream-token claims never do.
+	MediaTransport string `json:"media_transport,omitempty"`
+	PathGeneration uint64 `json:"path_generation,omitempty"`
+	// MoveGeneration is the monotonic compare-and-set generation of a remote
+	// failover move (e.g. ABS HLS) so a slower mover cannot overwrite a newer
+	// executor's recipe card in Redis.
+	MoveGeneration int `json:"move_generation,omitempty"`
+
 	// PlayMethod discriminates which serve path reconstructs this session
 	// (direct / remux / transcode). Empty decodes as PlayTranscode for
 	// back-compat with cards written before direct/remux were reconstructable.
@@ -67,6 +78,12 @@ type RecipeCard struct {
 	DeviceID         string `json:"device_id,omitempty"`
 	DevicePlatform   string `json:"device_platform,omitempty"`
 	IsJellyfinCompat bool   `json:"is_jellyfin_compat,omitempty"`
+	// AdaptationReasons is the admin views' account of why the route adapts,
+	// kept like the client metadata above and never projected into claims.
+	AdaptationReasons []string `json:"adaptation_reasons,omitempty"`
+	// Subtitle is the subtitle the committed plan delivers, kept for the
+	// admin views like AdaptationReasons.
+	Subtitle *SessionSubtitle `json:"subtitle,omitempty"`
 
 	// Header-authenticated recovery. A session that negotiated
 	// header_authenticated_media_v1 publishes no stream token, so the API keeps
@@ -99,6 +116,9 @@ type RecipeCard struct {
 	SourceVideoCodec           string                 `json:"source_video_codec,omitempty"`
 	SourceVideoProfile         string                 `json:"source_video_profile,omitempty"`
 	SourceVideoBitDepth        int                    `json:"source_video_bit_depth,omitempty"`
+	SourceVideoProgressive     bool                   `json:"source_video_progressive,omitempty"`
+	SourceVideoWidth           int                    `json:"source_video_width,omitempty"`
+	SourceVideoHeight          int                    `json:"source_video_height,omitempty"`
 	SourceAudioChannels        int                    `json:"source_audio_channels,omitempty"`
 	SoftwareVideoDecode        bool                   `json:"software_video_decode,omitempty"`
 	ToneMapPolicy              tonemap.Policy         `json:"tone_map_policy,omitempty"`
@@ -118,6 +138,8 @@ type RecipeCard struct {
 	VideoRange                 string                 `json:"video_range,omitempty"`
 	CopyVideoMPEGTS            bool                   `json:"copy_video_mpegts,omitempty"`
 	KeyframePlaylist           bool                   `json:"keyframe_playlist,omitempty"`
+	KeyframePlanned            bool                   `json:"keyframe_planned,omitempty"`
+	KeyframePlanResume         bool                   `json:"keyframe_plan_resume,omitempty"`
 	SeekSeconds                float64                `json:"seek_seconds"`
 	StreamOriginSeconds        float64                `json:"stream_origin_seconds,omitempty"`
 	CopySeekAnchorResolved     bool                   `json:"copy_seek_anchor_resolved,omitempty"`
@@ -152,6 +174,12 @@ type RecipeCard struct {
 	// a reconstructed session, and the API relaying a node's playlist, keep
 	// the playlist form the client negotiated.
 	HLSVariableSubstitution bool `json:"hls_variable_substitution,omitempty"`
+
+	// AudiobookFiles are the files of an audiobook HLS run
+	// (TranscodeOpts.AudiobookFiles), with their catalog paths. Its card's
+	// PlayMethod is PlayAudiobookHLSV1. A transcode node reads each file
+	// through its own source grant, never the path.
+	AudiobookFiles []AudiobookFile `json:"audiobook_files,omitempty"`
 }
 
 const playMethodCopyFMP4V1 PlayMethod = streamtoken.PlayMethodCopyFMP4Transcode
@@ -197,6 +225,21 @@ func (e RecipeExecutor) NamesAnotherNode(card RecipeCard) bool {
 		nodeURL != "" && cardURL != "" && cardURL != nodeURL
 }
 
+// IssuedForAnotherRoute is NamesAnotherNode for the core stopping the node at
+// e.NodeURL, the URL it dialed. The core knows that URL exactly, so the card's
+// own node URL decides: a card naming a different node URL was written for
+// another start of the transport id (a move, or the next candidate a
+// Jellyfin-compatible start tried) and is kept, whatever row id it carries,
+// which a candidate's card may lack or carry stale. Only a card without a URL
+// falls back to the row ids, kept when both are known and differ.
+func (e RecipeExecutor) IssuedForAnotherRoute(card RecipeCard) bool {
+	stopped, issued := nodepool.CanonicalNodeURL(e.NodeURL), nodepool.CanonicalNodeURL(card.TranscodeNodeURL)
+	if stopped != "" && issued != "" {
+		return issued != stopped
+	}
+	return e.NodeID > 0 && card.RoutingExecutionNodeID > 0 && card.RoutingExecutionNodeID != e.NodeID
+}
+
 func normalizeExecutorURL(nodeURL string) string {
 	return strings.TrimRight(strings.TrimSpace(nodeURL), "/")
 }
@@ -227,7 +270,10 @@ func NewRecipeCard(userID int, profileID string, mediaFileID int, transcodeNodeU
 	opts = resolveSoftwareVideoDecode(opts)
 	playMethod := PlayTranscode
 	copyFMP4RecipeVersion := ""
-	if strings.EqualFold(strings.TrimSpace(opts.TargetCodecVideo), "copy") {
+	switch {
+	case audiobookHLS(opts):
+		playMethod = PlayAudiobookHLSV1
+	case strings.EqualFold(strings.TrimSpace(opts.TargetCodecVideo), "copy"):
 		playMethod = playMethodCopyFMP4V1
 		copyFMP4RecipeVersion = CopyFMP4RecipeVersion
 	}
@@ -246,6 +292,9 @@ func NewRecipeCard(userID int, profileID string, mediaFileID int, transcodeNodeU
 		SourceVideoCodec:           opts.SourceVideoCodec,
 		SourceVideoProfile:         opts.SourceVideoProfile,
 		SourceVideoBitDepth:        opts.SourceVideoBitDepth,
+		SourceVideoProgressive:     opts.SourceVideoProgressive,
+		SourceVideoWidth:           opts.SourceVideoWidth,
+		SourceVideoHeight:          opts.SourceVideoHeight,
 		SourceAudioChannels:        opts.SourceAudioChannels,
 		SoftwareVideoDecode:        opts.SoftwareVideoDecode,
 		ToneMapPolicy:              opts.ToneMapPolicy,
@@ -264,6 +313,8 @@ func NewRecipeCard(userID int, profileID string, mediaFileID int, transcodeNodeU
 		VideoRange:                 opts.VideoRange,
 		CopyVideoMPEGTS:            opts.CopyVideoMPEGTS,
 		KeyframePlaylist:           opts.KeyframePlaylist,
+		KeyframePlanned:            opts.KeyframePlanned,
+		KeyframePlanResume:         opts.KeyframePlanResume,
 		SeekSeconds:                opts.SeekSeconds,
 		StreamOriginSeconds:        opts.StreamOriginSeconds,
 		CopySeekAnchorResolved:     opts.CopySeekAnchorResolved,
@@ -291,6 +342,7 @@ func NewRecipeCard(userID int, profileID string, mediaFileID int, transcodeNodeU
 		FastStart:                  opts.FastStart,
 		ThrottleSeconds:            opts.ThrottleSeconds,
 		HLSVariableSubstitution:    opts.HLSVariableSubstitution,
+		AudiobookFiles:             slices.Clone(opts.AudiobookFiles),
 	}
 }
 
@@ -356,6 +408,9 @@ func (c RecipeCard) TranscodeOpts(outputDir, ffmpegPath string, logSink FFmpegLo
 		SourceVideoCodec:           c.SourceVideoCodec,
 		SourceVideoProfile:         c.SourceVideoProfile,
 		SourceVideoBitDepth:        c.SourceVideoBitDepth,
+		SourceVideoProgressive:     c.SourceVideoProgressive,
+		SourceVideoWidth:           c.SourceVideoWidth,
+		SourceVideoHeight:          c.SourceVideoHeight,
 		SourceAudioChannels:        c.SourceAudioChannels,
 		SoftwareVideoDecode:        c.SoftwareVideoDecode,
 		ToneMapPolicy:              c.ToneMapPolicy,
@@ -375,6 +430,8 @@ func (c RecipeCard) TranscodeOpts(outputDir, ffmpegPath string, logSink FFmpegLo
 		VideoRange:                 c.VideoRange,
 		CopyVideoMPEGTS:            c.CopyVideoMPEGTS,
 		KeyframePlaylist:           c.KeyframePlaylist,
+		KeyframePlanned:            c.KeyframePlanned,
+		KeyframePlanResume:         c.KeyframePlanResume,
 		SeekSeconds:                c.SeekSeconds,
 		StreamOriginSeconds:        c.StreamOriginSeconds,
 		CopySeekAnchorResolved:     c.CopySeekAnchorResolved,
@@ -403,6 +460,7 @@ func (c RecipeCard) TranscodeOpts(outputDir, ffmpegPath string, logSink FFmpegLo
 		FastStart:                  c.FastStart,
 		ThrottleSeconds:            c.ThrottleSeconds,
 		HLSVariableSubstitution:    c.HLSVariableSubstitution,
+		AudiobookFiles:             slices.Clone(c.AudiobookFiles),
 		NodeType:                   "integrated",
 		ExecutionMode:              "integrated",
 		FFmpegLogSink:              logSink,
@@ -490,6 +548,9 @@ func (c RecipeCard) ToClaims() streamtoken.Claims {
 		SourceVideoCodec:           c.SourceVideoCodec,
 		SourceVideoProfile:         c.SourceVideoProfile,
 		SourceVideoBitDepth:        c.SourceVideoBitDepth,
+		SourceVideoProgressive:     c.SourceVideoProgressive,
+		SourceVideoWidth:           c.SourceVideoWidth,
+		SourceVideoHeight:          c.SourceVideoHeight,
 		SourceAudioChannels:        sourceAudioChannels,
 		SoftwareVideoDecode:        c.SoftwareVideoDecode,
 		ToneMapPolicy:              string(c.ToneMapPolicy),
@@ -508,6 +569,7 @@ func (c RecipeCard) ToClaims() streamtoken.Claims {
 		VideoRange:                 c.VideoRange,
 		CopyVideoMPEGTS:            c.CopyVideoMPEGTS,
 		KeyframePlaylist:           c.KeyframePlaylist,
+		KeyframePlanResume:         c.KeyframePlanResume,
 		SeekSeconds:                c.SeekSeconds,
 		StreamOriginSeconds:        c.StreamOriginSeconds,
 		CopySeekAnchorResolved:     c.CopySeekAnchorResolved,
@@ -627,6 +689,9 @@ func RecipeCardFromClaims(c *streamtoken.Claims) RecipeCard {
 		SourceVideoCodec:              c.SourceVideoCodec,
 		SourceVideoProfile:            c.SourceVideoProfile,
 		SourceVideoBitDepth:           c.SourceVideoBitDepth,
+		SourceVideoProgressive:        c.SourceVideoProgressive,
+		SourceVideoWidth:              c.SourceVideoWidth,
+		SourceVideoHeight:             c.SourceVideoHeight,
 		SourceAudioChannels:           c.SourceAudioChannels,
 		SoftwareVideoDecode:           c.SoftwareVideoDecode,
 		ToneMapPolicy:                 tonemap.Policy(c.ToneMapPolicy),
@@ -645,6 +710,7 @@ func RecipeCardFromClaims(c *streamtoken.Claims) RecipeCard {
 		VideoRange:                    c.VideoRange,
 		CopyVideoMPEGTS:               c.CopyVideoMPEGTS,
 		KeyframePlaylist:              c.KeyframePlaylist,
+		KeyframePlanResume:            c.KeyframePlanResume,
 		SeekSeconds:                   c.SeekSeconds,
 		StreamOriginSeconds:           c.StreamOriginSeconds,
 		CopySeekAnchorResolved:        c.CopySeekAnchorResolved,

@@ -11,6 +11,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/Silo-Server/silo-server/internal/nodeauth"
 	"github.com/Silo-Server/silo-server/internal/workmetrics"
 
 	"github.com/google/uuid"
@@ -96,12 +97,14 @@ type ArtifactNotifier func(ctx context.Context, d *Download)
 // jobs, drains them through a bounded worker pool with leased heartbeats, and
 // recovers stranded jobs on startup.
 type ArtifactManager struct {
-	repo                 *ArtifactRepository
-	downloads            *Repository
-	fileRepo             FileResolver
-	preparer             EncodePreparer
-	owner                string
-	liveCfg              func() *config.Config
+	repo      *ArtifactRepository
+	downloads *Repository
+	fileRepo  FileResolver
+	preparer  EncodePreparer
+	owner     string
+	liveCfg   func() *config.Config
+	// nodeKeys signs requests to transcode nodes; see SetNodeKeys.
+	nodeKeys             nodeauth.Keyring
 	settings             SettingsReader
 	notify               ArtifactNotifier
 	remoteRecoveryBudget time.Duration
@@ -580,7 +583,7 @@ func (m *ArtifactManager) localToneMapCapabilities(ctx context.Context) (tonemap
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
-	return tonemap.Probe(ctx, playback.ResolveFFmpegPath(cfg.Playback.FFmpegPath), backend, cfg.Playback.HWDevice)
+	return tonemap.Probe(ctx, playback.ResolveFFmpegPath(cfg.Playback.FFmpegPath), backend, playback.ToneMapProbeDevice(cfg.Playback.HWDevice, backend))
 }
 
 // is4KDownloadSource applies the download transcode gate to either probed track
@@ -656,6 +659,13 @@ func (m *ArtifactManager) recoverQueueState(ctx context.Context) {
 			m.publish(ctx, d)
 			changed[d.ArtifactID] = struct{}{}
 		}
+	}
+	// Retire jobs no download needs before anything claims them. A create
+	// that links one meanwhile is repaired by the requeue below.
+	if retired, err := m.repo.RetireStaleAbandonedPreparations(ctx); err != nil {
+		slog.WarnContext(ctx, "retiring preparations no download needs failed", "component", "downloads", "error", err)
+	} else {
+		m.announceRetired(ctx, retired)
 	}
 	// A replica that predates expiry links new downloads to an expired row
 	// as if it were queued. Requeue those so they are prepared.
@@ -879,43 +889,133 @@ func (m *ArtifactManager) requeueRemoteArtifactWithFence(ctx context.Context, a 
 // drain claims and encodes jobs through a bounded worker pool until the queue is
 // empty or the context is canceled.
 func (m *ArtifactManager) drain(ctx context.Context) error {
-	maxConcurrent := m.downloadConfig().MaxConcurrentPrepares
-	if maxConcurrent <= 0 {
-		maxConcurrent = 2
+	return drainPool(ctx, m.prepareLimit, prepareLimitRecheck,
+		func(ctx context.Context, running []string) (*Artifact, error) {
+			job, err := m.repo.ClaimNext(ctx, m.owner, artifactLease, running)
+			if err == nil {
+				m.notifyPreparationChanged(ctx, job.ID)
+			}
+			return job, err
+		},
+		m.encodeOne)
+}
+
+// prepareLimitRecheck bounds how long a full pool waits before it reads the
+// live download.max_concurrent_prepares again.
+const prepareLimitRecheck = 2 * time.Second
+
+// prepareLimit is this replica's current preparation worker count.
+func (m *ArtifactManager) prepareLimit() int {
+	if n := m.downloadConfig().MaxConcurrentPrepares; n > 0 {
+		return n
 	}
-	sem := make(chan struct{}, maxConcurrent)
-	var wg sync.WaitGroup
-	for {
-		// Acquire a worker slot BEFORE claiming. A claimed job is leased but only
-		// heartbeated once encodeOne runs; claiming first and then blocking for a
-		// slot would leave the job leased-but-unattended, so its lease could lapse
-		// while it waits — letting another node steal it and encode the same
-		// output path concurrently. Reserving the slot first closes that window.
+	return 2
+}
+
+// drainPool claims jobs and runs each on its own goroutine until claim reports
+// ErrNoArtifactJob or fails with no job running. It reads limit() before
+// every claim, so a changed setting applies to the running queue: a raised
+// limit claims more jobs at once, and a lowered one starts nothing until the
+// running count falls below it. Running jobs are never stopped. A full pool
+// re-reads the limit when a job finishes and at least every recheck. An empty
+// queue with jobs still running claims again on the same schedule, so a job
+// queued meanwhile takes a free slot without waiting for those jobs to end.
+// Nothing else would start it: while this run drains, the task manager turns
+// away the kick that job's create sends.
+//
+// claim receives the IDs this pool is running and must not return one of
+// them: a running job whose lease lapsed (its heartbeat kept failing through a
+// database outage) is claimable again, and a second run of it would encode the
+// same output path beside the first.
+func drainPool(ctx context.Context, limit func() int, recheck time.Duration,
+	claim func(ctx context.Context, running []string) (*Artifact, error), run func(context.Context, *Artifact)) error {
+	var (
+		wg     sync.WaitGroup
+		mu     sync.Mutex
+		active = map[string]struct{}{}
+	)
+	defer wg.Wait()
+	count := func() int {
+		mu.Lock()
+		defer mu.Unlock()
+		return len(active)
+	}
+	runningIDs := func() []string {
+		mu.Lock()
+		defer mu.Unlock()
+		ids := make([]string, 0, len(active))
+		for id := range active {
+			ids = append(ids, id)
+		}
+		return ids
+	}
+	freed := make(chan struct{}, 1)
+	ticker := time.NewTicker(recheck)
+	defer ticker.Stop()
+	// wake blocks until a job finishes, the recheck elapses, or ctx ends.
+	wake := func() error {
 		select {
-		case sem <- struct{}{}:
+		case <-freed:
+		case <-ticker.C:
 		case <-ctx.Done():
-			wg.Wait()
 			return ctx.Err()
 		}
-		job, err := m.repo.ClaimNext(ctx, m.owner, artifactLease)
-		if err != nil {
-			<-sem // release the slot we reserved but won't use
-			if errors.Is(err, ErrNoArtifactJob) {
-				break
+		return nil
+	}
+	for {
+		// Wait for a free slot BEFORE claiming. A claimed job is leased but only
+		// heartbeated once encodeOne runs; claiming first and then waiting for a
+		// slot would leave the job leased-but-unattended, so its lease could lapse
+		// while it waits — letting another node steal it and encode the same
+		// output path concurrently. Waiting first closes that window.
+		for count() >= limit() {
+			if err := wake(); err != nil {
+				return err
 			}
-			wg.Wait()
-			return err // includes context cancellation (pgx honors ctx)
 		}
-		m.notifyPreparationChanged(ctx, job.ID)
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		job, err := claim(ctx, runningIDs())
+		if err != nil {
+			if ctxErr := ctx.Err(); ctxErr != nil {
+				return ctxErr // pgx honors ctx, so a canceled claim fails too
+			}
+			if count() == 0 {
+				if errors.Is(err, ErrNoArtifactJob) {
+					return nil
+				}
+				return err
+			}
+			// Jobs still run, so this run stays alive for them anyway: a
+			// failed claim (a database blip) is retried on the same schedule
+			// rather than ending claims until they finish.
+			if !errors.Is(err, ErrNoArtifactJob) {
+				slog.WarnContext(ctx, "claiming a download artifact job failed; retrying", "component", "downloads", "error", err)
+			}
+			if err := wake(); err != nil {
+				return err
+			}
+			continue
+		}
+		mu.Lock()
+		active[job.ID] = struct{}{}
+		mu.Unlock()
 		wg.Add(1)
 		go func(a *Artifact) {
 			defer wg.Done()
-			defer func() { <-sem }()
-			m.encodeOne(ctx, a)
+			defer func() {
+				mu.Lock()
+				delete(active, a.ID)
+				mu.Unlock()
+				select {
+				case freed <- struct{}{}:
+				default:
+				}
+			}()
+			run(ctx, a)
 		}(job)
 	}
-	wg.Wait()
-	return nil
 }
 
 // encodeOne runs one claimed job to completion, extending its lease via a
@@ -1117,6 +1217,11 @@ func validateArtifactToneMapRevision(file *models.MediaFile, artifact *Artifact)
 	if frozen != tonemap.RevisionForFile(file) {
 		return fmt.Errorf("%w: tone-map source revision changed", tonemap.ErrSourceRevisionChanged)
 	}
+	// The HDR10+ backfill records the first frame's range without a new
+	// probe, so the revision stays the same while the source kind can change.
+	if kind := tonemap.ResolveSource(tonemap.MetadataForFile(file)).Kind; kind != artifact.ToneMapSourceKind {
+		return fmt.Errorf("%w: tone-map source kind changed from %q to %q", tonemap.ErrSourceRevisionChanged, artifact.ToneMapSourceKind, kind)
+	}
 	return nil
 }
 
@@ -1195,6 +1300,7 @@ func (m *ArtifactManager) buildOpts(file *models.MediaFile, a *Artifact) playbac
 		}
 	}
 	sourceVideoCodec, sourceVideoProfile, sourceVideoBitDepth := playback.SourceVideoTranscodeFacts(file)
+	sourceVideoWidth, sourceVideoHeight := playback.SourceVideoDimensions(file)
 	toneMapPolicy := a.ToneMapPolicy
 	if a.ToneMapMode == "" {
 		toneMapPolicy = ""
@@ -1217,10 +1323,14 @@ func (m *ArtifactManager) buildOpts(file *models.MediaFile, a *Artifact) playbac
 	m.mu.Unlock()
 	return playback.TranscodeOpts{
 		InputPath:                  file.FilePath,
+		MediaFileID:                file.ID,
 		SessionID:                  playback.DownloadPrepareLogSessionID(a.ID),
 		SourceVideoCodec:           sourceVideoCodec,
 		SourceVideoProfile:         sourceVideoProfile,
 		SourceVideoBitDepth:        sourceVideoBitDepth,
+		SourceVideoProgressive:     playback.SourceVideoProgressive(file),
+		SourceVideoWidth:           sourceVideoWidth,
+		SourceVideoHeight:          sourceVideoHeight,
 		SoftwareVideoDecode:        playback.RequiresSoftwareVideoDecode(sourceVideoCodec, sourceVideoProfile, sourceVideoBitDepth),
 		TargetCodecVideo:           a.CodecVideo,
 		TargetCodecAudio:           a.CodecAudio,
@@ -1245,6 +1355,7 @@ func (m *ArtifactManager) buildOpts(file *models.MediaFile, a *Artifact) playbac
 		HWAccel:                    cfg.Playback.HWAccel,
 		HWDevice:                   cfg.Playback.HWDevice,
 		TotalDuration:              float64(file.Duration),
+		SourceFrameRate:            playback.FileFrameRate(file),
 		NodeType:                   "integrated",
 		ExecutionMode:              "download_prepare",
 		FFmpegLogSink:              ffmpegLogs,

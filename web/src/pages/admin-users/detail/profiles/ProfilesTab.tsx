@@ -205,7 +205,11 @@ function ProfileRow({
       <InitialAvatar name={profile.name} seed={seed} src={profile.avatar_url} />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span title={profile.name} className="max-w-full min-w-0 truncate text-sm font-medium">
+          <span
+            title={profile.name}
+            dir="auto"
+            className="max-w-full min-w-0 truncate text-sm font-medium"
+          >
             {profile.name}
           </span>
           {profile.is_primary ? (
@@ -294,8 +298,8 @@ function ProfileEditor({
 }) {
   const t = useT();
   const libraries = useAccountLibraries(user);
-  // The advisory-age flags describe this server, which the admin's own
-  // profile list reports.
+  // The profile capability flags describe this server, which the admin's
+  // own profile list reports.
   const server = useProfiles();
   const editId = editing?.mode === "edit" ? editing.id : null;
   const full = useAdminUserProfile(user.id, editId);
@@ -340,6 +344,7 @@ function ProfileEditor({
         libraries={libraries}
         advisoryAgeSupported={server.maxAdvisoryAgeSupported}
         requireAdvisoryAgeSupported={server.requireAdvisoryAgeSupported}
+        requestsAllowedSupported={server.requestsAllowedSupported}
         save={save}
         className={TOUCH_TARGETS}
         onOpenChange={(next) => {

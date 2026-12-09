@@ -47,7 +47,16 @@ type GridProps = Extract<RequestToAddSectionProps, { variant: "grid" }>;
 /** Holds the grid's page the way Catalog does, minus the URL. */
 function PagedGrid(props: Omit<GridProps, "variant" | "page" | "onPageChange">) {
   const [page, setPage] = useState(1);
-  return <RequestToAddSection variant="grid" {...props} page={page} onPageChange={setPage} />;
+  return (
+    <RequestToAddSection
+      {...props}
+      variant="grid"
+      query=""
+      libraryHadHits={false}
+      page={page}
+      onPageChange={setPage}
+    />
+  );
 }
 
 const missingResult = (overrides: Partial<RequestMediaResult> = {}): RequestMediaResult => ({

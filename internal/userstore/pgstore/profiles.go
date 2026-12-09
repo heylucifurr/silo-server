@@ -25,7 +25,7 @@ func scanProfile(scanner interface {
 	var createdAt, updatedAt time.Time
 	err := scanner.Scan(append([]any{
 		&p.ID, &p.Name, &p.Avatar, &p.PINHash, &p.IsChild, &p.IsPrimary, &p.MaxContentRating, &p.MaxAdvisoryAge,
-		&p.RequireAdvisoryAge,
+		&p.RequireAdvisoryAge, &p.RequestsBlocked,
 		&p.QualityPreference, &p.Language, &p.PreferredMetadataLanguage, &p.SubtitleLanguage, &p.SubtitleMode,
 		&p.AutoSkipIntro, &p.AutoSkipCredits, &p.AutoSkipRecap, &p.AutoPlayNextPreview,
 		&p.LibraryRestrictionsEnabled,
@@ -81,14 +81,14 @@ func createProfile(
 	_, err := exec.Exec(ctx, `
 		INSERT INTO user_profiles (
 			id, user_id, name, avatar, pin_hash, is_child, is_primary, max_content_rating, max_advisory_age,
-			require_advisory_age,
+			require_advisory_age, requests_blocked,
 			quality_preference, language, preferred_metadata_language, subtitle_language, subtitle_mode,
 			auto_skip_intro, auto_skip_credits, auto_skip_recap, auto_play_next_preview,
 			library_restrictions_enabled,
 			show_forced_subtitles, max_playback_quality, created_at, updated_at
-		) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NULLIF($9::smallint, 0), $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24)`,
+		) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NULLIF($9::smallint, 0), $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25)`,
 		p.ID, userID, p.Name, p.Avatar, p.PINHash, p.IsChild, p.IsPrimary, p.MaxContentRating, p.MaxAdvisoryAge,
-		p.RequireAdvisoryAge,
+		p.RequireAdvisoryAge, p.RequestsBlocked,
 		p.QualityPreference, p.Language, p.PreferredMetadataLanguage, p.SubtitleLanguage, p.SubtitleMode,
 		p.AutoSkipIntro, p.AutoSkipCredits, p.AutoSkipRecap, p.AutoPlayNextPreview,
 		p.LibraryRestrictionsEnabled,
@@ -130,7 +130,7 @@ func QueueProfile(batch *pgx.Batch, userID int, id string) func(pgx.BatchResults
 // ascending id order, so a profile costs one statement.
 var profileByIDQuery = `
 	SELECT id, name, avatar, pin_hash, is_child, is_primary, max_content_rating, COALESCE(max_advisory_age, 0),
-	       require_advisory_age,
+	       require_advisory_age, requests_blocked,
 	       quality_preference, language, preferred_metadata_language, subtitle_language, subtitle_mode,
 	       auto_skip_intro, auto_skip_credits, auto_skip_recap, auto_play_next_preview, library_restrictions_enabled,
 	       show_forced_subtitles, max_playback_quality, pin_revision, created_at, updated_at,
@@ -144,21 +144,78 @@ var profileByIDQuery = `
 
 // ProfileAllowedTitleIDsSQL renders the content IDs a profile is allowed
 // above its maturity limits: its own title allowances plus the titles of each
-// live-allowed collection. A collection allows its titles only while it is a
-// manual collection created by the account's current primary profile, so the
-// household manager alone decides what it holds, and only its movies and
-// series, as a title allowance may name (userstore.AllowanceTitleTypes).
+// live-allowed personal or server collection. A personal collection allows its
+// titles only while it is a manual collection created by the account's current
+// primary profile, so the household manager alone decides what it holds; a
+// server collection allows its titles while its visibility is visible (reading
+// library_collection_items for stored collections and
+// library_collection_smart_members for smart collections). Only movies and
+// series pass, as a title allowance may name (userstore.AllowanceTitleTypes).
 //
 // Every request the profile makes reads this, so both its result and its
 // work are bounded. It returns at most userstore.MaxAllowedTitles distinct
 // IDs: UNION ALL with no ORDER BY lets PostgreSQL stop once it has them. It
-// reads at most liveEntryScanLimit whole-title entries (an empty sub_item_id) of
-// the live collections, and deduplicates within them, leaving out titles
-// the profile is allowed directly. Past that many entries the rest stay
-// hidden, so heavily overlapping or very large live collections fail closed
-// rather than costing every request more. userIDExpr and profileIDExpr are
-// SQL expressions for the profile's key.
+// reads at most userstore.LiveEntryScanLimit entries across the live
+// collections (an empty sub_item_id for personal collections), and deduplicates
+// within them, leaving out titles the profile is allowed directly. Past that
+// many entries the rest stay hidden, so heavily overlapping or very large live
+// collections fail closed rather than costing every request more. userIDExpr
+// and profileIDExpr are SQL expressions for the profile's key.
 func ProfileAllowedTitleIDsSQL(userIDExpr, profileIDExpr string) string {
+	return ProfileAllowedTitleIDsSQLWithServer(userIDExpr, profileIDExpr, true)
+}
+
+// ServerCollectionAccountAccessibleSQL renders a boolean SQL predicate
+// reporting whether the account (users alias userAlias, left-joined
+// access_groups alias groupAlias) can access server collection collAlias
+// through at least one library in its effective library scope, matching
+// access.ApplyGroupPolicy and catalog.CanAccessLibraryCollection.
+func ServerCollectionAccountAccessibleSQL(userAlias, groupAlias, collAlias string) string {
+	eff := "CASE WHEN " + userAlias + ".role = 'admin' THEN " + userAlias + ".library_ids ELSE COALESCE(" + userAlias + ".library_ids, " + groupAlias + ".library_ids) END"
+	return `(
+		(` + eff + `) IS NULL
+		OR EXISTS (
+			SELECT 1 FROM library_collection_libraries lcl
+			WHERE lcl.collection_id = ` + collAlias + `.id
+			  AND lcl.library_id = ANY(` + eff + `)
+		)
+		OR (
+			` + collAlias + `.library_id > 0
+			AND NOT EXISTS (SELECT 1 FROM library_collection_libraries lcl WHERE lcl.collection_id = ` + collAlias + `.id)
+			AND ` + collAlias + `.library_id = ANY(` + eff + `)
+		)
+	)`
+}
+
+// ProfileAllowedTitleIDsSQLWithServer is ProfileAllowedTitleIDsSQL with the
+// server-collection tables included only when includeServer is true, so backup
+// authority checks can read older backups that predate those tables.
+func ProfileAllowedTitleIDsSQLWithServer(userIDExpr, profileIDExpr string, includeServer bool) string {
+	serverCTE := ""
+	serverEntries := ""
+	if includeServer {
+		serverCTE = `,
+	           live_server AS (
+	               SELECT lc.id, lc.collection_type, lc.smart_rule_generation FROM profile_server_collection_allowances sca
+	               JOIN library_collections lc ON lc.id = sca.collection_id
+	               JOIN users u ON u.id = sca.user_id
+	               LEFT JOIN access_groups ag ON ag.id = u.access_group_id
+	               WHERE sca.user_id = ` + userIDExpr + ` AND sca.profile_id = ` + profileIDExpr + `
+	                 AND lc.visibility = 'visible'
+	                 AND ` + ServerCollectionAccountAccessibleSQL("u", "ag", "lc") + `
+	           )`
+		serverEntries = `
+	               UNION ALL
+	               SELECT lci.media_item_id FROM live_server
+	               JOIN library_collection_items lci ON lci.collection_id = live_server.id
+	               WHERE live_server.collection_type <> 'smart'
+	               UNION ALL
+	               SELECT sm.media_item_id FROM live_server
+	               JOIN library_collection_smart_members sm
+	                 ON sm.collection_id = live_server.id
+	                AND sm.rule_generation = live_server.smart_rule_generation
+	               WHERE live_server.collection_type = 'smart'`
+	}
 	return `
 	           WITH live AS (
 	               SELECT c.id FROM profile_collection_allowances ca
@@ -166,14 +223,14 @@ func ProfileAllowedTitleIDsSQL(userIDExpr, profileIDExpr string) string {
 	               JOIN user_profiles creator ON creator.user_id = c.user_id AND creator.id = c.creator_profile_id
 	               WHERE ca.user_id = ` + userIDExpr + ` AND ca.profile_id = ` + profileIDExpr + `
 	                 AND c.collection_type = 'manual' AND creator.is_primary
-	           )
+	           )` + serverCTE + `
 	           SELECT content_id FROM profile_title_allowances ta
 	           WHERE ta.user_id = ` + userIDExpr + ` AND ta.profile_id = ` + profileIDExpr + `
 	           UNION ALL
 	           SELECT DISTINCT entry.media_item_id FROM (
 	               SELECT ci.media_item_id FROM live
-	               JOIN user_personal_collection_items ci ON ci.user_id = ` + userIDExpr + ` AND ci.collection_id = live.id AND ci.sub_item_id = ''
-	               LIMIT ` + strconv.Itoa(liveEntryScanLimit) + `
+	               JOIN user_personal_collection_items ci ON ci.user_id = ` + userIDExpr + ` AND ci.collection_id = live.id AND ci.sub_item_id = ''` + serverEntries + `
+	               LIMIT ` + strconv.Itoa(userstore.LiveEntryScanLimit) + `
 	           ) entry
 	           JOIN media_items mi ON mi.content_id = entry.media_item_id
 	           WHERE mi.type IN ('movie', 'series')
@@ -181,11 +238,6 @@ func ProfileAllowedTitleIDsSQL(userIDExpr, profileIDExpr string) string {
 	                 WHERE dup.user_id = ` + userIDExpr + ` AND dup.profile_id = ` + profileIDExpr + ` AND dup.content_id = entry.media_item_id)
 	           LIMIT ` + strconv.Itoa(userstore.MaxAllowedTitles)
 }
-
-// liveEntryScanLimit bounds the live-collection entries one profile read
-// takes: five times the titles it keeps, so collections that overlap up to
-// five times over still yield every distinct title.
-const liveEntryScanLimit = 5 * userstore.MaxAllowedTitles
 
 func profileFromRow(row pgx.Row, id string) (*userstore.Profile, error) {
 	var libraryIDs []int
@@ -214,7 +266,7 @@ func profileFromRow(row pgx.Row, id string) (*userstore.Profile, error) {
 func (s *PostgresUserStore) ListProfiles(ctx context.Context) ([]userstore.Profile, error) {
 	rows, err := s.pool.Query(ctx, `
 		SELECT id, name, avatar, pin_hash, is_child, is_primary, max_content_rating, COALESCE(max_advisory_age, 0),
-		       require_advisory_age,
+		       require_advisory_age, requests_blocked,
 		       quality_preference, language, preferred_metadata_language, subtitle_language, subtitle_mode,
 		       auto_skip_intro, auto_skip_credits, auto_skip_recap, auto_play_next_preview, library_restrictions_enabled,
 		       show_forced_subtitles, max_playback_quality, pin_revision, created_at, updated_at
@@ -260,6 +312,7 @@ func updateProfile(
 		u.MaxContentRating != nil ||
 		u.MaxAdvisoryAge != nil ||
 		u.RequireAdvisoryAge != nil ||
+		u.RequestsBlocked != nil ||
 		u.LibraryRestrictionsEnabled != nil ||
 		u.AllowedLibraryIDs != nil ||
 		u.MaxPlaybackQuality != nil
@@ -300,6 +353,9 @@ func updateProfile(
 	}
 	if u.RequireAdvisoryAge != nil {
 		addArg("require_advisory_age", *u.RequireAdvisoryAge)
+	}
+	if u.RequestsBlocked != nil {
+		addArg("requests_blocked", *u.RequestsBlocked)
 	}
 	if u.QualityPreference != nil {
 		addArg("quality_preference", *u.QualityPreference)
@@ -405,6 +461,9 @@ var profileCascadeTables = []string{
 	// Leaves titles no profile watchlists any more; the profile
 	// handler's watchlist-title purge sweeps those under the title lock.
 	"user_watchlist_titles",
+	// Promotion records the watchlist arrival notice reads; the same purge
+	// clears them after a delete from the SQLite store.
+	"watchlist_title_promotions",
 	// Recommendation state. A deleted profile's ratings would otherwise
 	// keep shaping other accounts' Similar Users rows, and its taste
 	// would be rebuilt every night.
@@ -532,6 +591,13 @@ func (s *PostgresUserStore) DeleteProfileAudited(ctx context.Context, id string,
 		s.userID, userstore.ProfileDisplayPrefsPrefix(id)); err != nil {
 		return nil, fmt.Errorf("deleting display preferences for profile %s: %w", id, err)
 	}
+	// Jellyfin-compatible sessions signed in as the profile end with it. Every
+	// lookup reads the stored row, so deleting it ends them on all replicas.
+	if _, err := tx.Exec(ctx,
+		`DELETE FROM jellycompat_sessions WHERE streamapp_user_id = $1 AND profile_id = $2`,
+		s.userID, id); err != nil {
+		return nil, fmt.Errorf("deleting Jellyfin sessions for profile %s: %w", id, err)
+	}
 	if err := deleteProfileSectionOverrides(ctx, tx, s.userID, id); err != nil {
 		return nil, err
 	}
@@ -645,6 +711,7 @@ type RestoredProfile struct {
 	MaxContentRating           string
 	MaxAdvisoryAge             int
 	RequireAdvisoryAge         bool
+	RequestsBlocked            bool
 	LibraryRestrictionsEnabled bool
 	AllowedLibraryIDs          []int
 	MaxPlaybackQuality         string
@@ -687,10 +754,10 @@ func CreateRestoredProfileInTx(ctx context.Context, tx pgx.Tx, userID int, p Res
 	}
 	if _, err := tx.Exec(ctx, `
 		INSERT INTO user_profiles (id, user_id, name, avatar, pin_hash, is_child, is_primary, max_content_rating, max_advisory_age,
-			require_advisory_age, library_restrictions_enabled, max_playback_quality)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NULLIF($9::smallint, 0), $10, $11, $12)`,
+			require_advisory_age, requests_blocked, library_restrictions_enabled, max_playback_quality)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NULLIF($9::smallint, 0), $10, $11, $12, $13)`,
 		p.ID, userID, p.Name, p.Avatar, p.PINHash, p.IsChild, primary, p.MaxContentRating, p.MaxAdvisoryAge,
-		p.RequireAdvisoryAge, p.LibraryRestrictionsEnabled, p.MaxPlaybackQuality); err != nil {
+		p.RequireAdvisoryAge, p.RequestsBlocked, p.LibraryRestrictionsEnabled, p.MaxPlaybackQuality); err != nil {
 		return false, fmt.Errorf("inserting restored profile: %w", err)
 	}
 	return primary, replaceProfileAllowedLibraries(ctx, tx, userID, p.ID, p.AllowedLibraryIDs)

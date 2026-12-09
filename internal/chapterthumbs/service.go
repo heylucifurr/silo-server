@@ -16,8 +16,11 @@ import (
 	"github.com/Silo-Server/silo-server/internal/blobstore"
 	"github.com/Silo-Server/silo-server/internal/config"
 	"github.com/Silo-Server/silo-server/internal/imageutil"
+	"github.com/Silo-Server/silo-server/internal/mediasample"
 	"github.com/Silo-Server/silo-server/internal/models"
+	"github.com/Silo-Server/silo-server/internal/nodeauth"
 	"github.com/Silo-Server/silo-server/internal/nodepool"
+	"github.com/Silo-Server/silo-server/internal/nodesource"
 	"github.com/Silo-Server/silo-server/internal/playback"
 	"github.com/Silo-Server/silo-server/internal/scanner"
 	"github.com/Silo-Server/silo-server/internal/tonemap"
@@ -75,12 +78,14 @@ type FileRepository interface {
 	UpdateChapterThumbnailState(
 		ctx context.Context,
 		fileID int,
+		revision scanner.FileRevision,
 		chapters []models.MediaChapter,
 		fileFailure *scanner.ChapterThumbnailFailureState,
 	) (*models.MediaFile, error)
 	SetChapterThumbnailFailure(
 		ctx context.Context,
 		fileID int,
+		revision scanner.FileRevision,
 		retryAfter time.Time,
 		failureCount int,
 		lastError string,
@@ -177,6 +182,11 @@ type Service struct {
 	transcodePool      *nodepool.TranscodePool
 	remoteReservations *nodepool.Reservations
 	remoteExtractor    remoteFrameExtractor
+	mountRefusals      mountRefusals
+	// nodeKeys signs remote extraction requests; nil keeps extraction local.
+	nodeKeys nodeauth.Keyring
+	// sourceGrants grants a node each extraction's source; nil sends none.
+	sourceGrants nodesource.FileGranter
 
 	extractFrameFunc           func(ctx context.Context, file *models.MediaFile, seekSeconds float64, hdrPolicy string) ([]byte, string, error)
 	uploadChapterThumbnailFunc func(ctx context.Context, fileID, chapterIndex int, frame []byte) (string, string, error)
@@ -203,6 +213,25 @@ func (s *Service) SetNotifier(notifier ThumbnailNotifier) {
 		return
 	}
 	s.notifier = notifier
+}
+
+// SetNodeKeys wires the keyring that signs extraction requests to transcode
+// nodes. Without one every extraction runs on this server, or fails under
+// transcode_nodes_only.
+func (s *Service) SetNodeKeys(keys nodeauth.Keyring) {
+	if s == nil {
+		return
+	}
+	s.nodeKeys = keys
+}
+
+// SetSourceGrants wires the grants every remote extraction's source is sent
+// with.
+func (s *Service) SetSourceGrants(grants nodesource.FileGranter) {
+	if s == nil {
+		return
+	}
+	s.sourceGrants = grants
 }
 
 // SetBlobQueue lets the service retire the images a width change replaces.
@@ -521,7 +550,7 @@ func (s *Service) processRequest(ctx context.Context, req ChapterThumbnailReques
 
 	for _, candidate := range selected {
 		chapter := updated.Chapters[candidate.offset]
-		frame, reason, err := s.extractFrame(ctx, &updated, chapterCaptureTime(chapter), hdrPolicy)
+		frame, reason, err := s.extractChapterFrame(ctx, &updated, chapter, hdrPolicy, width)
 		if err != nil {
 			slog.WarnContext(ctx,
 				"chapter thumbnail extract failed", "component", "chapterthumbs",
@@ -594,9 +623,18 @@ func (s *Service) processRequest(ctx context.Context, req ChapterThumbnailReques
 		persisted, err := s.fileRepo.UpdateChapterThumbnailState(
 			ctx,
 			updated.ID,
+			scanner.FileRevisionOf(file),
 			updated.Chapters,
 			persistFailure,
 		)
+		if errors.Is(err, scanner.ErrFileChanged) {
+			// A rescan changed the file during extraction and gave it new
+			// chapters; these thumbnails were made from the old bytes. Run
+			// once more for the new bytes: enqueue skipped any normal request
+			// made during extraction.
+			slog.InfoContext(ctx, "chapter thumbnails dropped: file changed during extraction", "component", "chapterthumbs", "file_id", updated.ID)
+			return true, nil
+		}
 		if err != nil {
 			return false, err
 		}
@@ -685,6 +723,7 @@ func (s *Service) applyFileFailure(
 	if updateErr := s.fileRepo.SetChapterThumbnailFailure(
 		ctx,
 		file.ID,
+		scanner.FileRevisionOf(file),
 		retryAfter,
 		nextCount,
 		failureDetail(reason, err),
@@ -701,9 +740,13 @@ var (
 	// ErrExtractionUnavailable: no transcode node could be reserved, so no
 	// file can be extracted until one can.
 	ErrExtractionUnavailable = errors.New("frame extraction unavailable")
-	// ErrUndecodableFile: ffmpeg could not decode the file's data; trying
-	// again only helps once the file changes.
+	// ErrUndecodableFile: ffmpeg could not decode the file's data, or its
+	// frame is over mediasample's size limits; trying again only helps once
+	// the file changes.
 	ErrUndecodableFile = errors.New("file cannot be decoded")
+	// ErrHDRDisabled: the file requires HDR tone mapping, and
+	// playback.chapter_thumbnail_hdr_policy is set to disabled.
+	ErrHDRDisabled = errors.New("HDR thumbnail extraction is disabled")
 )
 
 // errNoTranscodeNode marks extractFrame failing before any request, because
@@ -720,6 +763,8 @@ func (s *Service) ExtractStill(ctx context.Context, file *models.MediaFile, seek
 		return data, nil
 	}
 	switch {
+	case errors.Is(err, ErrHDRDisabled):
+		return nil, err
 	case errors.Is(err, errNoTranscodeNode):
 		return nil, fmt.Errorf("%w: %w", ErrExtractionUnavailable, err)
 	case reason == reasonDecodeInvalidData:
@@ -735,44 +780,67 @@ func (s *Service) extractFrame(
 	seekSeconds float64,
 	hdrPolicy string,
 ) ([]byte, string, error) {
+	return s.extractFrameAtWidth(ctx, file, seekSeconds, hdrPolicy, 0)
+}
+
+func (s *Service) extractFrameAtWidth(
+	ctx context.Context,
+	file *models.MediaFile,
+	seekSeconds float64,
+	hdrPolicy string,
+	width int,
+) ([]byte, string, error) {
+	if err := checkFrameSize(file); err != nil {
+		return nil, reasonDecodeInvalidData, wrapReason(reasonDecodeInvalidData, err)
+	}
+	if needsTonemap(file) && hdrPolicy == chapterThumbnailHDRPolicyDisabled {
+		return nil, reasonHDRPolicyDisabled, wrapReason(reasonHDRPolicyDisabled, ErrHDRDisabled)
+	}
 	if s.extractFrameFunc != nil {
 		return s.extractFrameFunc(ctx, file, seekSeconds, hdrPolicy)
 	}
 	toneMap := needsTonemap(file) && hdrPolicy == chapterThumbnailHDRPolicyBestEffort
+	var toneMapSource tonemap.SourceKind
+	if toneMap {
+		toneMapSource = tonemap.SampledFrameSource(file)
+	}
 	allowSoftwareToneMap := toneMap && s.chapterThumbnailSoftwareToneMapEnabled(ctx)
+	bitDepth := primaryVideoBitDepth(file)
 	mode := s.chapterThumbnailExecutionMode(ctx)
 	if mode == chapterThumbnailExecutionLocal {
-		return s.extractFrameLocal(ctx, file.FilePath, seekSeconds, toneMap, allowSoftwareToneMap)
+		return s.extractFrameLocal(ctx, file.FilePath, seekSeconds, toneMap, toneMapSource, allowSoftwareToneMap, width, bitDepth)
 	}
 
-	node, release, nodeReason := s.reserveRemoteNode(ctx)
+	node, release, nodeReason := s.reserveRemoteNode(ctx, file.FilePath, mode == chapterThumbnailExecutionPreferTranscode)
 	if node == nil {
 		if mode == chapterThumbnailExecutionPreferTranscode {
-			slog.InfoContext(ctx,
+			// A refusal already logged its warning for this file.
+			level := slog.LevelInfo
+			if nodeReason == chapterThumbnailNodeMountRefusedReason {
+				level = slog.LevelDebug
+			}
+			slog.Log(ctx, level,
 				"chapter thumbnail remote execution unavailable; falling back to local", "component", "chapterthumbs",
 				"file_path",
 				file.FilePath,
 				"reason",
 				nodeReason,
 			)
-			return s.extractFrameLocal(ctx, file.FilePath, seekSeconds, toneMap, allowSoftwareToneMap)
+			return s.extractFrameLocal(ctx, file.FilePath, seekSeconds, toneMap, toneMapSource, allowSoftwareToneMap, width, bitDepth)
 		}
 		return nil, nodeReason, wrapReason(nodeReason, fmt.Errorf("%w for chapter thumbnail extraction", errNoTranscodeNode))
 	}
 	defer release()
 
-	jwtSecret := s.chapterThumbnailJWTSecret(ctx)
-	data, reason, err := s.remoteExtractor.ExtractFrame(ctx, node, jwtSecret, RemoteExtractRequest{
-		InputPath:            file.FilePath,
-		SeekSeconds:          seekSeconds,
-		ToneMap:              toneMap,
-		AllowSoftwareToneMap: allowSoftwareToneMap,
-	})
+	data, reason, err := s.extractFrameRemote(ctx, node, file, seekSeconds, toneMap, toneMapSource, allowSoftwareToneMap, width, bitDepth)
 	if err == nil {
 		return data, "", nil
 	}
+	if mode == chapterThumbnailExecutionPreferTranscode && isMountRefusal(err) {
+		s.mountRefusals.note(node, file.FilePath, s.now())
+	}
 
-	if mode == chapterThumbnailExecutionPreferTranscode && isInfrastructureRemoteFailure(reason) {
+	if mode == chapterThumbnailExecutionPreferTranscode && IsInfrastructureRemoteFailure(reason) {
 		slog.WarnContext(ctx,
 			"chapter thumbnail remote extraction failed; falling back to local", "component", "chapterthumbs",
 			"file_path",
@@ -784,10 +852,75 @@ func (s *Service) extractFrame(
 			"error",
 			err,
 		)
-		return s.extractFrameLocal(ctx, file.FilePath, seekSeconds, toneMap, allowSoftwareToneMap)
+		return s.extractFrameLocal(ctx, file.FilePath, seekSeconds, toneMap, toneMapSource, allowSoftwareToneMap, width, bitDepth)
 	}
 
 	return nil, reason, err
+}
+
+func primaryVideoBitDepth(file *models.MediaFile) int {
+	if file == nil || len(file.VideoTracks) == 0 {
+		return 0
+	}
+	t := file.VideoTracks[0]
+	return models.NormalizeVideoBitDepth(t.BitDepth, t.PixelFormat, t.Profile)
+}
+
+// checkFrameSize refuses a file whose every video track with known
+// dimensions is over mediasample.MaxImagePixels, before a node is reserved or
+// ffmpeg starts. A file with one track under the limit passes: ffmpeg's
+// -max_pixels skips the larger streams and extracts from it. Files without
+// known dimensions pass to that same ffmpeg bound.
+func checkFrameSize(file *models.MediaFile) error {
+	if file == nil {
+		return nil
+	}
+	var over *models.VideoTrack
+	for i, track := range file.VideoTracks {
+		if track.Width <= 0 || track.Height <= 0 {
+			continue
+		}
+		if int64(track.Width)*int64(track.Height) <= mediasample.MaxImagePixels {
+			return nil
+		}
+		if over == nil {
+			over = &file.VideoTracks[i]
+		}
+	}
+	if over == nil {
+		return nil
+	}
+	return fmt.Errorf("video frame %dx%d is over the %d-pixel extraction limit", over.Width, over.Height, mediasample.MaxImagePixels)
+}
+
+// extractFrameRemote grants node file's source and extracts the frame there.
+// A source that cannot be granted makes the node unavailable for this frame,
+// which prefer_transcode_nodes answers by extracting locally.
+func (s *Service) extractFrameRemote(
+	ctx context.Context,
+	node *nodepool.Node,
+	file *models.MediaFile,
+	seekSeconds float64,
+	toneMap bool,
+	toneMapSource tonemap.SourceKind,
+	allowSoftwareToneMap bool,
+	width int,
+	bitDepth int,
+) ([]byte, string, error) {
+	grant, err := nodesource.GrantFile(ctx, s.sourceGrants, node.ID, file)
+	if err != nil {
+		return nil, chapterThumbnailNodeUnavailableReason, fmt.Errorf("chapter thumbnail remote extract: grant source: %w", err)
+	}
+	return s.remoteExtractor.ExtractFrame(ctx, node, s.nodeKeys, RemoteExtractRequest{
+		InputPath:            file.FilePath,
+		SourceGrant:          grant,
+		SeekSeconds:          seekSeconds,
+		ToneMap:              toneMap,
+		ToneMapSource:        toneMapSource,
+		AllowSoftwareToneMap: allowSoftwareToneMap,
+		Width:                width,
+		VideoBitDepth:        bitDepth,
+	})
 }
 
 func (s *Service) extractFrameLocal(
@@ -795,7 +928,10 @@ func (s *Service) extractFrameLocal(
 	inputPath string,
 	seekSeconds float64,
 	toneMap bool,
+	toneMapSource tonemap.SourceKind,
 	allowSoftwareToneMap bool,
+	width int,
+	bitDepth int,
 ) ([]byte, string, error) {
 	resolvedAccel, resolvedDevice := s.resolveHWConfig(ctx)
 	return ExtractFrame(ctx, FrameExtractOptions{
@@ -805,7 +941,10 @@ func (s *Service) extractFrameLocal(
 		HWAccel:              resolvedAccel,
 		HWDevice:             resolvedDevice,
 		ToneMap:              toneMap,
+		ToneMapSource:        toneMapSource,
 		AllowSoftwareToneMap: allowSoftwareToneMap,
+		Width:                width,
+		VideoBitDepth:        bitDepth,
 		RunFunc:              s.runFFmpegFrameExtractFunc,
 	})
 }
@@ -904,32 +1043,34 @@ func (s *Service) chapterThumbnailNodeCapacity(ctx context.Context) int {
 	return capacity
 }
 
-func (s *Service) chapterThumbnailJWTSecret(ctx context.Context) string {
-	if s == nil || s.settings == nil {
-		return ""
-	}
-	value, err := s.settings.Get(ctx, authJWTSecretSetting)
-	if err != nil {
-		return ""
-	}
-	return strings.TrimSpace(value)
-}
-
-func (s *Service) reserveRemoteNode(ctx context.Context) (*nodepool.Node, func(), string) {
+// reserveRemoteNode reserves a node for a frame of the file at path. With
+// skipRefused, it leaves out the nodes whose mount refused the file
+// (mountRefusals): the caller extracts the frame locally when none is left.
+// Without a local fallback a refused node is still asked, so the frame fails
+// with that node's answer for this file alone, and a mount fixed meanwhile
+// is used at once.
+func (s *Service) reserveRemoteNode(ctx context.Context, path string, skipRefused bool) (*nodepool.Node, func(), string) {
 	if s == nil || s.transcodePool == nil || s.remoteExtractor == nil {
 		return nil, func() {}, chapterThumbnailNodeUnavailableReason
 	}
-	if s.chapterThumbnailJWTSecret(ctx) == "" {
+	if s.nodeKeys == nil {
 		return nil, func() {}, chapterThumbnailNodeUnavailableReason
 	}
 
-	node, release, outcome := s.remoteReservations.Reserve(s.transcodePool.Nodes(), s.chapterThumbnailNodeCapacity(ctx))
+	nodes, refused := s.transcodePool.KeyedNodes(), false
+	if skipRefused {
+		nodes, refused = s.mountRefusals.without(nodes, path, s.now())
+	}
+	node, release, outcome := s.remoteReservations.Reserve(nodes, s.chapterThumbnailNodeCapacity(ctx))
 	switch outcome {
 	case nodepool.Reserved:
 		return node, release, ""
 	case nodepool.CapacityExhausted:
 		return nil, release, chapterThumbnailNodeCapacityExhaustedReason
 	default:
+		if refused {
+			return nil, release, chapterThumbnailNodeMountRefusedReason
+		}
 		return nil, release, chapterThumbnailNodeUnavailableReason
 	}
 }
@@ -1469,13 +1610,13 @@ func buildFileFailure(
 	reason string,
 	err error,
 ) *scanner.ChapterThumbnailFailureState {
+	// Every file-level failure climbs the schedule from its first step.
+	// Storage that briefly serves bad or empty reads produces invalid data
+	// too, so one such read doesn't hold a file for a day; a file whose data
+	// is really bad reaches the last step after four (#5559, as seek previews
+	// do since #5198).
 	failureCount := 1
-	if reason == reasonDecodeInvalidData {
-		failureCount = len(chapterThumbnailRetrySchedule)
-		if file != nil && file.ChapterThumbnailFailureCount >= failureCount {
-			failureCount = file.ChapterThumbnailFailureCount + 1
-		}
-	} else if file != nil {
+	if file != nil {
 		failureCount = file.ChapterThumbnailFailureCount + 1
 	}
 	retryAfter := now.Add(retryDurationForCount(failureCount))
@@ -1510,6 +1651,59 @@ func classifyProbeError(err error) string {
 	}
 	return "probe_failed"
 }
+
+// extractChapterFrame extracts a chapter's thumbnail at its capture time.
+// The capture time lies up to 5 seconds into the chapter, so for a chapter
+// that starts near the end of the video it can fall after the last video
+// packet, where ffmpeg finds no frame. Such a chapter is tried once more at
+// its own start, which still has a frame when the chapter starts on or before
+// the last packet (#5317). A chapter that starts after the video ends fails
+// at both times and keeps its failure.
+//
+// Only a generic extraction failure is retried. A failure with its own reason
+// (invalid data, a timeout, tone mapping, a node) keeps it, so the backoff it
+// sets doesn't change. When the retry fails too, the capture time's reason is
+// kept for the same reason, and the error carries both failures.
+func (s *Service) extractChapterFrame(ctx context.Context, file *models.MediaFile, chapter models.MediaChapter, hdrPolicy string, width int) ([]byte, string, error) {
+	capture := chapterCaptureTime(chapter)
+	frame, reason, err := s.extractFrameAtWidth(ctx, file, capture, hdrPolicy, width)
+	if err == nil || reason != reasonChapterExtractFailed || ctx.Err() != nil || !noFrameAtSeek(err) ||
+		capture <= chapter.StartSeconds || chapter.StartSeconds < 0 {
+		return frame, reason, err
+	}
+	slog.InfoContext(ctx,
+		"chapter thumbnail capture time is past the video; retrying at the chapter start", "component", "chapterthumbs",
+		"file_id", file.ID,
+		"chapter_index", chapter.Index,
+		"capture_seconds", capture,
+		"start_seconds", chapter.StartSeconds,
+	)
+	retryFrame, _, retryErr := s.extractFrameAtWidth(ctx, file, chapter.StartSeconds, hdrPolicy, width)
+	if retryErr != nil {
+		return nil, reason, fmt.Errorf("%w; at the chapter start: %w", err, retryErr)
+	}
+	return retryFrame, "", nil
+}
+
+// noFrameAtSeek reports an extraction that found no video frame at or after
+// its seek time: ffmpeg exits with "received no packets" when the seek lands
+// after the last video packet, and mediasample reports ReasonEmpty when ffmpeg
+// succeeds without writing the image. A transcode node's error arrives as
+// text, so the text of both is checked too.
+func noFrameAtSeek(err error) bool {
+	if err == nil {
+		return false
+	}
+	var runErr *mediasample.Error
+	if errors.As(err, &runErr) && runErr.Reason == mediasample.ReasonEmpty {
+		return true
+	}
+	message := err.Error()
+	return strings.Contains(message, "received no packets") || strings.Contains(message, emptySamplingFailure)
+}
+
+// emptySamplingFailure is how a mediasample.Error with ReasonEmpty starts.
+var emptySamplingFailure = (&mediasample.Error{Reason: mediasample.ReasonEmpty}).Error()
 
 func chapterCaptureTime(chapter models.MediaChapter) float64 {
 	duration := chapter.EndSeconds - chapter.StartSeconds

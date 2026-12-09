@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { useSearchParams } from "react-router";
 import { toast } from "sonner";
 
-import { V2ProblemError } from "@/api/v2/request";
+import { V2ProblemError, v2ErrorText } from "@/api/v2/request";
 import { captureSessionIdentity, isSessionIdentityCurrent } from "@/api/client";
 import { PasswordInput } from "@/components/PasswordInput";
 import { SettingsGroup } from "@/components/settings/SettingsGroup";
@@ -163,6 +163,9 @@ export function AccountSignInSection() {
   // accepts (the server switch, or break-glass). The server answers its own
   // rule (last_sign_in_method) as can_unlink.
   const canDisconnect = identities.data?.can_unlink === true;
+  // False in demo mode, where how the shared account signs in is fixed. A
+  // server that doesn't send it yet (mid-upgrade) still offers linking.
+  const canLink = identities.data?.can_link !== false;
   const connectable = externalProviders.filter(
     (entry) => !linkedInstallations.has(entry.installation_id ?? ""),
   );
@@ -182,7 +185,7 @@ export function AccountSignInSection() {
             role={banner.kind === "error" ? "alert" : "status"}
             className={
               banner.kind === "error"
-                ? "border-destructive/30 bg-destructive/10 text-destructive rounded-md border p-3 text-sm"
+                ? "border-destructive/30 bg-destructive/10 text-destructive-label rounded-md border p-3 text-sm"
                 : "border-border/60 bg-background/50 rounded-md border p-3 text-sm"
             }
           >
@@ -203,7 +206,7 @@ export function AccountSignInSection() {
                 key={identity.id}
                 identity={identity}
                 canDisconnect={!isImpersonating && canDisconnect}
-                onlyWayIn={!canDisconnect}
+                onlyWayIn={!canDisconnect && canLink}
                 onDisconnect={() => setDisconnecting(identity)}
               />
             ))}
@@ -213,6 +216,7 @@ export function AccountSignInSection() {
                 {t("web.settings.accountSignIn.impersonating")}
               </p>
             ) : (
+              canLink &&
               connectable.map((provider) =>
                 connecting === provider.installation_id ? (
                   <ConnectForm
@@ -478,11 +482,7 @@ function DisconnectDialog({
         // Already gone; the list refreshes.
         onClose();
       } else {
-        setError(
-          failure instanceof Error
-            ? failure.message
-            : t("web.settings.accountSignIn.error.disconnectFailed"),
-        );
+        setError(v2ErrorText(failure, t("web.settings.accountSignIn.error.disconnectFailed")));
       }
     }
   }

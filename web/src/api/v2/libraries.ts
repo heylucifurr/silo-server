@@ -1,3 +1,4 @@
+import { t } from "@/i18n";
 import type {
   AdminJob,
   CreateLibraryRequest,
@@ -53,6 +54,7 @@ export function libraryFromV2(library: LibraryV2): Library {
     box_sets_in_search: library.box_sets_in_search,
     trailer_kinds: library.trailer_kinds,
     realtime_monitoring: library.realtime_monitoring,
+    episode_order_provider: library.episode_order_provider,
     sort_order: library.sort_order,
     poster_url: library.poster_url,
     last_scanned_at: library.last_scanned_at ?? null,
@@ -223,7 +225,7 @@ export function adminJobFromV2(job: AdminJobV2): AdminJob {
     created_by_user_id: 0,
     request_payload: {},
     result_payload: job.refresh_result ?? job.deletion_result ?? {},
-    message: job.state === "canceling" ? "Cancellation requested" : "",
+    message: job.state === "canceling" ? t("web.common.job.cancellationRequested") : "",
     error_message: job.failure?.detail,
     progress_current: job.progress?.current ?? 0,
     progress_total: job.progress?.total ?? 0,

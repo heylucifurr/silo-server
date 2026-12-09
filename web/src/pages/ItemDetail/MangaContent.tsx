@@ -47,6 +47,7 @@ import { formatFileSize } from "@/lib/mediaFormat";
 import { formatPageCount, metadataLine } from "./components/versionFormatUtils";
 import { hasMachineTranslation } from "./components/machineTranslation";
 import { useAppLanguage, useT } from "@/i18n";
+import { motionScrollBehavior } from "@/hooks/usePrefersReducedMotion";
 
 function genreHref(genre: string, libraryId?: number): string {
   const params = new URLSearchParams();
@@ -171,7 +172,7 @@ function MangaRow({
         )}
         <span
           className={cn(
-            "truncate text-[15px] font-medium",
+            "truncate text-[0.9375rem] font-medium",
             markedRead ? "text-muted-foreground" : "text-foreground/90",
           )}
         >
@@ -194,7 +195,7 @@ function MangaRow({
                 style={{ width: `${progressPct}%` }}
               />
             </span>
-            <span className="text-muted-foreground text-[11px] tabular-nums">
+            <span className="text-muted-foreground text-[0.6875rem] tabular-nums">
               {t("web.detail.manga.percent", { percent: progressPct })}
             </span>
           </span>
@@ -345,16 +346,14 @@ export default function MangaContent({
             {cta && (
               <Button
                 asChild
-                className="h-11 gap-2.5 rounded-full px-6 text-[15px] font-bold tracking-wide shadow-md"
+                className="h-11 gap-2.5 rounded-full px-6 text-[0.9375rem] font-bold tracking-wide shadow-md"
               >
                 <ViewTransitionLink
                   to={chapterReaderHref(cta.chapter.content_id, item.content_id, libraryId)}
                 >
                   <BookOpen className="size-[18px]" />
                   {cta.verb}
-                  <span className="text-primary-foreground/75 text-xs font-semibold">
-                    {cta.label}
-                  </span>
+                  <span className="text-xs font-semibold">{cta.label}</span>
                 </ViewTransitionLink>
               </Button>
             )}
@@ -406,7 +405,7 @@ export default function MangaContent({
               onClick={() => {
                 document
                   .getElementById(`manga-chapter-${resume.chapter.content_id}`)
-                  ?.scrollIntoView({ behavior: "smooth", block: "center" });
+                  ?.scrollIntoView({ behavior: motionScrollBehavior(), block: "center" });
               }}
             >
               <CornerDownRight className="size-4" />

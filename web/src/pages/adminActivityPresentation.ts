@@ -1,8 +1,10 @@
 import type { AdminSession } from "@/api/types";
-import { t, type TextValues } from "@/i18n";
+import { codeNumber, englishText, t, type TextValues } from "@/i18n";
 import type { MessageKey } from "@/locales/keys";
-import { formatCodecLabel } from "@/lib/mediaFormat";
+import { formatLanguage } from "@/lib/languageNames";
+import { formatCodecLabel, titleOnlyNamesAudioFormat } from "@/lib/mediaFormat";
 import { formatDecimal } from "@/lib/numberFormat";
+import { formatClock } from "@/pages/adminDownloadPreparationPresentation";
 
 export function formatDecisionLabel(decision?: string): string {
   switch (decision) {
@@ -132,25 +134,25 @@ const ACTIVITY_METHOD_META: Record<string, ActivityMethodStyle> = {
     label: "web.common.activity.method.direct.label",
     description: "web.common.activity.method.direct.description",
     swatchClass: "bg-success",
-    badgeClass: "bg-success/10 text-success border-success/15",
+    badgeClass: "bg-success/10 text-success-label border-success/15",
   },
   remux: {
     label: "web.common.activity.method.remux.label",
     description: "web.common.activity.method.remux.description",
     swatchClass: "bg-info",
-    badgeClass: "bg-info/10 text-info border-info/15",
+    badgeClass: "bg-info/10 text-info-label border-info/15",
   },
   direct_stream: {
     label: "web.common.activity.method.directStream.label",
     description: "web.common.activity.method.directStream.description",
     swatchClass: "bg-warning",
-    badgeClass: "bg-warning/10 text-warning border-warning/15",
+    badgeClass: "bg-warning/10 text-warning-label border-warning/15",
   },
   transcode: {
     label: "web.common.activity.method.transcode.label",
     description: "web.common.activity.method.transcode.description",
     swatchClass: "bg-destructive",
-    badgeClass: "bg-destructive/10 text-destructive border-destructive/15",
+    badgeClass: "bg-destructive/10 text-destructive-label border-destructive/15",
   },
 };
 
@@ -195,7 +197,7 @@ export function decisionBadgeClass(decision: string): string {
  * emits is_jellyfin_client; sessions from servers without the field simply get
  * no pill.
  */
-export function isJellyfinSession(session: AdminSession): boolean {
+export function isJellyfinSession(session: Pick<AdminSession, "is_jellyfin_client">): boolean {
   return session.is_jellyfin_client === true;
 }
 
@@ -287,15 +289,39 @@ export function formatToneMapSummary(session: AdminSession): ToneMapSummary | nu
   }
 }
 
-// Bitrate units (Mbps, kbps) are written the same way in every language.
+// The catalog spells the unit per language ("12,2 Mbit/s" in French). Its
+// spaces and slashes can wrap in narrow cells. Keep each rate together.
 export function formatSessionBitrate(kbps?: number | null): string | null {
   if (!kbps || kbps <= 0) {
     return null;
   }
-  if (kbps >= 1000) {
-    return `${formatDecimal(kbps / 1000, 1)} Mbps`;
-  }
-  return `${Math.round(kbps)} kbps`;
+  const label =
+    kbps >= 1000
+      ? t("web.common.format.bitrate.mbps", { rate: formatDecimal(kbps / 1000, 1) })
+      : t("web.common.format.bitrate.kbps", { rate: String(Math.round(kbps)) });
+  return label.replace(/ /g, "\u00a0").replace(/\//g, "/\u2060");
+}
+
+export interface SessionBitrate {
+  /** The rate the viewer receives now. */
+  live: string | null;
+  /** The source file's bitrate. */
+  source: string | null;
+  /** The ceiling a transcode encodes to. */
+  limit: string | null;
+  /** Delivered rate as a share of the source's, 0 to 1; null when either is unknown. */
+  share: number | null;
+}
+
+export function getSessionBitrate(session: AdminSession): SessionBitrate {
+  const live = session.stream_bitrate_kbps ?? 0;
+  const source = session.source_bitrate_kbps ?? 0;
+  return {
+    live: formatSessionBitrate(live),
+    source: formatSessionBitrate(source),
+    limit: formatSessionBitrate(session.target_bitrate_kbps),
+    share: live > 0 && source > 0 ? Math.min(1, live / source) : null,
+  };
 }
 
 export function getSessionClientLabel(session: AdminSession): string {
@@ -464,25 +490,6 @@ export function formatDeliveredContainerSummary(session: AdminSession): string {
     : unknown;
 }
 
-export function formatContainerDetail(session: AdminSession): string {
-  const source = formatSourceContainerSummary(session);
-  if (session.output_container && normalizeContainerDecision(session.play_method) !== "direct") {
-    return t("web.admin.activity.detail.conversion", {
-      source,
-      output: formatDeliveredContainerSummary(session),
-    });
-  }
-  switch (normalizeContainerDecision(session.play_method)) {
-    case "direct":
-      return t("web.admin.activity.detail.originalContainer");
-    case "remux":
-    case "hls":
-      return t("web.admin.activity.detail.repackaged");
-    default:
-      return "—";
-  }
-}
-
 export function formatVideoSummary(session: AdminSession): string {
   return (
     [formatCodec(session.source_video_codec), session.source_video_resolution?.trim()]
@@ -520,39 +527,13 @@ export function formatDeliveredVideoSummary(session: AdminSession): string {
   );
 }
 
-export function formatVideoDetail(session: AdminSession): string {
-  const decision = normalizeStreamDecision(session.video_decision || session.play_method);
-  const requestedSource = formatRequestedVideoSource(session);
-  const target = [formatCodec(session.target_video_codec), deliveredResolutionLabel(session)]
-    .filter(Boolean)
-    .join(" · ");
-
-  if (hasRequestedSourceSwitch(session) && requestedSource) {
-    const parts = [t("web.admin.activity.detail.autoSwitched", { source: requestedSource })];
-    if (target) {
-      parts.push(t("web.admin.activity.detail.output", { output: target }));
-    } else if (decision === "transcode") {
-      parts.push(t("web.admin.activity.detail.transcoding"));
-    }
-    return parts.join(" · ");
-  }
-
-  if (decision === "transcode") {
-    return target
-      ? t("web.admin.activity.detail.output", { output: target })
-      : t("web.admin.activity.detail.transcoding");
-  }
-  if (decision === "copy") {
-    return t("web.admin.activity.detail.copied");
-  }
-  if (decision === "direct") {
-    return t("web.admin.activity.detail.noVideoConversion");
-  }
-  return "—";
-}
-
 export function formatAudioSummary(session: AdminSession): string {
-  const lead = session.source_audio_title?.trim() || session.source_audio_language?.trim();
+  const title = session.source_audio_title?.trim();
+  // A title that only names the format (FFprobe's codec name, stored when the
+  // stream has no title tag) repeats the format below; the language leads then.
+  const lead =
+    (title && !titleOnlyNamesAudioFormat(title) ? title : "") ||
+    formatLanguage(session.source_audio_language ?? "");
   const format = [
     formatCodec(session.source_audio_codec),
     formatChannelLayout(session.source_audio_channels),
@@ -590,23 +571,117 @@ export function formatDeliveredAudioSummary(session: AdminSession): string {
   return formatTargetAudio(session) || t("web.admin.activity.transcodeMode.audioTranscode");
 }
 
-export function formatAudioDetail(session: AdminSession): string {
+/** One stream's source format and, when the server converts it, what it delivers. */
+export interface StreamConversion {
+  /** The source format, compact: "HEVC 2160p", "TrueHD 7.1". */
+  source: string;
+  /** The delivered format; null when the stream reaches the viewer untouched. */
+  delivered: string | null;
+}
+
+function compactFormat(parts: (string | null | undefined)[]): string {
+  return parts.filter(Boolean).join(" ");
+}
+
+/** The video's source format and, for a video transcode, its output. */
+export function getVideoConversion(session: AdminSession): StreamConversion {
+  const source =
+    compactFormat([
+      formatCodec(session.source_video_codec),
+      session.source_video_resolution?.trim(),
+    ]) || t("web.admin.activity.summary.unknownSource");
+  if (normalizeStreamDecision(session.video_decision || session.play_method) !== "transcode") {
+    return { source, delivered: null };
+  }
+  return {
+    source,
+    delivered:
+      compactFormat([formatCodec(session.target_video_codec), deliveredResolutionLabel(session)]) ||
+      t("web.admin.activity.detail.transcoding"),
+  };
+}
+
+/** The audio's source format and, when the audio is re-encoded, its output. */
+export function getAudioConversion(session: AdminSession): StreamConversion {
+  const source =
+    compactFormat([
+      formatCodec(session.source_audio_codec),
+      formatChannelLayout(session.source_audio_channels),
+    ]) || t("web.admin.activity.summary.unknownSource");
   const decision = normalizeStreamDecision(
     session.audio_decision || (session.transcode_audio ? "transcode" : session.play_method),
   );
-  if (decision === "transcode") {
-    const target = formatTargetAudio(session);
-    return target
-      ? t("web.admin.activity.detail.audioOutput", { output: target })
-      : t("web.admin.activity.transcodeMode.audioTranscode");
+  if (decision !== "transcode") {
+    return { source, delivered: null };
   }
-  if (decision === "copy") {
-    return t("web.admin.activity.detail.copied");
+  return {
+    source,
+    delivered: formatTargetAudio(session) || t("web.admin.activity.transcodeMode.audioTranscode"),
+  };
+}
+
+/** How far through the title playback is, 0 to 1; null when the length is unknown. */
+export function getPlaybackProgress(session: AdminSession): number | null {
+  if (session.file_duration == null || session.file_duration <= 0) {
+    return null;
   }
-  if (decision === "direct") {
-    return t("web.admin.activity.detail.noAudioConversion");
+  return Math.min(1, Math.max(0, session.position_seconds / session.file_duration));
+}
+
+export interface ActivityTotals {
+  /** Sessions whose video is re-encoded. */
+  videoTranscodes: number;
+  /** The summed delivered bitrate of the sessions that report one. */
+  bitrateKbps: number;
+  remote: number;
+  paused: number;
+}
+
+/** The counts the page summary line reports. */
+export function summarizeActivity(sessions: AdminSession[]): ActivityTotals {
+  const totals: ActivityTotals = { videoTranscodes: 0, bitrateKbps: 0, remote: 0, paused: 0 };
+  for (const session of sessions) {
+    if (classifyActivityMethod(session) === "transcode") totals.videoTranscodes++;
+    if (session.stream_bitrate_kbps && session.stream_bitrate_kbps > 0) {
+      totals.bitrateKbps += session.stream_bitrate_kbps;
+    }
+    if (session.stream_location === "remote") totals.remote++;
+    if (session.is_paused) totals.paused++;
   }
-  return "—";
+  return totals;
+}
+
+/**
+ * Whether the route column says anything a row's location doesn't: some
+ * session runs on or streams through a proxy or transcode node, uses a
+ * non-default network, or the sessions take different routes. When the API
+ * server serves every stream itself, every row's route is the same, so the
+ * column is hidden.
+ */
+export function showsSessionRoutes(sessions: AdminSession[]): boolean {
+  const routes = new Set<string>();
+  for (const session of sessions) {
+    if (session.routing_network_provider) {
+      return true;
+    }
+    const nodes = getSessionRouteNodes(session, englishText);
+    if (nodes.some((node) => node.kind === "proxy" || node.kind === "transcode")) {
+      return true;
+    }
+    routes.add(nodes.map((node) => node.key).join(","));
+  }
+  return routes.size > 1;
+}
+
+/**
+ * "Auto-switched from HEVC · 2160p" when the server plays another version of
+ * the title than the one the viewer picked; null otherwise.
+ */
+export function formatRequestedSourceSwitch(session: AdminSession): string | null {
+  const source = formatRequestedVideoSource(session);
+  return hasRequestedSourceSwitch(session) && source
+    ? t("web.admin.activity.detail.autoSwitched", { source })
+    : null;
 }
 
 function hasRequestedSourceSwitch(session: AdminSession): boolean {
@@ -634,22 +709,41 @@ function formatContainer(container?: string): string | null {
   return trimmed ? trimmed.toUpperCase() : null;
 }
 
+type EpisodeSession = AdminSession & {
+  series_title: string;
+  season_number: number;
+  episode_number: number;
+};
+
+export function isEpisodeSession(session: AdminSession): session is EpisodeSession {
+  return Boolean(
+    session.series_title && session.season_number != null && session.episode_number != null,
+  );
+}
+
+/**
+ * The stream's main line: the show for an episode, as other media apps do, since
+ * an episode's own title doesn't say which show it is. The subtitle carries the
+ * episode.
+ */
 export function getPlaybackSessionTitle(session: AdminSession): string {
-  if (session.series_name && session.season_number != null && session.episode_number != null) {
-    return session.episode_name || `S${session.season_number}E${session.episode_number}`;
+  if (isEpisodeSession(session)) {
+    return session.series_title;
   }
   return session.media_title || t("web.common.activity.title.file", { id: session.media_file_id });
 }
 
 export function getPlaybackSessionSubtitle(session: AdminSession): string | null {
-  if (session.series_name && session.season_number != null && session.episode_number != null) {
-    const episode = `S${session.season_number}E${session.episode_number}`;
-    return session.series_name ? `${episode} · ${session.series_name}` : episode;
+  if (isEpisodeSession(session)) {
+    const code = t("web.detail.episodeCode", {
+      season: codeNumber(session.season_number),
+      episode: codeNumber(session.episode_number),
+    });
+    return session.media_title
+      ? t("web.common.activity.subtitle.episodeTitle", { code, title: session.media_title })
+      : code;
   }
-  if (session.media_type === "movie") {
-    return t("web.common.activity.subtitle.movie");
-  }
-  if (session.media_type === "series") {
+  if (session.media_type === "series" || session.media_type === "episode") {
     return t("web.common.activity.subtitle.series");
   }
   return null;
@@ -672,4 +766,13 @@ function formatChannelLayout(channels?: number | null): string | null {
     return "7.1";
   }
   return `${channels}ch`;
+}
+
+/** Playback position as "47:12 / 2:29:40", or the position alone when the duration is unknown. */
+export function formatPlaybackPosition(session: AdminSession): string {
+  const position = formatClock(session.position_seconds);
+  if (session.file_duration == null || session.file_duration <= 0) {
+    return position;
+  }
+  return `${position} / ${formatClock(session.file_duration)}`;
 }

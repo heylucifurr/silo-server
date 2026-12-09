@@ -94,7 +94,7 @@ describe("canRefreshRequestFromSeerr", () => {
 
 describe("queue links", () => {
   it("opens on what needs approval, else on what is under way", () => {
-    const counts = { needs_approval: 0, in_progress: 0, failed: 2, done: 9 };
+    const counts = { needs_approval: 0, in_progress: 0, failed: 2, done: 9, requests_enabled: true };
     expect(defaultRequestQueueView(counts)).toBe("in_progress");
     expect(defaultRequestQueueView({ ...counts, needs_approval: 1 })).toBe("needs_approval");
   });

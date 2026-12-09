@@ -3,6 +3,7 @@ import { ChevronRight } from "lucide-react";
 import type { AudiobookGroup } from "@/api/types";
 import { loadErrorDescription } from "@/components/loadErrorDescription";
 import PageUnavailable from "@/components/PageUnavailable";
+import RefreshFailedNotice from "@/components/RefreshFailedNotice";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -20,7 +21,10 @@ import {
 import { useT, type Translate } from "@/i18n";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
+import { useUICustomization } from "@/hooks/useUICustomization";
 import { formatHoursMinutes } from "@/lib/audiobooks/duration";
+import { cardGridClasses } from "@/lib/uiCustomization";
+import { getInitial } from "@/lib/text";
 
 interface AudiobookGroupsViewProps {
   libraryId: number;
@@ -29,24 +33,24 @@ interface AudiobookGroupsViewProps {
   onSelectGroup: (name: string) => void;
 }
 
-function groupStats(t: Translate, group: AudiobookGroup): string {
-  const parts = [
+/** "12 books · 61 hr": the group's size. */
+function groupTotals(t: Translate, group: AudiobookGroup): string {
+  return [
     t("web.audiobooks.groups.statBooks", {
       count: group.item_count,
       count_text: group.item_count,
     }),
     formatHoursMinutes(group.total_duration_seconds),
-  ];
-  if (group.in_progress_count > 0) {
-    parts.push(
-      t("web.audiobooks.groups.statInProgress", {
-        count: group.in_progress_count,
-        count_text: group.in_progress_count,
-      }),
-    );
-  } else if (group.finished_count > 0 && group.finished_count === group.item_count) {
-    parts.push(t("web.audiobooks.groups.statAllFinished"));
-  } else if (group.finished_count > 0) {
+  ].join(" · ");
+}
+
+/** The profile's listening across the group, or nothing before they start it. */
+function groupListening(t: Translate, group: AudiobookGroup): string | undefined {
+  if (group.finished_count > 0 && group.finished_count === group.item_count) {
+    return t("web.audiobooks.groups.statAllFinished");
+  }
+  const parts: string[] = [];
+  if (group.finished_count > 0) {
     parts.push(
       t("web.audiobooks.groups.statFinished", {
         count: group.finished_count,
@@ -54,7 +58,15 @@ function groupStats(t: Translate, group: AudiobookGroup): string {
       }),
     );
   }
-  return parts.join(" · ");
+  if (group.in_progress_count > 0) {
+    parts.push(
+      t("web.audiobooks.groups.statInProgress", {
+        count: group.in_progress_count,
+        count_text: group.in_progress_count,
+      }),
+    );
+  }
+  return parts.length > 0 ? parts.join(" · ") : undefined;
 }
 
 function groupInitials(name: string): string {
@@ -62,64 +74,127 @@ function groupInitials(name: string): string {
     .split(/\s+/)
     .filter(Boolean)
     .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? "")
+    .map((part) => getInitial(part))
     .join("");
 }
 
-/** Up to three overlapping square covers; falls back to an initials tile. */
-function CoverStack({ group, large }: { group: AudiobookGroup; large?: boolean }) {
-  const posters = group.poster_urls.slice(0, 3);
-  if (posters.length === 0) {
-    return (
-      <div
-        className={`bg-surface-raised text-muted-foreground flex shrink-0 items-center justify-center font-semibold ${
-          large ? "aspect-square w-full rounded-xl text-2xl" : "h-14 w-14 rounded-lg text-sm"
-        }`}
-      >
-        {groupInitials(group.name)}
-      </div>
-    );
+/** A group's cover; one that fails to load leaves a plain tile, not a broken image. */
+function GroupCover({ url, className }: { url: string; className: string }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) {
+    return <div aria-hidden="true" className={`bg-surface-raised ${className}`} />;
   }
-
-  if (!large) {
-    return (
-      <div className="flex shrink-0 -space-x-7">
-        {posters.map((url, i) => (
-          <img
-            key={url}
-            src={url}
-            alt=""
-            loading="lazy"
-            className="border-background h-14 w-14 rounded-lg border object-cover shadow-md"
-            style={{ zIndex: posters.length - i }}
-          />
-        ))}
-      </div>
-    );
-  }
-
   return (
-    <div className="relative aspect-square w-full">
-      {posters
-        .slice()
-        .reverse()
-        .map((url, i) => {
-          // Render back-to-front; the first poster ends up on top, upright.
-          const depth = posters.length - 1 - i;
-          return (
-            <img
-              key={url}
-              src={url}
-              alt=""
-              loading="lazy"
-              className="absolute inset-0 h-full w-full rounded-xl object-cover shadow-lg transition-transform duration-(--duration-fast)"
-              style={{
-                transform:
-                  depth === 0 ? undefined : `rotate(${depth * 3}deg) translateX(${depth * 4}px)`,
-              }}
-            />
-          );
-        })}
+    <img
+      src={url}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+      className={`bg-muted object-cover ${className}`}
+    />
+  );
+}
+
+function InitialsTile({ name, className }: { name: string; className: string }) {
+  return (
+    <div
+      className={`bg-surface-raised text-muted-foreground flex items-center justify-center font-semibold ${className}`}
+    >
+      {groupInitials(name)}
+    </div>
+  );
+}
+
+/**
+ * A series' cover, square like the Books grid: the first of its covers that
+ * loads. A missing one falls through to the next, so one book's broken
+ * artwork does not blank the whole series, and none loading shows initials.
+ */
+function SeriesCover({ group }: { group: AudiobookGroup }) {
+  // Failed URLs, not a count: a refetch with new (re-signed or repaired) URLs
+  // tries every cover again.
+  const [failedUrls, setFailedUrls] = useState<ReadonlySet<string>>(() => new Set());
+  const url = group.poster_urls.find((candidate) => !failedUrls.has(candidate));
+  if (!url) {
+    return <InitialsTile name={group.name} className="aspect-square w-full rounded-xl text-2xl" />;
+  }
+  return (
+    <img
+      key={url}
+      src={url}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailedUrls((failed) => new Set(failed).add(url))}
+      className="bg-muted aspect-square w-full rounded-xl object-cover"
+    />
+  );
+}
+
+/** Series longer than this draw one continuous bar instead of a segment per book. */
+const MAX_RUN_SEGMENTS = 12;
+
+/**
+ * The series' length and the profile's listening in one bar: a segment per
+ * book, filled from the start for finished books, then half-filled for books
+ * in progress. The server sends counts, not positions, so the fill order is
+ * not the books' series order. The stats text says the same, so the bar is
+ * decorative.
+ */
+function SeriesRun({ group }: { group: AudiobookGroup }) {
+  const total = Math.max(group.item_count, 1);
+  const finished = Math.min(group.finished_count, total);
+  const inProgress = Math.min(group.in_progress_count, total - finished);
+  const track = "bg-foreground/15";
+  const fill = "bg-foreground";
+  if (total > MAX_RUN_SEGMENTS) {
+    const finishedPct = (finished / total) * 100;
+    // Half a book each, as in the segmented bar.
+    const inProgressPct = (inProgress / total) * 50;
+    return (
+      <div aria-hidden="true" className={`relative h-1 overflow-hidden rounded-full ${track}`}>
+        <div
+          className={`absolute inset-y-0 start-0 ${fill}`}
+          style={{ width: `${finishedPct}%` }}
+        />
+        <div
+          className={`absolute inset-y-0 ${fill}`}
+          style={{ insetInlineStart: `${finishedPct}%`, width: `${inProgressPct}%` }}
+        />
+      </div>
+    );
+  }
+  return (
+    <div aria-hidden="true" className="flex h-1 gap-0.5">
+      {Array.from({ length: total }, (_, i) => {
+        const fillWidth = i < finished ? "w-full" : i < finished + inProgress ? "w-1/2" : null;
+        return (
+          <div key={i} className={`relative flex-1 overflow-hidden rounded-full ${track}`}>
+            {fillWidth && <div className={`absolute inset-y-0 start-0 ${fillWidth} ${fill}`} />}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Up to four of an author's or narrator's covers in a square. */
+function CoverMosaic({ group }: { group: AudiobookGroup }) {
+  const posters = group.poster_urls.slice(0, 4);
+  if (posters.length === 0) {
+    return <InitialsTile name={group.name} className="h-16 w-16 shrink-0 rounded-xl text-sm" />;
+  }
+  const single = posters.length === 1;
+  return (
+    <div
+      className={`bg-surface-raised grid h-16 w-16 shrink-0 gap-0.5 overflow-hidden rounded-xl ${
+        single ? "grid-cols-1" : "grid-cols-2"
+      }`}
+    >
+      {posters.map((url) => (
+        <GroupCover key={url} url={url} className="h-full w-full" />
+      ))}
     </div>
   );
 }
@@ -127,7 +202,8 @@ function CoverStack({ group, large }: { group: AudiobookGroup; large?: boolean }
 /**
  * Grouped Library-tab browse for audiobook libraries: Authors and Narrators
  * render as rows with cover stacks and listening stats; Series render as a
- * card grid. Selecting a group drops back into the Books grid filtered to it.
+ * cover grid sized like the Books grid, each with a bar of its books.
+ * Selecting a group drops back into the Books grid filtered to it.
  */
 export default function AudiobookGroupsView({
   libraryId,
@@ -135,6 +211,8 @@ export default function AudiobookGroupsView({
   onSelectGroup,
 }: AudiobookGroupsViewProps) {
   const t = useT();
+  const { cardPresentation } = useUICustomization();
+  const seriesGridClasses = cardGridClasses(cardPresentation.poster_size);
   // Authors/narrators default to most-books-first (collection heavy hitters);
   // series read more naturally alphabetized.
   const [sort, setSort] = useState<AudiobookGroupSort>(groupBy === "series" ? "name" : "count");
@@ -144,11 +222,14 @@ export default function AudiobookGroupsView({
     data,
     error,
     fetchNextPage,
+    fetchStatus,
     hasNextPage,
     isError,
+    isFetchNextPageError,
     isFetching,
     isFetchingNextPage,
     isLoading,
+    isPaused,
     refetch,
   } = useAudiobookGroups(libraryId, groupBy, sort, debouncedFilter);
 
@@ -157,17 +238,27 @@ export default function AudiobookGroupsView({
   const total = firstPage?.total ?? 0;
   const totalExact = firstPage?.total_exact ?? false;
   const isInitialLoading = isLoading && groups.length === 0;
-  // A failed read with nothing loaded is not an empty library. Groups that
-  // did load stay on screen when a later refetch fails.
-  const failedWithNothingLoaded = isError && groups.length === 0;
+  // A failed read with nothing loaded is not an empty library, and neither is
+  // a first read paused while the browser is offline; it loads by itself on
+  // reconnect. Groups that did load stay on screen when a later read fails,
+  // with a notice that they may be out of date, as on the Library tab.
+  const failedWithNothingLoaded =
+    (isError || (isPaused && data === undefined)) && groups.length === 0;
+  const refreshFailed = isError && groups.length > 0;
+  // After a later page fails, the sentinel would observe again and refetch it
+  // at once, over and over while it stays in view. Wait for Try again instead.
+  // Hold paging until no fetch is running or paused, too: a background refetch
+  // clears the failed page's flag while it runs, and a page load started then
+  // would cancel it.
+  const canLoadNextPage = Boolean(hasNextPage) && fetchStatus === "idle" && !isFetchNextPageError;
   const loadNextPage = useCallback(() => {
-    if (hasNextPage && !isFetchingNextPage) {
+    if (canLoadNextPage) {
       void fetchNextPage();
     }
-  }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
+  }, [canLoadNextPage, fetchNextPage]);
   const sentinelRef = useIntersectionObserver({
     onIntersect: loadNextPage,
-    enabled: Boolean(hasNextPage) && !isFetchingNextPage,
+    enabled: canLoadNextPage,
   });
 
   const isSeries = groupBy === "series";
@@ -218,9 +309,24 @@ export default function AudiobookGroupsView({
         {firstPage && <span className="text-muted-foreground ms-auto text-sm">{countLabel}</span>}
       </div>
 
+      {refreshFailed ? (
+        <RefreshFailedNotice
+          message={
+            isFetchNextPageError
+              ? t("web.library.browse.someItemsFailed")
+              : t("web.library.browse.refreshFailed")
+          }
+          error={error}
+          // A failed later page isn't among the loaded pages, so a refetch
+          // would skip it; fetch that page again instead.
+          onRetry={() => void (isFetchNextPageError ? fetchNextPage() : refetch())}
+          retrying={isFetching}
+        />
+      ) : null}
+
       {isInitialLoading ? (
         isSeries ? (
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+          <div className={seriesGridClasses}>
             {Array.from({ length: 12 }).map((_, i) => (
               <div key={i}>
                 <Skeleton className="aspect-square w-full rounded-xl" />
@@ -250,25 +356,34 @@ export default function AudiobookGroupsView({
         </p>
       ) : isSeries ? (
         <>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
-            {groups.map((group) => (
-              <button
-                key={group.name}
-                type="button"
-                onClick={() => onSelectGroup(group.name)}
-                className="group/series text-start"
-              >
-                <div className="transition-transform duration-(--duration-fast) group-hover/series:scale-[1.02]">
-                  <CoverStack group={group} large />
-                </div>
-                <div className="mt-2.5 truncate px-0.5 text-[14px] font-semibold tracking-tight">
-                  {group.name}
-                </div>
-                <div className="text-muted-foreground truncate px-0.5 text-xs">
-                  {groupStats(t, group)}
-                </div>
-              </button>
-            ))}
+          <div className={`${seriesGridClasses} gap-y-6`}>
+            {groups.map((group) => {
+              const listening = groupListening(t, group);
+              return (
+                <button
+                  key={group.name}
+                  type="button"
+                  onClick={() => onSelectGroup(group.name)}
+                  className="group/series grid content-start gap-0.5 text-start"
+                >
+                  <SeriesCover group={group} />
+                  <div className="mt-2 mb-1.5 px-0.5">
+                    <SeriesRun group={group} />
+                  </div>
+                  <div className="truncate px-0.5 text-sm font-semibold tracking-tight">
+                    {group.name}
+                  </div>
+                  <div className="text-muted-foreground truncate px-0.5 text-xs">
+                    {groupTotals(t, group)}
+                  </div>
+                  {listening && (
+                    <div className="text-foreground px-0.5 text-xs font-medium text-pretty">
+                      {listening}
+                    </div>
+                  )}
+                </button>
+              );
+            })}
           </div>
           <div ref={sentinelRef} className="h-8">
             {isFetchingNextPage ? <Skeleton className="mx-auto h-3 w-28 rounded" /> : null}
@@ -277,23 +392,31 @@ export default function AudiobookGroupsView({
       ) : (
         <>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-            {groups.map((group) => (
-              <button
-                key={group.name}
-                type="button"
-                onClick={() => onSelectGroup(group.name)}
-                className="surface-panel hover:bg-muted/40 flex items-center gap-4 rounded-xl border-0 px-4 py-3 text-start transition-colors duration-(--duration-fast)"
-              >
-                <CoverStack group={group} />
-                <div className="min-w-0 flex-1">
-                  <div className="truncate text-sm font-semibold">{group.name}</div>
-                  <div className="text-muted-foreground mt-0.5 truncate text-xs">
-                    {groupStats(t, group)}
+            {groups.map((group) => {
+              const listening = groupListening(t, group);
+              return (
+                <button
+                  key={group.name}
+                  type="button"
+                  onClick={() => onSelectGroup(group.name)}
+                  className="surface-panel hover:bg-muted/40 flex items-center gap-4 rounded-2xl border-0 p-3 text-start transition-colors duration-(--duration-fast)"
+                >
+                  <CoverMosaic group={group} />
+                  <div className="grid min-w-0 flex-1 gap-0.5">
+                    <div className="truncate text-sm font-semibold">{group.name}</div>
+                    <div className="text-muted-foreground truncate text-xs">
+                      {groupTotals(t, group)}
+                    </div>
+                    {listening && (
+                      <div className="text-foreground truncate text-xs font-medium">
+                        {listening}
+                      </div>
+                    )}
                   </div>
-                </div>
-                <ChevronRight className="text-muted-foreground/50 h-4 w-4 shrink-0" />
-              </button>
-            ))}
+                  <ChevronRight className="text-muted-foreground/50 h-4 w-4 shrink-0 rtl:rotate-180" />
+                </button>
+              );
+            })}
           </div>
           <div ref={sentinelRef} className="h-8">
             {isFetchingNextPage ? <Skeleton className="mx-auto h-3 w-28 rounded" /> : null}

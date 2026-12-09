@@ -52,6 +52,7 @@ import type { TOCItem } from "@/reader/readest/libs/document";
 import FoliateBookReader, {
   DEFAULT_READER_SETTINGS,
   READER_FONT_STACKS,
+  READER_SEARCH_RESULT_LIMIT,
   formatReaderProgress,
   isReaderSupportedFile,
   normalizeReaderSettings,
@@ -304,11 +305,17 @@ export default function EbookReader() {
   const saveConfigTimerRef = useRef<number | null>(null);
   const [searchText, setSearchText] = useState("");
   const [searchResults, setSearchResults] = useState<ReaderSearchResult[]>([]);
+  const [searchTruncated, setSearchTruncated] = useState(false);
   const [searching, setSearching] = useState(false);
   const progressLabel = formatReaderProgress(readerProgress);
   const tocEntries = useMemo(() => flattenToc(toc), [toc]);
   const handleFileLoaded = useCallback((state: ReaderLoadState | null) => {
     setLoadedFile(state);
+    // A closed book takes its search with it; its results point into that book.
+    if (!state) {
+      setSearchResults([]);
+      setSearchTruncated(false);
+    }
   }, []);
   const handleProgressChange = useCallback((progress: number | null) => {
     setReaderProgress(progress);
@@ -373,12 +380,19 @@ export default function EbookReader() {
     const query = searchText.trim();
     if (!query) {
       setSearchResults([]);
+      setSearchTruncated(false);
       readerRef.current?.clearSearch();
       return;
     }
     setSearching(true);
     try {
-      setSearchResults(await (readerRef.current?.search(query) ?? Promise.resolve([])));
+      const outcome = await (readerRef.current?.search(query) ??
+        Promise.resolve({ results: [], truncated: false }));
+      // null: a newer search or closing the book replaced this one.
+      if (outcome) {
+        setSearchResults(outcome.results);
+        setSearchTruncated(outcome.truncated);
+      }
     } finally {
       setSearching(false);
     }
@@ -629,7 +643,7 @@ export default function EbookReader() {
 
   if (error || !item || item.type !== "ebook") {
     return (
-      <div className="page-shell py-10">
+      <div className="page-shell relative py-10">
         <PageBack />
         <div className="text-muted-foreground mt-10 text-sm">{t("web.reader.page.notFound")}</div>
       </div>
@@ -673,7 +687,7 @@ export default function EbookReader() {
 
   if (!selectedFile) {
     return (
-      <div className="page-shell py-10">
+      <div className="page-shell relative py-10">
         <PageBack />
         <div className="text-muted-foreground mt-10 text-sm">{t("web.reader.page.noFiles")}</div>
       </div>
@@ -681,8 +695,8 @@ export default function EbookReader() {
   }
 
   return (
-    <div className="bg-background min-h-screen">
-      <header className="border-border/70 bg-background/95 sticky top-0 z-20 border-b backdrop-blur">
+    <div className="bg-background">
+      <header className="border-border/70 bg-background/95 sticky top-(--impersonation-banner-height) z-20 border-b backdrop-blur">
         <div className="flex h-14 items-center gap-3 px-4">
           <Button asChild variant="ghost" size="icon" aria-label={t("web.reader.toolbar.back")}>
             <Link
@@ -745,7 +759,7 @@ export default function EbookReader() {
               aria-label={t("web.reader.toolbar.fileSelect")}
               value={selectedFile.file_id}
               onChange={(event) => handleFileChange(event.target.value)}
-              className="border-border bg-background text-foreground focus-visible:border-ring focus-visible:ring-ring/50 hidden h-8 max-w-44 rounded-md border px-2 text-xs outline-none focus-visible:ring-[3px] sm:block"
+              className="border-input bg-background text-foreground focus-visible:border-ring focus-visible:ring-ring/50 hidden h-8 max-w-44 rounded-md border px-2 text-xs outline-none focus-visible:ring-[3px] sm:block"
             >
               {readerFiles.map((file) => (
                 <option key={file.file_id} value={file.file_id}>
@@ -852,7 +866,7 @@ export default function EbookReader() {
 
       <main
         className={cn(
-          "grid h-[calc(100vh-6rem)] min-h-0 w-full overflow-hidden",
+          "grid h-[calc(100vh-6rem-var(--impersonation-banner-height))] min-h-0 w-full overflow-hidden",
           panelOpen ? "grid-cols-1 lg:grid-cols-[minmax(0,1fr)_20rem]" : "grid-cols-1",
         )}
       >
@@ -1014,7 +1028,7 @@ export default function EbookReader() {
                       aria-label={t("web.reader.search.input")}
                       value={searchText}
                       onChange={(event) => setSearchText(event.target.value)}
-                      className="border-border bg-background focus-visible:border-ring focus-visible:ring-ring/50 h-9 min-w-0 flex-1 rounded-md border px-3 text-sm outline-none focus-visible:ring-[3px]"
+                      className="border-input bg-background focus-visible:border-ring focus-visible:ring-ring/50 h-9 min-w-0 flex-1 rounded-md border px-3 text-sm outline-none focus-visible:ring-[3px]"
                     />
                     <Button
                       aria-label={t("web.reader.search.run")}
@@ -1029,6 +1043,11 @@ export default function EbookReader() {
                       )}
                     </Button>
                   </form>
+                  {searchTruncated && (
+                    <p className="text-muted-foreground px-2 text-xs">
+                      {t("web.reader.search.truncated", { count: READER_SEARCH_RESULT_LIMIT })}
+                    </p>
+                  )}
                   <div className="space-y-1">
                     {searchResults.map((result, index) => (
                       <Button
@@ -1195,7 +1214,7 @@ export default function EbookReader() {
                             aria-label={t("web.reader.settings.voice")}
                             value={ttsVoiceURI}
                             onChange={(event) => setTtsVoiceURI(event.target.value)}
-                            className="border-border bg-background focus-visible:border-ring focus-visible:ring-ring/50 h-9 w-full rounded-md border px-2 text-sm outline-none focus-visible:ring-[3px]"
+                            className="border-input bg-background focus-visible:border-ring focus-visible:ring-ring/50 h-9 w-full rounded-md border px-2 text-sm outline-none focus-visible:ring-[3px]"
                           >
                             <option value="">{t("web.reader.settings.voiceDefault")}</option>
                             {tts.voices.map((voice) => (
@@ -1235,7 +1254,7 @@ export default function EbookReader() {
                           theme: event.target.value as ReaderSettings["theme"],
                         })
                       }
-                      className="border-border bg-background focus-visible:border-ring focus-visible:ring-ring/50 h-9 w-full rounded-md border px-2 text-sm outline-none focus-visible:ring-[3px]"
+                      className="border-input bg-background focus-visible:border-ring focus-visible:ring-ring/50 h-9 w-full rounded-md border px-2 text-sm outline-none focus-visible:ring-[3px]"
                     >
                       <option value="light">{t("web.reader.theme.light")}</option>
                       <option value="sepia">{t("web.reader.theme.sepia")}</option>
@@ -1253,7 +1272,7 @@ export default function EbookReader() {
                         onChange={(event) =>
                           updateReaderSettings({ fontFamily: event.target.value })
                         }
-                        className="border-border bg-background focus-visible:border-ring focus-visible:ring-ring/50 h-9 w-full rounded-md border px-2 text-sm outline-none focus-visible:ring-[3px]"
+                        className="border-input bg-background focus-visible:border-ring focus-visible:ring-ring/50 h-9 w-full rounded-md border px-2 text-sm outline-none focus-visible:ring-[3px]"
                       >
                         {READER_FONT_OPTIONS.map((option) => (
                           <option key={option.value} value={option.value}>
@@ -1381,7 +1400,7 @@ export default function EbookReader() {
                             writingMode: event.target.value as ReaderSettings["writingMode"],
                           })
                         }
-                        className="border-border bg-background focus-visible:border-ring focus-visible:ring-ring/50 h-9 w-full rounded-md border px-2 text-sm outline-none focus-visible:ring-[3px]"
+                        className="border-input bg-background focus-visible:border-ring focus-visible:ring-ring/50 h-9 w-full rounded-md border px-2 text-sm outline-none focus-visible:ring-[3px]"
                       >
                         <option value="auto">{t("web.reader.writingMode.auto")}</option>
                         <option value="horizontal-tb">
@@ -1404,7 +1423,7 @@ export default function EbookReader() {
                             spread: event.target.value as ReaderSettings["spread"],
                           })
                         }
-                        className="border-border bg-background focus-visible:border-ring focus-visible:ring-ring/50 h-9 w-full rounded-md border px-2 text-sm outline-none focus-visible:ring-[3px]"
+                        className="border-input bg-background focus-visible:border-ring focus-visible:ring-ring/50 h-9 w-full rounded-md border px-2 text-sm outline-none focus-visible:ring-[3px]"
                       >
                         <option value="auto">{t("web.reader.spread.auto")}</option>
                         <option value="none">{t("web.reader.spread.single")}</option>
@@ -1421,7 +1440,7 @@ export default function EbookReader() {
                       onChange={(event) =>
                         updateReaderSettings({ flow: event.target.value as ReaderSettings["flow"] })
                       }
-                      className="border-border bg-background focus-visible:border-ring focus-visible:ring-ring/50 h-9 w-full rounded-md border px-2 text-sm outline-none focus-visible:ring-[3px]"
+                      className="border-input bg-background focus-visible:border-ring focus-visible:ring-ring/50 h-9 w-full rounded-md border px-2 text-sm outline-none focus-visible:ring-[3px]"
                     >
                       <option value="paginated">{t("web.reader.flow.paginated")}</option>
                       <option value="scrolled">{t("web.reader.flow.scrolled")}</option>
@@ -1438,7 +1457,7 @@ export default function EbookReader() {
           <Button
             asChild
             size="lg"
-            className="h-11 gap-2 rounded-full px-6 text-[15px] font-bold shadow-lg"
+            className="h-11 gap-2 rounded-full px-6 text-[0.9375rem] font-bold shadow-lg"
           >
             <Link to={nextChapterHref} replace>
               {t("web.reader.endOfBook.nextChapter", { chapter: nextChapter.label })}

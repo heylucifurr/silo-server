@@ -2,6 +2,7 @@ package playback
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"log/slog"
@@ -384,11 +385,25 @@ func PrepareFile(ctx context.Context, opts TranscodeOpts, outputPath string) err
 	if opts.HWAccel == transcodeHWNone {
 		releaseHWDevice()
 	}
+	if opts, encoderErr = resolveNVENCOverlayCUDAContext(ctx, opts); encoderErr != nil {
+		return fmt.Errorf("prepare-file: %w", encoderErr)
+	}
+	if opts, encoderErr = resolveGPUTextSubtitleContext(ctx, opts); encoderErr != nil {
+		return fmt.Errorf("prepare-file: %w", encoderErr)
+	}
+	opts = resolveBitmapSubtitleFit(opts)
+	if opts, encoderErr = resolveHardwareDeinterlace(ctx, opts); encoderErr != nil {
+		return fmt.Errorf("prepare-file: %w", encoderErr)
+	}
 	if err := validateToneMapSource(ctx, opts); err != nil {
 		return fmt.Errorf("prepare-file: %w", err)
 	}
 
 	logs := newPrepareLogWriter(ctx, opts)
+	// wroteOutput records whether the last failed attempt had written any of
+	// the artifact. FFmpeg writes the container header only once every encoder
+	// has opened, so an attempt that wrote nothing died while starting.
+	wroteOutput := false
 	runOnce := func(runOpts TranscodeOpts) error {
 		args := buildPrepareFileArgs(runOpts, partPath)
 		bin := runOpts.FFmpegPath
@@ -403,8 +418,23 @@ func PrepareFile(ctx context.Context, opts TranscodeOpts, outputPath string) err
 			logs.setHWAccel(runOpts.HWAccel)
 			cmd.Stderr = io.MultiWriter(stderr, logs)
 		}
+		if slices.Contains(args, "-hwaccel") {
+			// Stops a GPU decode FFmpeg's AV1 decoder can't run, as a
+			// playback start does (see stopOnHardwareDecodeUnavailable), so
+			// the CPU-decode retry below runs without reading the whole input
+			// first. It goes after the tail buffer so the exit classifies
+			// with the line.
+			stop := &ffmpegStderrWriter{ctx: ctx, cmd: cmd, sessionID: runOpts.SessionID}
+			cmd.Stderr = io.MultiWriter(cmd.Stderr, stop)
+		}
 		if runOpts.PrepareProgressSink != nil {
-			cmd.Stdout = newPrepareProgressWriter(runOpts.PrepareProgressSink, runOpts.TotalDuration)
+			// Copied video keeps the source's own timing, which the probed
+			// average rate can misstate, so a remux reads out_time alone.
+			frameRate := runOpts.SourceFrameRate
+			if runOpts.AudioOnly || runOpts.TargetCodecVideo == codecCopyV3 {
+				frameRate = 0
+			}
+			cmd.Stdout = newPrepareProgressWriter(runOpts.PrepareProgressSink, runOpts.TotalDuration, frameRate)
 		}
 		cmd.WaitDelay = 3 * time.Second
 
@@ -412,10 +442,13 @@ func PrepareFile(ctx context.Context, opts TranscodeOpts, outputPath string) err
 		err := cmd.Run()
 		logs.flush()
 		if err != nil {
+			info, statErr := os.Stat(partPath)
+			wroteOutput = statErr == nil && info.Size() > 0
 			_ = os.Remove(partPath)
 			logs.event("ffmpeg process exit error", formatWaitError(err))
-			if tail := truncateStderr(stderr.String()); tail != "" {
-				return fmt.Errorf("%w: %w (stderr: %s)", ErrTranscodeFailed, err, tail)
+			retained := stderr.String()
+			if tail := truncateStderr(retained); tail != "" {
+				return classifyGenerationFailure(fmt.Errorf("%w: %w (stderr: %s)", ErrTranscodeFailed, err, tail), runOpts, retained)
 			}
 			return fmt.Errorf("%w: %w", ErrTranscodeFailed, err)
 		}
@@ -423,21 +456,54 @@ func PrepareFile(ctx context.Context, opts TranscodeOpts, outputPath string) err
 		return nil
 	}
 
-	err := runOnce(opts)
-	if err != nil && ctx.Err() == nil && opts.ToneMapMode != tonemap.ModeHardware {
-		// Mirror the transport startup retry: a VideoToolbox encode the
-		// hardware cannot perform (e.g. at the artifact's dimensions) retries
-		// once in software. A frozen hardware tone-map recipe cannot take this
-		// shortcut: changing only HWAccel would drop its conversion graph while
-		// still tagging the unconverted output as SDR.
+	// retry answers a failed first attempt, mirroring the transport startup
+	// retry. A VideoToolbox encode the hardware cannot perform (e.g. at the
+	// artifact's dimensions) retries once in software. A frozen hardware
+	// tone-map recipe cannot take that shortcut: changing only HWAccel would
+	// drop its conversion graph while still tagging the unconverted output as
+	// SDR (StartupRetryHWAccel keeps its backend). A failed overlay_cuda
+	// composite is the one retry such a recipe takes: it keeps the executor
+	// and moves only the subtitle to the CPU.
+	retry := func(err error) error {
 		if retryAccel := StartupRetryHWAccel(opts); retryAccel != opts.HWAccel {
 			slog.WarnContext(ctx, "prepared encode failed; retrying with software encoding",
 				"hw_accel", opts.HWAccel, "output", outputPath, "error", err)
 			logs.event("retrying with software encoding", "")
 			retryOpts := opts
 			retryOpts.HWAccel = retryAccel
-			err = runOnce(retryOpts)
+			return runOnce(retryOpts)
 		}
+		decodeRetry := NewSoftwareDecodeRetryPipeline(opts, err)
+		if !decodeRetry.Enabled() {
+			return err
+		}
+		// The hardware decoder rejected the source, or the GPU subtitle
+		// composite failed, so the same command fails again. Take the safer
+		// path, then fall back to software, as a playback start does.
+		slog.WarnContext(ctx, "prepared encode failed in the hardware decoder; retrying with CPU decoding",
+			"hw_accel", opts.HWAccel, "output", outputPath, "error", err)
+		logs.event("retrying with CPU decoding", "")
+		for {
+			err = runOnce(decodeRetry.Current())
+			// Only an attempt that died while starting says the hardware
+			// path is unusable. One that had written output got past
+			// encoder startup, and its failure (a full disk, say) would
+			// fail a software encode too.
+			if err == nil || ctx.Err() != nil || wroteOutput || !decodeRetry.AdvanceAfterFailure("") {
+				return err
+			}
+			if decodeRetry.Current().HWAccel == transcodeHWNone {
+				// A software encode occupies no GPU; don't count it
+				// against the device for the rest of the encode.
+				releaseHWDevice()
+			}
+			logs.event("retrying with software encoding", "")
+		}
+	}
+
+	err := runOnce(opts)
+	if err != nil && ctx.Err() == nil && (opts.ToneMapMode != tonemap.ModeHardware || errors.Is(err, ErrGPUCompositeFailed)) {
+		err = retry(err)
 	}
 	if err != nil {
 		return err
@@ -484,10 +550,12 @@ func syncPreparedDirectory(path string) error {
 // segment-boundary keyframes.
 func buildPrepareFileArgs(opts TranscodeOpts, outputPath string) []string {
 	opts = normalizeTranscodeOpts(opts)
+	opts = resolveNVENCOverlayCUDA(opts)
+	opts = resolveGPUTextSubtitle(opts)
 	isVideoCopy := opts.TargetCodecVideo == "copy"
 	isAudioCopy := opts.TargetCodecAudio == "copy"
 	if opts.PreparedTracks != nil {
-		isAudioCopy = opts.PreparedTracks.allAudioCopied()
+		isAudioCopy = opts.PreparedTracks.AllAudioCopied()
 	}
 
 	args := []string{"-nostdin", "-hide_banner", "-loglevel", "error"}

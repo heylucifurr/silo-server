@@ -90,8 +90,7 @@ import type {
 } from "@/api/types";
 import { cn } from "@/lib/utils";
 import { formatDateTime as formatPreferredDateTime } from "@/lib/datetime";
-import { useBranding } from "@/hooks/useBranding";
-import { useT, type MessageKey } from "@/i18n";
+import { numberText, useT, type MessageKey } from "@/i18n";
 
 // ---------------------------------------------------------------------------
 // Shared helpers
@@ -100,33 +99,33 @@ import { useT, type MessageKey } from "@/i18n";
 const STATUS_CONFIG = {
   queued: {
     icon: Clock,
-    color: "text-info",
+    color: "text-info-label",
     bg: "bg-info/10 border-info/20",
     label: "web.admin.historyImport.status.queued",
   },
   running: {
     icon: Loader2,
-    color: "text-warning",
+    color: "text-warning-label",
     bg: "bg-warning/10 border-warning/20",
     label: "web.admin.historyImport.status.running",
     spin: true,
   },
   canceling: {
     icon: Loader2,
-    color: "text-warning",
+    color: "text-warning-label",
     bg: "bg-warning/10 border-warning/20",
     label: "web.admin.historyImport.status.canceling",
     spin: true,
   },
   completed: {
     icon: CheckCircle2,
-    color: "text-success",
+    color: "text-success-label",
     bg: "bg-success/10 border-success/20",
     label: "web.admin.historyImport.status.completed",
   },
   failed: {
     icon: XCircle,
-    color: "text-destructive",
+    color: "text-destructive-label",
     bg: "bg-destructive/10 border-destructive/20",
     label: "web.admin.historyImport.status.failed",
   },
@@ -337,6 +336,7 @@ function SourceDialog({
           <div className="space-y-1.5">
             <Label htmlFor="src-url">{t("web.admin.historyImport.sourceDialog.serverUrl")}</Label>
             <Input
+              dir="ltr"
               id="src-url"
               placeholder={hints.url}
               value={baseURL}
@@ -513,7 +513,6 @@ function TokenDialog({
   open: boolean;
   onClose: () => void;
 }) {
-  const { serverName } = useBranding();
   const t = useT();
   const [source, setSource] = useState(initialSource);
   const [conflict, setConflict] = useState(false);
@@ -633,8 +632,8 @@ function TokenDialog({
             <div className="space-y-3">
               <p className="text-muted-foreground text-sm">
                 {isPlex
-                  ? "Paste your Plex auth token directly."
-                  : `This key is used to discover users on the server and import their watch history into ${serverName}.`}
+                  ? t("web.admin.historyImport.tokenDialog.plexTokenIntro")
+                  : t("web.admin.historyImport.tokenDialog.apiKeyIntro")}
               </p>
               <div className="space-y-1.5">
                 <Label htmlFor="admin-token">
@@ -668,7 +667,7 @@ function TokenDialog({
           )}
         </div>
         {conflict ? <ImportEditorConflict onReload={reload} /> : null}
-        <DialogFooter className="gap-2">
+        <DialogFooter className="gap-2 sm:flex-wrap">
           {source.has_admin_token && (
             <Button
               variant="destructive"
@@ -724,7 +723,6 @@ function DiscoverDialog({
   open: boolean;
   onClose: () => void;
 }) {
-  const { serverName } = useBranding();
   const t = useT();
   const { data: externalUsers, isFetching, refetch, error } = useDiscoverExternalUsers(source.id);
   const { data: users = [] } = useAdminUsers();
@@ -891,12 +889,16 @@ function DiscoverDialog({
               {mappingTarget && (
                 <div className="surface-panel-subtle space-y-4 rounded-xl border-0 p-4">
                   <p className="text-sm font-medium">
-                    Map <span className="text-primary">{mappingTarget.name}</span> to a {serverName} user
-                    and profile:
+                    {t("web.admin.historyImport.discover.mapPrompt", {
+                      name: mappingTarget.name,
+                      highlight: (chunks) => <span className="text-primary">{chunks}</span>,
+                    })}
                   </p>
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1.5">
-                      <Label className="text-xs">{serverName} user</Label>
+                      <Label className="text-xs">
+                        {t("web.admin.historyImport.discover.siloUser")}
+                      </Label>
                       <Select
                         value={userId}
                         onValueChange={(v) => {
@@ -1031,7 +1033,7 @@ function SourceBar({
                 <SelectItem key={s.id} value={String(s.id)}>
                   <span className="flex items-center gap-2">
                     {s.name}
-                    <Badge variant="outline" className="text-[10px] capitalize">
+                    <Badge variant="outline" className="text-[0.625rem] capitalize">
                       {s.source_type}
                     </Badge>
                   </span>
@@ -1053,6 +1055,7 @@ function SourceBar({
                 variant="ghost"
                 onClick={() => onSetToken(selected)}
                 title={t("web.admin.historyImport.sourceBar.setApiKey")}
+                aria-label={t("web.admin.historyImport.sourceBar.setApiKey")}
               >
                 <KeyRound className="h-3.5 w-3.5" />
               </Button>
@@ -1061,6 +1064,7 @@ function SourceBar({
                 variant="ghost"
                 onClick={() => onEdit(selected)}
                 title={t("web.admin.historyImport.sourceBar.editServer")}
+                aria-label={t("web.admin.historyImport.sourceBar.editServer")}
               >
                 <Pencil className="h-3.5 w-3.5" />
               </Button>
@@ -1069,6 +1073,7 @@ function SourceBar({
                 variant="ghost"
                 onClick={() => onDelete(selected)}
                 title={t("web.admin.historyImport.sourceBar.deleteServer")}
+                aria-label={t("web.admin.historyImport.sourceBar.deleteServer")}
               >
                 <Trash2 className="text-destructive h-3.5 w-3.5" />
               </Button>
@@ -1128,8 +1133,8 @@ function MappingsSection({
   source: HistoryImportSource;
   mappings: HistoryImportUserMapping[];
 }) {
-  const { serverName } = useBranding();
   const t = useT();
+  const userIdBase = useId();
   const [discoverOpen, setDiscoverOpen] = useState(false);
   const deleteMapping = useDeleteAdminMapping();
   const createRun = useCreateAdminRunForMapping();
@@ -1148,6 +1153,12 @@ function MappingsSection({
       : [];
   const lookbackChoice = lookbackChoices.find((choice) => choice.value === lookback);
   const lookbackHours = lookbackChoice?.hours;
+  const runImportLabel =
+    lookbackHours && lookbackChoice
+      ? t("web.admin.historyImport.mappings.runImportWithLookback", {
+          lookback: t(lookbackChoice.label),
+        })
+      : t("web.admin.historyImport.mappings.runImport");
 
   if (!source.has_admin_token || source.needs_reconfiguration) return null;
 
@@ -1245,7 +1256,7 @@ function MappingsSection({
                 <TableHead className="hidden sm:table-cell">
                   <ArrowRight className="h-3.5 w-3.5" />
                 </TableHead>
-                <TableHead>{serverName} user</TableHead>
+                <TableHead>{t("web.admin.historyImport.mappings.column.siloUser")}</TableHead>
 
                 <TableHead className="w-24 text-end">
                   {t("web.admin.historyImport.mappings.column.actions")}
@@ -1256,7 +1267,7 @@ function MappingsSection({
               {mappings.map((m) => (
                 <TableRow key={m.id}>
                   <TableCell>
-                    <p className="text-sm font-medium">
+                    <p id={`${userIdBase}-${m.id}`} className="text-sm font-medium">
                       {m.external_user_name || m.external_user_id}
                     </p>
                   </TableCell>
@@ -1280,13 +1291,9 @@ function MappingsSection({
                         variant="ghost"
                         onClick={() => createRun.mutate({ id: m.id, lookbackHours })}
                         disabled={createRun.isPending}
-                        title={
-                          lookbackHours && lookbackChoice
-                            ? t("web.admin.historyImport.mappings.runImportWithLookback", {
-                                lookback: t(lookbackChoice.label),
-                              })
-                            : t("web.admin.historyImport.mappings.runImport")
-                        }
+                        title={runImportLabel}
+                        aria-label={runImportLabel}
+                        aria-describedby={`${userIdBase}-${m.id}`}
                       >
                         <Play className="h-3.5 w-3.5" />
                       </Button>
@@ -1298,6 +1305,8 @@ function MappingsSection({
                           setDeleteConflict(false);
                         }}
                         title={t("web.admin.historyImport.mappings.removeMapping")}
+                        aria-label={t("web.admin.historyImport.mappings.removeMapping")}
+                        aria-describedby={`${userIdBase}-${m.id}`}
                       >
                         <Trash2 className="text-destructive h-3.5 w-3.5" />
                       </Button>
@@ -1426,6 +1435,7 @@ function RunsSection({ sourceId }: { sourceId: number }) {
           <div className="divide-y">
             {runs.map((run) => {
               const expanded = expandedId === run.id;
+              const runMetaId = `history-import-run-${run.id}-meta`;
               const runUser =
                 userMap.get(run.user_id) ??
                 t("web.admin.historyImport.userFallback", { id: run.user_id });
@@ -1433,7 +1443,11 @@ function RunsSection({ sourceId }: { sourceId: number }) {
                 <div key={run.id}>
                   <div className="flex items-center gap-3 px-4 py-3">
                     <button
+                      type="button"
                       onClick={() => setExpandedId(expanded ? null : run.id)}
+                      aria-label={t("web.admin.activity.row.details")}
+                      aria-expanded={expanded}
+                      aria-describedby={runMetaId}
                       className="text-muted-foreground hover:text-foreground shrink-0"
                     >
                       {expanded ? (
@@ -1451,16 +1465,16 @@ function RunsSection({ sourceId }: { sourceId: number }) {
                           })}
                         </p>
                         {run.connection_mode === "admin_token" ? (
-                          <Badge variant="outline" className="text-[10px]">
+                          <Badge variant="outline" className="text-[0.625rem]">
                             {t("web.admin.historyImport.runs.badgeAdmin")}
                           </Badge>
                         ) : (
-                          <Badge variant="secondary" className="text-[10px]">
+                          <Badge variant="secondary" className="text-[0.625rem]">
                             {t("web.admin.historyImport.runs.badgeSelf")}
                           </Badge>
                         )}
                       </div>
-                      <p className="text-muted-foreground text-xs">
+                      <p id={runMetaId} className="text-muted-foreground text-xs">
                         {run.played_since
                           ? t("web.admin.historyImport.runs.metaWithPlayedSince", {
                               user: runUser,
@@ -1524,49 +1538,55 @@ function RunsSection({ sourceId }: { sourceId: number }) {
                           <p className="font-medium">
                             {t("web.admin.historyImport.runs.stat.fetched")}
                           </p>
-                          <p>{run.fetched}</p>
+                          <p>{numberText(run.fetched)}</p>
                         </div>
                         <div>
                           <p className="font-medium">
                             {t("web.admin.historyImport.runs.stat.matched")}
                           </p>
-                          <p>{run.matched}</p>
+                          <p>{numberText(run.matched)}</p>
                         </div>
                         <div>
                           <p className="font-medium">
                             {t("web.admin.historyImport.runs.stat.unmatched")}
                           </p>
-                          <p>{run.unmatched}</p>
+                          <p>{numberText(run.unmatched)}</p>
                         </div>
                         <div>
                           <p className="font-medium">
                             {t("web.admin.historyImport.runs.stat.updated")}
                           </p>
-                          <p>{run.progress_updated}</p>
+                          <p>{numberText(run.progress_updated)}</p>
                         </div>
                         <div>
                           <p className="font-medium">
                             {t("web.admin.historyImport.runs.stat.history")}
                           </p>
-                          <p>{run.history_created}</p>
+                          <p>{numberText(run.history_created)}</p>
                         </div>
                         <div>
                           <p className="font-medium">
                             {t("web.admin.historyImport.runs.stat.favorites")}
                           </p>
-                          <p>{run.favorites_imported}</p>
+                          <p>{numberText(run.favorites_imported)}</p>
+                        </div>
+                        <div>
+                          <p className="font-medium">
+                            {t("web.admin.historyImport.runs.stat.ratings")}
+                          </p>
+                          <p>{numberText(run.ratings_imported)}</p>
                         </div>
                         <div>
                           <p className="font-medium">
                             {t("web.admin.historyImport.runs.stat.watchlist")}
                           </p>
-                          <p>{run.watchlist_added}</p>
+                          <p>{numberText(run.watchlist_added)}</p>
                         </div>
                         <div>
                           <p className="font-medium">
                             {t("web.admin.historyImport.runs.stat.skipped")}
                           </p>
-                          <p>{run.skipped}</p>
+                          <p>{numberText(run.skipped)}</p>
                         </div>
                       </div>
                       {run.warnings.length > 0 && (
@@ -1658,7 +1678,6 @@ export default function AdminHistoryImport() {
 }
 
 function AdminHistoryImportPage() {
-  const { serverName } = useBranding();
   const t = useT();
   useEventChannel("history_import");
   const capabilities = useAdminHistoryImportCapabilities();
@@ -1711,8 +1730,8 @@ function AdminHistoryImportPage() {
   return (
     <div className="space-y-8 pb-4 sm:pb-6">
       <PageHeader
-        title="History Import"
-        subtitle={`Import watch history from external servers into ${serverName} user profiles.`}
+        title={t("web.admin.historyImport.page.title")}
+        subtitle={t("web.admin.historyImport.page.subtitle")}
       />
 
       {/* Source selector */}
@@ -1804,9 +1823,9 @@ function AdminHistoryImportPage() {
 
 // PlexAdminImportLimits states what an admin-token Plex import cannot read. Plex
 // session history only records finished plays; resume points, titles marked
-// watched, and watchlists are per-user state that only the user's own sign-in reaches.
+// watched, watchlists, and ratings are per-user state that only the user's own
+// sign-in reaches.
 function PlexAdminImportLimits() {
-  const { serverName } = useBranding();
   const t = useT();
   const headingId = useId();
   return (
@@ -1820,14 +1839,12 @@ function PlexAdminImportLimits() {
         <p id={headingId} className="font-medium">
           {t("web.admin.historyImport.plexLimits.title")}
         </p>
-        <p>
-          {serverName} reads this server&apos;s play history, which records each title a person played
-          through, and when. It can&apos;t see anything else, so these are not imported:
-        </p>
-        <ul className="list-disc space-y-0.5 pl-5">
-          <li>Resume points for titles still in progress</li>
-          <li>Titles, seasons, or shows marked as watched without playing them</li>
-          <li>Watchlists</li>
+        <p>{t("web.admin.historyImport.plexLimits.intro")}</p>
+        <ul className="list-disc space-y-0.5 ps-5">
+          <li>{t("web.admin.historyImport.plexLimits.resumePoints")}</li>
+          <li>{t("web.admin.historyImport.plexLimits.markedWatched")}</li>
+          <li>{t("web.admin.historyImport.plexLimits.watchlists")}</li>
+          <li>{t("web.admin.historyImport.plexLimits.ratings")}</li>
         </ul>
         <p>{t("web.admin.historyImport.plexLimits.outro")}</p>
       </div>

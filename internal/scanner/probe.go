@@ -2,6 +2,7 @@ package scanner
 
 import (
 	"bufio"
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -41,6 +42,7 @@ type ffprobeFormat struct {
 	Filename       string            `json:"filename"`
 	FormatName     string            `json:"format_name"`
 	FormatLongName string            `json:"format_long_name"`
+	ProbeScore     int               `json:"probe_score"`
 	StartTime      string            `json:"start_time"`
 	Duration       string            `json:"duration"`
 	Size           string            `json:"size"`
@@ -77,6 +79,23 @@ type probeLimits struct {
 	// waitDelay bounds how long a killed ffprobe's output may stay open,
 	// which a child it started, as a wrapper script does, can hold.
 	waitDelay time.Duration
+	// inputOptions are extra ffprobe options for the stream probe, such as a
+	// longer analysis window (see deepProbeLimits).
+	inputOptions []string
+	// unsettledTailFails fails the probe when the read of the file's end
+	// settles nothing, instead of treating the file as whole
+	// (checkMediaReachesEnd). Probes of a file already marked damaged set it
+	// (markedProbeLimits).
+	unsettledTailFails bool
+}
+
+// markedProbeLimits are limits for a probe of a file already marked damaged:
+// a read of its end that settles nothing fails the probe, so the probe cannot
+// clear the mark of a file cut short without checking it. The probe is
+// retried later.
+func markedProbeLimits(limits probeLimits) probeLimits {
+	limits.unsettledTailFails = true
+	return limits
 }
 
 var defaultProbeLimits = probeLimits{
@@ -108,38 +127,62 @@ func probeTimedOut(ctx, runCtx context.Context) bool {
 
 // ProbeFile runs ffprobe on the given file and returns parsed ProbeData.
 // ffprobePath is the path to the ffprobe binary. filePath is the media file to probe.
-// A PQ primary video also has its first frame read for HDR10+ metadata.
+// A PQ primary video also has its first frame read for HDR10+ metadata, and
+// an MP4 or Matroska file has its last second read to check that its data
+// reaches the end its header gives (checkMediaReachesEnd).
 // A run that does not finish within its deadline is killed and fails with a
 // timeout, which IsProbeRejection does not count against the file.
 func ProbeFile(ctx context.Context, ffprobePath string, filePath string) (*ProbeData, error) {
 	return probeFileWithin(ctx, ffprobePath, filePath, defaultProbeLimits)
 }
 
+// ProbeAudioFile runs ffprobe for an audiobook file, always recording
+// AudioDetails and PreciseDuration even when the container carries a video
+// stream without the attached_pic disposition (such as chapter artwork tracks).
+func ProbeAudioFile(ctx context.Context, ffprobePath string, filePath string) (*ProbeData, error) {
+	return probeMediaFile(ctx, ffprobePath, filePath, defaultProbeLimits, false, true)
+}
+
 // probeFileStreamsOnly is ProbeFile without the first-frame read. Playback's
 // probe repair runs under a short budget and does not need HDR10+ status (an
 // unchecked HDR10+ file plays as HDR10), so it leaves the track unchecked for
-// the next library scan.
+// the next library scan. It still checks that the file's data reaches its
+// end: a repair probe that skipped it would clear the damaged mark of a file
+// cut short.
 func probeFileStreamsOnly(ctx context.Context, ffprobePath string, filePath string) (*ProbeData, error) {
-	return probeMediaFile(ctx, ffprobePath, filePath, defaultProbeLimits, false)
+	return probeMediaFile(ctx, ffprobePath, filePath, defaultProbeLimits, false, false)
+}
+
+// probeMarkedFileStreamsOnly is probeFileStreamsOnly for a file already
+// marked damaged (markedProbeLimits).
+func probeMarkedFileStreamsOnly(ctx context.Context, ffprobePath string, filePath string) (*ProbeData, error) {
+	return probeMediaFile(ctx, ffprobePath, filePath, markedProbeLimits(defaultProbeLimits), false, false)
+}
+
+// probeMarkedAudioFile is ProbeAudioFile for a file already marked damaged
+// (markedProbeLimits).
+func probeMarkedAudioFile(ctx context.Context, ffprobePath string, filePath string) (*ProbeData, error) {
+	return probeMediaFile(ctx, ffprobePath, filePath, markedProbeLimits(defaultProbeLimits), false, true)
 }
 
 func probeFileWithin(ctx context.Context, ffprobePath string, filePath string, limits probeLimits) (*ProbeData, error) {
-	return probeMediaFile(ctx, ffprobePath, filePath, limits, true)
+	return probeMediaFile(ctx, ffprobePath, filePath, limits, true, false)
 }
 
-func probeMediaFile(ctx context.Context, ffprobePath string, filePath string, limits probeLimits, readFrameSideData bool) (*ProbeData, error) {
+func probeMediaFile(ctx context.Context, ffprobePath string, filePath string, limits probeLimits, readFrameSideData, forceAudioDetails bool) (*ProbeData, error) {
 	probeCtx, cancel := context.WithTimeout(ctx, limits.probe)
 	defer cancel()
 	// Errors go to stderr (kept on the *exec.ExitError) so IsProbeRejection
 	// can tell an unreadable source from damaged content; stdout stays JSON.
-	cmd := fspath.CommandContext(probeCtx, ffprobePath,
+	args := slices.Concat(limits.inputOptions, []string{
 		"-v", "error",
 		"-print_format", "json",
 		"-show_format",
 		"-show_streams",
 		"-show_chapters",
 		filePath,
-	)
+	})
+	cmd := fspath.CommandContext(probeCtx, ffprobePath, args...)
 	cmd.WaitDelay = limits.waitDelay
 
 	output, err := cmd.Output()
@@ -155,13 +198,21 @@ func probeMediaFile(ctx context.Context, ffprobePath string, filePath string, li
 	if err := json.Unmarshal(output, &raw); err != nil {
 		return nil, fmt.Errorf("ffprobe JSON parse failed for %s: %w", filePath, err)
 	}
+	if demuxer := guessedContainerDemuxer(raw.Format, filePath); demuxer != "" {
+		if err := confirmContainer(ctx, ffprobePath, filePath, demuxer, raw.Format, limits); err != nil {
+			return nil, err
+		}
+	}
+	if err := checkMediaReachesEnd(ctx, ffprobePath, filePath, &raw, limits); err != nil {
+		return nil, err
+	}
 	if readFrameSideData {
 		if err := applyPrimaryVideoFrameSideData(ctx, ffprobePath, filePath, raw.Streams); err != nil {
 			return nil, err
 		}
 	}
 
-	probe := convertProbeData(&raw)
+	probe := convertProbeDataForKind(&raw, forceAudioDetails)
 	applyMatroskaSubtitleTracks(ctx, filePath, probe)
 	if probe.Duration == 0 {
 		if frameRate, hasVideo := primaryVideoFrameRate(raw.Streams); hasVideo {
@@ -187,11 +238,103 @@ func probeMediaFile(ctx context.Context, ffprobePath string, filePath string, li
 	return probe, nil
 }
 
+// probeScoreRetry is FFmpeg's AVPROBE_SCORE_RETRY. A format detected at or
+// below it is a guess: FFmpeg warns "misdetection possible" when it settles
+// on one.
+const probeScoreRetry = 25
+
+// guessedContainerDemuxer returns the demuxer filePath's extension names when
+// ffprobe only guessed the format and guessed a different one, such as an AVI
+// with a damaged header read as a bare MPEG-4 stream at score 5. It returns
+// "" for a confident reading, a guess the extension agrees with, and an
+// extension with no entry in containerDemuxers.
+func guessedContainerDemuxer(format ffprobeFormat, filePath string) string {
+	if format.ProbeScore <= 0 || format.ProbeScore > probeScoreRetry {
+		return ""
+	}
+	demuxer := containerDemuxers[strings.ToLower(filepath.Ext(filePath))]
+	if demuxer == "" || slices.Contains(strings.Split(format.FormatName, ","), demuxer) {
+		return ""
+	}
+	return demuxer
+}
+
+// confirmContainer decides whether a guessed format stands. It asks ffprobe
+// to read filePath with demuxer, the one its extension names. A file that
+// reads is healthy and keeps the guess: a stream of a few frames scores low
+// too, and FFmpeg detects the same format again when the file is played.
+//
+// A file that does not read may still be healthy under the wrong extension:
+// a bare stream at a high bitrate scores low because FFmpeg's default
+// look-ahead holds only a few of its frames. So ffprobe detects the format
+// once more over probeWideFormatBytes, and a confident reading of the same
+// format there keeps the guess as well. A confident reading of another
+// format settles nothing: the guess is not stored, and the file is not
+// called damaged either, so the failure is one IsProbeRejection lets pass. Otherwise the file fails with the exit error of the
+// demuxer read, which IsProbeRejection classifies like any other refusal.
+// A demuxer read that failed on storage says nothing about the file and is
+// returned as it is. When the wider detection itself fails, its error is
+// returned instead, so a timeout or a storage failure there stays retryable.
+func confirmContainer(ctx context.Context, ffprobePath, filePath, demuxer string, guess ffprobeFormat, limits probeLimits) error {
+	_, err := runFormatProbe(ctx, ffprobePath, filePath, limits, "-f", demuxer)
+	if err == nil || errors.Is(err, errProbeTimeout) {
+		return err
+	}
+	var exitErr *exec.ExitError
+	if errors.As(err, &exitErr) && probeStderrAccessFailure(exitErr.Stderr) != nil {
+		return fmt.Errorf("ffprobe failed for %s: %w", filePath, err)
+	}
+	output, wideErr := runFormatProbe(ctx, ffprobePath, filePath, limits, "-formatprobesize", probeWideFormatBytes)
+	if wideErr != nil {
+		if errors.Is(wideErr, errProbeTimeout) {
+			return wideErr
+		}
+		return fmt.Errorf("ffprobe failed for %s: %w", filePath, wideErr)
+	}
+	var wide ffprobeOutput
+	if err := json.Unmarshal(output, &wide); err != nil {
+		return fmt.Errorf("ffprobe JSON parse failed for %s: %w", filePath, err)
+	}
+	if wide.Format.ProbeScore > probeScoreRetry {
+		if wide.Format.FormatName == guess.FormatName {
+			return nil
+		}
+		return fmt.Errorf("ffprobe guessed that %s is %s (probe score %d), but it reads as %s (probe score %d) over %s bytes",
+			filePath, guess.FormatName, guess.ProbeScore, wide.Format.FormatName, wide.Format.ProbeScore, probeWideFormatBytes)
+	}
+	return fmt.Errorf("ffprobe only guessed that %s is %s (probe score %d) and could not read it as %s: %w",
+		filePath, guess.FormatName, guess.ProbeScore, demuxer, err)
+}
+
+// probeWideFormatBytes is how much of a file ffprobe may read to detect its
+// format when confirmContainer asks again: five times FFmpeg's default limit
+// of 1 MiB.
+const probeWideFormatBytes = "5242880"
+
+// runFormatProbe runs ffprobe on filePath with inputOptions and returns its
+// JSON output, which holds the format without the streams.
+func runFormatProbe(ctx context.Context, ffprobePath, filePath string, limits probeLimits, inputOptions ...string) ([]byte, error) {
+	runCtx, cancel := context.WithTimeout(ctx, limits.probe)
+	defer cancel()
+	args := append(slices.Clone(inputOptions), "-v", "error", "-print_format", "json", "-show_entries", "format=format_name,probe_score", filePath)
+	cmd := fspath.CommandContext(runCtx, ffprobePath, args...)
+	cmd.WaitDelay = limits.waitDelay
+	output, err := cmd.Output()
+	processmetrics.Record(processmetrics.Probe, cmd.ProcessState, err, runCtx.Err())
+	if err != nil && probeTimedOut(ctx, runCtx) {
+		return nil, fmt.Errorf("%w: no result for %s within %s", errProbeTimeout, filePath, limits.probe)
+	}
+	return output, err
+}
+
 // IsProbeRejection reports whether err, returned by ProbeFile for filePath
 // under ctx, means ffprobe ran to completion and refused the file's content:
 // a non-zero exit status while the caller's context was still live, for a file
 // this process can read, with no sign that ffprobe itself hit a read failure.
-// Zero-byte, corrupt, and truncated media end this way.
+// Zero-byte, corrupt, and truncated media end this way, and so does a file
+// whose format ffprobe only guessed and whose own container demuxer then
+// refused it (confirmContainer). A file cut short behind an intact header,
+// which ffprobe reads without an error, counts too (errTruncatedMedia).
 //
 // ffprobe exits the same way when it cannot read the file (permission denied,
 // an I/O error or timeout on a network mount, a stale handle, a file that
@@ -209,16 +352,21 @@ func IsProbeRejection(ctx context.Context, filePath string, err error) bool {
 	if err == nil || ctx.Err() != nil {
 		return false
 	}
+	var accessErr error
 	var exitErr *exec.ExitError
-	if !errors.As(err, &exitErr) {
+	switch {
+	case errors.Is(err, errTruncatedMedia):
+		// checkMediaReachesEnd already ruled out a read error ffprobe reported.
+	case !errors.As(err, &exitErr):
 		return false
+	default:
+		// ffprobe refuses input with exit status 1; 126 and 127 come from the
+		// shell or the dynamic loader when ffprobe itself cannot start.
+		if code := exitErr.ExitCode(); code <= 0 || code == 126 || code == 127 {
+			return false
+		}
+		accessErr = probeStderrAccessFailure(exitErr.Stderr)
 	}
-	// ffprobe refuses input with exit status 1; 126 and 127 come from the
-	// shell or the dynamic loader when ffprobe itself cannot start.
-	if code := exitErr.ExitCode(); code <= 0 || code == 126 || code == 127 {
-		return false
-	}
-	accessErr := probeStderrAccessFailure(exitErr.Stderr)
 	if accessErr == nil {
 		accessErr = boundedProbeInputReadable(ctx, filePath)
 	}
@@ -375,6 +523,10 @@ func FFprobePathFromFFmpeg(ffmpegPath string) string {
 
 // convertProbeData transforms raw ffprobe JSON output into ProbeData.
 func convertProbeData(raw *ffprobeOutput) *ProbeData {
+	return convertProbeDataForKind(raw, false)
+}
+
+func convertProbeDataForKind(raw *ffprobeOutput, audioMedia bool) *ProbeData {
 	pd := &ProbeData{
 		Container: containerForFile(raw.Format.FormatName, raw.Format.Filename),
 	}
@@ -383,12 +535,7 @@ func convertProbeData(raw *ffprobeOutput) *ProbeData {
 		pd.Duration = duration
 	}
 
-	// Parse bitrate from format (bps to kbps).
-	if raw.Format.BitRate != "" {
-		if br, err := strconv.Atoi(raw.Format.BitRate); err == nil {
-			pd.Bitrate = br / 1000
-		}
-	}
+	pd.Bitrate = formatBitrateKbps(raw)
 
 	for _, s := range raw.Streams {
 		switch s.CodecType {
@@ -400,55 +547,18 @@ func convertProbeData(raw *ffprobeOutput) *ProbeData {
 			// planner routes an audiobook through the video path; and when the
 			// picture is ordered ahead of the real stream, the flat
 			// codec_video/resolution/hdr columns describe the poster instead of
-			// the movie.
-			if !mediaprobe.IsPrimaryVideoStream(s) {
+			// the movie. Audiobook/podcast containers often carry unflagged
+			// image artwork streams (attached_pic=0); skip those too so the
+			// file does not look like legacy attached-picture video on rescan.
+			if !mediaprobe.IsPrimaryVideoStream(s) || (audioMedia && models.IsImageVideoCodec(s.CodecName)) {
 				continue
 			}
-			normalized := mediaprobe.NormalizeVideoTrack(s)
-			if len(pd.VideoTracks) > 0 {
-				// Only the primary stream's frame is read, and only its HDR10+
-				// status is used, so a later stream is never left for a
-				// backfill that would not read it either.
-				normalized.HDR10PlusUnchecked = false
-			}
-			track := VideoTrackInfo{
-				Title:               normalized.Title,
-				Codec:               normalized.Codec,
-				DolbyVision:         normalized.DolbyVision,
-				DVProfile:           normalized.DVProfile,
-				DVLevel:             normalized.DVLevel,
-				DVBLCompatID:        normalized.DVBLCompatID,
-				DVConfigPresent:     normalized.DVConfigPresent,
-				DVBLCompatIDPresent: normalized.DVBLCompatIDPresent,
-				DVBLPresent:         normalized.DVBLPresent,
-				DVRPUPresent:        normalized.DVRPUPresent,
-				DVELPresent:         normalized.DVELPresent,
-				DVEnhancementLayer:  normalized.DVEnhancementLayer,
-				HDR10Plus:           normalized.HDR10Plus,
-				Profile:             normalized.Profile,
-				Level:               normalized.Level,
-				Width:               normalized.Width,
-				Height:              normalized.Height,
-				AspectRatio:         normalized.AspectRatio,
-				Interlaced:          normalized.Interlaced,
-				FrameRate:           normalized.FrameRate,
-				Bitrate:             normalized.Bitrate,
-				VideoRange:          normalized.VideoRange,
-				VideoRangeType:      normalized.VideoRangeType,
-				ColorRange:          normalized.ColorRange,
-				ColorPrimaries:      normalized.ColorPrimaries,
-				ColorSpace:          normalized.ColorSpace,
-				ColorTransfer:       normalized.ColorTransfer,
-				BitDepth:            normalized.BitDepth,
-				PixelFormat:         normalized.PixelFormat,
-				ReferenceFrames:     normalized.ReferenceFrames,
-				HDR10PlusUnchecked:  normalized.HDR10PlusUnchecked,
-			}
+			track := videoTrackFromStream(s, len(pd.VideoTracks) == 0)
 			pd.VideoTracks = append(pd.VideoTracks, track)
 			if pd.CodecVideo == "" {
 				pd.CodecVideo = s.CodecName
-				pd.Resolution = mapResolution(s.Width, s.Height)
-				pd.HDR = isHDR(s.ColorTransfer) || normalized.DVProfile > 0 || track.HDR10Plus
+				pd.Resolution = ResolutionLabel(s.Width, s.Height)
+				pd.HDR = isHDR(s.ColorTransfer) || track.DVProfile > 0 || track.HDR10Plus
 			}
 		case "audio":
 			track := AudioTrackInfo{
@@ -482,16 +592,187 @@ func convertProbeData(raw *ffprobeOutput) *ProbeData {
 				Resolution:       subtitleResolutionLabel(s),
 				Forced:           s.Disposition.Forced == 1,
 				Default:          s.Disposition.Default == 1,
-				HearingImpaired:  dispositionFlag(s.Tags, "hearing_impaired"),
+				HearingImpaired:  s.Disposition.HearingImpaired == 1,
 			}
 			pd.SubtitleTracks = append(pd.SubtitleTracks, track)
 		}
 	}
 
-	pd.Chapters = normalizeChapters(raw.Chapters, pd.Duration)
 	pd.FormatTags = formatTags(raw)
+	chapterLimit := float64(pd.Duration)
+	if audioMedia || !hasVideoStream(raw.Streams) {
+		chapterLimit = applyAudioProbeDetails(pd, raw)
+	}
+	pd.Chapters = normalizeChapters(raw.Chapters, chapterLimit)
 
 	return pd
+}
+
+func videoTrackFromStream(s ffprobeStream, isPrimary bool) VideoTrackInfo {
+	normalized := mediaprobe.NormalizeVideoTrack(s)
+	if !isPrimary {
+		// Only the primary stream's frame is read, and only its HDR10+ status
+		// is used, so a later stream is never left for a backfill that would
+		// not read it either.
+		normalized.HDR10PlusUnchecked = false
+	}
+	return VideoTrackInfo{
+		Title:               normalized.Title,
+		Codec:               normalized.Codec,
+		DolbyVision:         normalized.DolbyVision,
+		DVProfile:           normalized.DVProfile,
+		DVLevel:             normalized.DVLevel,
+		DVBLCompatID:        normalized.DVBLCompatID,
+		DVConfigPresent:     normalized.DVConfigPresent,
+		DVBLCompatIDPresent: normalized.DVBLCompatIDPresent,
+		DVBLPresent:         normalized.DVBLPresent,
+		DVRPUPresent:        normalized.DVRPUPresent,
+		DVELPresent:         normalized.DVELPresent,
+		DVEnhancementLayer:  normalized.DVEnhancementLayer,
+		HDR10Plus:           normalized.HDR10Plus,
+		Profile:             normalized.Profile,
+		Level:               normalized.Level,
+		Width:               normalized.Width,
+		Height:              normalized.Height,
+		AspectRatio:         normalized.AspectRatio,
+		Interlaced:          normalized.Interlaced,
+		FrameRate:           normalized.FrameRate,
+		Bitrate:             normalized.Bitrate,
+		VideoRange:          normalized.VideoRange,
+		VideoRangeType:      normalized.VideoRangeType,
+		ColorRange:          normalized.ColorRange,
+		FrameColorRange:     normalized.FrameColorRange,
+		ColorPrimaries:      normalized.ColorPrimaries,
+		ColorSpace:          normalized.ColorSpace,
+		ColorTransfer:       normalized.ColorTransfer,
+		BitDepth:            normalized.BitDepth,
+		PixelFormat:         normalized.PixelFormat,
+		ReferenceFrames:     normalized.ReferenceFrames,
+		HDR10PlusUnchecked:  normalized.HDR10PlusUnchecked,
+	}
+}
+
+// applyAudioProbeDetails populates PreciseDuration and AudioDetails on pd from
+// raw and returns the chapter-limit duration (precise when valid, else whole
+// seconds). Used both for audio-only containers and for audiobook files that
+// carry an unflagged video stream such as chapter artwork.
+func applyAudioProbeDetails(pd *ProbeData, raw *ffprobeOutput) float64 {
+	limit := float64(pd.Duration)
+	if d := parseFloat(raw.Format.Duration); durationIsPositiveFinite(d) && d <= maxReasonableAudioDurationSeconds {
+		pd.PreciseDuration = d
+		limit = d
+	}
+	pd.AudioDetails = audioFileDetails(raw)
+	return limit
+}
+
+// audioFileDetails reads what an audio-only file's probe says beyond the flat
+// fields, the way Audiobookshelf 2.38 reads its probe (server/utils/prober.js
+// parseProbeData and scanner/MediaProbeData.js): the default audio stream
+// (the only one, else the first marked default, else the first) supplies the
+// bit rate, time base, channel layout and language; the first video stream,
+// an attached picture in an audio file, names the cover art codec; and the
+// meta tags come from the format's tags, or from the default audio stream's
+// when the format has none (an Ogg file's Vorbis comments). A file without an
+// audio stream gets only its format and cover art.
+func audioFileDetails(raw *ffprobeOutput) *models.AudioFileDetails {
+	var audio *ffprobeStream
+	coverArt := ""
+	for i := range raw.Streams {
+		s := &raw.Streams[i]
+		switch s.CodecType {
+		case "audio":
+			if audio == nil || (s.Disposition.Default == 1 && audio.Disposition.Default != 1) {
+				audio = s
+			}
+		case "video":
+			if coverArt == "" {
+				coverArt = s.CodecName
+			}
+		}
+	}
+	details := &models.AudioFileDetails{
+		Version:          models.AudioFileDetailsVersion,
+		Format:           firstNonEmpty(raw.Format.FormatLongName, "Unknown"),
+		EmbeddedCoverArt: coverArt,
+	}
+	tags := raw.Format.Tags
+	if audio != nil {
+		details.BitRate = audioStreamBitRate(*audio, raw.Format.BitRate)
+		details.TimeBase = audio.TimeBase
+		details.ChannelLayout = strings.SplitN(audio.ChannelLayout, "(", 2)[0]
+		details.Language = normalizeFormatTags(audio.Tags)["language"]
+		if len(tags) == 0 {
+			tags = audio.Tags
+		}
+	}
+	normalized := normalizeFormatTags(tags)
+	for _, tag := range models.AudioMetaTagSources {
+		for _, src := range tag.Sources {
+			if v := normalized[src]; v != "" {
+				if details.Tags == nil {
+					details.Tags = make(map[string]string)
+				}
+				details.Tags[src] = v
+			}
+		}
+	}
+	return details
+}
+
+// audioStreamBitRate is an audio stream's bit rate in bits per second, read
+// as Audiobookshelf reads it (prober.js tryGrabBitRate, then MediaProbeData's
+// fallback to the container's): the stream's own; for a stream without tags,
+// the container's; else its BPS statistics tag, else NUMBER_OF_BYTES over a
+// DURATION given in plain seconds, else 112000. A stream or BPS rate of zero
+// also falls back to the container's. 0 when the container has none.
+func audioStreamBitRate(s ffprobeStream, formatBitRate string) int64 {
+	if bps, ok := absNumber(s.BitRate); ok {
+		return cmp.Or(int64(bps), absBitRate(formatBitRate))
+	}
+	if len(s.Tags) == 0 {
+		return absBitRate(formatBitRate)
+	}
+	tag := func(names ...string) string {
+		for _, name := range names {
+			if v := s.Tags[name]; v != "" {
+				return v
+			}
+		}
+		return ""
+	}
+	if bps, ok := absNumber(tag("BPS", "BPS-eng", "BPS_eng")); ok {
+		return cmp.Or(int64(bps), absBitRate(formatBitRate))
+	}
+	seconds, okSeconds := absNumber(tag("DURATION", "DURATION-eng", "DURATION_eng"))
+	bytes, okBytes := absNumber(tag("NUMBER_OF_BYTES", "NUMBER_OF_BYTES-eng", "NUMBER_OF_BYTES_eng"))
+	if okSeconds && okBytes && seconds > 0 {
+		if bps := int64(math.Floor(bytes * 8 / seconds)); bps != 0 {
+			return bps
+		}
+	}
+	return 112000
+}
+
+// absBitRate is a container bit rate as Audiobookshelf reads it; 0 when
+// absent or not a number.
+func absBitRate(value string) int64 {
+	bps, _ := absNumber(value)
+	return int64(bps)
+}
+
+// absNumber reads a probe value the way Audiobookshelf's prober tests one
+// (value && !isNaN(value)): a non-empty decimal number, surrounding spaces
+// allowed. ok is false for an empty or non-numeric value.
+func absNumber(value string) (float64, bool) {
+	if value == "" {
+		return 0, false
+	}
+	n, err := strconv.ParseFloat(strings.TrimSpace(value), 64)
+	if err != nil || math.IsNaN(n) || math.IsInf(n, 0) {
+		return 0, false
+	}
+	return n, true
 }
 
 // formatTags returns the file-level tags. Ogg (Vorbis, Opus) stores its
@@ -535,48 +816,43 @@ const (
 
 	longVideoDurationAbsoluteToleranceSeconds = 1
 	longVideoDurationRelativeTolerance        = 0.001
+
+	// trackSpanToleranceSeconds and trackSpanRelativeTolerance bound how far
+	// a container duration and a track length may differ and still count as
+	// the same end: a subtitle track's length ends at its last cue while the
+	// container rounds to its last block, which can differ by a few seconds.
+	trackSpanToleranceSeconds  = 5
+	trackSpanRelativeTolerance = 0.01
+	// trackSpanShortfallSeconds is how far video and audio may fall short of
+	// the container before their span replaces it. It is far below the
+	// tolerance: a transcode's playlist lists two-second segments to the
+	// stored duration, and every one past the streams' end is a segment
+	// FFmpeg never writes.
+	trackSpanShortfallSeconds = 1
 )
 
-// A video duration is implausible when it is either far too short in absolute
-// terms, or when it implies a bitrate no real medium reaches. Both are
-// signatures of malformed container timestamps (and of the legacy probe that
-// divided large durations by one million).
-//
-// The absolute rule alone cannot catch a feature film that probed as, say, 61
-// seconds — well past the floor, yet still wrong by two orders of magnitude.
-// Size and duration together pin an implied bitrate, which separates the two
-// cases the absolute rule conflates: a genuine short clip has an ordinary
-// bitrate, while a 100 GB file claiming 61 seconds implies ~13 Gbps.
-//
-// The ceiling sits far above any real medium — UHD Blu-ray peaks near
-// 150 Mbps and ProRes 4444 XQ at 4K near 500 Mbps — so legitimate content
-// cannot trip it. This also makes the rule safer than the absolute floor
-// alone, which false-positives on a genuine high-bitrate short.
-//
-// The shape is shared with the repair triggers in probe_repair.go and
-// scanner.go so the probe parser and the repair layers cannot drift apart.
-const (
-	implausiblyShortVideoMaxSeconds = 10
-	implausiblyShortVideoMinBytes   = 100 * 1024 * 1024
-	implausibleVideoBitrateBps      = 1_000_000_000
-)
-
-func videoDurationImplausible(durationSeconds float64, sizeBytes int64, hasVideo bool) bool {
-	if !hasVideo || durationSeconds <= 0 || sizeBytes <= 0 {
-		return false
+// formatBitrateKbps is the container's overall bitrate without attachments.
+// Matroska has no bitrate field, so FFmpeg derives bit_rate from the file
+// size and duration, which counts attached files such as the fonts fansub
+// releases embed. Those are read once at load, not streamed, and counting
+// them can double a file's rate and push it past a client's bandwidth limit.
+func formatBitrateKbps(raw *ffprobeOutput) int {
+	bps, err := strconv.ParseInt(raw.Format.BitRate, 10, 64)
+	if err != nil || bps <= 0 {
+		return 0
 	}
-	if durationSeconds <= implausiblyShortVideoMaxSeconds && sizeBytes >= implausiblyShortVideoMinBytes {
-		return true
+	var attachmentBytes int64
+	for _, s := range raw.Streams {
+		if s.CodecType == "attachment" && s.ExtradataSize > 0 {
+			attachmentBytes += s.ExtradataSize
+		}
 	}
-	return impliedBitrateBps(sizeBytes, durationSeconds) > implausibleVideoBitrateBps
-}
-
-// impliedBitrateBps is the bitrate a file's size and duration imply. Callers
-// use it as a duration-sanity signal, not as a real bitrate estimate: it
-// counts container overhead and every stream, which is precisely what makes it
-// a conservative upper bound.
-func impliedBitrateBps(sizeBytes int64, durationSeconds float64) float64 {
-	return float64(sizeBytes) * 8 / durationSeconds
+	if duration := parseFloat(raw.Format.Duration); attachmentBytes > 0 && durationIsPositiveFinite(duration) {
+		if streamBps := bps - int64(float64(attachmentBytes)*8/duration); streamBps > 0 {
+			bps = streamBps
+		}
+	}
+	return int(bps / 1000)
 }
 
 func durationFromProbeMetadata(raw *ffprobeOutput) (int, bool) {
@@ -590,6 +866,12 @@ func durationFromProbeMetadata(raw *ffprobeOutput) (int, bool) {
 		return truncatedDuration(formatDuration), true
 	}
 	if durationIsReasonable(formatDuration) && !durationLooksImplausible(raw, formatDuration) {
+		if span, ok := audioVideoSpan(raw, formatDuration); ok && !durationLooksImplausible(raw, span) {
+			// Rounded up: the container's length no longer covers a partial
+			// last second, and truncating it would drop that segment from a
+			// transcode's playlist.
+			return int(math.Ceil(span)), true
+		}
 		return truncatedDuration(formatDuration), true
 	}
 
@@ -615,6 +897,108 @@ func durationFromProbeMetadata(raw *ffprobeOutput) (int, bool) {
 		return truncatedDuration(duration), true
 	}
 	return 0, false
+}
+
+// audioVideoSpan returns how long a video file's video and audio run when a
+// subtitle or other non-A/V track is what made formatDuration longer. A
+// container duration covers every track (Matroska's segment duration does),
+// so a subtitle track that runs past the film, such as one holding its cue
+// list twice, stretches it, and every consumer of the stored duration (seek
+// previews, runtime, progress) then reaches past the end of the video.
+//
+// It answers only when every primary video and audio track reports a
+// length, the longest falls short of formatDuration by more than a second,
+// and another track that ends after them accounts for formatDuration. A
+// missing or unparseable length is unknown, not short, and the last
+// condition keeps track lengths that understate the media (stale Matroska
+// statistics tags) from shortening a file on their own: with nothing else
+// explaining the container duration, it stands.
+//
+// A track that starts late ends at its offset plus its length. Muxers
+// disagree on whether a DURATION tag already counts that offset (ffmpeg
+// writes the end, mkvmerge the span), so video and audio take the later
+// reading, which can only keep a duration longer, and another track
+// accounts for the container duration under either reading.
+func audioVideoSpan(raw *ffprobeOutput, formatDuration float64) (float64, bool) {
+	tolerance := max(trackSpanToleranceSeconds, formatDuration*trackSpanRelativeTolerance)
+	formatStart := parseFloat(raw.Format.StartTime)
+	// accountedEnd is the latest end among the tracks that account for the
+	// container duration, and nearEnd the latest among those that end within
+	// trackSpanToleranceSeconds of it.
+	var audioVideo, accountedEnd, nearEnd float64
+	hasVideo := false
+	for _, stream := range raw.Streams {
+		length, known := trackLength(stream)
+		end := max(0, parseFloat(stream.StartTime)-formatStart) + length
+		switch {
+		case mediaprobe.IsPrimaryVideoStream(stream) || stream.CodecType == "audio":
+			if !known {
+				return 0, false
+			}
+			hasVideo = hasVideo || stream.CodecType == "video"
+			audioVideo = max(audioVideo, end)
+		case stream.CodecType == "video":
+			// Attached pictures carry no timeline.
+		case known && (math.Abs(formatDuration-length) <= tolerance || math.Abs(formatDuration-end) <= tolerance):
+			accountedEnd = max(accountedEnd, end)
+			if math.Abs(formatDuration-end) <= trackSpanToleranceSeconds {
+				nearEnd = max(nearEnd, end)
+			}
+		}
+	}
+	shortfall := formatDuration - audioVideo
+	if !hasVideo || accountedEnd <= audioVideo || !durationIsPositiveFinite(audioVideo) || shortfall <= trackSpanShortfallSeconds {
+		return 0, false
+	}
+	// A shortfall inside the tolerance needs a track that ends with the
+	// container, within 5 s before or after it, not just within the relative
+	// tolerance (72 s on a two-hour file): otherwise video and audio tags
+	// that understate a long file by seconds would shorten it whenever a
+	// subtitle ends a little after them.
+	if shortfall <= tolerance && nearEnd <= audioVideo {
+		return 0, false
+	}
+	return audioVideo, true
+}
+
+// trackLength is a stream's own length: ffprobe's duration when it reports
+// one, else the DURATION statistics tag Matroska muxers write per track.
+// ffprobe names a tag with a language DURATION-<language>; with several, the
+// longest counts, and one that does not parse leaves the length unknown.
+func trackLength(stream ffprobeStream) (float64, bool) {
+	if duration := parseFloat(stream.Duration); durationIsPositiveFinite(duration) {
+		return duration, true
+	}
+	var length float64
+	for key, value := range stream.Tags {
+		key = strings.ToUpper(key)
+		if key != "DURATION" && !strings.HasPrefix(key, "DURATION-") {
+			continue
+		}
+		parsed, ok := parseMatroskaTagDuration(value)
+		if !ok {
+			return 0, false
+		}
+		length = max(length, parsed)
+	}
+	return length, length > 0
+}
+
+// parseMatroskaTagDuration parses a Matroska DURATION tag,
+// HH:MM:SS.nnnnnnnnn.
+func parseMatroskaTagDuration(value string) (float64, bool) {
+	parts := strings.Split(strings.TrimSpace(value), ":")
+	if len(parts) != 3 {
+		return 0, false
+	}
+	hours, errH := strconv.Atoi(parts[0])
+	minutes, errM := strconv.Atoi(parts[1])
+	seconds, errS := strconv.ParseFloat(parts[2], 64)
+	if errH != nil || errM != nil || errS != nil || hours < 0 || minutes < 0 || minutes >= 60 || seconds < 0 || seconds >= 60 {
+		return 0, false
+	}
+	duration := float64(hours)*3600 + float64(minutes)*60 + seconds
+	return duration, durationIsPositiveFinite(duration)
 }
 
 // corroboratedLongVideoDuration accepts an extended-range video duration only
@@ -700,7 +1084,7 @@ func durationLooksImplausible(raw *ffprobeOutput, duration float64) bool {
 		return false
 	}
 	size := int64(parseFloat(raw.Format.Size))
-	return videoDurationImplausible(duration, size, hasVideoStream(raw.Streams))
+	return models.VideoDurationImplausible(duration, size, hasVideoStream(raw.Streams))
 }
 
 func durationAfterStart(end, start float64) float64 {
@@ -758,15 +1142,16 @@ func primaryVideoFrameRate(streams []ffprobeStream) (string, bool) {
 	return "", false
 }
 
-// frameSideDataProbeTimeout bounds the one-frame decode that reads HDR10+
+// frameSideDataProbeTimeout bounds each first-frame read that looks for HDR10+
 // metadata. A 4K HEVC frame decodes in well under a second; the margin covers
-// slow network storage.
+// slow network storage and the longer read of a stream that starts mid-GOP.
 const frameSideDataProbeTimeout = 30 * time.Second
 
 // applyPrimaryVideoFrameSideData reads the first decoded frame of the primary
-// video stream when that stream is PQ, and records the frame's side data on
-// the stream so normalization can see HDR10+ metadata. Only the primary
-// stream is checked because it is the one playback and the badges describe.
+// video stream when that stream is PQ, and records the frame's side data and
+// color range on the stream so normalization can see HDR10+ metadata and the
+// range the decoder takes from the bitstream. Only the primary stream is
+// checked because it is the one playback and the badges describe.
 //
 // A failed frame read is not fatal: the file keeps its stream-level facts,
 // plays and labels as HDR10, and stays unchecked, so the HDR10+ backfill reads
@@ -781,7 +1166,7 @@ func applyPrimaryVideoFrameSideData(ctx context.Context, ffprobePath, filePath s
 		if !mediaprobe.NeedsFrameSideData(streams[i]) {
 			return nil
 		}
-		sideData, err := probeVideoFrameSideData(ctx, ffprobePath, filePath, strconv.Itoa(streams[i].Index))
+		frame, err := probeFirstVideoFrame(ctx, ffprobePath, filePath, strconv.Itoa(streams[i].Index))
 		if err != nil {
 			if ctxErr := ctx.Err(); ctxErr != nil {
 				return ctxErr
@@ -793,7 +1178,8 @@ func applyPrimaryVideoFrameSideData(ctx context.Context, ffprobePath, filePath s
 			)
 			return nil
 		}
-		streams[i].FrameSideDataList = sideData
+		streams[i].FrameSideDataList = frame.SideData
+		streams[i].FrameColorRange = frame.ColorRange
 		streams[i].FrameSideDataRead = true
 		return nil
 	}
@@ -809,25 +1195,53 @@ var (
 	errNoFrameDecoded = errors.New("ffprobe returned no decoded video frame")
 )
 
-// probeVideoFrameSideData decodes the first frame of the stream that
-// streamSpecifier selects and returns the side data FFmpeg attached to it.
+// firstVideoFrame is what the scanner reads from a stream's first decoded
+// frame.
+type firstVideoFrame struct {
+	// SideData is the side data FFmpeg attached to the frames read.
+	SideData []ffprobeSideData
+	// ColorRange is the first frame's range, which the decoder takes from
+	// the bitstream before the container's tag. Empty when FFmpeg reported
+	// none.
+	ColorRange string
+}
+
+// probeFirstVideoFrame decodes the first frame of the stream that
+// streamSpecifier selects and returns its side data and color range.
 //
 // One packet normally decodes to the first frame. A stream whose first packet
 // does not decode on its own, such as one that starts mid-GOP, is read again
-// over frameSideDataFallbackPackets before it counts as having no frame.
-func probeVideoFrameSideData(ctx context.Context, ffprobePath, filePath, streamSpecifier string) ([]ffprobeSideData, error) {
-	sideData, err := probeVideoFrameSideDataPackets(ctx, ffprobePath, filePath, streamSpecifier, 1)
+// over frameSideDataFallbackPackets. When its first keyframe lies further in,
+// a last read goes up to frameSideDataLongGOPPackets and stops at the first
+// decoded frame before the stream counts as having no frame.
+func probeFirstVideoFrame(ctx context.Context, ffprobePath, filePath, streamSpecifier string) (firstVideoFrame, error) {
+	frame, err := probeFirstVideoFramePackets(ctx, ffprobePath, filePath, streamSpecifier, 1, false)
 	if errors.Is(err, errNoFrameDecoded) {
-		return probeVideoFrameSideDataPackets(ctx, ffprobePath, filePath, streamSpecifier, frameSideDataFallbackPackets)
+		frame, err = probeFirstVideoFramePackets(ctx, ffprobePath, filePath, streamSpecifier, frameSideDataFallbackPackets, false)
 	}
-	return sideData, err
+	if errors.Is(err, errNoFrameDecoded) {
+		frame, err = probeFirstVideoFramePackets(ctx, ffprobePath, filePath, streamSpecifier, frameSideDataLongGOPPackets, true)
+	}
+	return frame, err
 }
 
-// frameSideDataFallbackPackets is the second read's packet budget: about a
-// second of video, enough to reach a keyframe in common GOP layouts.
-const frameSideDataFallbackPackets = 24
+const (
+	// frameSideDataFallbackPackets is the second read's packet budget: about
+	// a second of video, enough to reach a keyframe in common GOP layouts.
+	frameSideDataFallbackPackets = 24
+	// frameSideDataLongGOPPackets is the last read's packet budget. It covers
+	// the longest default keyframe interval of common encoders (x264 and x265
+	// use 250 frames). The read stops at the first decoded frame, so it reads
+	// and decodes only a few packets past the first keyframe; decoding all
+	// 300 packets of a 4K stream would take most of frameSideDataProbeTimeout.
+	frameSideDataLongGOPPackets = 300
+)
 
-func probeVideoFrameSideDataPackets(ctx context.Context, ffprobePath, filePath, streamSpecifier string, packets int) ([]ffprobeSideData, error) {
+// probeFirstVideoFramePackets reads up to packets packets of the stream and
+// returns the frames ffprobe decoded from them. With stopAtFirstFrame it stops
+// ffprobe as soon as the first decoded frame is written, which ffprobe does
+// while it is still reading.
+func probeFirstVideoFramePackets(ctx context.Context, ffprobePath, filePath, streamSpecifier string, packets int, stopAtFirstFrame bool) (firstVideoFrame, error) {
 	probeCtx, cancel := context.WithTimeout(ctx, frameSideDataProbeTimeout)
 	defer cancel()
 	cmd := fspath.CommandContext(probeCtx, ffprobePath,
@@ -835,37 +1249,109 @@ func probeVideoFrameSideDataPackets(ctx context.Context, ffprobePath, filePath, 
 		"-read_intervals", "%+#"+strconv.Itoa(packets),
 		"-select_streams", streamSpecifier,
 		"-show_frames",
-		"-show_entries", "frame=media_type:frame_side_data=side_data_type",
+		"-show_entries", "frame=media_type,color_range:frame_side_data=side_data_type",
 		"-print_format", "json",
 		filePath,
 	)
 	// As for the other ffprobe runs: a wrapper's child dies with it, and a
 	// child that still holds stdout cannot keep the read open past its deadline.
 	cmd.WaitDelay = defaultProbeLimits.waitDelay
-	output, err := cmd.Output()
-	processmetrics.Record(processmetrics.Probe, cmd.ProcessState, err, probeCtx.Err())
+	stdout, err := cmd.StdoutPipe()
 	if err != nil {
-		if errors.Is(probeCtx.Err(), context.DeadlineExceeded) && ctx.Err() == nil {
-			return nil, fmt.Errorf("%w after %s for %s", errFrameSideDataTimeout, frameSideDataProbeTimeout, filePath)
+		return firstVideoFrame{}, fmt.Errorf("opening ffprobe frame output for %s: %w", filePath, err)
+	}
+	if err := cmd.Start(); err != nil {
+		processmetrics.Record(processmetrics.Probe, nil, err, probeCtx.Err())
+		return firstVideoFrame{}, fmt.Errorf("ffprobe frame side data failed for %s: %w", filePath, err)
+	}
+	// WaitDelay does not reach a pipe read before Wait, so the deadline
+	// closes it too, for a child that outlives the killed ffprobe.
+	stopClose := context.AfterFunc(probeCtx, func() { _ = stdout.Close() })
+	frames, parseErr := decodeProbeFrames(stdout, stopAtFirstFrame)
+	stopped := stopAtFirstFrame && parseErr == nil && len(frames) > 0
+	if stopped {
+		cancel() // kills ffprobe and closes the pipe
+	} else {
+		// Drain the rest while Wait runs, as cmd.Output does: output after
+		// the JSON cannot block ffprobe from exiting, and WaitDelay still
+		// ends a read held open by a child that outlives it.
+		go func() { _, _ = io.Copy(io.Discard, stdout) }()
+	}
+	stopClose()
+	waitErr := cmd.Wait()
+	processmetrics.Record(processmetrics.Probe, cmd.ProcessState, waitErr, probeCtx.Err())
+	switch {
+	case stopped:
+	case (waitErr != nil || parseErr != nil) && probeTimedOut(ctx, probeCtx):
+		return firstVideoFrame{}, fmt.Errorf("%w after %s for %s", errFrameSideDataTimeout, frameSideDataProbeTimeout, filePath)
+	case waitErr != nil:
+		return firstVideoFrame{}, fmt.Errorf("ffprobe frame side data failed for %s: %w", filePath, waitErr)
+	case parseErr != nil:
+		return firstVideoFrame{}, fmt.Errorf("ffprobe frame side data JSON parse failed for %s: %w", filePath, parseErr)
+	case len(frames) == 0:
+		return firstVideoFrame{}, fmt.Errorf("%w for %s", errNoFrameDecoded, filePath)
+	}
+	frame := firstVideoFrame{ColorRange: frames[0].ColorRange}
+	for _, decoded := range frames {
+		frame.SideData = append(frame.SideData, decoded.SideDataList...)
+	}
+	return frame, nil
+}
+
+type probeFrame struct {
+	ColorRange   string            `json:"color_range"`
+	SideDataList []ffprobeSideData `json:"side_data_list"`
+}
+
+// decodeProbeFrames reads the frames array of ffprobe's JSON output as it
+// arrives. With firstOnly it returns once the first frame is complete.
+func decodeProbeFrames(r io.Reader, firstOnly bool) ([]probeFrame, error) {
+	dec := json.NewDecoder(r)
+	if err := expectJSONDelim(dec, '{'); err != nil {
+		return nil, err
+	}
+	var frames []probeFrame
+	for dec.More() {
+		key, err := dec.Token()
+		if err != nil {
+			return frames, err
 		}
-		return nil, fmt.Errorf("ffprobe frame side data failed for %s: %w", filePath, err)
+		if key != "frames" {
+			var skip json.RawMessage
+			if err := dec.Decode(&skip); err != nil {
+				return frames, err
+			}
+			continue
+		}
+		if err := expectJSONDelim(dec, '['); err != nil {
+			return frames, err
+		}
+		for dec.More() {
+			var frame probeFrame
+			if err := dec.Decode(&frame); err != nil {
+				return frames, err
+			}
+			frames = append(frames, frame)
+			if firstOnly {
+				return frames, nil
+			}
+		}
+		if err := expectJSONDelim(dec, ']'); err != nil {
+			return frames, err
+		}
 	}
-	var payload struct {
-		Frames []struct {
-			SideDataList []ffprobeSideData `json:"side_data_list"`
-		} `json:"frames"`
+	return frames, expectJSONDelim(dec, '}')
+}
+
+func expectJSONDelim(dec *json.Decoder, want json.Delim) error {
+	tok, err := dec.Token()
+	if err != nil {
+		return err
 	}
-	if err := json.Unmarshal(output, &payload); err != nil {
-		return nil, fmt.Errorf("ffprobe frame side data JSON parse failed for %s: %w", filePath, err)
+	if tok != want {
+		return fmt.Errorf("unexpected JSON token %v, want %v", tok, want)
 	}
-	if len(payload.Frames) == 0 {
-		return nil, fmt.Errorf("%w for %s", errNoFrameDecoded, filePath)
-	}
-	var sideData []ffprobeSideData
-	for _, frame := range payload.Frames {
-		sideData = append(sideData, frame.SideDataList...)
-	}
-	return sideData, nil
+	return nil
 }
 
 // probeVideoPacketDuration derives a duration for files whose duration
@@ -1012,12 +1498,11 @@ func parseFloat(raw string) float64 {
 	return value
 }
 
-func normalizeChapters(raw []ffprobeChapter, durationSeconds int) []ChapterInfo {
+func normalizeChapters(raw []ffprobeChapter, limit float64) []ChapterInfo {
 	if len(raw) == 0 {
 		return []ChapterInfo{}
 	}
 
-	limit := float64(durationSeconds)
 	type chapterRange struct {
 		title string
 		start float64
@@ -1116,14 +1601,6 @@ func subtitleResolutionLabel(s ffprobeStream) string {
 	return fmt.Sprintf("%dx%d", s.Width, s.Height)
 }
 
-func dispositionFlag(tags map[string]string, key string) bool {
-	if tags == nil {
-		return false
-	}
-	value := strings.TrimSpace(strings.ToLower(tags[key]))
-	return value == "1" || value == "true" || value == "yes"
-}
-
 func firstNonEmpty(values ...string) string {
 	for _, value := range values {
 		if strings.TrimSpace(value) != "" {
@@ -1133,10 +1610,12 @@ func firstNonEmpty(values ...string) string {
 	return ""
 }
 
-// mapResolution converts video dimensions to a standard resolution string.
-// Uses upper-bound bucketing (similar to Jellyfin) checking both width and
-// height, which correctly handles ultra-wide and non-standard aspect ratios.
-func mapResolution(width, height int) string {
+// ResolutionLabel converts video dimensions to the standard resolution label
+// stored on media_files.resolution. Uses upper-bound bucketing (similar to
+// Jellyfin) checking both width and height, which correctly handles
+// ultra-wide and non-standard aspect ratios. Admin Insights classifies
+// delivered frames with it so source and output share one scale.
+func ResolutionLabel(width, height int) string {
 	switch {
 	case width <= 0 && height <= 0:
 		return ""
@@ -1196,6 +1675,18 @@ const (
 	containerMPEGTS = "ts"
 	containerBDAV   = "m2ts"
 	containerOgg    = "ogg"
+)
+
+// Names ffprobe gives its container demuxers, as they appear in format_name
+// and as its -f option takes them.
+const (
+	demuxerMatroska = "matroska"
+	demuxerMOV      = "mov"
+	demuxerAVI      = "avi"
+	demuxerMPEGTS   = "mpegts"
+	demuxerASF      = "asf"
+	demuxerFLV      = "flv"
+	demuxerOgg      = "ogg"
 )
 
 // detectContainer maps ffprobe format names to common container names.

@@ -146,13 +146,16 @@ function PolicyDomainCard({ domain, documents, onSelect }: PolicyDomainCardProps
       </div>
 
       {creating && (
-        <div className="border-border mt-4 flex flex-wrap items-center gap-2 border-t pt-4">
+        <form
+          className="border-border mt-4 flex flex-wrap items-center gap-2 border-t pt-4"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void create();
+          }}
+        >
           <Input
             value={name}
             onChange={(event) => setName(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "Enter") void create();
-            }}
             placeholder={
               meta.example
                 ? t("web.admin.access.policy.overrides.namePlaceholderExample", {
@@ -164,7 +167,7 @@ function PolicyDomainCard({ domain, documents, onSelect }: PolicyDomainCardProps
             className="max-w-sm"
             autoFocus
           />
-          <Button type="button" size="sm" onClick={create} disabled={createDocument.isPending}>
+          <Button type="submit" size="sm" disabled={createDocument.isPending}>
             {t("web.admin.access.policy.overrides.create")}
           </Button>
           <Button
@@ -179,7 +182,7 @@ function PolicyDomainCard({ domain, documents, onSelect }: PolicyDomainCardProps
           >
             {t("common.cancel")}
           </Button>
-        </div>
+        </form>
       )}
 
       {error && <p className="text-destructive mt-3 text-sm">{error}</p>}
@@ -197,7 +200,13 @@ function PolicyDomainCard({ domain, documents, onSelect }: PolicyDomainCardProps
                   if (event.key === "Enter" || event.key === " ") onSelect(document.id);
                 }}
               >
-                <span className="min-w-0 flex-1 truncate text-sm font-medium">{document.name}</span>
+                {/* The outer span takes the free space so the status and controls stay at
+                    the end; the name inside keeps its start when cut, in either script. */}
+                <span className="min-w-0 flex-1">
+                  <span dir="auto" className="block w-fit max-w-full truncate text-sm font-medium">
+                    {document.name}
+                  </span>
+                </span>
                 <PolicyStatusPill status={policyDocumentStatus(document)} />
                 <span className="text-muted-foreground hidden text-xs sm:block">
                   {t("web.admin.access.policy.overrides.updated", {

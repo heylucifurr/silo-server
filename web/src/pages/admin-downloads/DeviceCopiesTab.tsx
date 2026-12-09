@@ -38,8 +38,11 @@ import { useT, type Translate } from "@/i18n";
 import { formatRelativeTime } from "@/lib/date";
 import { cn } from "@/lib/utils";
 import { CHECKBOX, LoadMoreButton, SearchField } from "./controls";
-import { countValues, formatStorageBytes } from "./downloadStoragePresentation";
-import { useBranding } from "@/hooks/useBranding";
+import {
+  countValues,
+  downloadEntryStatus,
+  formatStorageBytes,
+} from "./downloadStoragePresentation";
 
 type Sort = "last_seen" | "size";
 
@@ -300,45 +303,6 @@ function qualityLabel(t: Translate, quality: string) {
   return mbps ? t("web.admin.downloads.deviceCopies.qualityBitrate", { mbps: mbps[1] }) : quality;
 }
 
-function entryStatus(t: Translate, entry: AdminDownloadEntry) {
-  switch (entry.status) {
-    case "completed":
-      return {
-        label: t("web.admin.downloads.deviceCopies.status.finished"),
-        className: "bg-muted text-foreground",
-      };
-    case "queued":
-    case "preparing":
-    case "ready":
-      return {
-        label: t("web.admin.downloads.deviceCopies.status.waiting"),
-        className: "text-foreground bg-chart-1/30",
-      };
-    case "downloading":
-      return {
-        label: t("web.admin.downloads.deviceCopies.status.downloading"),
-        className: "text-foreground bg-chart-1/30",
-      };
-    case "revoked":
-      return {
-        label: t("web.admin.downloads.deviceCopies.status.revoked"),
-        className: "text-warning bg-warning/10",
-      };
-    case "failed":
-      return {
-        label: t("web.admin.downloads.deviceCopies.status.failed"),
-        className: "text-destructive bg-destructive/10",
-      };
-    case "cancelled":
-      return {
-        label: t("web.admin.downloads.deviceCopies.status.cancelled"),
-        className: "bg-muted text-muted-foreground",
-      };
-    default:
-      return { label: entry.status, className: "bg-muted text-muted-foreground" };
-  }
-}
-
 function DeviceEntries({
   device,
   onRevoke,
@@ -374,7 +338,7 @@ function DeviceEntries({
       ) : null}
       <ul className="divide-border/60 divide-y text-sm">
         {rows.map((row) => {
-          const status = entryStatus(t, row);
+          const status = downloadEntryStatus(row.status);
           const title = entryTitle(t, row);
           return (
             <li key={row.id} className="flex flex-wrap items-center gap-3 py-2">
@@ -474,7 +438,6 @@ function RevokeDialog({
   cacheHours: number | undefined;
   onClose: () => void;
 }) {
-  const { serverName } = useBranding();
   const t = useT();
   const revoke = useRevokeAdminDownloads();
   const [pauseMonitors, setPauseMonitors] = useState(true);
@@ -495,10 +458,18 @@ function RevokeDialog({
     shown?.kind === "entries" && shown.entries.length === 1 ? shown.entries[0] : undefined;
   const titleDevice =
     device?.device_name || t("web.admin.downloads.deviceCopies.revokeDialog.thisDevice");
-  // WeFlix names the app after the server's own branding rather than Silo.
-  const description = `The ${serverName} app on ${
-    device?.profile_name ? `${device.profile_name}'s ` : "the "
-  }${device?.device_name || "device"} deletes ${count === 1 ? "it" : "them"} the next time it connects.`;
+  const textDevice =
+    device?.device_name || t("web.admin.downloads.deviceCopies.revokeDialog.deviceFallback");
+  const description = device?.profile_name
+    ? t("web.admin.downloads.deviceCopies.revokeDialog.descriptionProfile", {
+        count,
+        profile: device.profile_name,
+        device: textDevice,
+      })
+    : t("web.admin.downloads.deviceCopies.revokeDialog.description", {
+        count,
+        device: textDevice,
+      });
 
   function confirm() {
     if (!shown) return;

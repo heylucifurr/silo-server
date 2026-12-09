@@ -14,7 +14,6 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Switch } from "@/components/ui/switch";
 import { useUpdatePluginCatalogSettings } from "@/hooks/queries/admin/plugins";
-import { useBranding } from "@/hooks/useBranding";
 import { useT } from "@/i18n";
 
 export function CommunityCatalogControl({
@@ -22,7 +21,6 @@ export function CommunityCatalogControl({
 }: {
   settings: PluginCatalogSettings & { etag: string };
 }) {
-  const { serverName } = useBranding();
   const t = useT();
   const updateSettings = useUpdatePluginCatalogSettings();
   const [confirmDisable, setConfirmDisable] = useState(false);
@@ -48,12 +46,11 @@ export function CommunityCatalogControl({
           <label htmlFor="approved-community-plugins" className="block text-sm font-semibold">
             {t("web.admin.plugins.communityCatalog.includeLabel")}
           </label>
-          <p className="text-muted-foreground text-[13px] leading-relaxed">
-            Reviewed by {serverName} maintainers to work as described and be safe for their documented use.
-            These plugins remain maintained and supported by community contributors.
+          <p className="text-muted-foreground text-[0.8125rem] leading-relaxed">
+            {t("web.admin.plugins.communityCatalog.description")}
           </p>
           {settings.migrated_plugin_count > 0 ? (
-            <p className="text-muted-foreground text-[13px]">
+            <p className="text-muted-foreground text-[0.8125rem]">
               {t("web.admin.plugins.communityCatalog.migrated", {
                 count: settings.migrated_plugin_count,
                 count_text: settings.migrated_plugin_count,

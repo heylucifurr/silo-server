@@ -10,10 +10,15 @@ import (
 
 type adminPlaybackControlTestConn struct {
 	messages []any
+	// answer, when set, plays the player: it runs for each command written.
+	answer func(playback.CommandEnvelope)
 }
 
 func (c *adminPlaybackControlTestConn) WriteJSON(v any) error {
 	c.messages = append(c.messages, v)
+	if env, ok := v.(playback.CommandEnvelope); ok && c.answer != nil {
+		c.answer(env)
+	}
 	return nil
 }
 
@@ -30,7 +35,7 @@ func newAdminPlaybackControlTestHandler(t *testing.T) (*AdminPlaybackControlHand
 	commandTracker := playback.NewCommandTracker()
 	t.Cleanup(commandTracker.Close)
 
-	playbackHandler := NewPlaybackHandler(sessionMgr)
+	playbackHandler := newKeyedPlaybackHandler(sessionMgr)
 	playbackHandler.RealtimeHub = realtimeHub
 	playbackHandler.CommandTracker = commandTracker
 	playbackHandler.CommandDispatcher = playback.NewCommandDispatcher(sessionMgr, realtimeHub, commandTracker)

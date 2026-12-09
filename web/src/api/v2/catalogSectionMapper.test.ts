@@ -42,12 +42,12 @@ describe("sectionFromV2 anticipated card fields", () => {
 
   it("keeps the availability, release date and TMDB id of an unowned slide", () => {
     const section = sectionWith({
-      availability: "unreleased",
+      anticipated_availability: "unreleased",
       release_date: "2026-12-16",
       tmdb_id: 1003596,
     });
 
-    expect(section.items[0]?.availability).toBe("unreleased");
+    expect(section.items[0]?.anticipated_availability).toBe("unreleased");
     expect(section.items[0]?.release_date).toBe("2026-12-16");
     expect(section.items[0]?.tmdb_id).toBe(1003596);
   });
@@ -55,7 +55,7 @@ describe("sectionFromV2 anticipated card fields", () => {
   it("leaves an ordinary card without an availability", () => {
     const section = sectionWith({});
 
-    expect(section.items[0]?.availability).toBeUndefined();
+    expect(section.items[0]?.anticipated_availability).toBeUndefined();
     expect(section.items[0]?.tmdb_id).toBeUndefined();
   });
 });

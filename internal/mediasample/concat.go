@@ -2,12 +2,12 @@ package mediasample
 
 import (
 	"bytes"
-	"errors"
 	"math"
 	"strconv"
 	"strings"
 
 	"github.com/Silo-Server/silo-server/internal/fspath"
+	"github.com/Silo-Server/silo-server/internal/nodesource"
 )
 
 // A Samples request reads the input through ffmpeg's concat demuxer: an
@@ -31,6 +31,17 @@ import (
 // the pipe URL: each entry names the input as an explicit file: URL, and the
 // input opens with a protocol whitelist of file and pipe (the concat demuxer
 // otherwise allows neither).
+//
+// A relayed input (a transcode node reading its source through the core) is
+// a loopback http URL, which fspath.CommandContext cannot guard here because
+// the list, not the argv, names it. Its list opens with a protocol whitelist
+// of http, tcp and pipe and a format whitelist of concat alone, and each entry
+// names the bare URL followed by "option protocol_whitelist http,tcp",
+// "option http_proxy direct" and "option format_whitelist" of the admitted
+// demuxers, which replace what the entry inherits from the list. An ffmpeg that cannot read that list is found
+// by the capability check (checkRelayedConcatSamples), so a relayed run it
+// cannot do is refused as unsupported, which is not permanent: the caller
+// moves the work.
 
 // sampleSpanSeconds is how long after its inpoint each entry ends. It is
 // short enough that a sample rarely decodes a second keyframe, and long enough
@@ -43,12 +54,59 @@ const sampleMetadataKey = "sample"
 // skipFrameOption sets which video frames the decoder skips.
 const skipFrameOption = "-skip_frame:v"
 
+// skipFrameArgs make the video decoder skip frames as skip says. A software
+// attempt also lifts ffmpeg's decode error limit: ffmpeg 8.1 and later exit
+// 69 when a decoder's errors exceed two thirds of its errors and returned
+// frames together, but a frame the decoder skips counts as neither, so a
+// keyframes-only read of a window whose non-keyframes are damaged sees a rate
+// a full decode of the same window stays far under, and fails although every
+// keyframe decodes. The limit is global, so audio decode errors in the same
+// run no longer stop it either, as they did not before FFmpeg 8.1 enforced
+// it; the parsed outputs still hold only what decoded. A hardware attempt
+// keeps the limit: a GPU that fails frame after frame must fail its attempt
+// so the software attempt runs, and a damaged file takes the same path.
+func skipFrameArgs(skip string, attempt Attempt) []string {
+	if attempt.Hardware {
+		return []string{skipFrameOption, skip}
+	}
+	return []string{"-max_error_rate", "1", skipFrameOption, skip}
+}
+
 // concatDemuxerArgs open a list input; concatInputArgs are the input options
 // of a Samples request, before -i.
 var (
 	concatDemuxerArgs = []string{"-protocol_whitelist", "file,pipe", "-f", "concat", "-safe", "0"}
 	concatInputArgs   = append([]string{skipFrameOption, keyframeSkipFrame}, concatDemuxerArgs...)
 )
+
+// relayedConcatDemuxerArgs open a list input whose entries are a relayed
+// input.
+var relayedConcatDemuxerArgs = []string{"-protocol_whitelist", "http,tcp,pipe", "-format_whitelist", "concat", "-f", "concat", "-safe", "0"}
+
+// passPacketsArgs keep the concat demuxer from converting the packets of an
+// H.264 input with avcC extradata (MP4, Matroska) to Annex B, which it does
+// by default. Only the repair of missing Sheets cells passes them; see
+// sheetsList.passPackets.
+var passPacketsArgs = []string{"-auto_convert", "0"}
+
+// relayedEntryOptions hold each entry of a relayed list to the relay's
+// protocols and the admitted demuxers, and make it bypass the proxy in the
+// http_proxy environment variable (nodesource.ConcatEntryOptions).
+var relayedEntryOptions = nodesource.ConcatEntryOptions
+
+// listDemuxerArgs are the options that open input's list: the relayed form
+// for a relayed input.
+func listDemuxerArgs(input string) []string {
+	if fspath.IsRelayed(input) {
+		return relayedConcatDemuxerArgs
+	}
+	return concatDemuxerArgs
+}
+
+// listInputArgs are the input options of input's Samples list under attempt.
+func listInputArgs(input string, attempt Attempt) []string {
+	return append(skipFrameArgs(keyframeSkipFrame, attempt), listDemuxerArgs(input)...)
+}
 
 // concatListInput is the input a Samples request reads its list from.
 const concatListInput = "pipe:0"
@@ -95,10 +153,14 @@ func buildConcatListSpan(input string, entries []listEntry, span float64) ([]byt
 	if err != nil {
 		return nil, err
 	}
+	options := ""
+	if fspath.IsRelayed(input) {
+		options = relayedEntryOptions
+	}
 	var list bytes.Buffer
 	list.WriteString("ffconcat version 1.0\n")
 	for _, entry := range entries {
-		list.WriteString("file " + quoted + "\n")
+		list.WriteString("file " + quoted + "\n" + options)
 		list.WriteString("file_packet_meta " + sampleMetadataKey + " " + formatSampleSeconds(entry.sample) + "\n")
 		list.WriteString("inpoint " + formatSampleSeconds(entry.inpoint) + "\n")
 		list.WriteString("outpoint " + formatSampleSeconds(entry.inpoint+span) + "\n")
@@ -106,19 +168,15 @@ func buildConcatListSpan(input string, entries []listEntry, span float64) ([]byt
 	return list.Bytes(), nil
 }
 
-// concatPath returns input as a quoted file: URL for an ffconcat list. Inside
-// single quotes ffconcat takes every character literally, backslashes
-// included, so a single quote is written by closing the quotes, escaping it,
-// and reopening them. A list is read line by line and ffmpeg URLs end at a
-// NUL, so paths holding a line break or NUL are rejected. The list reaches
-// ffmpeg on stdin, not as an argument, so an fspath-encoded input is decoded
-// here to name the real file.
+// concatPath returns input as it names itself in a Samples list: a path as
+// fspath.FFConcatFileURL quotes it, and a relayed input as its bare URL, which
+// holds no quote. fspath refuses a relayed input, because only this list
+// restricts each of its entries (relayedEntryOptions).
 func concatPath(input string) (string, error) {
-	input = fspath.Decode(input)
-	if strings.ContainsAny(input, "\n\r\x00") {
-		return "", errors.New("sampled input path must not contain a line break or NUL")
+	if fspath.IsRelayed(input) {
+		return "'" + input + "'", nil
 	}
-	return "'file:" + strings.ReplaceAll(input, "'", `'\''`) + "'", nil
+	return fspath.FFConcatFileURL(input)
 }
 
 // formatSampleSeconds prints a sample time with microsecond precision, the

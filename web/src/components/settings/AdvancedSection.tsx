@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 
-import { useT } from "@/i18n";
+import { numberText, useT } from "@/i18n";
 import { cn } from "@/lib/utils";
 import "@/styles/admin-settings.css";
 
@@ -110,7 +110,7 @@ export function AdvancedSection({
         onClick={toggle}
         className={cn(
           "text-muted-foreground hover:text-foreground flex w-full items-center gap-2.5",
-          "py-3 text-start text-[13px] transition-colors",
+          "py-3 text-start text-[0.8125rem] transition-colors",
           open && "text-foreground",
         )}
       >
@@ -126,7 +126,7 @@ export function AdvancedSection({
         <span className="min-w-0 font-medium">{title}</span>
         {typeof count === "number" ? (
           <span aria-hidden="true" className="text-muted-foreground ms-auto shrink-0 text-xs">
-            {count}
+            {numberText(count)}
           </span>
         ) : null}
       </button>

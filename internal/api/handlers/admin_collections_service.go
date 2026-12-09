@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"log/slog"
 	"net/http"
 	"strings"
@@ -148,6 +149,7 @@ func (h *LibraryCollectionHandler) createAdminCollection(ctx context.Context, re
 		ManagementSource: req.ManagementSource,
 		ManagementKey:    req.ManagementKey,
 		SyncSchedule:     syncSchedule,
+		UniqueTitle:      true,
 	}
 	if err := normalizeAdminCollectionInput(&input); err != nil {
 		return none, err
@@ -160,6 +162,9 @@ func (h *LibraryCollectionHandler) createAdminCollection(ctx context.Context, re
 
 	collection, err := h.repo.Create(ctx, input)
 	if err != nil {
+		if fieldErr := collectionNameError(err); fieldErr != nil {
+			return none, fieldErr
+		}
 		return none, apiError(http.StatusInternalServerError, "internal_error", "Failed to create collection")
 	}
 
@@ -186,11 +191,21 @@ func (h *LibraryCollectionHandler) CreateAdminCollection(ctx context.Context, re
 
 func (h *LibraryCollectionHandler) updateAdminCollection(ctx context.Context, collectionID string, req AdminCollectionUpdate, artwork adminCollectionArtwork) (AdminCollection, error) {
 	var none AdminCollection
+	if req.CollectionType != nil {
+		if err := validateCollectionType(*req.CollectionType); err != nil {
+			return none, err
+		}
+	}
 	visibility, err := normalizeCollectionVisibilityUpdate(req.Visibility)
 	if err != nil {
 		return none, err
 	}
 	req.Visibility = visibility
+	// A collection shows in at least one library; with none it would drop out
+	// of every library's list while the update reported success.
+	if req.LibraryIDs != nil && len(uniquePositiveInts(*req.LibraryIDs)) == 0 {
+		return none, fieldError("library_ids", "Choose at least one library")
+	}
 	existing, err := h.repo.GetByID(ctx, collectionID)
 	if err != nil {
 		return none, adminCollectionLookupAPIError(err)
@@ -261,7 +276,11 @@ func (h *LibraryCollectionHandler) updateAdminCollection(ctx context.Context, co
 		ManagementSource: req.ManagementSource,
 		ManagementKey:    req.ManagementKey,
 		SyncSchedule:     req.SyncSchedule,
+		UniqueTitle:      true,
 	}); err != nil {
+		if fieldErr := collectionNameError(err); fieldErr != nil {
+			return none, fieldErr
+		}
 		if errors.Is(err, catalog.ErrLibraryCollectionRevisionMismatch) || errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
 			return none, err
 		}
@@ -286,9 +305,49 @@ func (h *LibraryCollectionHandler) updateAdminCollection(ctx context.Context, co
 		return none, apiError(http.StatusInternalServerError, "internal_error", "Failed to load collection")
 	}
 	if len(queryDefinition) > 0 || req.CollectionType != nil {
-		h.refreshSmartCountAsync(collectionID)
+		// LibraryCollectionRepository.Update advanced smart_rule_generation in
+		// its transaction so older smart-member rows stopped matching
+		// immediately; refresh members synchronously before answering, then
+		// update the cached count off-request (or schedule a full count+member
+		// retry if the synchronous refresh failed).
+		if h.SmartCountRefresher != nil {
+			if err := h.SmartCountRefresher.RefreshSmartMembers(ctx, collectionID); err != nil {
+				slog.WarnContext(ctx, "smart member refresh failed after collection update", "collection_id", collectionID, "error", err)
+				h.refreshSmartCountAsync(collectionID)
+			} else {
+				h.refreshSmartCountOnlyAsync(collectionID)
+			}
+		} else {
+			h.refreshSmartCountAsync(collectionID)
+		}
 	}
 	return h.libraryCollectionResponseOf(ctx, h.withViewerPoster(ctx, updated)), nil
+}
+
+// collectionNameError answers a title another collection in one of the
+// collection's libraries already has, or a slug another collection of its
+// library already uses, as a validation error at that field, which v2
+// answers as 422 validation_failed at body.title or body.slug. Nil for any
+// other error.
+func collectionNameError(err error) *APIError {
+	if taken, ok := errors.AsType[*catalog.LibraryCollectionTitleTakenError](err); ok {
+		return fieldError("title", fmt.Sprintf("Another collection in %s already has this name", taken.LibraryName)).WithCause(err)
+	}
+	if catalog.IsLibraryCollectionSlugConflict(err) {
+		return fieldError("slug", "Another collection in this library already uses this slug").WithCause(err)
+	}
+	return nil
+}
+
+// validateCollectionType rejects values the library_collections
+// collection_type CHECK constraint would refuse. Create and restore skip it for
+// an empty value, which defaults to manual; an update has no default to fall
+// back to, so an explicit empty value is an error.
+func validateCollectionType(collectionType string) error {
+	if catalog.IsKnownType(collectionType) {
+		return nil
+	}
+	return fieldError("collection_type", "collection_type must be manual, smart, mdblist, or tmdb")
 }
 
 // normalizeCollectionVisibilityUpdate validates an update's visibility. Nil
@@ -309,13 +368,18 @@ func normalizeCollectionVisibilityUpdate(visibility *string) (*string, error) {
 }
 
 // normalizeAdminCollectionInput validates and normalizes the fields of a new
-// admin collection as the create command takes them: its visibility, title,
+// admin collection as the create command takes them: its visibility, type, title,
 // TMDB list source, rules (a smart collection's checked as smart rules),
 // sort, sync schedule, and management fields. It fills the defaults the
 // command stores and rewrites the JSON fields in their normalized form.
 func normalizeAdminCollectionInput(in *catalog.CreateLibraryCollectionInput) error {
 	if err := validateCollectionVisibility(in.Visibility); err != nil {
 		return err
+	}
+	if in.CollectionType != "" {
+		if err := validateCollectionType(in.CollectionType); err != nil {
+			return err
+		}
 	}
 	if strings.TrimSpace(in.Title) == "" {
 		return apiError(http.StatusBadRequest, "bad_request", "title is required")
@@ -629,6 +693,24 @@ func (h *LibraryCollectionHandler) QueueAdminCollectionTemplate(ctx context.Cont
 	publishEventJob(ctx, h.EventsHub, "job.created", job)
 	return job, nil
 }
+
+// collectionRows is the part of catalog.LibraryCollectionRepository that an
+// artwork upload uses: the existence check before any object is written, and
+// the commit after.
+type collectionRows interface {
+	GetByID(ctx context.Context, id string) (*models.LibraryCollection, error)
+	Update(ctx context.Context, input catalog.UpdateLibraryCollectionInput) error
+}
+
+// uploadRows returns the collection rows an artwork upload reads and commits:
+// the handler's repository, or the test replacement.
+func (h *LibraryCollectionHandler) uploadRows() collectionRows {
+	if h.collectionRowsOverride != nil {
+		return h.collectionRowsOverride
+	}
+	return h.repo
+}
+
 func (h *LibraryCollectionHandler) UploadAdminCollectionArtwork(ctx context.Context, id, kind string, data []byte) error {
 	if kind != collectionImagePoster && kind != adminCollectionBackdrop {
 		return apiError(400, "bad_request", "Artwork kind must be poster or backdrop")
@@ -636,14 +718,17 @@ func (h *LibraryCollectionHandler) UploadAdminCollectionArtwork(ctx context.Cont
 	if len(data) == 0 || len(data) > collectionImageMaxBytes {
 		return apiError(400, "bad_request", "Artwork must be nonempty and at most 10 MiB")
 	}
-	oldPath, err := h.adminCollectionImagePath(ctx, id, kind)
-	if err != nil {
+	// A collection that does not exist answers before any object is reserved
+	// or written, so no objects wait for the collector.
+	rows := h.uploadRows()
+	if _, err := rows.GetByID(ctx, id); err != nil {
 		return err
 	}
 	// Revisioned keys (issue #1258) mean the replacement uploads to a new key
 	// that cannot collide with the current artwork, so upload and commit it
 	// first. A failed upload or update then leaves the last valid image
-	// untouched. The previous revision is cleaned up only after the commit.
+	// untouched. The row's update trigger queues the revision it replaces for
+	// the revision collector.
 	path, hash, err := h.processCollectionImage(ctx, id, kind, data)
 	if err != nil {
 		return err
@@ -658,11 +743,7 @@ func (h *LibraryCollectionHandler) UploadAdminCollectionArtwork(ctx context.Cont
 		input.BackdropURL = &path
 		input.BackdropThumbhash = &hash
 	}
-	if err := h.repo.Update(ctx, input); err != nil {
-		return err
-	}
-	h.cleanUpReplacedCollectionImage(ctx, id, kind, oldPath)
-	return nil
+	return rows.Update(ctx, input)
 }
 func (h *LibraryCollectionHandler) SetAdminCollectionArtworkSource(ctx context.Context, id, kind, url string) error {
 	if _, err := h.repo.GetByID(ctx, id); err != nil {
@@ -678,13 +759,8 @@ func (h *LibraryCollectionHandler) DeleteAdminCollectionArtwork(ctx context.Cont
 	if kind != collectionImagePoster && kind != adminCollectionBackdrop {
 		return apiError(400, "bad_request", "Artwork kind must be poster or backdrop")
 	}
-	collection, err := h.repo.GetByID(ctx, id)
-	if err != nil {
+	if _, err := h.repo.GetByID(ctx, id); err != nil {
 		return err
-	}
-	oldPath := collection.PosterURL
-	if kind == adminCollectionBackdrop {
-		oldPath = collection.BackdropURL
 	}
 	input := catalog.UpdateLibraryCollectionInput{ID: id}
 	if kind == collectionImagePoster {
@@ -699,7 +775,6 @@ func (h *LibraryCollectionHandler) DeleteAdminCollectionArtwork(ctx context.Cont
 	if err := h.repo.Update(ctx, input); err != nil {
 		return err
 	}
-	h.cleanUpReplacedCollectionImage(ctx, id, kind, oldPath)
 	if kind == collectionImagePoster && h.service != nil {
 		h.service.MaybeGenerateCollage(ctx, id)
 	}

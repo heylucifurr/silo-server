@@ -13,7 +13,7 @@ const config: PlayerConfig = {
   apiBaseUrl: "/api/v1",
   getAccessToken: () => "token",
   getProfileId: () => "profile",
-  getDeviceId: () => "device",
+  getDeviceHeaders: () => ({ "X-Silo-Device-Id": "device" }),
 };
 const sample = { position: 30, is_paused: false };
 const receipt = (body: unknown, status = 200) =>
@@ -142,6 +142,29 @@ describe("sequenced playback mutations", () => {
     await expect(stop).resolves.toBeUndefined();
     expect(fetcher).toHaveBeenCalledTimes(3);
     expect(fetcher.mock.calls[2]![1].body).toBe(fetcher.mock.calls[1]![1].body);
+  });
+
+  it("sends an unloading page's stop without waiting for progress in flight", async () => {
+    let progressStarted!: () => void;
+    const progressSent = new Promise<void>((resolve) => (progressStarted = resolve));
+    const fetcher = vi
+      .fn()
+      .mockImplementationOnce(() => {
+        progressStarted();
+        return new Promise<Response>(() => {});
+      })
+      .mockImplementation(async () => stopped());
+    vi.stubGlobal("fetch", fetcher);
+    registerSessionMutations("stop-unload", "install");
+    void sendSessionProgress(config, "stop-unload", sample).catch(() => {});
+    await progressSent;
+    void stopSequencedSession(config, "stop-unload", true, true);
+    // A page in pagehide gets only microtasks before teardown, no timers.
+    for (let i = 0; i < 10; i++) await Promise.resolve();
+    const [progress, stop] = fetcher.mock.calls.map((call) => call[1]);
+    expect([progress?.method, stop?.method]).toEqual(["POST", "DELETE"]);
+    expect(stop.keepalive).toBe(true);
+    expect(JSON.parse(stop.body).sequence).toBeGreaterThan(JSON.parse(progress.body).sequence);
   });
 
   it("treats a 404 stop as already over", async () => {

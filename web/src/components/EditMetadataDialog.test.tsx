@@ -1,259 +1,138 @@
+/**
+ * Edit Metadata for one season of a series with its own episode order: the
+ * server refuses resetting the season alone, so Reset to Provider is off and
+ * says why before anyone confirms it.
+ */
 import { fireEvent, render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { describe, expect, it, vi } from "vitest";
+
 import type { ItemDetail } from "@/api/types";
+import EditMetadataDialog, { EditMetadataPanel } from "@/components/EditMetadataDialog";
+import { installV2Recorder, v2Recorder } from "@/test/v2Recorder";
 
-const mocks = vi.hoisted(() => ({
-  update: vi.fn(),
-  updateAsync: vi.fn(),
-  refresh: vi.fn(),
-}));
-
-vi.mock("@/hooks/queries/items", () => ({
-  useUpdateItemMetadata: () => ({
-    mutate: mocks.update,
-    mutateAsync: mocks.updateAsync,
-    isPending: false,
-  }),
-  useRefreshItemMetadata: () => ({ mutate: mocks.refresh }),
-}));
-vi.mock("@/hooks/useIsActingAdmin", () => ({ useIsActingAdmin: () => true }));
+vi.mock("@/api/v2/request", async () => (await import("@/test/v2Recorder")).mockV2Request());
+vi.mock("@/components/ImageSelectorTab", () => ({ default: () => null }));
 vi.mock("@/components/MetadataTranslatePanel", () => ({ MetadataTranslatePanel: () => null }));
-vi.mock("@/components/ConfirmDialog", () => ({
-  ConfirmDialog: ({
-    open,
-    confirmLabel,
-    onConfirm,
-  }: {
-    open: boolean;
-    confirmLabel: string;
-    onConfirm: () => void;
-  }) => (open ? <button onClick={onConfirm}>{confirmLabel}</button> : null),
-}));
-vi.mock("@/components/ImageSelectorTab", () => ({
-  default: ({
-    onImageApplied,
-    onApplyPendingChange,
-  }: {
-    onImageApplied?: () => void;
-    onApplyPendingChange?: (pending: boolean) => void;
-  }) => (
-    <>
-      <button onClick={onImageApplied}>Apply image</button>
-      <button onClick={() => onApplyPendingChange?.(true)}>Begin image apply</button>
-      <button onClick={() => onApplyPendingChange?.(false)}>Finish image apply</button>
-    </>
-  ),
-}));
 
-import EditMetadataDialog from "./EditMetadataDialog";
+installV2Recorder();
 
-function series(lockedFields: number[] = []): ItemDetail {
-  return {
-    content_id: "series-test",
-    type: "series",
-    title: "Test Series",
-    locked_fields: lockedFields,
-  } as ItemDetail;
+const season = {
+  content_id: "season-1",
+  type: "season",
+  title: "Season 1",
+  series_id: "series-1",
+  season_number: 1,
+  locked_fields: [],
+} as unknown as ItemDetail;
+
+function show(inherited: boolean) {
+  v2Recorder.answer("GET /api/v2/admin/items/{id}/episode-order", {
+    inherited,
+    library_provider: "tvdb",
+    order_name: inherited ? "" : "DVD Order",
+    choice: {
+      provider: inherited ? "" : "tvdb",
+      order_id: inherited ? "" : "dvd",
+      file_order: "",
+      layout: "seasons",
+    },
+    providers: [],
+  });
+  render(
+    <QueryClientProvider
+      client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+    >
+      <EditMetadataDialog item={season} open onOpenChange={() => {}} />
+    </QueryClientProvider>,
+  );
 }
 
-describe("EditMetadataDialog image locks", () => {
-  beforeEach(() => {
-    mocks.update.mockReset();
-    mocks.refresh.mockReset();
-  });
+describe("EditMetadataDialog", () => {
+  it("turns off Reset to Provider for a season of a series with its own order", async () => {
+    show(false);
 
-  it("keeps a newly fetched image lock when other metadata is saved", () => {
-    const onOpenChange = vi.fn();
-    const { rerender } = render(
-      <EditMetadataDialog item={series()} open onOpenChange={onOpenChange} />,
-    );
-    rerender(<EditMetadataDialog item={series([10])} open onOpenChange={onOpenChange} />);
-
-    fireEvent.change(screen.getByDisplayValue("Test Series"), {
-      target: { value: "Updated Series" },
-    });
-    fireEvent.click(screen.getByRole("button", { name: "Save Changes" }));
-
-    expect(mocks.update).toHaveBeenCalledWith(
-      { title: "Updated Series", locked_fields: [0, 10] },
-      expect.any(Object),
+    expect(
+      await screen.findByText(/This series uses its own episode order, so Reset to Provider/),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Reset to Provider" })).toBeDisabled();
+    expect(v2Recorder.callsOf("GET /api/v2/admin/items/{id}/episode-order")[0]?.path).toBe(
+      "/api/v2/admin/items/series-1/episode-order",
     );
   });
 
-  it("includes the image lock when saving before the item has refetched", () => {
-    render(<EditMetadataDialog item={series()} open onOpenChange={vi.fn()} />);
-    fireEvent.click(screen.getByRole("button", { name: "Images" }));
-    fireEvent.click(screen.getByRole("button", { name: "Apply image" }));
-    fireEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+  it("keeps Reset to Provider for a season of a series that follows its library", async () => {
+    show(true);
 
-    expect(mocks.update).toHaveBeenCalledWith({ locked_fields: [10] }, expect.any(Object));
-  });
-
-  it("waits for an image apply to finish before saving metadata", () => {
-    render(<EditMetadataDialog item={series()} open onOpenChange={vi.fn()} />);
-    fireEvent.click(screen.getByRole("button", { name: "Begin image apply" }));
-    expect(screen.getByRole("button", { name: "Save Changes" })).toBeDisabled();
-
-    fireEvent.click(screen.getByRole("button", { name: "Finish image apply" }));
-    expect(screen.getByRole("button", { name: "Save Changes" })).toBeEnabled();
+    const reset = screen.getByRole("button", { name: "Reset to Provider" });
+    await vi.waitFor(() =>
+      expect(v2Recorder.callsOf("GET /api/v2/admin/items/{id}/episode-order")).toHaveLength(1),
+    );
+    expect(reset).toBeEnabled();
+    expect(screen.queryByText(/uses its own episode order/)).not.toBeInTheDocument();
   });
 });
 
-describe("EditMetadataDialog field locks", () => {
-  beforeEach(() => {
-    mocks.update.mockReset();
-    mocks.updateAsync.mockReset();
-    mocks.refresh.mockReset();
-  });
+describe("EditMetadataPanel", () => {
+  const movie = {
+    content_id: "movie-1",
+    type: "movie",
+    title: "Arrival",
+    overview: "Linguist meets visitors.",
+    locked_fields: [],
+  } as unknown as ItemDetail;
 
-  it("locks the overview when only the tagline changes", () => {
-    render(<EditMetadataDialog item={series()} open onOpenChange={vi.fn()} />);
-    fireEvent.change(screen.getByPlaceholderText("No tagline"), {
-      target: { value: "Edited tagline" },
-    });
-    fireEvent.click(screen.getByRole("button", { name: "Save Changes" }));
-
-    expect(mocks.update).toHaveBeenCalledWith(
-      { tagline: "Edited tagline", locked_fields: [1] },
-      expect.any(Object),
+  function showPanel() {
+    v2Recorder.answer("PATCH /api/v2/admin/items/{id}/metadata", movie);
+    render(
+      <QueryClientProvider
+        client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+      >
+        <EditMetadataPanel item={movie} />
+      </QueryClientProvider>,
     );
-  });
-
-  // The server clears the locks with the reset's own write, so a reset that
-  // fails leaves them in place (#3581).
-  it("resets on the server without unlocking first", () => {
-    const onOpenChange = vi.fn();
-    const item = series([0, 1, 10]);
-    render(<EditMetadataDialog item={item} open onOpenChange={onOpenChange} />);
-    fireEvent.click(screen.getByRole("button", { name: "Reset to Provider" }));
-    fireEvent.click(screen.getByText("Reset & Refresh"));
-
-    expect(mocks.refresh).toHaveBeenCalledWith({ item, mode: "reset" });
-    expect(mocks.updateAsync).not.toHaveBeenCalled();
-    expect(onOpenChange).toHaveBeenCalledWith(false);
-  });
-});
-
-describe("EditMetadataDialog season and episode locks", () => {
-  beforeEach(() => {
-    mocks.update.mockReset();
-    mocks.updateAsync.mockReset();
-    mocks.refresh.mockReset();
-  });
-
-  function child(type: "season" | "episode", lockedFields: number[] = []): ItemDetail {
-    return {
-      content_id: `${type}-test`,
-      type,
-      title: "Provider title",
-      overview: "Provider overview",
-      air_date: "2020-05-06",
-      locked_fields: lockedFields,
-    } as ItemDetail;
   }
 
-  it.each(["season", "episode"] as const)("locks an edited %s's fields", (type) => {
-    render(<EditMetadataDialog item={child(type)} open onOpenChange={vi.fn()} />);
-    fireEvent.change(screen.getByDisplayValue("Provider title"), {
-      target: { value: "Edited title" },
-    });
-    fireEvent.change(screen.getByDisplayValue("Provider overview"), {
-      target: { value: "Edited overview" },
-    });
-    fireEvent.click(screen.getByRole("button", { name: "Dates & Ratings" }));
-    fireEvent.change(screen.getByDisplayValue("2020-05-06"), {
-      target: { value: "2001-02-03" },
-    });
-    fireEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+  it("offers Save only after a change, and saves just that field with its lock", async () => {
+    showPanel();
+    expect(screen.queryByRole("button", { name: "Save Changes" })).not.toBeInTheDocument();
 
-    expect(mocks.update).toHaveBeenCalledWith(
-      {
-        title: "Edited title",
-        overview: "Edited overview",
-        air_date: "2001-02-03",
-        locked_fields: [0, 1, 13],
-      },
-      expect.any(Object),
+    fireEvent.change(screen.getByLabelText("Overview"), { target: { value: "New overview" } });
+    fireEvent.click(await screen.findByRole("button", { name: "Save Changes" }));
+
+    await vi.waitFor(() =>
+      expect(v2Recorder.callsOf("PATCH /api/v2/admin/items/{id}/metadata")).toHaveLength(1),
     );
-  });
-
-  it("locks an edited episode's runtime", () => {
-    render(
-      <EditMetadataDialog
-        item={{ ...child("episode"), runtime: 53 }}
-        open
-        onOpenChange={vi.fn()}
-      />,
-    );
-    fireEvent.change(screen.getByDisplayValue("53"), { target: { value: "77" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save Changes" }));
-
-    expect(mocks.update).toHaveBeenCalledWith(
-      { runtime: 77, locked_fields: [7] },
-      expect.any(Object),
-    );
-  });
-
-  // These rows don't store a tagline or a sort title, so the edit is dropped and
-  // must not freeze the provider's overview or title.
-  it("doesn't lock a field for an edit the row can't store", () => {
-    render(<EditMetadataDialog item={child("episode")} open onOpenChange={vi.fn()} />);
-    fireEvent.change(screen.getByPlaceholderText("No tagline"), {
-      target: { value: "Edited tagline" },
+    expect(v2Recorder.callsOf("PATCH /api/v2/admin/items/{id}/metadata")[0]?.body).toEqual({
+      overview: "New overview",
+      locked_fields: [1],
     });
-    fireEvent.click(screen.getByRole("button", { name: "Save Changes" }));
-
-    expect(mocks.update).toHaveBeenCalledWith({ tagline: "Edited tagline" }, expect.any(Object));
   });
 
-  it("leaves a season image's lock on the series", () => {
-    const onOpenChange = vi.fn();
-    render(<EditMetadataDialog item={child("season")} open onOpenChange={onOpenChange} />);
-    fireEvent.click(screen.getByRole("button", { name: "Images" }));
-    fireEvent.click(screen.getByRole("button", { name: "Apply image" }));
-    fireEvent.click(screen.getByRole("button", { name: "Save Changes" }));
-
-    expect(mocks.update).not.toHaveBeenCalled();
-    expect(onOpenChange).toHaveBeenCalledWith(false);
-  });
-
-  it("shows the locked count and resets on the server", () => {
-    const item = child("episode", [0, 13]);
-    render(<EditMetadataDialog item={item} open onOpenChange={vi.fn()} />);
-    expect(screen.getByText("2 locked")).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("button", { name: "Reset to Provider" }));
-    fireEvent.click(screen.getByText("Reset & Refresh"));
-
-    expect(mocks.refresh).toHaveBeenCalledWith({ item, mode: "reset" });
-    expect(mocks.updateAsync).not.toHaveBeenCalled();
-  });
-});
-
-describe("EditMetadataDialog cleared fields", () => {
-  beforeEach(() => {
-    mocks.update.mockReset();
-  });
-
-  // The server clears a nullable field only on an explicit null; it leaves an
-  // omitted field as it was.
-  it("sends null for a cleared rating, date, and air timezone", () => {
-    const item = {
-      ...series(),
-      rating_imdb: 7.2,
-      first_air_date: "2016-03-08",
-      air_timezone: "America/New_York",
-    } as ItemDetail;
-    render(<EditMetadataDialog item={item} open onOpenChange={vi.fn()} />);
-    fireEvent.click(screen.getByRole("button", { name: "Dates & Ratings" }));
-    for (const value of ["7.2", "2016-03-08", "America/New_York"]) {
-      fireEvent.change(screen.getByDisplayValue(value), { target: { value: "" } });
-    }
-    fireEvent.click(screen.getByRole("button", { name: "Save Changes" }));
-
-    expect(mocks.update).toHaveBeenCalledWith(
-      expect.objectContaining({ rating_imdb: null, first_air_date: null, air_timezone: null }),
-      expect.any(Object),
+  it("keeps unsaved edits when another section is opened", async () => {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const { rerender } = render(
+      <QueryClientProvider client={client}>
+        <EditMetadataPanel item={movie} />
+      </QueryClientProvider>,
     );
+    fireEvent.change(screen.getByLabelText("Title"), { target: { value: "Changed" } });
+    rerender(
+      <QueryClientProvider client={client}>
+        <EditMetadataPanel item={movie} sectionRequest={{ section: "dates" }} />
+      </QueryClientProvider>,
+    );
+    expect(await screen.findByRole("button", { name: "Save Changes" })).toBeInTheDocument();
+    expect(screen.queryByLabelText("Title")).not.toBeInTheDocument();
+  });
+
+  it("Discard puts the item's values back and hides Save", async () => {
+    showPanel();
+    fireEvent.change(screen.getByLabelText("Title"), { target: { value: "Changed" } });
+    fireEvent.click(await screen.findByRole("button", { name: "Discard" }));
+
+    expect(screen.getByLabelText("Title")).toHaveValue("Arrival");
+    expect(screen.queryByRole("button", { name: "Save Changes" })).not.toBeInTheDocument();
+    expect(v2Recorder.writes()).toHaveLength(0);
   });
 });

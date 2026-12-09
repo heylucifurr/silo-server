@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type JASSUB from "jassub";
+import { subtitleBrightnessFilter } from "@/lib/subtitleBrightness";
 import type { PlayerSubtitleInfo, VideoFitMode } from "../types";
 import { isASSCodec } from "../utils/subtitleCodecs";
 import {
@@ -14,7 +15,6 @@ import {
 } from "../utils/assFillMargins";
 import {
   fallbackFontForSubtitle,
-  forceASSFontFamily,
   loadSubtitleFontBundle,
   loadSubtitleFallbackFontData,
 } from "../utils/subtitleFonts";
@@ -30,12 +30,25 @@ import liberationSansUrl from "../assets/liberation-sans.woff2?url";
 // row; reload the track once the crop settles rather than on every frame.
 const FILL_MARGIN_DEBOUNCE_MS = 150;
 
+// Attached fonts are optional: the server extracts them from the media file,
+// which can take far longer than the subtitle script itself. Once the script
+// has loaded, wait this long for them before rendering with the fallback
+// fonts; fonts that arrive later are added to the running renderer.
+const ATTACHED_FONT_WAIT_MS = 3_000;
+
+/** Resolves with the promise's value, or with undefined once `ms` pass first. */
+function settleWithin<T>(promise: Promise<T>, ms: number): Promise<T | undefined> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const expired = new Promise<undefined>((resolve) => {
+    timer = setTimeout(() => resolve(undefined), ms);
+  });
+  return Promise.race([promise, expired]).finally(() => clearTimeout(timer));
+}
+
 interface ASSFillState {
   instance: JASSUB;
   /** Track content before any Fill margin inset. */
   baseContent: string;
-  /** The fallback font family forced onto the script, if one was. */
-  fallbackFamily?: string;
   /** Inset currently loaded into the renderer. */
   inset: ASSMarginInset;
   /** JASSUB's own render-resolution settings, restored in Fit. */
@@ -133,6 +146,7 @@ export function useASSSubtitles(
   // re-arms requestVideoFrameCallback only from inside its own callback, and
   // callbacks registered on an engine end with it, so the renderer rebuilds.
   transportRevision = 0,
+  brightness = 100,
 ): { isActive: boolean } {
   const onLoadStateRef = useRef(onLoadState);
   onLoadStateRef.current = onLoadState;
@@ -140,6 +154,8 @@ export function useASSSubtitles(
   videoFitRef.current = videoFit;
   const coverCropRef = useRef(coverCrop);
   coverCropRef.current = coverCrop;
+  const brightnessRef = useRef(brightness);
+  brightnessRef.current = brightness;
   const jassubRef = useRef<JASSUB | null>(null);
   const fillRef = useRef<ASSFillState | null>(null);
   const syncedFitRef = useRef(videoFit);
@@ -212,39 +228,38 @@ export function useASSSubtitles(
       const classPromise = jassubImportRef.current;
       void classPromise.catch(() => {});
 
-      let subContent: string;
-      let attachedFontData: Uint8Array[] = [];
-      try {
-        const [content, loadedAttachedFontData] = await Promise.all([
-          fetch(activeUrl!, { signal }).then(async (response) => {
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            progress();
-            if (!response.body) return response.text();
-            const reader = response.body.getReader();
-            const decoder = new TextDecoder();
-            let text = "";
-            while (!signal.aborted && !cancelled) {
-              const { value, done } = await reader.read();
-              if (done) return text + decoder.decode();
-              progress();
-              text += decoder.decode(value, { stream: true });
+      // Requested alongside the script, but never awaited past
+      // ATTACHED_FONT_WAIT_MS: the font request reports no progress, so
+      // waiting on it would let the stall timer abort the whole attempt.
+      const attachedFonts = activeFontBundleUrl
+        ? loadSubtitleFontBundle(activeFontBundleUrl, signal).catch((err): Uint8Array[] => {
+            if ((err as Error).name !== "AbortError") {
+              console.error(
+                `[useASSSubtitles] Failed to load subtitle font bundle ${activeFontBundleUrl}:`,
+                err,
+              );
             }
-            throw new DOMException("Subtitle loading cancelled", "AbortError");
-          }),
-          activeFontBundleUrl
-            ? loadSubtitleFontBundle(activeFontBundleUrl, signal).catch((err) => {
-                if ((err as Error).name !== "AbortError") {
-                  console.error(
-                    `[useASSSubtitles] Failed to load subtitle font bundle ${activeFontBundleUrl}:`,
-                    err,
-                  );
-                }
-                return [];
-              })
-            : Promise.resolve([]),
-        ]);
-        subContent = content;
-        attachedFontData = loadedAttachedFontData;
+            return [];
+          })
+        : null;
+
+      let subContent: string;
+      try {
+        subContent = await fetch(activeUrl!, { signal }).then(async (response) => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          progress();
+          if (!response.body) return response.text();
+          const reader = response.body.getReader();
+          const decoder = new TextDecoder();
+          let text = "";
+          while (!signal.aborted && !cancelled) {
+            const { value, done } = await reader.read();
+            if (done) return text + decoder.decode();
+            progress();
+            text += decoder.decode(value, { stream: true });
+          }
+          throw new DOMException("Subtitle loading cancelled", "AbortError");
+        });
       } catch (err) {
         if (!cancelled && (err as Error).name !== "AbortError") {
           console.error(`[useASSSubtitles] Failed to fetch ${activeUrl}:`, err);
@@ -252,6 +267,11 @@ export function useASSSubtitles(
         throw err;
       }
 
+      if (cancelled || signal.aborted) return;
+
+      const attachedFontData = attachedFonts
+        ? await settleWithin(attachedFonts, ATTACHED_FONT_WAIT_MS)
+        : [];
       if (cancelled || signal.aborted) return;
 
       // libass renders missing glyphs with its *default* font — it does not
@@ -265,7 +285,7 @@ export function useASSSubtitles(
       let fallbackFontData: Uint8Array[] | null = null;
       if (fallbackFont) {
         try {
-          fallbackFontData = await loadSubtitleFallbackFontData(fallbackFont);
+          fallbackFontData = await loadSubtitleFallbackFontData(fallbackFont, subContent);
         } catch (err) {
           if (!cancelled) {
             console.error(
@@ -278,18 +298,14 @@ export function useASSSubtitles(
 
       if (cancelled) return;
 
-      const renderedSubContent =
-        fallbackFont && fallbackFontData
-          ? forceASSFontFamily(subContent, fallbackFont.family)
-          : subContent;
-      const fonts = [...attachedFontData, ...(fallbackFontData ?? [])];
+      const fonts = [...(attachedFontData ?? []), ...(fallbackFontData ?? [])];
 
       const JASSUBClass = await classPromise;
       if (cancelled || signal.aborted) return;
-      const initialInset = fillInset(renderedSubContent, videoFitRef.current, coverCropRef.current);
+      const initialInset = fillInset(subContent, videoFitRef.current, coverCropRef.current);
       const instance = new JASSUBClass({
         video,
-        subContent: applyASSMarginInset(renderedSubContent, initialInset),
+        subContent: applyASSMarginInset(subContent, initialInset),
         timeOffset: streamOriginRef.current,
         // The browser Local Font Access API is inconsistent and permissioned.
         // Letting JASSUB probe it produces noisy console warnings for common ASS
@@ -299,7 +315,9 @@ export function useASSSubtitles(
         ...(fonts.length > 0
           ? {
               fonts,
-              ...(fallbackFont && { defaultFont: fallbackFont.family }),
+              // Only name a default that is loaded: a missing default leaves
+              // lines whose style font is also missing with no font at all.
+              ...(fallbackFont && fallbackFontData && { defaultFont: fallbackFont.family }),
             }
           : {}),
       });
@@ -311,6 +329,7 @@ export function useASSSubtitles(
       }
 
       jassubRef.current = instance;
+      instance._canvas.style.filter = subtitleBrightnessFilter(brightnessRef.current) ?? "";
       // Resizes skipped while a stream reload emptied the video happen here,
       // once the next stream has a frame size. Some browsers report that size
       // after loadedmetadata, with a resize event.
@@ -323,14 +342,27 @@ export function useASSSubtitles(
       };
       const fill: ASSFillState = {
         instance,
-        baseContent: renderedSubContent,
-        fallbackFamily: fallbackFont && fallbackFontData ? fallbackFont.family : undefined,
+        baseContent: subContent,
         inset: initialInset,
         prescaleFactor: instance.prescaleFactor,
         prescaleHeightLimit: instance.prescaleHeightLimit,
       };
       fillRef.current = fill;
       instance._canvas.classList.toggle("player-ass-fill", videoFitRef.current === "cover");
+      if (attachedFonts && attachedFontData === undefined) {
+        const isCurrent = () => !cancelled && !signal.aborted && jassubRef.current === instance;
+        void attachedFonts
+          .then(async (lateFonts) => {
+            if (lateFonts.length === 0) return;
+            await instance.ready;
+            if (!isCurrent()) return;
+            await instance.renderer.addFonts(lateFonts);
+            repaintASS(instance, isCurrent);
+          })
+          .catch((err) => {
+            if (isCurrent()) console.error("[useASSSubtitles] Unable to add attached fonts:", err);
+          });
+      }
       await instance.ready;
       if (cancelled || signal.aborted || jassubRef.current !== instance) return;
 
@@ -423,10 +455,9 @@ export function useASSSubtitles(
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const text = await response.text();
         if (controller.signal.aborted || jassubRef.current !== instance) return;
-        const content = fill.fallbackFamily ? forceASSFontFamily(text, fill.fallbackFamily) : text;
-        fill.baseContent = content;
-        fill.inset = fillInset(content, videoFitRef.current, coverCropRef.current);
-        await instance.renderer.setTrack(applyASSMarginInset(content, fill.inset));
+        fill.baseContent = text;
+        fill.inset = fillInset(text, videoFitRef.current, coverCropRef.current);
+        await instance.renderer.setTrack(applyASSMarginInset(text, fill.inset));
         if (!controller.signal.aborted && jassubRef.current === instance) {
           onLoadStateRef.current?.("ready");
         }
@@ -438,6 +469,11 @@ export function useASSSubtitles(
     })();
     return () => controller.abort();
   }, [activeUrl, cueRevision]);
+
+  useEffect(() => {
+    const instance = jassubRef.current;
+    if (instance) instance._canvas.style.filter = subtitleBrightnessFilter(brightness) ?? "";
+  }, [brightness]);
 
   // Update JASSUB's time offset when either the media timeline remaps or
   // the user nudges subtitle sync. Avoids destroying and recreating the

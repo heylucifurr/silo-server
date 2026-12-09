@@ -59,13 +59,20 @@ export interface LineChartProps {
   height?: number;
   /**
    * Take the height of the parent instead of `height`. The chart then follows
-   * the widget's row height, which the admin can change at any time. Below lg
-   * the rows are content-sized, and `.admin-chart-fill` in app.css keeps the
-   * plot at a fixed-height chart's 10rem instead.
+   * the widget's row height, which the admin can change at any time. Below the
+   * dashboard's 12-column layout the rows are content-sized, and
+   * `.admin-chart-fill` in app.css keeps the plot at a fixed-height chart's
+   * 10rem instead.
    */
   fill?: boolean;
   /** Categorical slot for the series color; single-series charts stay on slot 0. */
   seriesIndex?: number;
+  /**
+   * A color for the primary series that is not a categorical slot, such as a
+   * neutral token for a total drawn under overlays that take the slots.
+   * Overrides `seriesIndex`.
+   */
+  color?: string;
   /** Series name for the hover readout. */
   seriesLabel?: string;
   formatValue?: (value: number) => string;
@@ -121,6 +128,7 @@ export function LineChart({
   height = 160,
   fill = false,
   seriesIndex = 0,
+  color: colorProp,
   seriesLabel: seriesLabelProp,
   formatValue = defaultFormatValue,
   formatTick,
@@ -135,7 +143,7 @@ export function LineChart({
   const t = useT();
   const seriesLabel = seriesLabelProp ?? t("web.admin.dashboard.chart.value");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const color = chartSeriesColor(seriesIndex);
+  const color = colorProp ?? chartSeriesColor(seriesIndex);
   const { ref: plotRef, size: plotSize } = useMeasuredSize<HTMLDivElement>();
   const viewWidth = plotSize && plotSize.width > 0 ? plotSize.width : VIEW_WIDTH;
   const viewHeight = plotSize && plotSize.height > 0 ? plotSize.height : VIEW_HEIGHT;
@@ -294,7 +302,7 @@ export function LineChart({
           {geometry.ticks.map((tick) => (
             <span
               key={tick}
-              className="text-muted-foreground absolute right-0 -translate-y-1/2 text-[10px] leading-none tabular-nums"
+              className="text-muted-foreground absolute right-0 -translate-y-1/2 text-[0.625rem] leading-none tabular-nums"
               style={{ top: `${(1 - tick / geometry.top) * 100}%` }}
             >
               {(formatTick ?? formatValue)(tick)}
@@ -476,7 +484,7 @@ export function LineChart({
         </div>
       </div>
       {firstPoint && lastPoint ? (
-        <div className="text-muted-foreground mt-1.5 flex justify-between pl-12 text-[10px] tabular-nums">
+        <div className="text-muted-foreground mt-1.5 flex justify-between pl-12 text-[0.625rem] tabular-nums">
           <span>{edgeLabels ? edgeLabels.start : formatTimestamp(firstPoint.t)}</span>
           <span>{edgeLabels ? edgeLabels.end : formatTimestamp(lastPoint.t)}</span>
         </div>

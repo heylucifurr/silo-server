@@ -34,6 +34,8 @@ export interface UserSettingsNavItem {
   primaryOrAdmin?: boolean;
   /** Listed only while the server has requests turned on. */
   requiresRequests?: boolean;
+  /** Listed only while the profile can create API keys or still holds some. */
+  requiresApiKeys?: boolean;
 }
 
 export interface UserSettingsNavGroup {
@@ -53,6 +55,7 @@ export interface UserSettingsNavSource {
   settings?: readonly MessageKey[];
   primaryOrAdmin?: boolean;
   requiresRequests?: boolean;
+  requiresApiKeys?: boolean;
 }
 
 export interface UserSettingsNavGroupSource {
@@ -90,6 +93,7 @@ function navItem(group: MessageKey, source: UserSettingsNavSource): UserSettings
     }),
     primaryOrAdmin: source.primaryOrAdmin,
     requiresRequests: source.requiresRequests,
+    requiresApiKeys: source.requiresApiKeys,
   };
 }
 
@@ -128,7 +132,7 @@ export const USER_SETTINGS_GROUPS: UserSettingsNavGroupSource[] = [
           "credits",
           "recap",
           "auto play",
-          "preview",
+          "next up",
           "rewind",
           "fast forward",
           "fast-forward",
@@ -144,7 +148,7 @@ export const USER_SETTINGS_GROUPS: UserSettingsNavGroupSource[] = [
           "settingsManifest.playback.intro_skip_mode.label",
           "settingsManifest.playback.auto_skip_recap.label",
           "settingsManifest.playback.auto_skip_credits.label",
-          "web.settings.playback.nextEpisode.previewLabel",
+          "settings.nextUp.title",
           "settingsManifest.playback.auto_play_next.label",
           "web.settings.playback.seek.title",
           "web.settings.playback.seek.rewindInterval",
@@ -172,6 +176,9 @@ export const USER_SETTINGS_GROUPS: UserSettingsNavGroupSource[] = [
           "font color",
           "background",
           "position",
+          "brightness",
+          "hdr",
+          "dolby vision",
           "timing",
           "subtitle delay",
         ],
@@ -195,6 +202,9 @@ export const USER_SETTINGS_GROUPS: UserSettingsNavGroupSource[] = [
           "web.settings.subtitleAppearance.background.opacity",
           "web.settings.subtitleAppearance.background.color",
           "web.settings.subtitleAppearance.background.position",
+          "web.settings.subtitleAppearance.brightness.sdrLabel",
+          "web.settings.subtitleAppearance.brightness.hdrLabel",
+          "web.settings.subtitleAppearance.brightness.dolbyVisionLabel",
           "web.settings.subtitleAppearance.timing.offset",
         ],
       },
@@ -241,10 +251,10 @@ export const USER_SETTINGS_GROUPS: UserSettingsNavGroupSource[] = [
           "settingsManifest.player.playback_speed.label",
           "settingsManifest.playback.subtitle_language.label",
           "settingsManifest.playback.subtitle_appearance.label",
+          "settingsManifest.playback.subtitle_brightness.label",
           "settingsManifest.player.subtitle_sync_ms.label",
           "settingsManifest.playback.intro_skip_mode.label",
           "settingsManifest.playback.auto_play_next.label",
-          "settingsManifest.playback.auto_play_next_preview.label",
           "settingsManifest.player.sleep_timer_default_minutes.label",
           "settingsManifest.ui.title_art.label",
         ],
@@ -477,6 +487,15 @@ export const USER_SETTINGS_GROUPS: UserSettingsNavGroupSource[] = [
         ],
       },
       {
+        path: "api-keys",
+        label: "web.settings.apiKeys.title",
+        icon: KeyRound,
+        description: "web.settings.nav.apiKeys.description",
+        keywords: ["api", "key", "token", "script", "automation", "export", "sync", "websocket"],
+        settings: ["web.settings.apiKeys.createKey"],
+        requiresApiKeys: true,
+      },
+      {
         path: "watch-providers",
         label: "web.settings.watchProviders.title",
         icon: Cloud,
@@ -561,9 +580,6 @@ export const USER_SETTINGS_GROUPS: UserSettingsNavGroupSource[] = [
         keywords: ["new episodes", "email", "discord", "browser push", "webhooks", "alerts"],
         settings: [
           "web.settings.notifications.episodes.title",
-          "web.settings.notifications.reason.favorites",
-          "web.settings.notifications.reason.watchlist",
-          "web.settings.notifications.reason.continueWatching",
           "web.settings.notifications.reason.nextUp",
           "web.settings.notifications.push.title",
           "web.settings.notifications.email.title",
@@ -667,6 +683,16 @@ export interface UserSettingsNavAccess {
   requestsEnabled: boolean;
   /** Whether the signed-in account is acting with admin powers. */
   actingAdmin: boolean;
+  apiKeys: {
+    /**
+     * The server setting that lets every account and profile create keys on
+     * this page. Admins create other keys on the admin API Keys page, so an
+     * admin profile follows the same rule here.
+     */
+    userKeysEnabled: boolean;
+    /** Keys made before the setting was turned off keep working until revoked. */
+    holdsKeys: boolean;
+  };
 }
 
 /**
@@ -705,7 +731,9 @@ export function visibleUserSettingsGroups({
   canManageProfiles,
   requestsEnabled,
   actingAdmin,
+  apiKeys,
 }: UserSettingsNavAccess): UserSettingsNavGroup[] {
+  const apiKeysListed = apiKeys.userKeysEnabled || apiKeys.holdsKeys;
   return USER_SETTINGS_GROUPS.map((group) => ({
     label: t(group.label),
     items: group.items
@@ -713,7 +741,8 @@ export function visibleUserSettingsGroups({
         (item) =>
           (!item.primaryOrAdmin || canManageProfiles) &&
           (!item.requiresRequests || requestsEnabled) &&
-          (!ADMIN_ONLY_SETTINGS_PATHS.has(item.path) || actingAdmin),
+          (!ADMIN_ONLY_SETTINGS_PATHS.has(item.path) || actingAdmin) &&
+          (!item.requiresApiKeys || apiKeysListed),
       )
       .map((item) => navItem(group.label, item)),
   })).filter((group) => group.items.length > 0);

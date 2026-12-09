@@ -11,6 +11,7 @@ import (
 
 	"github.com/Silo-Server/silo-server/internal/models"
 	"github.com/Silo-Server/silo-server/internal/netaccess"
+	"github.com/Silo-Server/silo-server/internal/nodeauth/nodeauthtest"
 	"github.com/Silo-Server/silo-server/internal/nodepool"
 	"github.com/Silo-Server/silo-server/internal/noderouting"
 	"github.com/Silo-Server/silo-server/internal/playback"
@@ -21,8 +22,9 @@ import (
 // The call-site checks are defense in depth; the builders themselves must
 // refuse, so a future caller cannot mint a credential by forgetting to ask.
 func TestPlaybackURLBuildersRefuseTokensForMediaAuthorizedSessions(t *testing.T) {
-	handler := NewPlaybackHandler(playback.NewSessionManager(0, 0))
+	handler := newKeyedPlaybackHandler(playback.NewSessionManager(0, 0))
 	handler.JWTSecret = "test-stream-signing-secret"
+	handler.NodeKeys = nodeauthtest.SameKey("test-stream-signing-secret")
 	file := v3HandlerFixtureFile(t)
 	proxy := &nodepool.Node{ID: 71, URL: "http://proxy.example"}
 
@@ -43,10 +45,10 @@ func TestPlaybackURLBuildersRefuseTokensForMediaAuthorizedSessions(t *testing.T)
 		t.Fatalf("legacy stream URL = %q, want a restart token", got)
 	}
 
-	if got, servedByProxy := handler.identityStreamURLV3(secure, file, proxy, netaccess.Path{}); servedByProxy || got != "/stream/session-secure" {
+	if got, servedByProxy := handler.identityStreamURLV3(secure, file, proxy, netaccess.Path{}, nodepool.DirectMedia{}); servedByProxy || got != "/stream/session-secure" {
 		t.Fatalf("secure identity URL = %q (proxy %v), want the API-local route", got, servedByProxy)
 	}
-	if got, servedByProxy := handler.identityStreamURLV3(&legacy, file, proxy, netaccess.Path{}); !servedByProxy || !strings.HasPrefix(got, proxy.URL) {
+	if got, servedByProxy := handler.identityStreamURLV3(&legacy, file, proxy, netaccess.Path{}, nodepool.DirectMedia{}); !servedByProxy || !strings.HasPrefix(got, proxy.URL) {
 		t.Fatalf("legacy identity URL = %q (proxy %v), want the signed proxy route", got, servedByProxy)
 	}
 
@@ -54,10 +56,10 @@ func TestPlaybackURLBuildersRefuseTokensForMediaAuthorizedSessions(t *testing.T)
 	card.RoutingWorkload = string(noderouting.WorkloadVideoTranscode)
 	card.RoutingExecution = string(noderouting.ExecutionTranscode)
 	card.RoutingEgress = string(noderouting.EgressProxy)
-	if got := handler.buildProxyManifestURL(card, proxy, true, netaccess.Path{}); got != "/playback/transcode/session-secure/master.m3u8" {
+	if got := handler.buildProxyManifestURL(card, proxy, true, netaccess.Path{}, nodepool.DirectMedia{}); got != "/playback/transcode/session-secure/master.m3u8" {
 		t.Fatalf("secure manifest URL = %q, want the tokenless API-local manifest", got)
 	}
-	legacyManifestURL := handler.buildProxyManifestURL(card, proxy, false, netaccess.Path{})
+	legacyManifestURL := handler.buildProxyManifestURL(card, proxy, false, netaccess.Path{}, nodepool.DirectMedia{})
 	if !strings.HasPrefix(legacyManifestURL, proxy.URL+"/stream/transcode/") {
 		t.Fatalf("legacy manifest URL = %q, want the signed proxy manifest", legacyManifestURL)
 	}
@@ -81,7 +83,7 @@ func TestPlaybackURLBuildersRefuseTokensForMediaAuthorizedSessions(t *testing.T)
 	// must never fall back to minting the credential the mode removed.
 	grants := &recordingRecipeCardStoreV3{}
 	handler.ProxyGrantStore = grants
-	got, servedByProxy, _ := handler.identityGrantStreamURLV3(context.Background(), secure, file, proxy, netaccess.Path{})
+	got, servedByProxy, _ := handler.identityGrantStreamURLV3(context.Background(), secure, file, proxy, netaccess.Path{}, nodepool.DirectMedia{})
 	if !servedByProxy || got != proxy.URL+"/stream/v3/session-secure" {
 		t.Fatalf("origins identity URL = %q (proxy %v), want the credential-free proxy route", got, servedByProxy)
 	}
@@ -92,7 +94,7 @@ func TestPlaybackURLBuildersRefuseTokensForMediaAuthorizedSessions(t *testing.T)
 		t.Fatalf("identity grant egress node ID = %d, want 71", grant.RoutingEgressNodeID)
 	}
 
-	got, servedByProxy, _ = handler.grantManifestURLV3(context.Background(), card, proxy, netaccess.Path{})
+	got, servedByProxy, _ = handler.grantManifestURLV3(context.Background(), card, proxy, netaccess.Path{}, nodepool.DirectMedia{})
 	if !servedByProxy || got != proxy.URL+"/stream/v3/session-secure/master.m3u8" {
 		t.Fatalf("origins manifest URL = %q (proxy %v), want the credential-free proxy manifest", got, servedByProxy)
 	}
@@ -140,7 +142,7 @@ func copyOnlyEscalationFixtureV3(t *testing.T) (*PlaybackHandler, playback.Plann
 // remux before any escalation runs.
 func progressiveRemuxFixtureV3(t *testing.T, file *models.MediaFile, hlsCapable bool) (*PlaybackHandler, playback.PlannerInputV3, playback.PlannerResultV3) {
 	t.Helper()
-	handler := NewPlaybackHandler(playback.NewSessionManager(0, 0))
+	handler := newKeyedPlaybackHandler(playback.NewSessionManager(0, 0))
 	handler.SettingsRepo = &mutablePlaybackSettingsV3{values: map[string]string{
 		"allow_4k_transcode": "true",
 	}}
@@ -281,22 +283,23 @@ func TestEscalateRefusedProgressiveRemuxV3LeavesExecutableRoutesAlone(t *testing
 // server and the stream-token tnode claim dial. A split-network proxy
 // registered by its private address must never leak that address to a player.
 func TestProxyURLBuildersUseThePublicURLWhenSet(t *testing.T) {
-	handler := NewPlaybackHandler(playback.NewSessionManager(0, 0))
+	handler := newKeyedPlaybackHandler(playback.NewSessionManager(0, 0))
 	handler.JWTSecret = "test-stream-signing-secret"
+	handler.NodeKeys = nodeauthtest.SameKey("test-stream-signing-secret")
 	file := v3HandlerFixtureFile(t)
 	public := "https://cdn.example.com"
 	proxy := &nodepool.Node{URL: "http://10.0.0.9:8083", PublicURL: &public}
 
 	session := &playback.Session{ID: "session-public", UserID: 7, ProfileID: "profile-1", MediaFileID: file.ID, PlayMethod: playback.PlayDirect}
-	if got, servedByProxy := handler.identityStreamURLV3(session, file, proxy, netaccess.Path{}); !servedByProxy || !strings.HasPrefix(got, public+"/stream/direct/") {
+	if got, servedByProxy := handler.identityStreamURLV3(session, file, proxy, netaccess.Path{}, nodepool.DirectMedia{}); !servedByProxy || !strings.HasPrefix(got, public+"/stream/direct/") {
 		t.Fatalf("identity URL = %q (proxy %v), want the public origin", got, servedByProxy)
 	}
 
 	card := playback.NewRecipeCard(session.UserID, session.ProfileID, file.ID, "", playback.TranscodeOpts{SessionID: session.ID, InputPath: file.FilePath})
-	if got := handler.buildProxyManifestURL(card, proxy, false, netaccess.Path{}); !strings.HasPrefix(got, public+"/stream/transcode/") {
+	if got := handler.buildProxyManifestURL(card, proxy, false, netaccess.Path{}, nodepool.DirectMedia{}); !strings.HasPrefix(got, public+"/stream/transcode/") {
 		t.Fatalf("manifest URL = %q, want the public origin", got)
 	}
-	if strings.Contains(handler.buildProxyManifestURL(card, proxy, false, netaccess.Path{}), "10.0.0.9") {
+	if strings.Contains(handler.buildProxyManifestURL(card, proxy, false, netaccess.Path{}, nodepool.DirectMedia{}), "10.0.0.9") {
 		t.Fatalf("manifest URL leaked the backend address")
 	}
 }
@@ -312,7 +315,7 @@ func TestPlayableStartAudioV3JudgesTheEscalatedRoute(t *testing.T) {
 		{Language: "en", Codec: "truehd", Channels: 8, Layout: "7.1", Default: true},
 		{Language: "en", Codec: "eac3", Channels: 6, Layout: "5.1(side)"},
 	}
-	handler := NewPlaybackHandler(playback.NewSessionManager(0, 0))
+	handler := newKeyedPlaybackHandler(playback.NewSessionManager(0, 0))
 	handler.SettingsRepo = &mutablePlaybackSettingsV3{values: map[string]string{"allow_4k_transcode": "true"}}
 	requireWorkerRoutingV3(handler)
 	presetLocalRegistryV3(handler, playback.NewTransformationRegistryV3([]playback.TransformationSpecV3{
@@ -347,8 +350,9 @@ func TestStartPlaybackV2HeaderAuthenticatedResponseCarriesNoStreamToken(t *testi
 	file.ExternalSubtitles = []models.ExternalSubtitle{{Path: writePlaybackTestMediaFile(t, "movie.eng.srt"), Language: "eng", Format: "srt"}}
 	file.SubtitleTracks = []models.SubtitleTrack{{Index: 0, Codec: "subrip", Language: "fra"}}
 	manager := playback.NewSessionManager(0, 0)
-	handler := NewPlaybackHandler(manager, testPlaybackFileResolver{file: file})
+	handler := newKeyedPlaybackHandler(manager, testPlaybackFileResolver{file: file})
 	handler.JWTSecret = "test-stream-signing-secret"
+	handler.NodeKeys = nodeauthtest.SameKey("test-stream-signing-secret")
 	handler.SettingsRepo = &mutablePlaybackSettingsV3{values: map[string]string{"allow_4k_transcode": "true"}}
 	handler.ItemAccess = allowAllPlaybackItemAccess{}
 
@@ -397,16 +401,18 @@ func TestStartPlaybackV2HeaderAuthenticatedResponseCarriesNoStreamToken(t *testi
 
 // software_video_decode_v1 is attempt-sticky like header-authenticated media: a
 // replan that sends an explicit feature list cannot drop it and silently
-// convert a direct route into a transcode.
+// convert a direct route into a transcode. paused_timeout_v1 is too, or the
+// replan would turn the client's paused-timeout answer into the legacy one.
 func TestReplanPlaybackV2PinsAttemptStickyFeatures(t *testing.T) {
 	file := v3HandlerFixtureFile(t)
-	handler := NewPlaybackHandler(playback.NewSessionManager(0, 0), testPlaybackFileResolver{file: file})
+	handler := newKeyedPlaybackHandler(playback.NewSessionManager(0, 0), testPlaybackFileResolver{file: file})
 	handler.JWTSecret = "test-stream-signing-secret"
+	handler.NodeKeys = nodeauthtest.SameKey("test-stream-signing-secret")
 	handler.SettingsRepo = &mutablePlaybackSettingsV3{values: map[string]string{"allow_4k_transcode": "true"}}
 	handler.ItemAccess = allowAllPlaybackItemAccess{}
 
 	start := v3HandlerStartRequest()
-	start.ClientFeatures = append(start.ClientFeatures, playback.FeatureSoftwareVideoDecodeV3)
+	start.ClientFeatures = append(start.ClientFeatures, playback.FeatureSoftwareVideoDecodeV3, playback.FeaturePausedTimeoutV3)
 	started := startPlayableDecisionV2(t, handler, marshalV3StartRequest(t, start))
 
 	nextContext := start.ClientPlaybackContext
@@ -433,7 +439,9 @@ func TestReplanPlaybackV2PinsAttemptStickyFeatures(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !playback.HasFeatureV3(record.NormalizedRequest.ClientFeatures, playback.FeatureSoftwareVideoDecodeV3) {
-		t.Fatalf("durable client features = %v, the software-decode opt-in was dropped", record.NormalizedRequest.ClientFeatures)
+	for _, feature := range []string{playback.FeatureSoftwareVideoDecodeV3, playback.FeaturePausedTimeoutV3} {
+		if !playback.HasFeatureV3(record.NormalizedRequest.ClientFeatures, feature) {
+			t.Fatalf("durable client features = %v, the %s opt-in was dropped", record.NormalizedRequest.ClientFeatures, feature)
+		}
 	}
 }

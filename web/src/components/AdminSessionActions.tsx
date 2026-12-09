@@ -196,11 +196,18 @@ export function AdminSessionActions({
         { sessionId: session.session_id, action: "message", message: trimmed },
         profileContext,
       );
-      if (receipt.outcome === "replayed") {
+      // A message is received only when the player answered it; any other
+      // delivery, including one from an older server, may not have been shown.
+      // That warning closes the dialog even for a replay: the message was
+      // already accepted, and leaving its text up invites a duplicate Send.
+      if (receipt.delivery !== "acknowledged") {
+        toast.warning(t("web.admin.sessions.playback.toast.messageUnconfirmed"));
+      } else if (receipt.outcome === "replayed") {
         toast.success(t("web.admin.sessions.playback.toast.messageReplayed"));
         return;
+      } else {
+        toast.success(t("web.admin.sessions.playback.toast.messageSent"));
       }
-      toast.success(t("web.admin.sessions.playback.toast.messageSent"));
       setMessage("");
       setMessageOpen(false);
     } catch (error) {
@@ -216,7 +223,7 @@ export function AdminSessionActions({
       size="sm"
       className={
         compact
-          ? "border-destructive/40 text-destructive hover:bg-destructive/10 h-7 gap-1.5 px-2 text-[11px]"
+          ? "border-destructive/40 text-destructive hover:bg-destructive/10 h-7 gap-1.5 px-2 text-[0.6875rem]"
           : "border-destructive/40 text-destructive hover:bg-destructive/10"
       }
       onClick={() => void runAction("terminate")}
@@ -328,7 +335,7 @@ export function AdminSessionActions({
             onChange={(event) => setMessage(event.target.value)}
             rows={4}
             placeholder={t("web.admin.sessions.playback.messageDialog.placeholder")}
-            className="border-border bg-background text-foreground min-h-24 w-full resize-y rounded-md border px-3 py-2 text-sm outline-none focus:border-[var(--primary)]"
+            className="border-input bg-background text-foreground min-h-24 w-full resize-y rounded-md border px-3 py-2 text-sm outline-none focus:border-[var(--primary)]"
           />
           <DialogFooter>
             <Button

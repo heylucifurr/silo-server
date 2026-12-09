@@ -15,6 +15,9 @@ type Store interface {
 	// ListActiveQualitiesByTMDB returns, per TMDB id, the qualities the
 	// title's active (non-completed) requests already ask for.
 	ListActiveQualitiesByTMDB(ctx context.Context, mediaType MediaType, tmdbIDs []int) (map[int][]Quality, error)
+	// ListRequestedTMDB reports which of the TMDB IDs the viewer's profile
+	// made a request under for the media type, in any outcome.
+	ListRequestedTMDB(ctx context.Context, viewer Viewer, mediaType MediaType, tmdbIDs []int) (map[int]bool, error)
 	// ListProfileWatchlistRequests returns the active requests a profile's
 	// watchlist made.
 	ListProfileWatchlistRequests(ctx context.Context, userID int, profileID string) ([]*Request, error)
@@ -71,8 +74,9 @@ type Store interface {
 	// cannot fail a newer claim's attempt.
 	FailSubmission(ctx context.Context, id string, leaseUntil time.Time, actor Viewer, message string) (*Request, error)
 	// RecordSubmission stores the targets a claimed submission created,
-	// releases the claim, and re-derives the request's status from its
-	// targets, in one transaction. It is fenced on leaseUntil the same way as
+	// replacing any failed target of the same quality, releases the claim,
+	// and re-derives the request's status from its targets, in one
+	// transaction. It is fenced on leaseUntil the same way as
 	// DeferSubmission: an attempt that outlived its lease while the request
 	// was withdrawn, completed or claimed again gets ErrInvalidState and
 	// writes nothing.
@@ -88,8 +92,9 @@ type Store interface {
 	// that is creating targets.
 	MarkAvailable(ctx context.Context, id string, actor Viewer) (*Request, error)
 	// RecomputeStatus re-derives an approved request's status and outcome from
-	// its targets, for a submission that found nothing left to send.
-	RecomputeStatus(ctx context.Context, id string, actor Viewer) (*Request, error)
+	// its targets, for a submission that found nothing left to send. It
+	// answers ErrInvalidState once the claim no longer holds leaseUntil.
+	RecomputeStatus(ctx context.Context, id string, leaseUntil time.Time, actor Viewer) (*Request, error)
 	// FollowTitle, UnfollowTitle and FollowedRequests manage a profile's
 	// follows, keyed by account, profile and request; ListRequestFollowers and
 	// ClearRequestFollowers serve a request's fulfilled notification. All are
@@ -105,8 +110,9 @@ type Store interface {
 	ListRoutes(ctx context.Context) ([]Route, error)
 	// SetRoutingFacts stores facts fetched after the request was created (and
 	// the anime flag they imply), unless another API server stored captured
-	// facts first; it returns the request as stored either way.
-	SetRoutingFacts(ctx context.Context, id string, facts RoutingFacts) (*Request, error)
+	// facts first; it returns the request as stored either way. Season
+	// details from the same TMDB read fill a request that has none.
+	SetRoutingFacts(ctx context.Context, id string, facts RoutingFacts, details []SeasonDetail) (*Request, error)
 	// UpdateRoutingFacts writes the facts set in facts over the stored ones,
 	// key by key, and keeps the rest: a fact read again (the rating) replaces
 	// only itself.
@@ -123,12 +129,15 @@ type Store interface {
 	ListTargets(ctx context.Context, requestID string) ([]Target, error)
 	ListTargetsForRequests(ctx context.Context, requestIDs []string) (map[string][]Target, error)
 	CreateTarget(ctx context.Context, target Target) (Target, error)
-	DeleteTarget(ctx context.Context, id int64) error
+	// DeleteTarget removes a claimed request's target while the claim still
+	// holds leaseUntil. It answers ErrInvalidState when the claim was lost
+	// and ErrNotFound when only the target is gone.
+	DeleteTarget(ctx context.Context, requestID string, id int64, leaseUntil time.Time) error
 	// RemoveTarget deletes one target and recomputes its request's status and
 	// outcome from the remaining targets, in one transaction.
 	RemoveTarget(ctx context.Context, targetID int64, actor Viewer) (*Request, error)
 	// RemoveTargetsAndClose deletes the given targets and, when none remain,
-	// closes the request as removed — all in one transaction, because a request
+	// closes the request as removed â€” all in one transaction, because a request
 	// left approved and active with no targets would be submitted again. When
 	// targets remain the aggregate follows them. Targets another actor already
 	// removed are skipped.
@@ -138,8 +147,9 @@ type Store interface {
 	// LatestEventType names the request's most recent history entry type, or ""
 	// when it has no history.
 	LatestEventType(ctx context.Context, requestID string) (string, error)
-	// UpdateTargetStatus also clears the target's download progress when it
-	// completes or fails.
+	// UpdateTargetStatus writes only a queued or downloading target, and
+	// answers ErrInvalidState for one that already completed or failed. It
+	// also clears the target's download progress when it completes or fails.
 	UpdateTargetStatus(ctx context.Context, targetID int64, status Status, externalID, externalStatus, lastErr string, actor Viewer) (*Request, error)
 	// UpdateTargetDownload stores a target's download progress, or clears it
 	// when progress is nil, only while the target is queued or downloading. It
@@ -164,14 +174,17 @@ type Store interface {
 }
 
 type CreateRequestRecord struct {
-	ID        string
-	Input     CreateRequestInput
-	Status    Status
-	Outcome   Outcome
-	IsAnime   bool
-	Facts     RoutingFacts
-	Requester Viewer
-	Now       time.Time
+	ID      string
+	Input   CreateRequestInput
+	Status  Status
+	Outcome Outcome
+	IsAnime bool
+	Facts   RoutingFacts
+	// SeasonDetails are the requested seasons' TMDB air dates and episode
+	// counts, stored with the request.
+	SeasonDetails []SeasonDetail
+	Requester     Viewer
+	Now           time.Time
 	// Quota, when non-nil, instructs the store to atomically verify the
 	// requester is below their per-user limit before inserting. The check
 	// runs inside the same transaction as the insert with a per-user

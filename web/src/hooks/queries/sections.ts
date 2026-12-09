@@ -53,6 +53,13 @@ export interface SaveOverridesRequest {
   scope: ProfileSectionScope;
   library_id?: string;
   overrides: SectionOverride[];
+  /**
+   * The id of every row the editor showed plus every profile-built row it
+   * deleted. With it the server replaces only the saved overrides of these rows
+   * and of the rows `overrides` names, and keeps every other one. Absent, the
+   * save replaces the whole page.
+   */
+  listed_ids?: string[];
   /** The profile to write as, when it must not follow a later profile switch. */
   profileContext?: ProfileRequestContextSnapshot;
 }
@@ -84,7 +91,7 @@ export function profileSectionOverridesFromV2(
  * trip; the server leaves out any row that is not ready in time and Home
  * fetches those, and every later row, on its own.
  */
-export const HOME_LAYOUT_INCLUDED_ROWS = 3;
+const HOME_LAYOUT_INCLUDED_ROWS = 3;
 
 /**
  * The home layout query. Rows the server included, capped at
@@ -225,15 +232,33 @@ export function fetchLibrarySectionItems(
   }).then((section) => ({ section: sectionFromV2(section) }));
 }
 
-export function useLibraryLayout(libraryId: number) {
-  return useQuery({
+/** A library's Recommended layout: its rows' stored titles, without items. */
+export function libraryLayoutQuery(libraryId: number) {
+  return queryOptions({
     queryKey: sectionKeys.libraryLayout(libraryId),
     queryFn: ({ signal }): Promise<LibraryLayoutResponse> =>
       v2("GET /api/v2/library/{id}/layout", { path: { id: String(libraryId) }, signal }).then(
         (layout) => ({ sections: layout.sections }),
       ),
     staleTime: 5 * 60 * 1000,
-    enabled: libraryId > 0,
+  });
+}
+
+/**
+ * A library's Recommended layout. LibraryPage starts the read while it waits
+ * for the saved page state and refetches a failed read when the tab is shown
+ * again, so LibraryRecommended passes `retryOnMount: false` and shows a
+ * failure that landed before it mounted instead of starting a second deadline.
+ * The sidebar also reads it to name section pins.
+ */
+export function useLibraryLayout(
+  libraryId: number,
+  options?: { enabled?: boolean; retryOnMount?: boolean },
+) {
+  return useQuery({
+    ...libraryLayoutQuery(libraryId),
+    enabled: libraryId > 0 && (options?.enabled ?? true),
+    retryOnMount: options?.retryOnMount,
   });
 }
 
@@ -390,7 +415,7 @@ export function useProfileSectionOverrides(scope: ProfileSectionScope, libraryId
 export function replaceProfileSectionOverrides(data: SaveOverridesRequest) {
   return v2("PUT /api/v2/profile/sections", {
     query: sectionScopeQuery(data.scope, data.library_id),
-    body: { overrides: data.overrides },
+    body: { overrides: data.overrides, listed_ids: data.listed_ids },
     profileContext: data.profileContext,
   });
 }

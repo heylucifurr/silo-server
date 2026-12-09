@@ -326,7 +326,7 @@ export default function AdminDiagnostics() {
         >
           <Input
             id="diagnostics-short-id"
-            className="font-mono uppercase placeholder:normal-case"
+            className="placeholder:font-ui font-mono uppercase placeholder:normal-case"
             placeholder={t("web.admin.diagnostics.filters.shortIdPlaceholder")}
             value={filters.shortID}
             onChange={(event) => setFilter("shortID", event.target.value)}
@@ -550,7 +550,7 @@ function DiagnosticReportRow({
         <StateBadge state={report.state} />
       </TableCell>
       <TableCell className="text-end font-mono text-xs tabular-nums">
-        {formatBytes(report.blob_bytes)}
+        {formatBytes(t, report.blob_bytes)}
       </TableCell>
     </TableRow>
   );
@@ -647,11 +647,11 @@ function DiagnosticReportDetail({
         />
         <DetailField
           label={t("web.admin.diagnostics.detail.compressed")}
-          value={formatBytes(report.blob_bytes)}
+          value={formatBytes(t, report.blob_bytes)}
         />
         <DetailField
           label={t("web.admin.diagnostics.detail.uncompressed")}
-          value={formatBytes(report.uncompressed_bytes)}
+          value={formatBytes(t, report.uncompressed_bytes)}
         />
         <DetailField label={t("web.admin.diagnostics.detail.reportId")} value={report.id} mono />
       </div>
@@ -709,7 +709,7 @@ function StateBadge({ state }: { state: DiagnosticReportState }) {
     state === "ready"
       ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
       : state === "failed"
-        ? "border-destructive/30 bg-destructive/10 text-destructive"
+        ? "border-destructive/30 bg-destructive/10 text-destructive-label"
         : "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400";
   return (
     <Badge variant="outline" className={className}>
@@ -740,17 +740,23 @@ function formatDateTime(value: string) {
   return Number.isNaN(date.getTime()) ? value : formatPreferredDateTime(date);
 }
 
-function formatBytes(value?: number) {
+const BINARY_SIZE_KEYS: MessageKey[] = [
+  "web.common.format.size.kib",
+  "web.common.format.size.mib",
+  "web.common.format.size.gib",
+  "web.common.format.size.tib",
+];
+
+function formatBytes(t: Translate, value?: number) {
   if (value === undefined || value === null) return EM_DASH;
-  if (value < 1024) return `${value} B`;
-  const units = ["KiB", "MiB", "GiB", "TiB"];
+  if (value < 1024) return t("web.common.format.size.bytes", { size: value });
   let size = value / 1024;
-  let unit = units[0];
-  for (let index = 1; index < units.length && size >= 1024; index += 1) {
+  let key = BINARY_SIZE_KEYS[0]!;
+  for (let index = 1; index < BINARY_SIZE_KEYS.length && size >= 1024; index += 1) {
     size /= 1024;
-    unit = units[index];
+    key = BINARY_SIZE_KEYS[index]!;
   }
-  return `${formatDecimal(size, size >= 10 ? 0 : 1)} ${unit}`;
+  return t(key, { size: formatDecimal(size, size >= 10 ? 0 : 1) });
 }
 
 function formatPlatform(value: string) {

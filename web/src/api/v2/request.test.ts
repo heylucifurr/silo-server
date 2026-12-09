@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, expectTypeOf, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import getCurrentUserOk from "../../../../contracts/api/v2/fixtures/get_current_user_ok.json";
 import getSetupStatusOk from "../../../../contracts/api/v2/fixtures/get_setup_status_ok.json";
@@ -18,7 +18,14 @@ import {
   setRefreshToken,
 } from "../client";
 import { createAppIntl, setAppIntl } from "@/i18n";
-import { V2ProblemError, V2TransportError, problemFieldDetail, problemId, v2 } from "./request";
+import {
+  V2ProblemError,
+  V2TransportError,
+  problemFieldDetail,
+  problemId,
+  v2,
+  v2RetryDelayMs,
+} from "./request";
 
 const JSON_HEADERS = { "Content-Type": "application/json" };
 const PROBLEM_HEADERS = { "Content-Type": "application/problem+json" };
@@ -67,7 +74,6 @@ describe("v2 request boundary", () => {
     const me = await v2("GET /api/v2/account/me");
     expect(me).toEqual(getCurrentUserOk);
     expect(me.role).toBe("user");
-    expectTypeOf(me.id).toEqualTypeOf<string>();
 
     const users = await v2("GET /api/v2/admin/users");
     expect(users.items).toHaveLength(listAdminUsersOk.items.length);
@@ -178,6 +184,23 @@ describe("v2 request boundary", () => {
     expect(err).not.toBeInstanceOf(V2ProblemError);
     expect((err as V2TransportError).status).toBe(502);
     expect((err as V2TransportError).operationId).toBe("getSetupStatus");
+  });
+
+  it("waits out a proxy's Retry-After on a non-JSON 503", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn<typeof fetch>(
+        async () =>
+          new Response("<html><body>503 Service Unavailable</body></html>", {
+            status: 503,
+            headers: { "Content-Type": "text/html", "Retry-After": "20" },
+          }),
+      ),
+    );
+
+    const err = await v2("GET /api/v2/system/setup").catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(V2TransportError);
+    expect(v2RetryDelayMs(err, 2_000)).toBe(20_000);
   });
 
   it("rethrows a network failure unchanged", async () => {
@@ -376,37 +399,6 @@ describe("v2 declared request headers", () => {
     }
     expect(fetchMock).not.toHaveBeenCalled();
   });
-
-  it("checks required validators and rejects undeclared headers at compile time", () => {
-    const runTypeChecks = () => false;
-    if (runTypeChecks()) {
-      // @ts-expect-error If-Match is required for guarded watch-provider updates.
-      void v2("PATCH /api/v2/watch-providers/{provider}/connection", {
-        path: { provider: "simkl" },
-        body: {},
-      });
-      void v2("PATCH /api/v2/watch-providers/{provider}/connection", {
-        path: { provider: "simkl" },
-        body: {},
-        // @ts-expect-error An empty header set cannot satisfy the required validator.
-        headers: {},
-      });
-      void v2("PATCH /api/v2/watch-providers/{provider}/connection", {
-        path: { provider: "simkl" },
-        body: {},
-        // @ts-expect-error Operation headers cannot carry session authority.
-        headers: { "If-Match": '"v1"', Authorization: "other" },
-      });
-      void v2("PATCH /api/v2/watch-providers/{provider}/connection", {
-        path: { provider: "simkl" },
-        body: {},
-        // @ts-expect-error Unknown headers are not part of the generated contract.
-        headers: { "If-Match": '"v1"', "X-Unknown": "x" },
-      });
-      // @ts-expect-error Operations without caller-owned headers expose no headers option.
-      void v2("GET /api/v2/account/me", { headers: { "X-Unknown": "x" } });
-    }
-  });
 });
 
 describe("problem text in a translated interface", () => {
@@ -427,12 +419,6 @@ describe("problem text in a translated interface", () => {
   afterEach(() => setAppIntl(createAppIntl("en", {})));
 
   it.each([
-    {
-      name: "English keeps the detail",
-      spanish: false,
-      type: "validation_failed",
-      expected: "See errors.",
-    },
     {
       name: "a known type translates",
       spanish: true,

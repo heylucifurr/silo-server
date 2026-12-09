@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -110,7 +109,7 @@ func newScopeOnceFixture(tb testing.TB) *scopeOnceFixture {
 	if err := store.CreateProfile(ctx, userstore.Profile{ID: "profile-1", Name: "Viewer"}); err != nil {
 		tb.Fatalf("CreateProfile: %v", err)
 	}
-	engine, err := policy.NewEngine(ctx)
+	engine, err := policy.NewEngine(ctx, policy.WithEvalTimeout(time.Minute))
 	if err != nil {
 		tb.Fatalf("NewEngine: %v", err)
 	}
@@ -231,24 +230,5 @@ func TestCompatEpisodeItemResolvesScopeOnceDB(t *testing.T) {
 		if resolves != 1 {
 			t.Errorf("%s resolved the access scope %d times, want 1", rq.name, resolves)
 		}
-	}
-}
-
-// BenchmarkCompatScopeOnceRequestsDB times the pinned requests against a
-// local database: go test -run '^$' -bench CompatScopeOnce ./internal/jellycompat/
-func BenchmarkCompatScopeOnceRequestsDB(b *testing.B) {
-	f := newScopeOnceFixture(b)
-	// Every request logs a line; keep that I/O out of the timings.
-	logger := slog.Default()
-	slog.SetDefault(slog.New(slog.DiscardHandler))
-	b.Cleanup(func() { slog.SetDefault(logger) })
-	for _, rq := range f.requests {
-		b.Run(rq.name, func(b *testing.B) {
-			before := f.counter.count()
-			for b.Loop() {
-				f.serve(b, rq)
-			}
-			b.ReportMetric(float64(f.counter.count()-before)/float64(b.N), "statements/op")
-		})
 	}
 }

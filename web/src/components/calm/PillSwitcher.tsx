@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { ChevronLeft, ChevronRight, type LucideIcon } from "lucide-react";
 import { edgeMask, useScrollStrip } from "@/hooks/useScrollStrip";
+import { numberText, useAppLanguage } from "@/i18n";
 import { cn } from "@/lib/utils";
 
 export interface PillOption {
@@ -39,6 +40,8 @@ export function PillSwitcher({
   disabled?: boolean;
   summary?: string;
 }) {
+  // Counts print in the language's digits, so re-render when it changes.
+  useAppLanguage();
   // The pressed pill stops clear of the fade (4rem).
   const { ref, edges, measure, page } = useScrollStrip<HTMLDivElement>(
     `[aria-pressed="true"]`,
@@ -88,7 +91,17 @@ export function PillSwitcher({
                       // The space keeps "Movies 14" two words for a screen reader; flex hides it.
                       <>
                         {" "}
-                        <span className="text-[12.5px] opacity-60">{option.count}</span>
+                        <span
+                          className={cn(
+                            "text-[0.78125rem] font-normal",
+                            // On the accent fill only the label's own color is sure to read.
+                            // Off it, a step below the label's /80. Not muted-foreground:
+                            // high contrast pins that brighter than the label.
+                            !pressed && "text-foreground/65",
+                          )}
+                        >
+                          {numberText(option.count)}
+                        </span>
                       </>
                     ) : null}
                   </button>
@@ -101,7 +114,8 @@ export function PillSwitcher({
         {edges.right ? <PageButton side="right" onClick={() => page("right")} /> : null}
       </div>
       {summary ? (
-        <p className="text-muted-foreground shrink-0 text-[13px] whitespace-nowrap">{summary}</p>
+        // Not text-muted-foreground: high contrast pins that brighter than the /80 pill labels.
+        <p className="text-foreground/65 shrink-0 text-[0.8125rem] whitespace-nowrap">{summary}</p>
       ) : null}
     </div>
   );

@@ -1,4 +1,5 @@
 import { RotateCcw, RotateCw } from "lucide-react";
+import { numberText } from "@/i18n";
 
 /**
  * Rotate-arrow glyph with the skip interval inset, shared by the mini bar and
@@ -16,7 +17,7 @@ export function SkipIcon({
 }) {
   const Arrow = direction === "back" ? RotateCcw : RotateCw;
   const box = size === "lg" ? "h-7 w-7" : "h-6 w-6";
-  const label = size === "lg" ? "text-[8.5px]" : "text-[8px]";
+  const label = size === "lg" ? "text-[0.53125rem]" : "text-[0.5rem]";
   const flick =
     direction === "back" ? "group-active:-rotate-[18deg]" : "group-active:rotate-[18deg]";
   return (
@@ -28,7 +29,7 @@ export function SkipIcon({
       <span
         className={`absolute inset-0 flex items-center justify-center pb-[1px] font-semibold tracking-tight tabular-nums ${label}`}
       >
-        {seconds}
+        {numberText(seconds)}
       </span>
     </span>
   );

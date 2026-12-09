@@ -113,7 +113,9 @@ func firefoxMatroskaAACTimingQuirkV3(source SourceDescriptorV3, request StartReq
 // starts past zero. A seeked stream copy begins at the keyframe before the
 // requested position, and the RASL pictures that precede that CRA in
 // presentation order reference frames the copy never sent. macOS Firefox
-// rejects the stream at that boundary instead of skipping them.
+// rejects the stream at that boundary instead of skipping them, and it also
+// shows nothing from a stream that starts on a CRA at all, so the remux leads
+// the copy with the source's first frame (see remuxIDRPrimer).
 func firefoxMacOSHEVCResumeLeadingPictureDropV3(source SourceDescriptorV3, request StartRequestV3) bool {
 	if !isFirefoxWebV3(request) || normalizeCodecV3(source.VideoCodec) != transcodeCodecHEVC {
 		return false
@@ -129,6 +131,19 @@ func isFirefoxWebV3(request StartRequestV3) bool {
 	}
 	userAgent := strings.ToLower(strings.TrimSpace(device.PlatformDetails["user_agent"]))
 	return strings.Contains(userAgent, "firefox/") && !strings.Contains(userAgent, "seamonkey/")
+}
+
+// strictParameterSetWebV3 reports a web client treated as having an H.264
+// decoder that uses only the sample entry's parameter sets (Media Source
+// Extensions, Safari's HLS), so a copy of a source that redefines them in-band
+// fails there. Safari and Chrome on macOS were seen failing; other browsers
+// except Firefox are included because the cost of a wrong guess is only an
+// encode. The planner offers such a client neither direct play nor a copy of
+// a copy-unsafe source, so it gets the encode on the first plan: recovery
+// alone would fail them again on every track, quality or reconnect replan,
+// which start over from the top. Firefox decodes these sources and keeps both.
+func strictParameterSetWebV3(request StartRequestV3) bool {
+	return strings.EqualFold(request.ClientPlaybackContext.Device.Platform, "web") && !isFirefoxWebV3(request)
 }
 
 func applyCopiedVideoQuirksV3(plan *PlanV3, source SourceDescriptorV3, request StartRequestV3, high10 *AppliedQuirkV3) {

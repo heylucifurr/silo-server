@@ -34,7 +34,9 @@ fails closed, so the page waits for the acting profile before it decides.
 - **Everything else waits for Save.** Name, description, libraries, a Smart collection's rules and
   Order, artwork and the switches in Where it shows are a draft (`CollectionDraft`, `web/src/lib/collections/scope.ts`). The save bar
   names the fields that are pending and says titles are already saved. Discard never touches
-  titles.
+  titles. When the server refuses the name (another collection in one of its libraries has it,
+  see [Server collection names](../catalog-api.md#server-collection-names)), the Name field shows
+  the refusal until the name changes.
 - **Before the collection exists**, picked titles are staged in the draft. Create sends the POST,
   then one `PUT` per staged title in order. Titles that fail stay listed and marked, with Try
   again.
@@ -137,12 +139,25 @@ links, max titles and the schedule.
   pick filled; a field that still holds that value (or is blank) takes the next pick's value, and
   a field changed by hand stays and is named under Name ("Kept your name"). A search result brings
   only its own name and description, never a template's.
+- **Your MDBList lists.** When the scope reports `mdblist_account_lists`, the MDBList tab opens
+  on "Your lists": the lists of the account whose key the scope's syncs read with, private ones
+  tagged, which the search box filters by name even when MDBList search is off. "Browse MDBList"
+  switches to the popular picks and MDBList search; a pick made there reopens on it. A pick
+  brings only the list's name. The paste field says when a private list works.
+  A personal scope that reports `mdblist_account_lists_connectable` shows a note linking to
+  Settings › Watch providers instead.
 - **Only creatable templates show.** A template appears when its source is one of the scope's
   `import_sources` and it needs no profile; Discover and Franchise templates come only with Starter
   packs. Templates that ask for a link are left out, because the panel has its own link fields.
 - **Links.** A pasted MDBList link loses its `?query`, `#fragment` and trailing slash before it is
-  sent; a `/json` ending is kept. The server normalizes and allowlists it again. A TMDB list link
-  is sent as typed.
+  sent; a `/json` ending is kept. Its order is kept apart, as MDBList order
+  (`SyncedDraft.mdblistOrder`): a pasted link with `sort=usort` selects Custom order, and Custom
+  order is sent as `sort=usort` on the link (`withMDBListOrder`,
+  `web/src/lib/collections/synced.ts`). The order stays while the link or a pick still names the
+  same list; another list starts on its link's order, MDBList ranking by default. In a saved
+  list's editor, a link changed back to the saved list gets the saved list's order again. The server
+  normalizes and allowlists the link again and keeps its query for the feed. A TMDB list link is
+  sent as typed.
 - **TMDB charts** offer only the choices `validateTMDB` accepts (`web/src/lib/collections/tmdbSources.ts`).
 - **Libraries.** A list of only movies or only shows leaves out libraries of the other kind and
   unticks them.
@@ -169,15 +184,20 @@ list follows counts once, as the list.
   collection ID. A profile changes its MDBList or TMDB list link; a chart it follows stays as it was
   made. Discover lists (from Starter packs) show their source read-only.
 - **What a server save sends.** The PATCH carries every field and rebuilds the source whole
-  (`source_url` and `source_config`), as the server stores it: a changed MDBList link loses its
-  `?query`, `#fragment` and trailing slash, and a TMDB list link becomes its canonical
+  (`source_url` and `source_config`), as the server stores it. An MDBList link whose list and
+  order didn't change goes back as stored, `source_url` and `source_config.url` each unchanged, so
+  a collection from an older build that stores two different links keeps both; the editor shows
+  `source_config.url`, the one sync tries first. A changed MDBList link loses its `?query`,
+  `#fragment` and trailing slash; a changed order puts `sort=usort` on the link or takes it off and
+  keeps its other parameters. A TMDB list link becomes its canonical
   `https://www.themoviedb.org/list/{id}`. A Discover list and a franchise list with no ID yet send
   no source unless max titles changed, and then send their stored config with the new limit. A new
   chart unticks libraries that can't hold its titles, as on create, because the server doesn't
   check library kinds on update. A save never sends `featured`.
 - **What a personal save sends.** Name, sharing, libraries, the Collections tab switch and Show
-  only always go; description, order, the link (`source_url`), max titles (`max_items`, `0` for the
-  whole list) and the schedule go only when they changed.
+  only always go; description, order, the link (`source_url`: an MDBList link built as for a
+  server save when its list or order changed, a TMDB list link trimmed but not made canonical),
+  max titles (`max_items`, `0` for the whole list) and the schedule go only when they changed.
 - **Schedules.** A personal list's schedule is shown by its cadence name (`sync_cadence`), never as
   cron. A cadence the names can't express reads "Custom schedule (current)" and is never sent back;
   picking another sends `sync_schedule`. The picker stays locked until the collections
@@ -241,7 +261,10 @@ show it, from `listAdminCollectionSections`, and offers **Add as a row** (Home, 
 pages of the collection's own libraries, then the other libraries). The same rows give the header
 its "On Home and the _Kids_ page" (turned-off rows left out). Rows profiles add to their own Home
 are not listed, because the route reads the administrator page layouts only. When the collections
-capabilities don't report `section_references`, the list is left out and Add as a row stays.
+capabilities don't report `section_references`, the list is left out and Add as a row stays. A row
+of collections (`collection_posters`, see
+[Rows of collections](../catalog-api.md#rows-of-collections)) that lists the collection is listed
+like a collection row; its `collection_count` says how many collections it lists.
 
 - **Add as a row** goes to admin Sections with `?page=…&add=collection:library:<id>` and, from the
   editor, `?return=` set to the editor's own URL (see Links into the row pages). The List's Add to Home
@@ -262,11 +285,23 @@ capabilities don't report `section_references`, the list is left out and Add as 
   the collection still triggers the question, without naming pages. The switch stays part of the
   draft until Save.
 - **Deleting** a collection rows show lists them, each with Open row, and offers to delete the
-  rows and then the collection. Before any row goes, the editor (and the List) reads the collection
+  rows and then the collection. A row of collections that also lists other collections is not
+  deleted: the delete takes this collection out of its `collections` (`updateAdminSection`) and the
+  row keeps the rest, and the dialog says so under that row ("Removes it from the row …") with the
+  button reading "Delete it and change N rows". A row of collections that lists only this one is
+  deleted like a collection row. Deleting or changing a row moves the collection's revision (a
+  section write locks the collections it referenced before and after), so after a run that wrote
+  a row the collection is read once more and its `DELETE` sends that ETag
+  (`deleteAdminCollectionRows` returns it). The run also reads the collection before it touches a
+  row. When that read fails or no longer carries the ETag the delete would send, the run writes
+  no row. It returns the new ETag only when the two reads show the same collection (image URLs
+  aside, which are signed per read).
+  Otherwise someone else changed the collection during the run, the old ETag is sent, and the
+  `DELETE` answers `412`. Before any row goes, the editor (and the List) reads the collection
   again: when its ETag no longer matches the one the delete would send, nothing is deleted (the
   collection's `DELETE` would answer `412` after its rows were gone) and the new copy is taken,
-  so the next Delete sends the current token. Each row is read again for its ETag right before its `DELETE`; a
-  row that is already gone, or that now shows another collection, is left alone (the list of rows
+  so the next Delete sends the current token. Each row is read again for its ETag right before its `DELETE`
+  or `PATCH`; a row that is already gone, or that no longer shows the collection, is left alone (the list of rows
   can be stale, and the collection's own `DELETE` still refuses while any row uses it). The first
   row that fails stops the run before the collection is touched, and the dialog names the rows
   that still show it. When the rows list fails to load, the delete waits for Retry only if the

@@ -2,6 +2,7 @@ package playback
 
 import (
 	"slices"
+	"strings"
 
 	"github.com/Silo-Server/silo-server/internal/tonemap"
 )
@@ -19,33 +20,40 @@ type ExecutableRecipeV3 struct {
 	TranscodeAudio bool       `json:"transcode_audio"`
 	// RemuxResumeLeadingPictureDrop is best effort, so a binary that predates
 	// it may ignore it without a recipe version change.
-	RemuxResumeLeadingPictureDrop bool                   `json:"remux_resume_leading_picture_drop,omitempty"`
-	TargetVideoCodec              string                 `json:"target_video_codec,omitempty"`
-	TargetAudioCodec              string                 `json:"target_audio_codec,omitempty"`
-	TargetAudioChannels           int                    `json:"target_audio_channels,omitempty"`
-	TargetAudioBitrateKbps        int                    `json:"target_audio_bitrate_kbps,omitempty"`
-	TargetResolution              string                 `json:"target_resolution,omitempty"`
-	TargetBitrateKbps             int                    `json:"target_bitrate_kbps,omitempty"`
-	SourceVideoCodec              string                 `json:"source_video_codec,omitempty"`
-	SourceVideoProfile            string                 `json:"source_video_profile,omitempty"`
-	SourceVideoBitDepth           int                    `json:"source_video_bit_depth,omitempty"`
-	SourceAudioChannels           int                    `json:"source_audio_channels,omitempty"`
-	SoftwareVideoDecode           bool                   `json:"software_video_decode,omitempty"`
-	SourceDurationSeconds         float64                `json:"source_duration_seconds,omitempty"`
-	ToneMapPolicy                 tonemap.Policy         `json:"tone_map_policy,omitempty"`
-	ToneMapMode                   tonemap.Mode           `json:"tone_map_mode,omitempty"`
-	ToneMapSourceKind             tonemap.SourceKind     `json:"tone_map_source_kind,omitempty"`
-	ToneMapRecipeVersion          string                 `json:"tone_map_recipe_version,omitempty"`
-	ToneMapPreflightRequired      bool                   `json:"tone_map_preflight_required,omitempty"`
-	ToneMapSourceRevision         tonemap.SourceRevision `json:"tone_map_source_revision,omitzero"`
-	ToneMapDVConfigPresent        bool                   `json:"tone_map_dv_config_present,omitempty"`
-	ToneMapDVBLCompatIDPresent    bool                   `json:"tone_map_dv_bl_compat_id_present,omitempty"`
-	ToneMapDVBLPresent            bool                   `json:"tone_map_dv_bl_present,omitempty"`
-	ToneMapDVRPUPresent           bool                   `json:"tone_map_dv_rpu_present,omitempty"`
-	SubtitleTrackIndex            int                    `json:"subtitle_track_index"`
-	SubtitleTransportTrackIndex   int                    `json:"subtitle_transport_track_index"`
-	SubtitleBurnIn                bool                   `json:"subtitle_burn_in"`
-	SubtitleCodec                 string                 `json:"subtitle_codec,omitempty"`
+	RemuxResumeLeadingPictureDrop bool `json:"remux_resume_leading_picture_drop,omitempty"`
+	// AdaptationReasons affects no bytes. It rides on the recipe so a seek
+	// reanchor, which rebuilds the session from it, keeps reporting why the
+	// route adapts; a binary that predates it ignores it.
+	AdaptationReasons           []string               `json:"adaptation_reasons,omitempty"`
+	TargetVideoCodec            string                 `json:"target_video_codec,omitempty"`
+	TargetAudioCodec            string                 `json:"target_audio_codec,omitempty"`
+	TargetAudioChannels         int                    `json:"target_audio_channels,omitempty"`
+	TargetAudioBitrateKbps      int                    `json:"target_audio_bitrate_kbps,omitempty"`
+	TargetResolution            string                 `json:"target_resolution,omitempty"`
+	TargetBitrateKbps           int                    `json:"target_bitrate_kbps,omitempty"`
+	SourceVideoCodec            string                 `json:"source_video_codec,omitempty"`
+	SourceVideoProfile          string                 `json:"source_video_profile,omitempty"`
+	SourceVideoBitDepth         int                    `json:"source_video_bit_depth,omitempty"`
+	SourceVideoProgressive      bool                   `json:"source_video_progressive,omitempty"`
+	SourceVideoWidth            int                    `json:"source_video_width,omitempty"`
+	SourceVideoHeight           int                    `json:"source_video_height,omitempty"`
+	SourceAudioChannels         int                    `json:"source_audio_channels,omitempty"`
+	SoftwareVideoDecode         bool                   `json:"software_video_decode,omitempty"`
+	SourceDurationSeconds       float64                `json:"source_duration_seconds,omitempty"`
+	ToneMapPolicy               tonemap.Policy         `json:"tone_map_policy,omitempty"`
+	ToneMapMode                 tonemap.Mode           `json:"tone_map_mode,omitempty"`
+	ToneMapSourceKind           tonemap.SourceKind     `json:"tone_map_source_kind,omitempty"`
+	ToneMapRecipeVersion        string                 `json:"tone_map_recipe_version,omitempty"`
+	ToneMapPreflightRequired    bool                   `json:"tone_map_preflight_required,omitempty"`
+	ToneMapSourceRevision       tonemap.SourceRevision `json:"tone_map_source_revision,omitzero"`
+	ToneMapDVConfigPresent      bool                   `json:"tone_map_dv_config_present,omitempty"`
+	ToneMapDVBLCompatIDPresent  bool                   `json:"tone_map_dv_bl_compat_id_present,omitempty"`
+	ToneMapDVBLPresent          bool                   `json:"tone_map_dv_bl_present,omitempty"`
+	ToneMapDVRPUPresent         bool                   `json:"tone_map_dv_rpu_present,omitempty"`
+	SubtitleTrackIndex          int                    `json:"subtitle_track_index"`
+	SubtitleTransportTrackIndex int                    `json:"subtitle_transport_track_index"`
+	SubtitleBurnIn              bool                   `json:"subtitle_burn_in"`
+	SubtitleCodec               string                 `json:"subtitle_codec,omitempty"`
 	// SubtitleSource pins which sidecar inventory segment SubtitleTrackIndex
 	// pointed into when the plan was accepted, and the identity fields below
 	// pin the exact entry. The combined index space (externals, then embedded,
@@ -104,6 +112,7 @@ func FreezeExecutableRecipeV3(result PlannerResultV3) ExecutableRecipeV3 {
 		PlayMethod:                    result.PlayMethod,
 		TranscodeAudio:                result.TranscodeAudio,
 		RemuxResumeLeadingPictureDrop: result.RemuxResumeLeadingPictureDrop,
+		AdaptationReasons:             result.AdaptationReasons,
 		TargetVideoCodec:              result.TargetVideoCodec,
 		TargetAudioCodec:              result.TargetAudioCodec,
 		TargetAudioChannels:           result.TargetAudioChannels,
@@ -113,6 +122,9 @@ func FreezeExecutableRecipeV3(result PlannerResultV3) ExecutableRecipeV3 {
 		SourceVideoCodec:              sourceMetadata.VideoCodec,
 		SourceVideoProfile:            sourceMetadata.VideoProfile,
 		SourceVideoBitDepth:           sourceMetadata.VideoBitDepth,
+		SourceVideoProgressive:        sourceMetadata.VideoProgressive,
+		SourceVideoWidth:              sourceMetadata.VideoWidth,
+		SourceVideoHeight:             sourceMetadata.VideoHeight,
 		SourceAudioChannels:           result.SourceAudioChannels,
 		SoftwareVideoDecode:           sourceMetadata.SoftwareVideoDecode,
 		SourceDurationSeconds:         sourceMetadata.DurationSeconds,
@@ -227,6 +239,53 @@ func PlanCopiesVideoAsMPEGTSV3(plan PlanV3) bool {
 	return plan.Delivery == DeliveryRemuxHLSV3 && plan.EffectiveRecipe.SegmentContainer == SegmentContainerMPEGTSV3
 }
 
+// PlannedOutputV3 holds the transport protocol, container, and effective target
+// video codec derived from a committed v3 plan and recipe. Both live session
+// preparation and detached stop finalization derive output facts through
+// ResolvePlannedOutputV3 so they cannot drift apart.
+type PlannedOutputV3 struct {
+	TargetVideoCodec  string
+	OutputProtocol    string
+	OutputContainer   string
+	ClearsVideoTarget bool
+}
+
+// ResolvePlannedOutputV3 derives the output protocol, muxer/segment container,
+// and effective target video codec for a v3 plan. When delivery is a video copy
+// (HLS remux, progressive remux, or PlayRemux), TargetVideoCodec is normalized
+// to "copy" and ClearsVideoTarget is true so callers drop transcode-only video
+// resolution and bitrate caps.
+func ResolvePlannedOutputV3(plan PlanV3, playMethod PlayMethod, sourceVideoCodec, targetVideoCodec, sourceContainer string) PlannedOutputV3 {
+	videoCodec := targetVideoCodec
+	if plan.Delivery == DeliveryRemuxHLSV3 || plan.Delivery == DeliveryRemuxProgressiveV3 || playMethod == PlayRemux {
+		videoCodec = codecCopyV3
+	}
+	out := PlannedOutputV3{
+		TargetVideoCodec:  videoCodec,
+		ClearsVideoTarget: strings.EqualFold(videoCodec, codecCopyV3),
+	}
+	switch plan.Delivery {
+	case DeliveryRemuxHLSV3, DeliveryTranscodeHLSV3:
+		out.OutputProtocol = OutputProtocolHLS
+		if seg := strings.ToLower(strings.TrimSpace(plan.EffectiveRecipe.SegmentContainer)); seg != "" {
+			out.OutputContainer = seg
+		} else {
+			out.OutputContainer = HLSOutputContainer(TranscodeOpts{
+				TargetCodecVideo: videoCodec,
+				SourceVideoCodec: sourceVideoCodec,
+				CopyVideoMPEGTS:  PlanCopiesVideoAsMPEGTSV3(plan),
+			})
+		}
+	case DeliveryRemuxProgressiveV3:
+		out.OutputProtocol = OutputProtocolHTTP
+		out.OutputContainer = OutputContainerFMP4
+	case DeliveryOriginalHTTPV3:
+		out.OutputProtocol = OutputProtocolHTTP
+		out.OutputContainer = sourceContainer
+	}
+	return out
+}
+
 // PlannerResult restores a planner result from the frozen executable recipe.
 func (r ExecutableRecipeV3) PlannerResult(plan *PlanV3) PlannerResultV3 {
 	return PlannerResultV3{
@@ -234,6 +293,7 @@ func (r ExecutableRecipeV3) PlannerResult(plan *PlanV3) PlannerResultV3 {
 		PlayMethod:                    r.PlayMethod,
 		TranscodeAudio:                r.TranscodeAudio,
 		RemuxResumeLeadingPictureDrop: r.RemuxResumeLeadingPictureDrop,
+		AdaptationReasons:             NormalizeAdaptationReasons(r.AdaptationReasons),
 		TargetVideoCodec:              r.TargetVideoCodec,
 		TargetAudioCodec:              r.TargetAudioCodec,
 		SourceAudioChannels:           r.SourceAudioChannels,
@@ -251,6 +311,9 @@ func (r ExecutableRecipeV3) PlannerResult(plan *PlanV3) PlannerResultV3 {
 			VideoCodec:                 r.SourceVideoCodec,
 			VideoProfile:               r.SourceVideoProfile,
 			VideoBitDepth:              r.SourceVideoBitDepth,
+			VideoProgressive:           r.SourceVideoProgressive,
+			VideoWidth:                 r.SourceVideoWidth,
+			VideoHeight:                r.SourceVideoHeight,
 			SoftwareVideoDecode:        r.SoftwareVideoDecode,
 			DurationSeconds:            r.SourceDurationSeconds,
 			ToneMapSourceKind:          r.ToneMapSourceKind,

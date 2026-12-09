@@ -34,6 +34,17 @@ func NewViewerAccessMiddleware(resolver ViewerResolver) *ViewerAccessMiddleware 
 
 // RequireViewerAccess resolves viewer scope from auth + profile headers.
 func (m *ViewerAccessMiddleware) RequireViewerAccess(next http.Handler) http.Handler {
+	return m.requireViewerAccess(next, false)
+}
+
+// RequireMediaViewerAccess resolves viewer scope for media delivery routes
+// without loading browsing-only viewer preferences (Next Up, card overlays,
+// disabled libraries, metadata language).
+func (m *ViewerAccessMiddleware) RequireMediaViewerAccess(next http.Handler) http.Handler {
+	return m.requireViewerAccess(next, true)
+}
+
+func (m *ViewerAccessMiddleware) requireViewerAccess(next http.Handler, skipPreferences bool) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		claims := GetClaims(r.Context())
 		if claims == nil {
@@ -41,19 +52,23 @@ func (m *ViewerAccessMiddleware) RequireViewerAccess(next http.Handler) http.Han
 			return
 		}
 
+		var resolvedPolicy access.ResolvedUserPolicy
 		profileID := r.Header.Get("X-Profile-Id")
 		input := access.ResolveInput{
 			UserID:       claims.UserID,
 			SessionID:    claims.SessionID,
 			ProfileID:    profileID,
 			ProfileToken: r.Header.Get("X-Profile-Token"),
-			// A display token or a direct-download link was issued to an
-			// already verified profile and carries the profile in its
-			// claims; the profile still has to exist and be owned by the
-			// user, which Resolve checks.
+			// A display token, a direct-download link or a stream reference
+			// was issued to an already verified profile and carries the
+			// profile in its claims; the profile still has to exist and be
+			// owned by the user, which Resolve checks.
 			SkipPINVerification: claims.SkipsProfilePIN() ||
 				claims.TokenType == auth.TokenTypeApplePushDisplay ||
-				claims.TokenType == auth.TokenTypeDirectDownloadLink,
+				claims.TokenType == auth.TokenTypeDirectDownloadLink ||
+				claims.TokenType == auth.TokenTypeStreamReference,
+			SkipViewerPreferences: skipPreferences,
+			EffectivePolicyOut:    &resolvedPolicy,
 		}
 
 		scope, err := m.resolver.Resolve(r.Context(), input)
@@ -100,6 +115,9 @@ func (m *ViewerAccessMiddleware) RequireViewerAccess(next http.Handler) http.Han
 		}
 
 		ctx := access.SetScope(r.Context(), scope)
+		if resolvedPolicy.Resolved {
+			ctx = access.SetResolvedUserPolicy(ctx, resolvedPolicy)
+		}
 		if profileID != "" {
 			ctx = SetProfileID(ctx, profileID)
 		}

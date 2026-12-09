@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { joinList } from "@/lib/appLocale";
 import type { MouseEvent } from "react";
 import { Film, RefreshCw, Tv } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -21,7 +22,8 @@ import { EnterKeyHint } from "@/components/ui/kbd";
 import ViewTransitionLink from "./ViewTransitionLink";
 import { RequestStatusBadge } from "./RequestStatusBadge";
 import RequestResultsGrid, { RequestResultsPager } from "./RequestResultsGrid";
-import { useT, type Translate } from "@/i18n";
+import { numberText, useT, type Translate } from "@/i18n";
+import { motionScrollBehavior } from "@/hooks/usePrefersReducedMotion";
 
 function cardKey(item: Pick<RequestMediaResult, "media_type" | "tmdb_id">): string {
   return `${item.media_type}-${item.tmdb_id}`;
@@ -247,14 +249,14 @@ function DialogRow({
       id={optionId}
       role="option"
       aria-selected={isSelected}
-      aria-label={[
-        item.title,
-        item.year ? String(item.year) : null,
-        formatMediaType(item.media_type),
-        state ? formatRequestDisplayState(state) : reasonLabel,
-      ]
-        .filter(Boolean)
-        .join(", ")}
+      aria-label={joinList(
+        [
+          item.title,
+          item.year ? numberText(item.year) : null,
+          formatMediaType(item.media_type),
+          state ? formatRequestDisplayState(state) : reasonLabel,
+        ].filter((part): part is string => Boolean(part)),
+      )}
       data-selected={isSelected || undefined}
       onMouseMove={isSelected ? undefined : onSelect}
       tabIndex={-1}
@@ -277,7 +279,9 @@ function DialogRow({
         )}
       </div>
       <div className="min-w-0 flex-1">
-        <div className="truncate text-sm font-medium">{item.title}</div>
+        <div dir="auto" className="bidi-text truncate text-sm font-medium">
+          {item.title}
+        </div>
         <div className="text-muted-foreground text-xs">
           {[
             item.year,
@@ -330,9 +334,13 @@ function GridVariant({
   function changePage(next: number) {
     onPageChange(next);
     // The pager sits below the grid; bring the new page's first row into view.
+    // Scroll whenever the section starts above where scrolling would land it:
+    // its scroll margin clears the phone header pinned over the page below lg.
     const section = sectionRef.current;
-    if (section && section.getBoundingClientRect().top < 0) {
-      section.scrollIntoView?.({ block: "start", behavior: "smooth" });
+    if (!section) return;
+    const landingTop = Number.parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+    if (section.getBoundingClientRect().top < landingTop) {
+      section.scrollIntoView?.({ block: "start", behavior: motionScrollBehavior() });
     }
   }
 
@@ -341,7 +349,7 @@ function GridVariant({
     <section
       ref={sectionRef}
       aria-label={t("web.requests.toAdd.heading")}
-      className="scroll-mt-4 space-y-3"
+      className="scroll-mt-24 space-y-3 lg:scroll-mt-4"
     >
       <div className="space-y-1">
         <h2 className="text-lg font-semibold">{t("web.requests.toAdd.heading")}</h2>

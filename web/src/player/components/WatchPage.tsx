@@ -1,6 +1,7 @@
 import { CircleAlert } from "lucide-react";
 import "@/styles/player-hud.css";
 import { isSourceFallbackReason } from "@/api/v2/watchTogetherSourceFallback";
+import { readWatchTogetherCapabilities } from "@/api/v2/watchTogetherCapabilities";
 import { playbackCapabilitiesV2 } from "../start-v2";
 import { playerV2Origin } from "../player-v2";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -8,13 +9,15 @@ import { useQueryClient } from "@tanstack/react-query";
 import type { PlayerFileVersion, PlayerPlaybackStateChange, WatchPageProps } from "../types";
 import type { PlaybackRealtimeEventEnvelope } from "../realtime-protocol";
 import { usePlaybackSession } from "../hooks/usePlaybackSession";
+import { useMarkerChangeGuard } from "../hooks/useMarkerChangeGuard";
 import { usePlayerConfig } from "../context/PlayerConfigContext";
+import { resumeVersionForPlan } from "../utils/mediaTimeline";
 import { resolvePlayableSubtitles } from "../utils/playableSubtitles";
 import { patchVersionMarkers, resolveActiveVersionMarkers } from "../utils/watchPageMarkers";
 import { VideoPlayer } from "./VideoPlayer";
 import { PlayerLoadingCover } from "./PlayerLoadingCover";
 import { fetchWatchDetail } from "@/hooks/queries/items";
-import { transientTrickplayError, useWatchTrickplay } from "@/hooks/queries/trickplay";
+import { useDeferredWatchTrickplay } from "../hooks/useDeferredTrickplayReady";
 import { itemKeys } from "@/hooks/queries/keys";
 import { useWatchPlaybackController } from "@/playback/watchPlaybackContext";
 import { useWatchTogetherRoomConnection } from "../hooks/useWatchTogetherRoomConnection";
@@ -31,15 +34,11 @@ function patchChapterThumbnail(
 ): PlayerFileVersion[] {
   let changed = false;
   const nextVersions = versions.map((version) => {
-    if (version.file_id !== fileId || !version.chapters?.length) {
-      return version;
-    }
+    if (version.file_id !== fileId || !version.chapters?.length) return version;
 
     let versionChanged = false;
     const nextChapters = version.chapters.map((chapter) => {
-      if (chapter.index !== chapterIndex) {
-        return chapter;
-      }
+      if (chapter.index !== chapterIndex) return chapter;
       if (
         chapter.thumbnail_url === thumbnailUrl &&
         chapter.thumbnail_thumbhash === thumbnailThumbhash
@@ -77,25 +76,41 @@ export function WatchPage(props: WatchPageProps) {
   );
 }
 
+// A server that serves rooms but advertises no room socket is current but has
+// no Redis, which the room socket's one-time handshake credentials need. An
+// older server, or a failed read, keeps the generic "needs an update" text.
+async function watchPartyNeedsRedis(): Promise<boolean> {
+  try {
+    const caps = await readWatchTogetherCapabilities();
+    return caps.state === "available" && caps.socket_protocol === "";
+  } catch {
+    return false;
+  }
+}
+
 function WatchPartyPlaybackGate(props: WatchPageProps) {
   const t = useT();
   const config = usePlayerConfig();
-  const [status, setStatus] = useState<"checking" | "supported" | "unsupported" | "failed">(
-    "checking",
-  );
+  const [status, setStatus] = useState<
+    "checking" | "supported" | "unsupported" | "redisRequired" | "failed"
+  >("checking");
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let cancelled = false;
     void playbackCapabilitiesV2(config)
-      .then(({ features }) => {
-        if (!cancelled) {
-          setStatus(
-            features.includes("watch_party_coordinator_v1") &&
-              features.includes("fixed_media_file_v1")
-              ? "supported"
-              : "unsupported",
-          );
+      .then(async ({ features }) => {
+        if (
+          features.includes("watch_party_coordinator_v1") &&
+          features.includes("fixed_media_file_v1")
+        ) {
+          return "supported" as const;
         }
+        return (await watchPartyNeedsRedis())
+          ? ("redisRequired" as const)
+          : ("unsupported" as const);
+      })
+      .then((next) => {
+        if (!cancelled) setStatus(next);
       })
       .catch(() => {
         if (!cancelled) setStatus("failed");
@@ -118,7 +133,9 @@ function WatchPartyPlaybackGate(props: WatchPageProps) {
           <p className="text-sm leading-relaxed text-[var(--hud-ash)]">
             {status === "unsupported"
               ? t("web.player.watchTogether.unsupported")
-              : t("web.player.watchTogether.checkFailed")}
+              : status === "redisRequired"
+                ? t("web.player.watchTogether.redisRequired")
+                : t("web.player.watchTogether.checkFailed")}
           </p>
         )}
         {status === "failed" && (
@@ -163,6 +180,7 @@ function WatchPagePlayer({
   forceInitialPosition,
   qualityPreference,
   maxBitrateKbps,
+  networkTier,
   explicitAudioTrackIndex,
   initialSubtitleTrackIndexByFileId,
   initialBitmapSubtitleTrackIndexByFileId,
@@ -175,7 +193,6 @@ function WatchPagePlayer({
   showMarkerSource = false,
   bufferingMode = "always",
   autoSkipRecap,
-  autoPlayNextPreview,
   canEditMarkers,
   seriesContext,
   onNavigateEpisode,
@@ -229,6 +246,7 @@ function WatchPagePlayer({
     !watchTogetherRoomId,
     bufferingMode,
     versionPicked,
+    networkTier,
   );
 
   const fallbackHandledRef = useRef<string | null>(null);
@@ -321,18 +339,23 @@ function WatchPagePlayer({
     () => playbackVersions.find((version) => version.file_id === session.mediaFileId),
     [playbackVersions, session.mediaFileId],
   );
+  const resumeVersion = resumeVersionForPlan(
+    playbackVersions,
+    session.plan?.requested_media_file_id,
+    activePlaybackVersion,
+    session.versionPinned(),
+  );
   const trickplayAvailable = activePlaybackVersion?.trickplay_available === true;
-  const trickplayQuery = useWatchTrickplay(
+  const {
+    query: trickplayQuery,
+    trickplay,
+    markReady: markTrickplayReady,
+  } = useDeferredWatchTrickplay(
     contentId,
     session.mediaFileId ?? undefined,
+    session.sessionId,
     trickplayAvailable,
   );
-  // A failed refresh retains query data. A terminal response withdraws the
-  // cached previews; transient failures keep them until the query recovers.
-  const trickplay =
-    trickplayAvailable && (!trickplayQuery.isError || transientTrickplayError(trickplayQuery.error))
-      ? (trickplayQuery.data ?? null)
-      : null;
   const refetchTrickplay = trickplayQuery.refetch;
   const lastTrickplayRefresh = useRef<{ fileId: number | null; at: number } | null>(null);
   const trickplayRefreshTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -371,17 +394,25 @@ function WatchPagePlayer({
 
   const versionPinned = session.versionPinned;
   const handleEnded = useCallback(() => {
+    const version = resumeVersion ?? activePlaybackVersion;
     onEnded?.({
       positionSeconds: session.durationSeconds ?? 0,
       durationSeconds: session.durationSeconds ?? undefined,
-      lastFileId: session.mediaFileId,
-      lastResolution: activePlaybackVersion?.resolution,
-      lastHDR: activePlaybackVersion?.hdr,
-      lastCodecVideo: activePlaybackVersion?.codec_video,
-      lastEditionKey: activePlaybackVersion?.edition_key,
+      lastFileId: resumeVersion?.file_id ?? session.mediaFileId,
+      lastResolution: version?.resolution,
+      lastHDR: version?.hdr,
+      lastCodecVideo: version?.codec_video,
+      lastEditionKey: version?.edition_key,
       versionPinned: versionPinned(),
     });
-  }, [activePlaybackVersion, onEnded, session.durationSeconds, session.mediaFileId, versionPinned]);
+  }, [
+    activePlaybackVersion,
+    onEnded,
+    resumeVersion,
+    session.durationSeconds,
+    session.mediaFileId,
+    versionPinned,
+  ]);
 
   const { saveAudioChoice, saveSubtitleChoice } = useTrackChoicePersistence({
     seriesId: seriesContext?.seriesId ?? contentId,
@@ -400,10 +431,11 @@ function WatchPagePlayer({
   const updatePlaybackState = session.updatePlaybackState;
   const handlePlaybackStateChange = useCallback(
     (state: PlayerPlaybackStateChange) => {
+      if (state.playing) markTrickplayReady();
       updatePlaybackState(state.currentTime, state.playing);
       onPlaybackStateChange?.(state);
     },
-    [onPlaybackStateChange, updatePlaybackState],
+    [markTrickplayReady, onPlaybackStateChange, updatePlaybackState],
   );
 
   useEffect(() => {
@@ -465,7 +497,8 @@ function WatchPagePlayer({
     const activeVersion = playbackVersions.find(
       (version) => version.file_id === session.mediaFileId,
     );
-    if (!activeVersion || (activeVersion.chapters?.length ?? 0) > 0) {
+    // Only refetch when chapter data is absent (explicit [] means none exist).
+    if (!activeVersion || activeVersion.chapters != null) {
       return;
     }
 
@@ -474,11 +507,17 @@ function WatchPagePlayer({
     }
     chapterRefreshAttemptsRef.current.add(session.mediaFileId);
 
-    void queryClient.fetchQuery({
-      queryKey: itemKeys.watchDetail(contentId, fileId, libraryId),
-      queryFn: () => fetchWatchDetail(contentId, fileId, libraryId),
-      staleTime: 0,
-    });
+    void queryClient
+      .fetchQuery({
+        queryKey: itemKeys.watchDetail(contentId, fileId, libraryId),
+        queryFn: () => fetchWatchDetail(contentId, fileId, libraryId),
+        staleTime: 0,
+      })
+      .catch(() => {
+        // The result arrives through the versions prop. A failed read leaves
+        // the chapters as they are. A read that a marker change restarted
+        // rejects here only if this call joined it; its replacement still runs.
+      });
   }, [
     contentId,
     fileId,
@@ -491,47 +530,17 @@ function WatchPagePlayer({
     playbackVersions,
   ]);
 
-  useEffect(() => {
-    if (
-      realtimeConnectionState !== "connected" ||
-      !session.sessionId ||
-      !session.mediaFileId ||
-      session.loading ||
-      session.replacing
-    ) {
-      return;
-    }
-
-    const activeFileId = session.mediaFileId;
-    let cancelled = false;
-    void queryClient
-      .fetchQuery({
-        queryKey: itemKeys.watchDetail(contentId, activeFileId, libraryId),
-        queryFn: () => fetchWatchDetail(contentId, activeFileId, libraryId),
-        staleTime: 0,
-      })
-      .then((detail) => {
-        if (!cancelled) {
-          setPlaybackVersions(detail.versions);
-        }
-      })
-      .catch(() => {
-        // Reconcile again on the next connection; keep the current markers meanwhile.
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [
+  const applyMarkerChange = useMarkerChangeGuard({
     contentId,
+    fileId,
     libraryId,
-    queryClient,
-    realtimeConnectionState,
-    session.loading,
-    session.mediaFileId,
-    session.replacing,
-    session.sessionId,
-  ]);
+    versions,
+    setPlaybackVersions,
+    connected: realtimeConnectionState === "connected",
+    sessionId: session.sessionId,
+    activeFileId: session.mediaFileId,
+    busy: session.loading || session.replacing,
+  });
 
   const handleRealtimeEvent = useCallback(
     (event: PlaybackRealtimeEventEnvelope) => {
@@ -595,7 +604,7 @@ function WatchPagePlayer({
         return;
       }
 
-      setPlaybackVersions((current) =>
+      applyMarkerChange((current) =>
         patchVersionMarkers(
           current,
           file_id,
@@ -607,7 +616,7 @@ function WatchPagePlayer({
         ),
       );
     },
-    [session.mediaFileId, session.sessionId],
+    [applyMarkerChange, session.mediaFileId, session.sessionId],
   );
 
   // The plan is the player's contract: without one there is no transport, no
@@ -697,6 +706,7 @@ function WatchPagePlayer({
       replanErrorTitle={session.errorTitle}
       sessionId={session.sessionId}
       selectedVersion={selectedVersion}
+      resumeVersion={resumeVersion}
       versions={playbackVersions}
       activeFileId={session.mediaFileId}
       chapters={activeChapters}
@@ -713,9 +723,11 @@ function WatchPagePlayer({
       onRetryConnection={session.retryConnection}
       connectionStatus={session.connectionStatus}
       connectionErrorTitle={session.connectionErrorTitle}
+      connectionEndReason={session.connectionEndReason}
       connectionError={session.connectionError}
       onPlanInvalidated={session.invalidatePlan}
       onReanchorSeek={session.reanchorSeek}
+      onSeek={session.reportSeek}
       onApplySubtitleTrack={session.applySubtitleTrack}
       preferredSubtitleLanguage={preferredSubtitleLanguage}
       preferredSubtitleTrackSignature={preferredSubtitleTrackSignature}
@@ -727,6 +739,7 @@ function WatchPagePlayer({
       showMarkerSource={showMarkerSource}
       bufferingMode={bufferingMode}
       bandwidthCapKbps={maxBitrateKbps}
+      networkTierRevision={session.networkTierRevision}
       bufferingTitleId={contentId}
       playbackAttemptId={session.playbackAttemptId}
       onKeptEstimate={session.setKeptEstimate}
@@ -742,13 +755,12 @@ function WatchPagePlayer({
       autoSkipRecap={autoSkipRecap}
       preview={activeMarkers.preview}
       markerSegments={selectedVersion?.marker_segments}
-      autoPlayNextPreview={autoPlayNextPreview}
       canEditMarkers={canEditMarkers}
-      onMarkersEdited={(fileId, markers) =>
-        setPlaybackVersions((current) =>
+      onMarkersEdited={(editedFileId, markers) =>
+        applyMarkerChange((current) =>
           patchVersionMarkers(
             current,
-            fileId,
+            editedFileId,
             markers.intro,
             markers.credits,
             markers.recap,

@@ -2,11 +2,13 @@ import { useThemeMusic } from "./useThemeMusic";
 import { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "react-router";
 import { useCatalogItemDetail } from "@/hooks/queries/catalogRead";
-import { useUserLibraries } from "@/hooks/queries/libraries";
+import { useAvailableUserLibraries, useUserLibraries } from "@/hooks/queries/libraries";
 import type { ItemDetail } from "@/api/types";
 import { isNotFoundProblem } from "@/api/v2/request";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { Button } from "@/components/ui/button";
+import { loadErrorDescription } from "@/components/loadErrorDescription";
+import PageBack from "@/components/PageBack";
 import PageUnavailable from "@/components/PageUnavailable";
 import ViewTransitionLink from "@/components/ViewTransitionLink";
 import { toast } from "sonner";
@@ -15,16 +17,20 @@ import SeriesContent from "@/pages/ItemDetail/SeriesContent";
 import SeasonContent from "@/pages/ItemDetail/SeasonContent";
 import EpisodeContent from "@/pages/ItemDetail/EpisodeContent";
 import AudiobookContent from "@/pages/ItemDetail/AudiobookContent";
+import "@/pages/audiobooks/audiobooks.css";
 import EbookContent from "@/pages/ItemDetail/EbookContent";
 import MangaContent from "@/pages/ItemDetail/MangaContent";
 import ItemDetailSkeleton from "./ItemDetailSkeleton";
+import AudiobookDetailSkeleton from "./AudiobookDetailSkeleton";
 import {
   useSidebarItemDetailsReady,
   useSidebarItemEnteredFromHome,
 } from "@/components/sidebarItemNavigationContext";
 import { parseOptionalLibraryId } from "@/components/sidebarItemNavigation";
 import { useShowAdvisoryAge } from "@/hooks/useShowAdvisoryAge";
+import { markItemDetailShown } from "@/lib/itemNavigationTiming";
 import { useShowTitleArt } from "@/hooks/useTitleArt";
+import { isAudiobookLibraryType, isEbookLibraryType } from "@/pages/libraryPageSearchParams";
 import { useT } from "@/i18n";
 
 /** Which poster box the hero will draw for this item, for its placeholder. */
@@ -35,15 +41,15 @@ function skeletonPosterBox(item: ItemDetail | undefined): "none" | "below-lg" {
 interface HomeItemTransitionShape {
   compact: boolean;
   hidePoster: boolean;
-  squarePoster: boolean;
   hasLogo: boolean;
+  squarePoster: boolean;
 }
 
 const NEUTRAL_HOME_ITEM_TRANSITION_SHAPE: HomeItemTransitionShape = {
   compact: false,
   hidePoster: false,
-  squarePoster: false,
   hasLogo: false,
+  squarePoster: false,
 };
 
 function getHomeItemTransitionShape(
@@ -55,9 +61,9 @@ function getHomeItemTransitionShape(
   return {
     compact: item.type === "season",
     hidePoster: item.type === "episode",
-    squarePoster: item.type === "audiobook",
     // An unknown choice reserves the logo box, as the hero itself does.
     hasLogo: showTitleArt !== false && Boolean(item.logo_url),
+    squarePoster: item.type === "audiobook",
   };
 }
 
@@ -65,7 +71,7 @@ function HomeItemTransitionShell({ item }: { item?: ItemDetail }) {
   const t = useT();
   const showTitleArt = useShowTitleArt();
   const [shape] = useState(() => getHomeItemTransitionShape(item, showTitleArt));
-  const { compact, hidePoster, squarePoster, hasLogo } = shape;
+  const { compact, hidePoster, hasLogo, squarePoster } = shape;
 
   return (
     <div
@@ -185,6 +191,24 @@ export default function ItemDetail() {
   // Items without an advisory skip the lookup, which is most of them.
   const showAdvisoryAge = useShowAdvisoryAge(item?.advisory_age != null);
   const enteredItemFromHome = useSidebarItemEnteredFromHome();
+  // While the item loads, its library (from the link) or a cached copy says
+  // whether the page will be a book, so the placeholder can take its layout.
+  // The sidebar has already read the library list; this only looks at that copy.
+  const { data: availableLibraries } = useAvailableUserLibraries({ enabled: false });
+  const linkedLibraryType =
+    libraryId !== undefined
+      ? availableLibraries?.find((library) => library.id === libraryId)?.type
+      : undefined;
+  const loadingBookKind: "audiobook" | "ebook" | undefined =
+    item?.type === "audiobook"
+      ? "audiobook"
+      : item?.type === "ebook"
+        ? "ebook"
+        : linkedLibraryType && isAudiobookLibraryType(linkedLibraryType)
+          ? "audiobook"
+          : linkedLibraryType && isEbookLibraryType(linkedLibraryType)
+            ? "ebook"
+            : undefined;
 
   useDocumentTitle(
     itemNotFound
@@ -197,12 +221,33 @@ export default function ItemDetail() {
     // A 404 has the page to itself; a toast would only repeat it.
     if (itemError && !isNotFoundProblem(itemError)) {
       toast.error(
-        itemError instanceof Error ? itemError.message : t("web.detail.page.loadFailedToast"),
+        loadErrorDescription(
+          itemError,
+          itemError instanceof Error ? itemError.message : t("web.detail.page.loadFailedToast"),
+        ),
       );
     }
   }, [itemError, t]);
 
+  const detailShown = !loading && itemDetailsReady && item !== undefined;
+  useEffect(() => {
+    if (detailShown && id) markItemDetailShown(id);
+  }, [detailShown, id]);
+
   if (loading || !itemDetailsReady) {
+    if (loadingBookKind) {
+      return (
+        <div
+          data-testid={enteredItemFromHome ? "home-item-transition-shell" : undefined}
+          className={enteredItemFromHome ? "bg-background relative min-h-screen" : "relative"}
+          aria-busy="true"
+        >
+          <span className="sr-only">{t("web.detail.page.loadingDetails")}</span>
+          <PageBack />
+          <AudiobookDetailSkeleton solid={enteredItemFromHome} kind={loadingBookKind} />
+        </div>
+      );
+    }
     if (enteredItemFromHome) {
       return <HomeItemTransitionShell key={id} item={item} />;
     }
@@ -214,7 +259,7 @@ export default function ItemDetail() {
       return (
         <PageUnavailable
           title={t("web.detail.page.itemLoadFailed")}
-          description={t("web.detail.page.loadFailedBody")}
+          description={loadErrorDescription(itemError, t("web.detail.page.loadFailedBody"))}
           onRetry={() => void refetch()}
           retrying={isFetching}
         />

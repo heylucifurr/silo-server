@@ -2,15 +2,16 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { SlidersHorizontal } from "lucide-react";
 import { useT } from "@/i18n";
 import type { AudiobookPrefs } from "./useAudiobookPrefs";
-import { useBranding } from "@/hooks/useBranding";
 
 interface PlayerSettingsMenuProps {
   prefs: AudiobookPrefs;
+  /** Which side of the trigger the panel opens on. The bottom-anchored mini
+   * bar opens it above; a trigger near the top of the screen needs below. */
+  placement?: "above" | "below";
 }
 
 /** Skip-interval and smart-rewind preferences, anchored to the player bar. */
-export function PlayerSettingsMenu({ prefs }: PlayerSettingsMenuProps) {
-  const { serverName } = useBranding();
+export function PlayerSettingsMenu({ prefs, placement = "above" }: PlayerSettingsMenuProps) {
   const t = useT();
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -23,8 +24,8 @@ export function PlayerSettingsMenu({ prefs }: PlayerSettingsMenuProps) {
     : !prefs.hasSharedSkipIntervals
       ? t("web.audiobooks.player.intervalsBrowserOnly")
       : prefs.sharedSkipIntervalsError
-        ? "Couldn't load your profile's intervals; showing defaults"
-        : `Saved to your profile for every ${serverName} app`;
+        ? t("web.audiobooks.player.intervalsLoadFailed")
+        : t("web.audiobooks.player.intervalsShared");
 
   const handleBlur = useCallback((e: React.FocusEvent) => {
     if (!containerRef.current?.contains(e.relatedTarget as Node)) {
@@ -57,7 +58,9 @@ export function PlayerSettingsMenu({ prefs }: PlayerSettingsMenuProps) {
         <div
           role="dialog"
           aria-label={t("web.audiobooks.player.settings")}
-          className="absolute end-0 bottom-full mb-2 flex w-[260px] flex-col gap-4 rounded-lg bg-black/90 px-4 py-3.5 shadow-xl backdrop-blur-sm"
+          // Below a top header the panel can't scroll into view with the page, so
+          // it stays within the viewport and scrolls itself on short screens.
+          className={`absolute end-0 ${placement === "below" ? "top-full mt-2 max-h-[calc(100dvh-5rem)] overflow-y-auto" : "bottom-full mb-2"} flex w-[260px] flex-col gap-4 rounded-lg bg-black/90 px-4 py-3.5 shadow-xl backdrop-blur-sm`}
         >
           <SkipIntervalRow
             label={t("web.audiobooks.player.settingsSkipBack")}
@@ -73,7 +76,7 @@ export function PlayerSettingsMenu({ prefs }: PlayerSettingsMenuProps) {
             onChange={prefs.setSkipForward}
             disabled={intervalsDisabled}
           />
-          <span className="text-[11px] leading-snug text-white/40">{intervalsNote}</span>
+          <span className="text-[0.6875rem] leading-snug text-white/40">{intervalsNote}</span>
 
           <button
             type="button"
@@ -86,7 +89,7 @@ export function PlayerSettingsMenu({ prefs }: PlayerSettingsMenuProps) {
               <span className="text-sm text-white/85">
                 {t("web.audiobooks.player.smartRewind")}
               </span>
-              <span className="text-[11px] leading-snug text-white/40">
+              <span className="text-[0.6875rem] leading-snug text-white/40">
                 {t("web.audiobooks.player.smartRewindHint")}
               </span>
             </span>
@@ -130,7 +133,7 @@ function SkipIntervalRow({
       aria-disabled={disabled || undefined}
       className="flex flex-col gap-1.5"
     >
-      <span className="text-[11px] tracking-[0.14em] text-white/40 uppercase">{label}</span>
+      <span className="text-[0.6875rem] tracking-[0.14em] text-white/40 uppercase">{label}</span>
       <div className="flex flex-wrap gap-1">
         {choices.map((seconds) => (
           <button

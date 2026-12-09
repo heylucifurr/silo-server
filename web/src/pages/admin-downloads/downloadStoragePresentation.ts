@@ -22,7 +22,14 @@ export function countValues(count: number, text = String(count)) {
  */
 export function formatStorageBytes(bytes: number | null | undefined): string {
   const value = Math.max(bytes ?? 0, 0);
-  const units = ["B", "KB", "MB", "GB", "TB", "PB"];
+  const units: MessageKey[] = [
+    "web.common.format.size.bytes",
+    "web.common.format.size.kb",
+    "web.common.format.size.mb",
+    "web.common.format.size.gb",
+    "web.common.format.size.tb",
+    "web.common.format.size.pb",
+  ];
   let index = 0;
   let scaled = value;
   // 999.5 and up would round to "1000", so it moves to the next unit.
@@ -30,8 +37,11 @@ export function formatStorageBytes(bytes: number | null | undefined): string {
     scaled /= 1000;
     index++;
   }
-  if (index === 0) return `${Math.round(scaled)} B`;
-  return `${scaled >= 100 ? Math.round(scaled) : formatDecimal(scaled, scaled >= 10 ? 0 : 1)} ${units[index]}`;
+  const unit = units[index] ?? "web.common.format.size.pb";
+  if (index === 0) return t(unit, { size: formatDecimal(Math.round(scaled), 0) });
+  return t(unit, {
+    size: formatDecimal(scaled, scaled >= 10 ? 0 : 1),
+  });
 }
 
 /** Fill at which a node stops taking playback sessions (scratch pressure). */
@@ -411,4 +421,48 @@ export function storageEventLocation(event: AdminDownloadStorageEvent): string {
   if (event.location === "server")
     return t("web.admin.downloads.presentation.event.locationServer");
   return event.location_name || event.location;
+}
+
+/**
+ * The label and badge colours for a download row's status (`downloads.status`),
+ * shared by the device copies list and a preparation's requesters. An unknown
+ * status shows as sent.
+ */
+export function downloadEntryStatus(status: string) {
+  switch (status) {
+    case "completed":
+      return {
+        label: t("web.admin.downloads.deviceCopies.status.finished"),
+        className: "bg-muted text-foreground",
+      };
+    case "queued":
+    case "preparing":
+    case "ready":
+      return {
+        label: t("web.admin.downloads.deviceCopies.status.waiting"),
+        className: "text-foreground bg-chart-1/30",
+      };
+    case "downloading":
+      return {
+        label: t("web.admin.downloads.deviceCopies.status.downloading"),
+        className: "text-foreground bg-chart-1/30",
+      };
+    case "revoked":
+      return {
+        label: t("web.admin.downloads.deviceCopies.status.revoked"),
+        className: "text-warning-label bg-warning/10",
+      };
+    case "failed":
+      return {
+        label: t("web.admin.downloads.deviceCopies.status.failed"),
+        className: "text-destructive-label bg-destructive/10",
+      };
+    case "cancelled":
+      return {
+        label: t("web.admin.downloads.deviceCopies.status.cancelled"),
+        className: "bg-muted text-muted-foreground",
+      };
+    default:
+      return { label: status, className: "bg-muted text-muted-foreground" };
+  }
 }

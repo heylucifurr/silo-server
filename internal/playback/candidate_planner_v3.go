@@ -26,7 +26,12 @@ type candidateV3 struct {
 type candidateRouteV3 int
 
 const (
-	candidateOriginalV3 candidateRouteV3 = iota
+	// candidateSurroundBitstreamV3 is a copy-video HLS remux that converts a
+	// surround track the client would decode to PCM into E-AC-3 or AC-3 5.1
+	// its sink passes through (see surround_conversion_v3.go). It improves on
+	// the original file, so it comes first.
+	candidateSurroundBitstreamV3 candidateRouteV3 = iota
+	candidateOriginalV3
 	candidateRemuxV3
 	candidateTranscodeV3
 )
@@ -73,7 +78,8 @@ const (
 // candidatePreferenceV3 orders candidates; each rule breaks the ties the rules
 // before it leave.
 var candidatePreferenceV3 = []func(a, b candidateV3) int{
-	// The original file, then a copy remux, then an encode.
+	// A surround bitstream remux, then the original file, then a copy remux,
+	// then an encode.
 	func(a, b candidateV3) int { return cmp.Compare(a.route, b.route) },
 	// Dolby Vision conversions before the copy, the copy before the strip,
 	// HEVC before H.264.
@@ -109,7 +115,10 @@ type candidatePlannerV3 struct {
 	file              *models.MediaFile
 	source            SourceDescriptorV3
 	capRequiresEncode bool
-	video             videoFactsV3
+	// serverCapBinds is set when the server's stream bitrate limit, not the
+	// request's own cap, is the one the request plans under.
+	serverCapBinds bool
+	video          videoFactsV3
 	// hlsAACMissing is set when an HLS copy remux needed an AAC conversion no
 	// HLS remux executor offers.
 	hlsAACMissing string
@@ -143,6 +152,8 @@ func PlanPlaybackV3(input PlannerInputV3) PlannerResultV3 {
 	}
 	p := &candidatePlannerV3{input: memoizeLookupsV3(input), file: file}
 	p.source = SourceDescriptorFromFileV3(file, input.AudioTrackIndex)
+	requestCapKbps := optionalValueV3(input.Request.BandwidthCapKbps)
+	p.serverCapBinds = input.ServerBitrateCapKbps > 0 && (requestCapKbps == 0 || input.ServerBitrateCapKbps <= requestCapKbps)
 	p.capRequiresEncode = applyServerBitrateCapV3(&p.input, file, p.source)
 	var result PlannerResultV3
 	if file.IsAudioOnly() {
@@ -195,7 +206,7 @@ func (p *candidatePlannerV3) selectCandidateV3(candidates []candidateV3, enter f
 	evaluate func(candidateV3) (*PlannerResultV3, *PlannerResultV3), exhausted PlannerResultV3) PlannerResultV3 {
 	output := p.input.Request.ClientPlaybackContext.Output.OutputContextID
 	end := candidateTranscodeV3 + 1
-	next := candidateOriginalV3
+	next := candidateSurroundBitstreamV3
 	for _, candidate := range append(candidates, candidateV3{route: end}) {
 		for ; next <= candidate.route && next < end; next++ {
 			if stop := enter(next); stop != nil {
@@ -297,7 +308,9 @@ func (p *candidatePlannerV3) planAudioOnly() PlannerResultV3 {
 		}
 		return &PlannerResultV3{Plan: &plan, PlayMethod: PlayDirect, SubtitleTrackIndex: -1, SubtitleTransportTrackIndex: -1}, nil
 	}
-	return p.selectCandidateV3(candidates, enter, evaluate, exhaustedV3())
+	result := p.selectCandidateV3(candidates, enter, evaluate, exhaustedV3())
+	result.AdaptationReasons = p.audioOnlyAdaptationReasonsV3(result, audioOK, capExceeded)
+	return result
 }
 
 func (p *candidatePlannerV3) audioOnlyRemux(plan PlanV3, convert, forced, capExceeded bool) (*PlannerResultV3, *PlannerResultV3) {

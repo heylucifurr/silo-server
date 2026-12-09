@@ -23,15 +23,17 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/Silo-Server/silo-server/internal/adminjob"
+	"github.com/Silo-Server/silo-server/internal/ai/chatgpt"
 	"github.com/Silo-Server/silo-server/internal/auth"
 	"github.com/Silo-Server/silo-server/internal/backup/backuptest"
 	"github.com/Silo-Server/silo-server/internal/blobstore"
 	"github.com/Silo-Server/silo-server/internal/catalog"
 	"github.com/Silo-Server/silo-server/internal/config"
-	"github.com/Silo-Server/silo-server/internal/mail"
+	"github.com/Silo-Server/silo-server/internal/plugins"
 	"github.com/Silo-Server/silo-server/internal/s3client/s3test"
 	"github.com/Silo-Server/silo-server/internal/secret"
 	"github.com/Silo-Server/silo-server/internal/serveridentity"
+	"github.com/Silo-Server/silo-server/internal/serversettings"
 )
 
 // testDB opens SILO_TEST_DATABASE_URL, a migrated database other tests share.
@@ -90,7 +92,7 @@ func createDatabase(t *testing.T, pool *pgxpool.Pool, dsn string) string {
 // setSetting writes a setting for the test and puts the previous state back.
 // Other packages' tests share the database, so the keys a test sets are ones
 // nothing else reads.
-func setSetting(t *testing.T, pool *pgxpool.Pool, settings *catalog.EncryptedSettingsRepo, key, value string) {
+func setSetting(t *testing.T, pool *pgxpool.Pool, settings *serversettings.EncryptedSettingsRepo, key, value string) {
 	t.Helper()
 	ctx := t.Context()
 	var previous string
@@ -127,7 +129,7 @@ type roundTripSeed struct {
 // branding asset, a library with a poster, a library whose poster is gone,
 // and a profile with an uploaded avatar, all removed again when the test
 // ends.
-func seedRoundTrip(t *testing.T, pool *pgxpool.Pool, settings *catalog.EncryptedSettingsRepo, store blobstore.Store) roundTripSeed {
+func seedRoundTrip(t *testing.T, pool *pgxpool.Pool, settings *serversettings.EncryptedSettingsRepo, store blobstore.Store) roundTripSeed {
 	t.Helper()
 	ctx := t.Context()
 	suffix := randomHex(t, 4)
@@ -211,7 +213,6 @@ func seedRoundTrip(t *testing.T, pool *pgxpool.Pool, settings *catalog.Encrypted
 func TestBackupRestoreRoundTripDB(t *testing.T) {
 	pool, dsn := backuptest.Database(t)
 	tools := testTools(t)
-	ctx := t.Context()
 	masterKey := []byte("round-trip-test-key-0123456789abcdef")
 	cipher, err := secret.New(masterKey)
 	if err != nil {
@@ -221,11 +222,8 @@ func TestBackupRestoreRoundTripDB(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	manifestKey, err := secret.BackupManifestKey(masterKey)
-	if err != nil {
-		t.Fatal(err)
-	}
-	settings := catalog.NewEncryptedSettingsRepo(catalog.NewServerSettingsRepo(pool), cipher)
+	manifestKey := manifestKeyOf(t, masterKey)
+	settings := serversettings.NewEncryptedSettingsRepo(serversettings.NewServerSettingsRepo(pool), cipher)
 	root := t.TempDir()
 	store, err := blobstore.NewFilesystem(root)
 	if err != nil {
@@ -243,12 +241,7 @@ func TestBackupRestoreRoundTripDB(t *testing.T) {
 		ManifestKey: manifestKey,
 		FindTools:   func(context.Context) (Tools, error) { return tools, nil },
 	})
-	held, err := svc.opts.Locker.TryLock(ctx)
-	if err != nil {
-		t.Fatal(err)
-	}
-	result, err := svc.Backup(ctx, held, KindManual, "", nil)
-	held.Release(ctx)
+	result, err := backupUnderLock(t, svc, KindManual)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -256,59 +249,73 @@ func TestBackupRestoreRoundTripDB(t *testing.T) {
 		t.Fatalf("backup result = %+v, want complete with warnings naming %s", result, seed.missingKey)
 	}
 
-	src := openTestSource(t, filepath.Join(root, "backups", serverID, result.ID))
-	into := createDatabase(t, pool, dsn)
-	blobsInto := t.TempDir()
+	folder := filepath.Join(root, "backups", serverID, result.ID)
+	checkManifestTampering(t, openTestSource(t, folder), manifestKey, keyCheck)
+
+	// The restores read the same archive and each writes to its own target.
+	// Open a Source per subtest because validation records authentication on it.
 	loader := PGLoader{Tools: tools}
-	if _, err := RestoreSeparate(ctx, src, loader, SeparateOptions{
-		Validate: ValidateOptions{KeyCheck: keyCheck, ManifestKey: manifestKey}, Into: into, BlobsInto: blobsInto,
-	}); err != nil {
-		t.Fatal(err)
-	}
-	checkManifestTampering(t, src, manifestKey, keyCheck)
-
-	in, err := loader.Inspect(ctx, into)
-	if err != nil {
-		t.Fatal(err)
-	}
-	// Everything the manifest counts, less the storage identities, the
-	// signing keys, and the API keys the restore cleared.
-	var signingKeys int64
-	if err := pool.QueryRow(ctx, `SELECT count(*) FROM server_settings WHERE key = ANY($1)`, rotatedSettingKeys()).Scan(&signingKeys); err != nil {
-		t.Fatal(err)
-	}
-	want := slices.Clone(src.Manifest.Tables)
-	for i := range want {
-		switch want[i].Name {
-		case "server_settings":
-			want[i].Rows -= int64(len(storageIdentities)) + signingKeys
-		case "api_keys":
-			want[i].Rows = 0
+	t.Run("separate restore", func(t *testing.T) {
+		t.Parallel()
+		ctx := t.Context()
+		src := openTestSource(t, folder)
+		into := createDatabase(t, pool, dsn)
+		blobsInto := t.TempDir()
+		if _, err := RestoreSeparate(ctx, src, loader, SeparateOptions{
+			Validate: ValidateOptions{KeyCheck: keyCheck, ManifestKey: manifestKey}, Into: into, BlobsInto: blobsInto,
+		}); err != nil {
+			t.Fatal(err)
 		}
-	}
-	if in.GooseVersion != src.Manifest.GooseVersion || !slices.Equal(in.Tables, want) {
-		t.Fatalf("restored inventory %d %+v, want %d %+v", in.GooseVersion, in.Tables, src.Manifest.GooseVersion, want)
-	}
-	if len(src.Manifest.AppliedMigrations) == 0 || !slices.Equal(in.Applied, src.Manifest.AppliedMigrations) {
-		t.Fatalf("restored applied migrations %v, manifest %v", in.Applied, src.Manifest.AppliedMigrations)
-	}
-	restoredPool, err := pgxpool.New(ctx, into)
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer restoredPool.Close()
-	checkRestoredFiles(t, seed, blobsInto, restoredPool)
-	checkCredentials(t, loader, pool, dsn, into, restoredPool, seed.userID)
-	restoredSettings := catalog.NewEncryptedSettingsRepo(catalog.NewServerSettingsRepo(restoredPool), cipher)
-	if got, err := restoredSettings.Get(ctx, seed.secretKey); err != nil || got != seed.secretValue {
-		t.Fatalf("restored encrypted setting = %q, %v; want %q", got, err, seed.secretValue)
-	}
 
-	if err := VerifyBackup(ctx, src, loader, into, ValidateOptions{KeyCheck: keyCheck, ManifestKey: manifestKey}, io.Discard); err == nil || !strings.Contains(err.Error(), "not empty") {
-		t.Fatalf("verify into a used database = %v, want refusal", err)
-	}
-	checkAnotherKey(t, src, loader, pool, dsn, seed.secretKey)
-	checkDrillAsOrdinaryRole(t, src, loader, pool, dsn, ValidateOptions{KeyCheck: keyCheck, ManifestKey: manifestKey})
+		in, err := loader.Inspect(ctx, into)
+		if err != nil {
+			t.Fatal(err)
+		}
+		// Everything the manifest counts, less the storage identities, the
+		// signing keys, and the API keys the restore cleared.
+		var signingKeys int64
+		if err := pool.QueryRow(ctx, `SELECT count(*) FROM server_settings WHERE key = ANY($1)`, rotatedSettingKeys()).Scan(&signingKeys); err != nil {
+			t.Fatal(err)
+		}
+		want := slices.Clone(src.Manifest.Tables)
+		for i := range want {
+			switch want[i].Name {
+			case "server_settings":
+				want[i].Rows -= int64(len(storageIdentities)) + signingKeys
+			case "api_keys":
+				want[i].Rows = 0
+			}
+		}
+		if in.GooseVersion != src.Manifest.GooseVersion || !slices.Equal(in.Tables, want) {
+			t.Fatalf("restored inventory %d %+v, want %d %+v", in.GooseVersion, in.Tables, src.Manifest.GooseVersion, want)
+		}
+		if len(src.Manifest.AppliedMigrations) == 0 || !slices.Equal(in.Applied, src.Manifest.AppliedMigrations) {
+			t.Fatalf("restored applied migrations %v, manifest %v", in.Applied, src.Manifest.AppliedMigrations)
+		}
+		restoredPool, err := pgxpool.New(ctx, into)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer restoredPool.Close()
+		checkRestoredFiles(t, seed, blobsInto, restoredPool)
+		checkCredentials(t, loader, pool, dsn, into, restoredPool, seed.userID)
+		restoredSettings := serversettings.NewEncryptedSettingsRepo(serversettings.NewServerSettingsRepo(restoredPool), cipher)
+		if got, err := restoredSettings.Get(ctx, seed.secretKey); err != nil || got != seed.secretValue {
+			t.Fatalf("restored encrypted setting = %q, %v; want %q", got, err, seed.secretValue)
+		}
+
+		if err := VerifyBackup(ctx, src, loader, into, ValidateOptions{KeyCheck: keyCheck, ManifestKey: manifestKey}, io.Discard); err == nil || !strings.Contains(err.Error(), "not empty") {
+			t.Fatalf("verify into a used database = %v, want refusal", err)
+		}
+	})
+	t.Run("another key", func(t *testing.T) {
+		t.Parallel()
+		checkAnotherKey(t, openTestSource(t, folder), loader, pool, dsn, seed.secretKey)
+	})
+	t.Run("ordinary role drill", func(t *testing.T) {
+		t.Parallel()
+		checkDrillAsOrdinaryRole(t, openTestSource(t, folder), loader, pool, dsn, ValidateOptions{KeyCheck: keyCheck, ManifestKey: manifestKey})
+	})
 }
 
 // checkDrillAsOrdinaryRole: a restore drill runs as the role the docs
@@ -391,10 +398,7 @@ func checkManifestTampering(t *testing.T, src *Source, manifestKey []byte, keyCh
 	if err := os.WriteFile(path, changed, 0o600); err != nil {
 		t.Fatal(err)
 	}
-	tampered, err := OpenSource(src.Folder())
-	if err != nil {
-		t.Fatal(err)
-	}
+	tampered := openTestSource(t, src.Folder())
 	if err := tampered.Validate(t.Context(), ValidateOptions{KeyCheck: keyCheck, ManifestKey: manifestKey}); !errors.Is(err, ErrManifestTampered) {
 		t.Fatalf("validating a changed manifest = %v, want ErrManifestTampered", err)
 	}
@@ -579,14 +583,15 @@ func checkStricterSettings(t *testing.T, loader PGLoader, pool *pgxpool.Pool, ds
 	set(restored, settingTrustedProxies, "10.0.0.0/8, 0.0.0.0/0")
 	set(pool, config.AuthRefreshTokenExpirySettingKey, "30d")
 	set(restored, config.AuthRefreshTokenExpirySettingKey, "7d")
-	set(pool, settingReleaseEvents, "false")
-	set(restored, settingReleaseEvents, "true")
+	const uiEnabled = "notifications.ui_enabled"
+	set(pool, uiEnabled, "false")
+	set(restored, uiEnabled, "true")
 	kept, err := loader.KeepStricterSettings(ctx, into, dsn, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
 	for key, want := range map[string]string{settingLocalPasswordLogin: "false", settingTrustedProxies: "10.0.0.0/8",
-		config.AuthRefreshTokenExpirySettingKey: "7d", settingReleaseEvents: "false"} {
+		config.AuthRefreshTokenExpirySettingKey: "7d", uiEnabled: "false"} {
 		var got string
 		if err := restored.QueryRow(ctx, `SELECT value FROM server_settings WHERE key = $1`, key).Scan(&got); err != nil || got != want {
 			t.Fatalf("restored %s = %q (%v), want %q", key, got, err, want)
@@ -777,66 +782,6 @@ func checkLiveReleasesAndNodes(t *testing.T, loader PGLoader, pool *pgxpool.Pool
 	if err := restored.QueryRow(ctx, `SELECT count(*) FILTER (WHERE name = 'removed-node'), count(*) FILTER (WHERE name = 'live-node') FROM stream_nodes`).Scan(&removed, &liveNodes); err != nil ||
 		removed != 0 || liveNodes != 1 {
 		t.Fatalf("stream nodes: %d removed since, %d live (%v); want the live set", removed, liveNodes, err)
-	}
-}
-
-// checkOutboundSettings: a full restore keeps the live mail route as a
-// unit, an SMTP host and password changed since the backup included; a
-// route the live server does not have comes back with its secret cleared
-// and turned off, and so does every route of a restore that carries none.
-func checkOutboundSettings(t *testing.T, loader PGLoader, pool *pgxpool.Pool, dsn, into string, restored *pgxpool.Pool) {
-	t.Helper()
-	ctx := t.Context()
-	set := func(db *pgxpool.Pool, values map[string]string) {
-		t.Helper()
-		for key, value := range values {
-			if _, err := db.Exec(ctx, `INSERT INTO server_settings (key, value) VALUES ($1, $2)
-				ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`, key, value); err != nil {
-				t.Fatal(err)
-			}
-		}
-	}
-	read := func(key string) string {
-		t.Helper()
-		var v string
-		if err := restored.QueryRow(ctx, `SELECT coalesce((SELECT value FROM server_settings WHERE key = $1), '')`, key).Scan(&v); err != nil {
-			t.Fatal(err)
-		}
-		return v
-	}
-	keys := []string{settingSMTPHost, settingSMTPPassword, mail.SettingSMTPUsername, settingEmailEnabled, settingAIBaseURL, settingAIKey}
-	var saved []string
-	for _, key := range keys {
-		var v *string
-		_ = pool.QueryRow(ctx, `SELECT value FROM server_settings WHERE key = $1`, key).Scan(&v)
-		if v != nil {
-			saved = append(saved, key, *v)
-		}
-	}
-	t.Cleanup(func() {
-		_, _ = pool.Exec(context.Background(), `DELETE FROM server_settings WHERE key = ANY($1)`, keys)
-		for i := 0; i+1 < len(saved); i += 2 {
-			_, _ = pool.Exec(context.Background(), `INSERT INTO server_settings (key, value) VALUES ($1, $2)`, saved[i], saved[i+1])
-		}
-	})
-	set(restored, map[string]string{settingSMTPHost: "smtp.then.invalid", settingSMTPPassword: "then", mail.SettingSMTPUsername: "then-user", settingEmailEnabled: "true",
-		settingAIBaseURL: "https://ai.then.invalid", settingAIKey: "then-key"})
-	set(pool, map[string]string{settingSMTPHost: "smtp.now.invalid", settingSMTPPassword: "now", mail.SettingSMTPUsername: "now-user", settingEmailEnabled: "true"})
-	if _, err := pool.Exec(ctx, `DELETE FROM server_settings WHERE key = ANY($1)`, []string{settingAIBaseURL, settingAIKey}); err != nil {
-		t.Fatal(err)
-	}
-	if _, _, err := loader.CarryOutboundSettings(ctx, into, dsn); err != nil {
-		t.Fatal(err)
-	}
-	if read(settingSMTPHost) != "smtp.now.invalid" || read(settingSMTPPassword) != "now" || read(mail.SettingSMTPUsername) != "now-user" {
-		t.Fatalf("mail route %s / %s, want the live one", read(settingSMTPHost), read(settingSMTPPassword))
-	}
-	if read(settingAIBaseURL) != "https://ai.then.invalid" || read(settingAIKey) != "" {
-		t.Fatalf("a route the live server lacks: %s / %q, want the address kept and the key cleared", read(settingAIBaseURL), read(settingAIKey))
-	}
-	if _, cleared, err := loader.CarryOutboundSettings(ctx, into, ""); err != nil || read(settingSMTPPassword) != "" || read(settingEmailEnabled) != settingOff ||
-		!slices.Contains(cleared, "mail (SMTP)") {
-		t.Fatalf("carrying none (%v): password %q, enabled %q, cleared %v; want it cleared and off", err, read(settingSMTPPassword), read(settingEmailEnabled), cleared)
 	}
 }
 
@@ -1189,6 +1134,7 @@ func checkCarryAuthority(t *testing.T, loader PGLoader, pool *pgxpool.Pool, dsn,
 	exec(restored, `INSERT INTO user_profiles (id, user_id, name) VALUES ($1, $2, 'Deleted since')`, profile+"-gone", userID)
 	keptAs(false, "want the key dropped: the backup has a profile this account no longer has")
 	exec(restored, `DELETE FROM user_profiles WHERE id = $1`, profile+"-gone")
+	checkCarryKeepsRequestsBlock(t, pool, restored, profile, keptAs)
 }
 
 // checkAnotherKey: a backup taken with another SECRET_KEY restores only
@@ -1201,12 +1147,12 @@ func checkAnotherKey(t *testing.T, src *Source, loader PGLoader, pool *pgxpool.P
 	if err != nil {
 		t.Fatal(err)
 	}
+	into := createDatabase(t, pool, dsn)
 	if _, err := RestoreSeparate(ctx, src, loader, SeparateOptions{
-		Validate: ValidateOptions{KeyCheck: "0000-0000-0000-0000"}, Into: createDatabase(t, pool, dsn), DatabaseOnly: true,
+		Validate: ValidateOptions{KeyCheck: "0000-0000-0000-0000"}, Into: into, DatabaseOnly: true,
 	}); !errors.Is(err, ErrKeyMismatch) {
 		t.Fatalf("restore with another key = %v, want ErrKeyMismatch", err)
 	}
-	into := createDatabase(t, pool, dsn)
 	var out strings.Builder
 	if _, err := RestoreSeparate(ctx, src, loader, SeparateOptions{
 		Validate: ValidateOptions{KeyCheck: "0000-0000-0000-0000", AcceptLostCredentials: true, AcceptSuperuser: true}, Cipher: other,
@@ -1227,7 +1173,7 @@ func checkAnotherKey(t *testing.T, src *Source, loader PGLoader, pool *pgxpool.P
 		t.Fatalf("%d encrypted settings left, want only the new signing keys; output %q must name %s and not the signing key", left, out.String(), secretKey)
 	}
 	// The signing key is a new one, encrypted with this server's key.
-	jwt, err := catalog.NewEncryptedSettingsRepo(catalog.NewServerSettingsRepo(restored), other).Get(ctx, settingJWTSecret)
+	jwt, err := serversettings.NewEncryptedSettingsRepo(serversettings.NewServerSettingsRepo(restored), other).Get(ctx, settingJWTSecret)
 	if err != nil || jwt == "" || strings.HasPrefix(jwt, "backup-jwt-") {
 		t.Fatalf("restored signing key = %q, %v; want a new one", jwt, err)
 	}
@@ -1466,7 +1412,7 @@ func TestBackupAndDeleteWithOnePoolConnectionDB(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	settings := catalog.NewEncryptedSettingsRepo(catalog.NewServerSettingsRepo(pool), cipher)
+	settings := serversettings.NewEncryptedSettingsRepo(serversettings.NewServerSettingsRepo(pool), cipher)
 	// The stores as the server opens them: the first write records the
 	// storage identity through the settings, and so through the pool.
 	stores, _, err := blobstore.Open(ctx, blobstore.Options{Backend: blobstore.BackendLocal, LocalPath: t.TempDir(), Settings: settings})
@@ -1503,7 +1449,7 @@ func TestBackupAndDeleteWithOnePoolConnectionDB(t *testing.T) {
 
 // setBackupBucket gives the test server a backup bucket of its own, which a
 // copy restored from its backup must not use.
-func setBackupBucket(t *testing.T, pool *pgxpool.Pool, settings *catalog.EncryptedSettingsRepo) {
+func setBackupBucket(t *testing.T, pool *pgxpool.Pool, settings *serversettings.EncryptedSettingsRepo) {
 	t.Helper()
 	setSetting(t, pool, settings, config.BackupDestinationSettingKey, DestinationS3)
 	setSetting(t, pool, settings, config.BackupS3SecretKeySettingKey, "bucket-secret")
@@ -1511,7 +1457,7 @@ func setBackupBucket(t *testing.T, pool *pgxpool.Pool, settings *catalog.Encrypt
 
 // checkNoBackupBucket fails unless a restored copy has no backup bucket
 // settings, so it never writes to the original's bucket.
-func checkNoBackupBucket(t *testing.T, settings *catalog.EncryptedSettingsRepo) {
+func checkNoBackupBucket(t *testing.T, settings *serversettings.EncryptedSettingsRepo) {
 	t.Helper()
 	bucket, err := settings.GetMany(t.Context(), config.BackupDestinationSettingKey, config.BackupS3SecretKeySettingKey)
 	if err != nil || len(bucket) != 0 {
@@ -1546,7 +1492,7 @@ func TestEncryptedS3RoundTripDB(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	settings := catalog.NewEncryptedSettingsRepo(catalog.NewServerSettingsRepo(pool), cipher)
+	settings := serversettings.NewEncryptedSettingsRepo(serversettings.NewServerSettingsRepo(pool), cipher)
 	store, err := blobstore.NewFilesystem(t.TempDir())
 	if err != nil {
 		t.Fatal(err)
@@ -1627,7 +1573,7 @@ func TestEncryptedS3RoundTripDB(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer restoredPool.Close()
-	restoredSettings := catalog.NewEncryptedSettingsRepo(catalog.NewServerSettingsRepo(restoredPool), cipher)
+	restoredSettings := serversettings.NewEncryptedSettingsRepo(serversettings.NewServerSettingsRepo(restoredPool), cipher)
 	if got, err := restoredSettings.Get(ctx, seed.secretKey); err != nil || got != seed.secretValue {
 		t.Fatalf("restored encrypted setting = %q, %v; want %q", got, err, seed.secretValue)
 	}
@@ -1745,8 +1691,44 @@ func TestServerSpecificSettingsComeFromTheLiveServerDB(t *testing.T) {
 			}
 		}
 	}
+	// The report leaves out what the carry takes from the live server, except
+	// the job bindings, and a provider list and a ChatGPT record ("live")
+	// that hold no connection.
+	liveOwn, err := (PGLoader{}).ServerSpecificSettingKeys(ctx, liveURL, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if _, err := (PGLoader{}).CarryServerSpecificSettings(ctx, restoredURL, liveURL); err != nil {
 		t.Fatal(err)
+	}
+	var fromLive []string
+	for i, key := range keys {
+		if _, rotated := rotatedSettings[key]; i%2 == 0 && !rotated && key != plugins.ProvisionRestoreHoldKey && key != chatgpt.CredentialsKey && key != config.AIProvidersSettingKey && !slices.Contains(config.AIProviderBindingKeys(), key) {
+			fromLive = append(fromLive, key)
+		}
+	}
+	slices.Sort(fromLive)
+	if !slices.Equal(liveOwn, fromLive) {
+		t.Errorf("ServerSpecificSettingKeys = %v, want the settings the carry takes from the live server %v", liveOwn, fromLive)
+	}
+	// The read applies suppliesConnection to the live rows, opening the
+	// encrypted ones with the key it is given.
+	cipher, err := secret.New([]byte("server-specific-test-key-0123456789"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	noProviders, _, _ := config.PlanAIProviderConversion(nil)
+	empty, emptyURL := open()
+	for key, value := range map[string]string{config.AIProvidersSettingKey: noProviders[config.AIProvidersSettingKey],
+		"notifications.web_push.vapid_keypair": "pair", catalog.SearchSettingMeilisearchURL: "", config.AITextProviderSettingKey: "custom-gone"} {
+		if sealed, err := cipher.Encrypt(value, secret.SettingsAAD(key)); err != nil {
+			t.Fatal(err)
+		} else if _, err := empty.Exec(ctx, `INSERT INTO server_settings VALUES ($1, $2)`, key, sealed); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if got, err := (PGLoader{}).ServerSpecificSettingKeys(ctx, emptyURL, cipher); err != nil || !slices.Equal(got, []string{"notifications.web_push.vapid_keypair"}) {
+		t.Errorf("ServerSpecificSettingKeys = %v (%v), want only the web push key pair", got, err)
 	}
 	for i, key := range keys {
 		var got *string
@@ -1755,7 +1737,7 @@ func TestServerSpecificSettingsComeFromTheLiveServerDB(t *testing.T) {
 		}
 		_, rotated := rotatedSettings[key]
 		switch {
-		case rotated:
+		case rotated || key == plugins.ProvisionRestoreHoldKey:
 			if got == nil || *got != "backup" {
 				t.Errorf("%s = %v, want the restore's own value kept", key, got)
 			}
@@ -1842,6 +1824,87 @@ func TestCustomPoliciesComeFromTheLiveServerDB(t *testing.T) {
 	var enabled int
 	if err := restored.QueryRow(ctx, `SELECT count(*) FROM policy_documents WHERE enabled`).Scan(&enabled); err != nil || enabled != 0 || len(off) != 1 {
 		t.Fatalf("with no live policy: %d enabled (%v), reported %v; want the backup's off and reported", enabled, err, off)
+	}
+}
+
+// TestCarryMatchesAProfileWithinItsAccountDB: a profile id is unique only
+// within an account, so a live row naming a profile is carried only when its
+// own account has that profile in the restored data, even where another
+// account has a profile with the same id.
+func TestCarryMatchesAProfileWithinItsAccountDB(t *testing.T) {
+	live, liveURL := backuptest.Database(t)
+	restored, restoredURL := backuptest.Database(t)
+	ctx := t.Context()
+	account := func(name string) (id int) {
+		t.Helper()
+		if err := live.QueryRow(ctx, `INSERT INTO users (role, username, created_at) VALUES ('user', $1, '2026-01-02 03:04:05.678901+00') RETURNING id`, name).Scan(&id); err != nil {
+			t.Fatal(err)
+		}
+		// The same account in the restored data: its id and creation time (sameAccount).
+		dbExec(t, restored, `INSERT INTO users (id, role, username, created_at) VALUES ($1, 'user', $2, '2026-01-02 03:04:05.678901+00')`, id, name)
+		return id
+	}
+	first, second := account("first"), account("second")
+	for _, db := range []*pgxpool.Pool{live, restored} {
+		testProfile(t, db, first, "kids", "Kids", false, "")
+		testProfile(t, db, second, "default", "Default", false, "")
+	}
+	// Since the backup, the second account added a profile with the id
+	// the first account's profile has, and destinations for it.
+	testProfile(t, live, second, "kids", "Kids", false, "")
+	webhook := func(id, profile string) {
+		dbExec(t, live, `INSERT INTO notification_webhooks (id, user_id, profile_id, name, type, url_ciphertext, url_host)
+			VALUES ($1, $2, $3, $1, 'discord', 'cipher', 'example.invalid')`, id, second, profile)
+	}
+	webhook("hook-kids", "kids")
+	webhook("hook-default", "default")
+	connection := func(id, profile string) {
+		dbExec(t, live, `INSERT INTO webhook_sync_connections (id, user_id, provider, default_profile_id, webhook_secret)
+			VALUES ($1::uuid, $2, 'plex', $3, $1::text)`, id, second, profile)
+	}
+	const kidsConnection, defaultConnection = "00000000-0000-0000-0000-00000000000a", "00000000-0000-0000-0000-00000000000b"
+	connection(kidsConnection, "kids")
+	connection(defaultConnection, "default")
+	mapping := func(profile string) (id int) {
+		t.Helper()
+		if err := live.QueryRow(ctx, `INSERT INTO webhook_sync_profile_mappings (connection_id, external_user_id, silo_profile_id)
+			VALUES ($1, $2, $2) RETURNING id`, defaultConnection, profile).Scan(&id); err != nil {
+			t.Fatal(err)
+		}
+		return id
+	}
+	kidsMapping, defaultMapping := mapping("kids"), mapping("default")
+
+	carried, err := PGLoader{}.CarryCredentials(ctx, restoredURL, liveURL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	wantDropped := []string{
+		fmt.Sprintf("notification webhook hook-kids 'hook-kids' (account %d)", second),
+		fmt.Sprintf("webhook sync connection %s '' (account %d)", kidsConnection, second),
+		fmt.Sprintf("webhook sync mapping %d of connection %s", kidsMapping, defaultConnection),
+	}
+	for _, want := range wantDropped {
+		if !slices.Contains(carried.Dropped, want) {
+			t.Errorf("dropped %q, want %q among them", carried.Dropped, want)
+		}
+	}
+	ids := func(sql string) []string {
+		t.Helper()
+		got, err := collectStrings(ctx, restored, sql)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return got
+	}
+	if got := ids(`SELECT id FROM notification_webhooks ORDER BY id`); !slices.Equal(got, []string{"hook-default"}) {
+		t.Errorf("restored webhooks %v, want only the one for a profile of its account", got)
+	}
+	if got := ids(`SELECT id::text FROM webhook_sync_connections ORDER BY id`); !slices.Equal(got, []string{defaultConnection}) {
+		t.Errorf("restored webhook sync connections %v, want only the one whose default profile is its account's", got)
+	}
+	if got := ids(`SELECT id::text FROM webhook_sync_profile_mappings ORDER BY id`); !slices.Equal(got, []string{strconv.Itoa(defaultMapping)}) {
+		t.Errorf("restored webhook sync mappings %v, want only the one naming a profile of its account", got)
 	}
 }
 

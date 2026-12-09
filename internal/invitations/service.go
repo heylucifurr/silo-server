@@ -283,7 +283,7 @@ func (s *Service) send(ctx context.Context, input SendInput, sourceID *int64) (*
 		return nil, err
 	}
 
-	claimURL := linkBase + "/invite/" + token
+	claimURL := mail.AccountLink(linkBase, "/invite", token)
 	result := &SendResult{Invitation: inv, ClaimURL: claimURL, Delivery: input.Delivery}
 	if inv.Delivery != models.InvitationDeliveryEmailUnconfirmed {
 		return result, nil
@@ -441,6 +441,10 @@ func (s *Service) Accept(ctx context.Context, token, email, password, deviceName
 		return nil, nil, err
 	} else if !allowed {
 		return nil, nil, auth.ErrLocalLoginDisabled
+	}
+	// Checked before the claim, so a refused password leaves it unspent.
+	if err := auth.CheckNewPassword(ctx, s.settings, password); err != nil {
+		return nil, nil, err
 	}
 	linkInvitation := false
 	var entered string

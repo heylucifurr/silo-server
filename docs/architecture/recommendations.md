@@ -41,11 +41,11 @@ connection for its locks.
 | Job | When | What |
 | --- | --- | --- |
 | Embeddings | `recommendations.embeddings_cron` (03:00) | Pass 1 then Pass 2, below |
-| Embedding catch-up | every 15 minutes, and at startup when items need it | Pass 1 only, under the embeddings job's claim; idle runs are not recorded, failed ones are |
+| Embedding catch-up | every 15 minutes, and at startup when items need it | Pass 1 only, under the embeddings job's claim; a request made while an embedding run holds the job on the same server runs Pass 1 again before that job ends; idle runs are not recorded, failed ones are |
 | Taste profiles | `recommendations.taste_profiles_cron` (04:00) | Rebuild every profile with signals or a taste row |
 | Co-watch | `recommendations.cowatch_cron` (04:30) | Rebuild `item_cowatch`, pruning pairs the run did not rewrite |
 | Cache | `recommendations.recommendations_cron` (05:00) | Global rows, then the rows of every profile with a taste-profile row, oldest For You row first (profiles without one first) |
-| Stale sweep | every 5 minutes, own lock | Refresh up to 50 stale profiles, oldest mark first; a sweep that refreshed or failed one is recorded under `recommendations.stale_sweep` |
+| Stale sweep | each server 2 minutes after its last try ended, own lock (one server at a time) | Refresh the profiles marked stale before it started, oldest mark first, each at most once, starting refreshes for up to a minute (a refresh started near the end finishes after it); it steps past profiles already queued on its server. A sweep that refreshed or failed one is recorded under `recommendations.stale_sweep` |
 
 At startup the worker also builds the global rows when none are cached, so
 cold-start rows exist before the first nightly cache run. Recently Added
@@ -171,6 +171,9 @@ not lost. A refresh that finds the profile's lock held by
 another server marks the profile stale and stops, so two refreshes never
 finish out of order.
 
+- Ratings are stored as scores from 1 to 10 and weighed in whole stars,
+  rounding half up: 9-10 is 5 stars, 7-8 is 4, 5-6 is 3, and 1-4 (1-2
+  stars) is a dislike. The star counts below use those bands.
 - Episodes roll up to their series. A series decays once by its most recent
   signal, as a movie decays by its last watch. A series with no signal for
   30 days counts in proportion to its episodes watched with a positive
@@ -517,9 +520,16 @@ finds a profile's rows missing asks for a refresh at most once per profile per
 asks too, so a lost first refresh recovers. Because You Watched anchors are the
 profile's three most recent completed titles of `recommendableMediaTypes` that
 still exist in the catalog, taken from its latest ten such completions and
-passing over those it rated 2 stars or lower; the worker, the reads and
-Watch Tonight choose them the same way. A read asks for a refresh only when
-there are anchors and none has a cached row.
+passing over those it rated 2 stars or lower or marked Not interested. A read
+whose filter limits the libraries (a library section, a Jellyfin `ParentId`, a
+viewer limited to some libraries, a disabled library) takes the three most
+recent in its libraries from the latest fifty completions instead, so watching
+one library does not take another library's row away until fifty newer titles
+were finished elsewhere. The worker builds rows for the three most recent
+overall and for each library's three most recent of the latest fifty, not
+counting titles in a disabled library, which covers every such read; Watch
+Tonight and a library's For You fill use the three most recent overall. A read
+asks for a refresh only when there are anchors and none has a cached row.
 
 List reads return at most 50 items per row (default 20), and section "see all"
 reads return up to 60, a whole cached row. Home and library sections read the whole cached pool,

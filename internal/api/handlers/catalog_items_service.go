@@ -10,6 +10,7 @@ import (
 	"strings"
 	"time"
 
+	apimw "github.com/Silo-Server/silo-server/internal/api/middleware"
 	"github.com/Silo-Server/silo-server/internal/catalog"
 	"github.com/Silo-Server/silo-server/internal/imagesize"
 	"github.com/Silo-Server/silo-server/internal/userstore"
@@ -77,6 +78,15 @@ func (h *CatalogHandler) Browse(ctx context.Context, v ItemViewer, req catalog.C
 		var cancel context.CancelFunc
 		ctx, cancel = context.WithTimeout(ctx, 10*time.Second)
 		defer cancel()
+	}
+	if v.SkipWatchlistPromotion {
+		req.SkipWatchlistPromotion = true
+	}
+	if v.UserID != 0 {
+		// A read for another account keeps its search ranking among the
+		// caller's own sessions: that account's are capped, and a read on
+		// its behalf must not evict the ones its profiles are paging.
+		req.SearchSessionAccount = apimw.GetUserID(ctx)
 	}
 	if groupedByWork {
 		result, entries, err := h.resolveGroupedCatalogByWork(ctx, req, v.Access)
@@ -271,7 +281,7 @@ func (h *CatalogHandler) AudiobookGroups(ctx context.Context, v ItemViewer, quer
 func (h *CatalogResourceHandler) ItemDetail(ctx context.Context, v ItemViewer, id string) (*catalog.ItemDetail, error) {
 	// Neither view carries playback previews, and only curators see folder
 	// paths, so the detail leaves out what the response would drop.
-	curates := h.items.CanViewFilePaths(ctx)
+	curates := h.items.canViewFilePaths(ctx, v)
 	detail, err := h.items.detailSvc.GetItemDetailWithOptions(ctx, id, v.Access, catalog.ItemDetailOptions{SkipPlaybackPreviews: true, SkipFolderPaths: !curates})
 	if err != nil {
 		if isNotFound(err) {
@@ -447,6 +457,9 @@ func (h *CatalogResourceHandler) seriesSeasons(ctx context.Context, v ItemViewer
 				resp = append(resp, sr)
 			}
 			h.items.enrichSeasonPlayTargets(ctx, v, id, resp)
+			if v.IncludeCardAvailability {
+				h.items.attachSeasonListAvailability(ctx, filter, id, resp)
+			}
 			return resp, nil
 		}
 	}
@@ -471,6 +484,9 @@ func (h *CatalogResourceHandler) seriesSeasons(ctx context.Context, v ItemViewer
 		})
 	}
 	h.items.enrichSeasonPlayTargets(ctx, v, id, resp)
+	if v.IncludeCardAvailability {
+		h.items.attachSeasonListAvailability(ctx, filter, id, resp)
+	}
 	return resp, nil
 }
 
@@ -507,7 +523,7 @@ func (h *CatalogResourceHandler) SeriesSeason(ctx context.Context, v ItemViewer,
 			h.items.maybeRequestStaleSeasonMetadataRefresh(ctx, season.ContentID, episodes)
 			resp := h.items.toSeasonResponseFromEpisodes(ctx, v, id, season, episodes, userData, v.Access.ImageSizeFor(imagesize.SlotPoster))
 			h.items.resolveSeasonPlayTarget(ctx, v, id, &resp)
-			return resp, nil
+			return h.withSeasonAvailability(ctx, v, id, resp), nil
 		case !errors.Is(err, catalog.ErrSeasonNotFound):
 			return SeasonView{}, apiError(http.StatusInternalServerError, "internal_error", failed)
 		}
@@ -532,7 +548,19 @@ func (h *CatalogResourceHandler) SeriesSeason(ctx context.Context, v ItemViewer,
 		UserData:     h.items.getAggregateUserData(ctx, v, episodes),
 	}
 	h.items.resolveSeasonPlayTarget(ctx, v, id, &resp)
-	return resp, nil
+	return h.withSeasonAvailability(ctx, v, id, resp), nil
+}
+
+// withSeasonAvailability fills Availability the same way the season list does,
+// so opening one season keeps the badge the collection already showed. It is a
+// no-op for v1 viewers: Availability is json:"-" there.
+func (h *CatalogResourceHandler) withSeasonAvailability(ctx context.Context, v ItemViewer, seriesID string, season seasonResponse) seasonResponse {
+	if !v.IncludeCardAvailability {
+		return season
+	}
+	seasons := []seasonResponse{season}
+	h.items.attachSeasonListAvailability(ctx, v.Access, seriesID, seasons)
+	return seasons[0]
 }
 
 // SeasonEpisodes answers the episodes of a series' season by number.

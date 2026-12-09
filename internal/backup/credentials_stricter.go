@@ -36,6 +36,13 @@ type stricterFlag struct {
 	absentOff      bool
 	describeAbsent string
 	rollsBack      string
+	// addMissing is the column's definition, for a restriction added after
+	// backups were taken. A backup without the column gets it added when a
+	// live row holds the stricter value, so the live restriction is kept
+	// rather than lifted by the column's default. Only a column whose
+	// migration adds it with ADD COLUMN IF NOT EXISTS may set it: that
+	// migration then runs over the restored database without failing.
+	addMissing string
 }
 
 // whyAccountsRollBack is why account switches roll back with the account:
@@ -52,9 +59,13 @@ const (
 	tablePersonalCollections = "user_personal_collections"
 )
 
-// The keys a row is matched by.
+// The keys a row is matched by. An account is matched by its name and when
+// it was created, as sameAccount matches one: a live account created since
+// the backup can hold an id, and even a name, that another account has in
+// the backup. The time is written in UTC, so neither session's time zone
+// changes it.
 const (
-	accountKey = `lower(coalesce(t.username, t.email, ''))`
+	accountKey = `lower(coalesce(t.username, t.email, '')) || ' ' || to_char(t.created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD HH24:MI:SS.US')`
 	pluginKey  = `t.plugin_id`
 	noKey      = `''`
 	profileKey = `t.user_id::text`
@@ -83,6 +94,11 @@ var stricterFlags = func() []stricterFlag {
 			describe: `format('account %s kept without password sign-in', t.username)`, rollsBack: whyAccountsRollBack},
 		{table: tableUsers, column: "password_change_required", stricter: true, key: accountKey, scope: everyRow,
 			describe: `format('account %s still must change its password', t.username)`},
+		// An account an administrator pinned since the backup keeps the pin,
+		// so turning a sign-in provider's group rules back on after the
+		// restore doesn't move it.
+		{table: tableUsers, column: "access_group_pinned", stricter: true, key: accountKey, scope: everyRow,
+			describe: `format('account %s keeps the access group an administrator set', t.username)`},
 		// Plugins run as the server: one an admin turned off stays off (its
 		// carried sign-in links then sign no one in), and one removed since
 		// the backup comes back off. Nothing a restore does turns one on.
@@ -107,6 +123,10 @@ var stricterFlags = func() []stricterFlag {
 		// Outbound integrations, with credentials restored beside them.
 		flag("history_import_sources", columnEnabled, false, "history import source"),
 		flag("request_integrations", columnEnabled, false, "request integration"),
+		flag("issue_tracker_connections", columnEnabled, false, "issue tracker connection"),
+		flag("issue_tracker_connections", "match_by_email", false, "issue tracker email matching"),
+		flag("issue_tracker_connections", "relay_comments", false, "issue tracker comment sharing"),
+		flag("issue_tracker_connections", "show_tracker_messages", false, "issue tracker messages shown to reporters"),
 		flag("request_routes", columnEnabled, false, "request route"),
 		{table: "subtitle_provider_config", column: columnEnabled, stricter: false, id: "t.provider_name", key: noKey, scope: everyRow,
 			describe: `format('subtitle provider %s kept off', t.provider_name)`},
@@ -118,6 +138,8 @@ var stricterFlags = func() []stricterFlag {
 		flag("request_settings", "requests_enabled", false, "requests"),
 		flag("request_settings", "global_auto_approval_enabled", false, "requests"),
 		flag("request_settings", "watchlist_requests", false, "requests"),
+		// What users may report.
+		flag("issue_settings", columnEnabled, false, "issue reporting"),
 		// A child profile, and a profile's restrictions, never loosen.
 		{table: tableUserProfiles, column: "is_child", stricter: true, key: profileKey, scope: everyRow,
 			describe: `format('profile %s kept a child profile', t.name)`},
@@ -125,6 +147,9 @@ var stricterFlags = func() []stricterFlag {
 			describe: `format('profile %s kept its library restriction', t.name)`},
 		{table: tableUserProfiles, column: "require_advisory_age", stricter: true, key: profileKey, scope: everyRow,
 			describe: `format('profile %s kept its advisory-age requirement', t.name)`},
+		{table: tableUserProfiles, column: "requests_blocked", stricter: true, key: profileKey, scope: everyRow,
+			describe:   `format('profile %s kept its block from requests', t.name)`,
+			addMissing: "boolean NOT NULL DEFAULT false"},
 		// A collection its owner stopped sharing stays private, and one
 		// deleted since comes back unshared.
 		{table: tablePersonalCollections, column: "is_shared", stricter: false, key: noKey, scope: everyRow,
@@ -144,7 +169,7 @@ var stricterFlags = func() []stricterFlag {
 				describe: fmt.Sprintf(`format('access group %%s kept without %s', t.name)`, what)})
 	}
 	// A profile that turned a notification off keeps it off.
-	for _, column := range []string{columnEnabled, "notify_favorites", "notify_watchlist", "notify_continue_watching", "notify_next_up"} {
+	for _, column := range []string{columnEnabled, "notify_next_up"} {
 		flags = append(flags, stricterFlag{table: "notification_preferences", column: column, stricter: false,
 			id: `t.user_id::text || ':' || t.profile_id`, key: noKey, scope: everyRow,
 			describe: fmt.Sprintf(`format('notifications of profile %%s kept off (%s)', t.profile_id)`, column)})
@@ -182,8 +207,10 @@ const (
 // not stricterFlags, each with why the backup's value is the one to keep.
 var restoredFlagColumns = map[string]string{
 	"access_groups.is_default":                                "which group new accounts join; the invitation carry compares the policy it grants",
+	"admin_playback_history.compat_origin":                    whyHistory,
 	"admin_playback_history.completed":                        whyHistory,
 	"admin_playback_history.measured":                         whyHistory,
+	"admin_playback_history.route_facts_recorded":             whyHistory,
 	"autoscan_settings.id":                                    whyKey,
 	"download_artifacts.progress_unavailable":                 whyFacts,
 	"download_artifacts.tone_map_dv_bl_compat_id_present":     whyFacts,
@@ -200,6 +227,7 @@ var restoredFlagColumns = map[string]string{
 	"episode_catalog_entries.has_hdr":                         whyFacts,
 	"episode_catalog_entries.has_non_dolby_vision":            whyFacts,
 	"episode_catalog_entries.has_non_hdr":                     whyFacts,
+	"episodes.unlisted":                                       whyFacts,
 	"item_videos.is_official":                                 whyFacts,
 	"library_collections.featured":                            whyShown,
 	"library_collections.poster_auto_generated":               whyShown,
@@ -228,15 +256,18 @@ var restoredFlagColumns = map[string]string{
 	"page_sections.enabled":                                   whyShown,
 	"page_sections.featured":                                  whyShown,
 	"page_sections.web_only":                                  whyShown,
-	"profile_series_interest.continue_watching":               whyDerived,
-	"profile_series_interest.favorite":                        whyDerived,
 	"profile_series_interest.next_up_candidate":               whyDerived,
-	"profile_series_interest.watchlist":                       whyDerived,
 	"request_routes.is_fallback":                              whyRouting,
 	"request_routes.skip_uhd":                                 whyRouting,
 	"request_routing.id":                                      whyKey,
 	"request_settings.force_dual_quality":                     "what a request asks for, not whether one may be made",
 	"request_settings.id":                                     whyKey,
+	"issue_settings.id":                                       whyKey,
+	"issue_tracker_connections.last_check_ok":                 "the last connection test's result",
+	"issue_tracker_connections.relays_messages":               "what the tracker's plugin last declared",
+	"media_issues.tracker_generation_rebase":                  "set by a restore so status changes wait for the tracker's newer ones",
+	"media_issues.tracker_create_attempted":                   "whether a tracker may hold a copy, which keeps the issue from being dropped",
+	"media_issues.filing_held":                                "whether the tracker held the last create for an administrator's check",
 	"series_root_match_queue.lease_forced_rerun":              whyQueue,
 	"series_root_match_queue.rerun_requested":                 whyQueue,
 	"user_downloads.transcoded":                               whyFacts,
@@ -256,6 +287,7 @@ var restoredFlagColumns = map[string]string{
 	"user_watch_progress.completed":                           whyHistory,
 	"user_watch_progress.hide_from_continue":                  "a Home preference",
 	"user_watch_progress.last_hdr":                            whyHistory,
+	"users.access_group_assignment_pending":                   "a retry marker for the provider access-group sweep, which acts only while a mapping is on, and every mapping is restored turned off (pauseGroupMappings)",
 	"users.is_owner":                                          "exactly one owner; the credential carry refuses keys of an account with more authority",
 }
 
@@ -293,27 +325,34 @@ func readStricterFlags(ctx context.Context, tx pgx.Tx) ([]liveFlags, error) {
 }
 
 // keepStricterFlags sets, in the restored database, each flag of a row
-// that is also live at its stricter value, and returns what it kept.
-func keepStricterFlags(ctx context.Context, tx pgx.Tx, live []liveFlags) ([]string, error) {
-	var kept []string
+// that is also live at its stricter value, and records what it kept.
+func keepStricterFlags(ctx context.Context, tx pgx.Tx, live []liveFlags, result *CarriedCredentials) error {
 	for i, f := range stricterFlags {
 		// A backup taken before the column existed has nothing to keep;
-		// the restored server adds it with its default when it migrates.
-		var has bool
-		if err := tx.QueryRow(ctx, `SELECT EXISTS (SELECT 1 FROM pg_attribute
-			WHERE attrelid = to_regclass($1) AND attname = $2 AND attnum > 0 AND NOT attisdropped)`, f.table, f.column).Scan(&has); err != nil {
-			return nil, err
+		// the restored server adds it with its default when it migrates,
+		// unless the flag adds it here to keep a live restriction.
+		has, err := columnExists(ctx, tx, f.table, f.column)
+		if err != nil {
+			return err
 		}
 		if !has {
-			continue
+			if f.addMissing == "" || live[i].stricter == "[]" {
+				continue
+			}
+			if _, err := tx.Exec(ctx, fmt.Sprintf(`ALTER TABLE %s ADD COLUMN IF NOT EXISTS %s %s`, f.table, f.column, f.addMissing)); err != nil {
+				return fmt.Errorf("%s.%s: %w", f.table, f.column, err)
+			}
 		}
 		sql := fmt.Sprintf(`UPDATE %[1]s t SET %[2]s = $2 FROM json_to_recordset($1::json) AS l(id text, key text)
 			WHERE %[5]s = l.id AND %[3]s = l.key AND t.%[2]s IS DISTINCT FROM $2 RETURNING %[4]s`, f.table, f.column, f.key, f.describe, f.idOf())
 		names, err := collectKept(ctx, tx, sql, live[i].stricter, f.stricter)
 		if err != nil {
-			return nil, fmt.Errorf("%s.%s: %w", f.table, f.column, err)
+			return fmt.Errorf("%s.%s: %w", f.table, f.column, err)
 		}
-		kept = append(kept, names...)
+		result.Stricter = append(result.Stricter, names...)
+		if f.table == "plugin_installations" && len(names) > 0 {
+			result.pluginProvisionRestricted = true
+		}
 		if !f.absentOff {
 			continue
 		}
@@ -321,11 +360,14 @@ func keepStricterFlags(ctx context.Context, tx pgx.Tx, live []liveFlags) ([]stri
 			SELECT 1 FROM json_to_recordset($1::json) AS l(id text, key text) WHERE %[5]s = l.id AND %[3]s = l.key) RETURNING %[4]s`,
 			f.table, f.column, f.key, f.describeAbsent, f.idOf())
 		if names, err = collectKept(ctx, tx, sql, live[i].present, f.stricter); err != nil {
-			return nil, fmt.Errorf("%s.%s: %w", f.table, f.column, err)
+			return fmt.Errorf("%s.%s: %w", f.table, f.column, err)
 		}
-		kept = append(kept, names...)
+		result.Stricter = append(result.Stricter, names...)
+		if f.table == "plugin_installations" && len(names) > 0 {
+			result.pluginProvisionRestricted = true
+		}
 	}
-	return kept, nil
+	return nil
 }
 
 // collectKept runs an UPDATE … RETURNING a description of each row.

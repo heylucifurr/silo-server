@@ -123,7 +123,13 @@ Sonarr/Radarr plugin's terms, with the plugin's own anime overlay off, so the
 existing plugin follows the route without knowing about routing. Each target
 records the route that sent it. A server a route sends to cannot be deleted
 until the route stops using it, so deleting a server never silently reroutes
-titles, and it cannot be switched to the type the route's media type cannot use
+titles. An enabled server with queued or downloading targets cannot be deleted
+either, since it can still finish them. A disabled server is never asked about
+its targets again, and no plugin reports on a server whose installation is gone
+(after [rebinding](#without-a-router), which a delete runs first), so deleting
+either one fails its queued and downloading targets and settles their requests
+from what is left, leaving them retryable. A server also
+cannot be switched to the type the route's media type cannot use
 (Sonarr for movies, Radarr for series) or stop taking that media type. A chosen
 server that is disabled, not set up (no installation, or no key when its plugin
 needs one; see [Without a router](#without-a-router)), of the wrong type
@@ -235,12 +241,16 @@ the target aggregate: a target change always recomputes the request's status fro
 its targets, because after submission the targets are the source of truth.
 
 Decline and cancel apply to requests nothing has been sent for: `pending` ones,
-and `approved` ones with no target and no live submission lease (waiting for the
-library, or backing off after a failed send). Once a submission is in flight or
-a target exists, the request stays in the pipeline until it completes or fails,
+and `approved` ones with no live submission lease and no target other than a
+failed one (waiting for the library, or backing off after a failed send). Once a
+submission is in flight or any other target exists, the request stays in the
+pipeline until it completes or fails,
 because withdrawing it could leave the downstream service's state diverged from
 Silo's. Retry reopens a `failed` request to `approved` + `active` in one guarded
-write.
+write. When the request had delivered one quality, it keeps that target and
+resends only the failed tiers. The library never completes such a retry: the
+title is present because of the delivered copy, which says nothing about the
+tiers being resent. Only the resend or its final failure ends the retry.
 
 Remove (`removeFailedRequest`, `DELETE /api/v2/requests/{id}`) deletes a
 `failed` request for its owner or an admin, with its targets, events and
@@ -285,8 +295,11 @@ A submission converges the request's targets to the qualities it currently
 wants. A failed target for a quality it no longer wants is deleted, but only
 when that quality set was resolved without error. A failed entitlement lookup
 or a connection skipped for a missing key makes the set look smaller than it
-is, so in either case every failed target is kept for an admin to see. If
-nothing is left to send, the remaining targets decide the status.
+is, so in either case every failed target is kept for an admin to see. A
+failed target for a quality being resent stays until the attempt records its
+result, which replaces it in the same transaction, so a resend that errors
+keeps the failure through the backoff. If nothing is left to send, the
+remaining targets decide the status.
 
 ## Season requests
 
@@ -309,6 +322,21 @@ plugin, including every one built before the flag existed, ignores the seasons
 and takes the whole series. The host reads the flag from the capability
 metadata stored at install, so checking it never launches the plugin.
 
+Season numbers are TMDB's, and download services number some series
+differently (often anime: one 24-episode TMDB season can be two 12-episode
+seasons on Sonarr). So the request also carries each requested season's TMDB
+first air date and episode count (`RequestDescriptor.season_details`), stored
+with the request when it is made (`media_requests.season_details`). A plugin
+matches the season as the first `episode_count` regular episodes, in airing
+order, that its service lists as airing on or after `first_air_date`. When
+fewer match, it uses the ones it finds; it falls back to the season number
+when the detail has no date or count, or when no episode matches. A season
+TMDB lists without an air date yet goes with neither. A request without
+routing facts (made while TMDB was unreachable, or before the facts were
+kept) gets its details when a routed submission reads TMDB for the facts.
+Other requests made before the details were kept carry none and are matched
+by number.
+
 A series in the library can be requested for the seasons it lacks (aired and
 incomplete, or not aired yet) when no download server takes series, in which
 case the library fulfills the request, or when every enabled download server
@@ -330,6 +358,11 @@ cannot take seasons was set up. One whose seasons are already complete in the
 library when it is approved is not sent; the reconcile pass completes it. If routing facts read after the submission
 claim choose a server that cannot, that tier is not sent and the attempt fails
 with a message naming the server.
+
+A Retry of a season request that delivered one quality skips both checks. The
+library holds the delivered copy, so its seasons say nothing about the tier
+that failed. The request is claimed and resends only its failed tiers, and only
+the servers those tiers go to must take seasons.
 
 A season is complete when every aired episode of it has a file in an enabled
 library, judged by the library's own provider metadata, so no external service
@@ -369,8 +402,8 @@ A profile that finds a title someone else already requested can follow it
 instead of requesting it again (`PUT`/`DELETE
 /api/v2/requests/follows/{media_type}/{tmdb_id}`). Following needs the same
 access as requesting: requests enabled, the account allowed to request and not
-blocked by its request limit, and the title within the profile's rating
-ceiling. It is refused for a title with no open request (request it instead);
+blocked by its request limit, the profile not blocked from requests, and the
+title within the profile's rating ceiling. It is refused for a title with no open request (request it instead);
 the insert itself checks for the open request and holds a share lock on its
 row until the follow commits, so a follow cannot land just after the request
 was declined, cancelled or completed, and miss that transition's follow
@@ -402,7 +435,9 @@ nothing to follow); `GET /requests/status` advertises `follow_supported`.
 
 Adding a movie or series the library doesn't have to a watchlist
 ([External watchlist titles](external-watchlist.md)) can also request it, so the
-fulfilled notification tells the profile when it arrives. This happens only
+fulfilled notification tells the profile when it arrives (without a request,
+the watchlist arrival notice does; see
+[Notifications](notifications.md#watchlist-arrivals)). This happens only
 when requests are on, the server's `request_settings.watchlist_requests` is on
 (default on), the profile's `requests.watchlist_auto_request` setting is on
 (default on), and the account may request (`RequestCapabilityAllowed`). A
@@ -447,6 +482,17 @@ connection that exists but cannot be used (no API key, not bound to a plugin
 installation) is a setup problem instead: the submission retries with backoff
 and records the reason in `last_error`, so fixing the connection lets the
 request through.
+A connection records the plugin it belongs to in `plugin_id`, which a database
+trigger sets from the installation the row names whenever that changes.
+Uninstalling a plugin and installing it again gives it a new installation id,
+so a retryable plugin lifecycle hook, also run at startup, moves each
+connection whose installation is gone to the current installation of its own
+plugin. It never moves a connection, or its API key, to another plugin that
+offers the same capability. A connection with no recorded plugin stays unbound
+until an admin deletes it.
+A Retry of a request that delivered one quality is handled the same way, since
+the library cannot complete it. With no router to resend the failed tier, it
+backs off with the reason and then fails again.
 
 A connection needs an API key unless its plugin declares
 `request_router.api_key_optional` in its manifest. The host reads the
@@ -482,7 +528,9 @@ Every five minutes the reconcile pass submits approved requests, asks the router
 for target status, and completes open and failed requests whose media is present
 in the library.
 Completing from the library skips an approved request while its submission lease
-is live, so it cannot race a router call that is creating targets.
+is live, so it cannot race a router call that is creating targets. It also
+skips an approved request with a `completed` target, which is a Retry
+resending its failed tiers, and the pass submits that request instead.
 Every API process runs the task manager, so an advisory lock lets one server run
 each pass. A pass has two rotations. In-flight requests (`approved`, `queued`,
 `downloading`) get router calls. Requests only the library can complete
@@ -491,6 +539,20 @@ else, so a backlog of them cannot slow the router polling. Each rotation takes
 candidates in `last_reconciled_at` order, stamps each one when checked, even if
 it errors, and looks presence up in one batch per media type. The 30-day bound
 keeps an upgrade from completing, and notifying, a backlog of old failures.
+
+An in-flight request whose media is in the library still completes through its
+targets, so a download under way is not orphaned. The stalled-target backstop
+covers a router that never reports completion: once presence confirms the
+media, it completes a target with `external_status` `presence_confirmed` when
+the target has gone without a status change for 24 hours while `queued`, or
+72 hours while `downloading`. Seerr, for one, can leave a movie in PROCESSING
+for good after the file is imported. Because presence matches the title only,
+a `downloading` target is kept while it has download progress on record (only a
+plugin that reports progress keeps any, and an unanswered check clears it), on a
+whole-series request, and on a request that also has a target at another
+quality, unless that target failed or was itself completed by presence. As
+everywhere else, a season request counts as present only once every requested
+season is complete.
 
 A second task, `refresh_request_downloads`, runs every minute between reconcile
 passes (see [Download progress](#download-progress)). It asks only about
@@ -725,7 +787,10 @@ written for the admin who fixes the submission: it can name a server or a
 routing rule, or pass on a plugin's own error text. A requester still sees the
 request's state and `outcome_reason`, and each target's quality, status and
 `download`. An admin sees every field, on those operations and on the
-`/api/v2/admin/requests` operations.
+`/api/v2/admin/requests` operations, except that an API key with scopes (the
+`admin:monitor:read` monitoring scope) reads the admin request list without
+any `last_error`, target `instance_name` or target `route_name`, and the
+request events without their `message`.
 
 On these profile routes, "admin" means the acting admin
 (`apimw.ActingAdmin`, see [api-contract.md](api-contract.md)): an admin account
@@ -782,19 +847,47 @@ These details of that call matter, each learned the hard way:
   closing the Silo record alone: the title would stay in Radarr or Sonarr with
   nothing pointing at it. The admin removes it there by hand, or deletes Silo
   only.
+A request keeps `poster_path` and `backdrop_path` only as TMDB image paths
+(one file name under the root, such as `/abc.jpg`). Create drops a value in any
+other shape, and the TMDB detail read fills it. Admin request reads add
+`poster_url`, a stable path to `getAdminRequestPoster`, which serves the TMDB
+poster through the server so a monitoring tool never loads TMDB itself. It reads
+the stored row only, so it answers while requests are turned off. See
+[admin request posters](../images-api.md#admin-request-posters).
 
 ## Who can request
 
 Whether an account may request, whether its requests need approval, and how
 many it may make resolve in layers: the account's own settings, then its
 access group's (`request_group_limits`), then the server-wide request
-settings. A layer set to inherit defers to the next; admins are never capped
-by a group. An account is blocked in one of two places only: requests turned
-off server-wide, or the requests switch on the account or its access group
-(`requests_allowed`). The older `blocked` limit and approval modes on an
-account are still honored when an API client writes them, but the migration
-that added group limits moved existing ones onto the account's switch and no
-editor offers them.
+settings. A layer set to inherit defers to the next. Admin accounts skip
+their group and are never capped by a quota from any layer, so their usage is
+not counted; approval and blocking still apply to them. An account is blocked
+in one of two places only: requests turned off server-wide, or the requests
+switch on the account or its access group (`requests_allowed`). The older
+`blocked` limit and approval modes on an account are still honored when an API
+client writes them, but the migration that added group limits moved existing
+ones onto the account's switch and no editor offers them.
+
+A household manager can also block one profile from requests while the account
+and its other profiles keep them (`requests_allowed` on the v2 profile, stored
+as `user_profiles.requests_blocked` so existing profiles stay allowed). The
+block layers on the account's switch: a request is allowed only when both
+allow it. It also closes request discovery (search, the discover rails, title
+detail, and the studio, network and genre browse), because discovery browses
+TMDB and the library's parental controls reach it only as a US certification
+filter, and the advisory-age limit not at all. An account denied requests keeps
+discovery, as before; clients hide the feature on the capability's `allowed`.
+For a blocked profile `getRequestStatus` reports `allowed: false` and
+`watchlist_titles_supported: false`: the watchlist's titles outside the library
+come from TMDB, so their operations answer 403 like discovery, and its
+watchlist adds request nothing. The onboarding tour leaves out its requests
+step, as it does for a child profile. It can still list, read and cancel the
+requests it made before the block, and only those: `listMyRequests` leaves
+out the account's other profiles' requests before paging, and `getRequest`
+and cancel answer 403 for them, because their titles come from TMDB too. Like the other profile
+access fields, only the household manager can change it, and changing it bumps
+the account's access policy revision.
 
 The quota counts the requests an account made in the window, except those
 declined or failed: those give their slot back. A cancelled request keeps

@@ -54,7 +54,8 @@ const seasonColumns = `content_id, series_id, season_number, title, default_meta
 	air_date, poster_path, poster_source_path, poster_thumbhash,
 	metadata_s3_path, metadata_etag, metadata_source,
 	created_at, updated_at,
-	backdrop_path, backdrop_source_path, backdrop_thumbhash, locked_fields`
+	backdrop_path, backdrop_source_path, backdrop_thumbhash, locked_fields,
+	original_title, tagline, imdb_id, tmdb_id, tvdb_id`
 
 // scanSeason scans a single row into a *models.Season.
 func scanSeason(row pgx.Row) (*models.Season, error) {
@@ -79,6 +80,11 @@ func scanSeason(row pgx.Row) (*models.Season, error) {
 		&s.BackdropSourcePath,
 		&s.BackdropThumbhash,
 		&s.LockedFields,
+		&s.OriginalTitle,
+		&s.Tagline,
+		&s.ImdbID,
+		&s.TmdbID,
+		&s.TvdbID,
 	)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
@@ -114,6 +120,11 @@ func scanSeasons(rows pgx.Rows) ([]*models.Season, error) {
 			&s.BackdropSourcePath,
 			&s.BackdropThumbhash,
 			&s.LockedFields,
+			&s.OriginalTitle,
+			&s.Tagline,
+			&s.ImdbID,
+			&s.TmdbID,
+			&s.TvdbID,
 		)
 		if err != nil {
 			return nil, fmt.Errorf("scanning season row: %w", err)
@@ -128,7 +139,7 @@ func scanSeasons(rows pgx.Rows) ([]*models.Season, error) {
 
 // seasonArtworkAssignments keeps a season poster an admin picked after the
 // writer read the season; see lockedArtworkAssignments.
-var seasonArtworkAssignments = lockedArtworkAssignments("seasons", seriesImagesLockedSQL("seasons"),
+var seasonArtworkAssignments = lockedArtworkAssignments("seasons", childSlotLockedSQL("seasons", fieldPosterLocked),
 	"poster_path", "poster_source_path", "poster_thumbhash")
 
 // writeSeasonBackdrops sets the backdrop of each season marked WriteBackdrop,
@@ -136,8 +147,9 @@ var seasonArtworkAssignments = lockedArtworkAssignments("seasons", seriesImagesL
 // the slot from the current row rather than the writer's earlier read, so
 // unmarked writers keep whatever is stored, a marked one replaces or clears
 // it, and one marked BackdropFillOnly only fills a backdrop that is still
-// empty. While the series has Images locked, a stored backdrop stays, as
-// lockedArtworkAssignments keeps a poster.
+// empty. While the season's backdrop is locked (its own lock or the series'
+// Images lock), a stored backdrop stays, as lockedArtworkAssignments keeps a
+// poster.
 func writeSeasonBackdrops(ctx context.Context, tx pgx.Tx, seasons []*models.Season) error {
 	var seriesIDs, paths, sources, thumbhashes []string
 	var numbers []int32
@@ -172,7 +184,7 @@ func writeSeasonBackdrops(ctx context.Context, tx pgx.Tx, seasons []*models.Seas
 		  AND (seasons.backdrop_path, seasons.backdrop_source_path, seasons.backdrop_thumbhash)
 			IS DISTINCT FROM (target.path, target.source_path, target.thumbhash)
 		  AND NOT (target.fill_only AND seasons.backdrop_path <> '')
-		  AND NOT (`+seriesImagesLockedSQL("seasons")+` AND seasons.backdrop_path <> '')`,
+		  AND NOT (`+childSlotLockedSQL("seasons", fieldBackdropLocked)+` AND seasons.backdrop_path <> '')`,
 		seriesIDs, numbers, paths, sources, thumbhashes, fillOnly)
 	if err != nil {
 		return fmt.Errorf("writing season backdrops: %w", err)
@@ -181,10 +193,11 @@ func writeSeasonBackdrops(ctx context.Context, tx pgx.Tx, seasons []*models.Seas
 }
 
 // ClearBackdropsExcept clears the backdrop of every season of seriesID whose
-// number is not in keep, unless the series has Images locked. Identify uses it
+// number is not in keep, unless that backdrop is locked (the season's own
+// lock or the series' Images lock). Identify uses it
 // for seasons the corrected match no longer names, which may show the
 // previous match's art. It locks the rows first and updates only those, so a
-// pick published meanwhile is either seen with its images lock or waits.
+// pick published meanwhile is either seen with its lock or waits.
 func (r *SeasonRepository) ClearBackdropsExcept(ctx context.Context, seriesID string, keep []int32) error {
 	if keep == nil {
 		keep = []int32{}
@@ -206,7 +219,7 @@ func (r *SeasonRepository) ClearBackdropsExcept(ctx context.Context, seriesID st
 			UPDATE seasons
 			SET backdrop_path = '', backdrop_source_path = '', backdrop_thumbhash = '', updated_at = NOW()
 			WHERE content_id = ANY($1::text[])
-			  AND NOT `+seriesImagesLockedSQL("seasons"), contentIDs)
+			  AND NOT `+childSlotLockedSQL("seasons", fieldBackdropLocked), contentIDs)
 		return err
 	})
 	if err != nil {
@@ -497,10 +510,15 @@ func (r *SeasonRepository) UpdateMetadata(ctx context.Context, contentID string,
 	}
 
 	addString("title", upd.Title)
+	addString(childColumnOriginalTitle, upd.OriginalTitle)
 	addString("overview", upd.Overview)
+	addString(childColumnTagline, upd.Tagline)
+	addString(childColumnImdbID, upd.ImdbID)
+	addString(childColumnTmdbID, upd.TmdbID)
+	addString(childColumnTvdbID, upd.TvdbID)
 	if upd.LockedFields != nil {
 		setClauses = append(setClauses, fmt.Sprintf("locked_fields = $%d", argIdx))
-		args = append(args, lockableFields(*upd.LockedFields, seasonLockedColumns))
+		args = append(args, lockableFields(*upd.LockedFields, seasonLockedColumns, seasonArtworkLocks))
 		argIdx++
 	}
 	addInt("season_number", upd.SeasonNumber)
