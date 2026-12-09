@@ -39,6 +39,12 @@ vi.mock("@/hooks/queries/settingValues", () => ({
   useClearSettingValue: (...args: unknown[]) => mocks.useClearSettingValue(...args),
 }));
 
+// Pin labels read a query; the mock keeps the menu editor provider-free here.
+vi.mock("@/hooks/queries/pinLabels", () => ({
+  menuItemPinRef: () => null,
+  usePinLabel: () => (item: { label?: string }) => item?.label ?? "",
+}));
+
 // The menu editor writes the administrator default now, not a profile setting.
 vi.mock("@/hooks/queries/admin/settings", () => ({
   useAdminServerSettings: (...args: unknown[]) => mocks.useAdminServerSettings(...args),

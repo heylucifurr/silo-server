@@ -315,7 +315,7 @@ function ActivateDeviceRequest() {
   switch (details?.status) {
     case "approved":
       if (remotePlayback) {
-        resultMessage = `This request was approved in the ${serverName} app.`;
+        resultMessage = t("web.auth.activate.result.remoteApproved");
       } else if (isQuickConnect) {
         if (!approvedProfile) {
           resultMessage = t("web.auth.activate.result.quickConnectApproved");
@@ -339,7 +339,7 @@ function ActivateDeviceRequest() {
       break;
     case "consumed":
       if (remotePlayback) {
-        resultMessage = `This request was approved in the ${serverName} app.`;
+        resultMessage = t("web.auth.activate.result.remoteApproved");
       } else if (isQuickConnect) {
         resultMessage = t("web.auth.activate.result.quickConnectSignedIn");
       } else if (!approvedHere) {
@@ -358,13 +358,15 @@ function ActivateDeviceRequest() {
       );
       break;
     case "canceled":
-      resultMessage = remotePlayback
-        ? `The TV stopped waiting. Send playback from the ${serverName} app again.`
-        : "This TV stopped waiting. Start again on the TV.";
+      resultMessage = t(
+        remotePlayback
+          ? "web.auth.activate.result.remoteCanceled"
+          : "web.auth.activate.result.canceled",
+      );
       break;
     case "expired":
       if (remotePlayback) {
-        resultMessage = `This request expired. Send playback from the ${serverName} app again.`;
+        resultMessage = t("web.auth.activate.result.remoteExpired");
       } else if (isQuickConnect) {
         resultMessage = t("web.auth.activate.result.quickConnectExpired");
       } else {
@@ -485,14 +487,11 @@ function ActivateDeviceRequest() {
               {details.status === "pending" ? (
                 remotePlayback ? (
                   <div className="space-y-4">
-                    <p className="text-sm">
-                      This request comes from the {serverName} app that sent playback to this TV.
-                      Approve it in that app.
-                    </p>
+                    <p className="text-sm">{t("web.auth.activate.remotePlaybackApproveInApp")}</p>
                     <p className="text-muted-foreground text-sm">
                       {t("web.auth.activate.remotePlaybackCantApprove")}
                     </p>
-                    {/* No app hand-off button: the apps' link opens their TV
+                    {/* No "Open in the Silo app": the apps' link opens their TV
                         sign-in, which can't approve a handoff. */}
                     {user && !isImpersonating ? (
                       <>
@@ -520,7 +519,7 @@ function ActivateDeviceRequest() {
                     {appLink ? (
                       <Button asChild className="w-full">
                         <a href={appLink}>
-                          <Smartphone aria-hidden="true" /> Open in the {serverName} app
+                          <Smartphone aria-hidden="true" /> {t("web.auth.openInApp")}
                         </a>
                       </Button>
                     ) : null}

@@ -41,7 +41,6 @@ import { useT, type Translate } from "@/i18n";
 import { FieldGroup } from "./FieldGroup";
 import { SettingField } from "./SettingField";
 import { cleanPath } from "./settingsPathDefaults";
-import { useBranding } from "@/hooks/useBranding";
 
 type SettingsForm = ReturnType<typeof useSettingsForm>;
 
@@ -263,7 +262,6 @@ function S3Group({
   publicBackendChangePending?: boolean;
   locationFieldsDisabled?: boolean;
 }) {
-  const { serverName } = useBranding();
   const t = useT();
   const checkConnection = useCheckAdminSettingsConnection();
   const [connectionResult, setConnectionResult] = useState<ConnectionCheckResponse | null>(null);
@@ -350,14 +348,14 @@ function S3Group({
                 {publicBackendChangePending
                   ? t("web.admin.settings.storage.s3.locationChangeFromLocal")
                   : scope === "private" && artworkLockedBackend !== "s3"
-                    ? `Saving this location opens a managed transition. You can start fresh or copy avatars, diagnostics, and catalog artifacts from where they are kept now; ${serverName} verifies the old and new locations before switching.`
-                    : `Saving this location opens a managed transition. You can start fresh or copy data from the current S3 storage; ${serverName} verifies the old and new locations before switching.`}
+                    ? t("web.admin.settings.storage.s3.locationChangePrivate")
+                    : t("web.admin.settings.storage.s3.locationChangeS3")}
               </p>
             ) : (
               <p className="text-muted-foreground mt-1">
                 {scope === "public"
-                  ? "The first artwork write records this location. Uploaded posters, collection artwork, and branding cannot be re-downloaded, so choose the bucket before scanning."
-                  : `${serverName} records a configured private bucket at startup. Choose it before storing avatars, diagnostics, or catalog artifacts; changing it later requires a managed transition.`}
+                  ? t("web.admin.settings.storage.s3.locationUnlockedPublic")
+                  : t("web.admin.settings.storage.s3.locationUnlockedPrivate")}
               </p>
             )}
           </div>
@@ -507,7 +505,6 @@ function S3Group({
 }
 
 export default function StorageSettings() {
-  const { serverName } = useBranding();
   const t = useT();
   const form = useSettingsForm({ keys: useMemo(() => KEYS, []) });
   const restartKeys = useRestartKeys();
@@ -927,9 +924,9 @@ export default function StorageSettings() {
             description={
               artworkLocked
                 ? artworkStorage?.backend === "s3"
-                  ? "Choose Automatic or Local disk to review a managed transition from S3."
-                  : "Edit the local path, or choose S3 and fill in Public storage. Saving opens a managed transition review."
-                : `Where ${serverName} keeps artwork, subtitles, and other library assets.`
+                  ? t("web.admin.settings.storage.backendLockedS3")
+                  : t("web.admin.settings.storage.backendLockedLocal")
+                : t("web.admin.settings.storage.backendDescription")
             }
             restartRequired={restartKeys.has("artwork.storage_backend")}
             managedByEnv={form.envVar("artwork.storage_backend")}
@@ -1085,8 +1082,7 @@ export default function StorageSettings() {
                   {t("web.admin.settings.storage.manualRestart.title")}
                 </p>
                 <p className="text-muted-foreground text-xs">
-                  The storage switch is committed, but this host could not restart {serverName}
-                  automatically. Restart the server to activate the new storage safely.
+                  {t("web.admin.settings.storage.manualRestart.body")}
                 </p>
               </div>
               <Button
@@ -1110,9 +1106,7 @@ export default function StorageSettings() {
                   : t("web.admin.settings.storage.dialog.titleArtwork")}
               </DialogTitle>
               <DialogDescription>
-                {serverName} verifies and copies the selected data before switching. Public catalog
-                references are reconciled in the background after restart when the public location
-                changes. The old storage is never deleted automatically.
+                {t("web.admin.settings.storage.dialog.description")}
               </DialogDescription>
             </DialogHeader>
 
@@ -1183,8 +1177,8 @@ export default function StorageSettings() {
                     {privateOnlyTransition
                       ? t("web.admin.settings.storage.dialog.targetPrivate")
                       : transitionBackend === "local"
-                        ? `Local disk (default ${serverName} behavior)`
-                        : "New S3 location"}
+                        ? t("web.admin.settings.storage.dialog.targetLocal")
+                        : t("web.admin.settings.storage.dialog.targetS3")}
                   </p>
                   <p className="text-muted-foreground mt-0.5 text-xs">
                     {privateOnlyTransition

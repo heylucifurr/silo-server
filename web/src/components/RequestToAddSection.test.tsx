@@ -45,14 +45,19 @@ function renderInRouter(child: ReactNode) {
 type GridProps = Extract<RequestToAddSectionProps, { variant: "grid" }>;
 
 /** Holds the grid's page the way Catalog does, minus the URL. */
-function PagedGrid(props: Omit<GridProps, "variant" | "page" | "onPageChange">) {
+function PagedGrid({
+  query = "",
+  libraryHadHits = false,
+  ...props
+}: Omit<GridProps, "variant" | "page" | "onPageChange" | "query" | "libraryHadHits"> &
+  Partial<Pick<GridProps, "query" | "libraryHadHits">>) {
   const [page, setPage] = useState(1);
   return (
     <RequestToAddSection
       {...props}
       variant="grid"
-      query=""
-      libraryHadHits={false}
+      query={query}
+      libraryHadHits={libraryHadHits}
       page={page}
       onPageChange={setPage}
     />

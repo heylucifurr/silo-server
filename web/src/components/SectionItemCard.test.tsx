@@ -133,7 +133,9 @@ describe("SectionItemCard", () => {
 
     expect(markup).toContain("Series A");
     expect(markup).toContain("New Season");
-    expect(markup).toContain("Season 2 · Back Again");
+    // TitleLineParts wraps the episode title in its own element, so match the
+    // rendered text with its markup stripped rather than the raw source.
+    expect(markup.replace(/<[^>]*>/g, "")).toMatch(/Season 2 . Back Again/);
     expect(markup).toContain("Wed, Apr 8");
     expect(markup).toContain("8:00 PM");
     expect(markup).not.toContain('data-watched-indicator="icon-only"');

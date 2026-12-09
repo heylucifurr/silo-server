@@ -49,11 +49,12 @@
     --accent-base: #1b1e25;
     --accent-foreground: #ffffff;
 
+    --destructive-base: #ef4444;
     --destructive: #ef4444;
     --destructive-foreground: #ffffff;
 
     --border-base: #26262c;
-    --input-base: #101216;
+    --input-base: #6a6a74;
     --ring: #ffffff;
 
     /* Charts: the upstream categorical set, which is validated for

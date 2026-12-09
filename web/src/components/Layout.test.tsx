@@ -74,7 +74,8 @@ vi.mock("@/components/ViewTransitionLink", () => ({
 vi.mock("@/components/ui/sheet", () => ({
   Sheet: ({ children }: { children: ReactNode }) => <>{children}</>,
   SheetTrigger: ({ children }: { children: ReactNode }) => <>{children}</>,
-  SheetContent: ({ children }: { children: ReactNode }) => <>{children}</>,
+  SheetClose: ({ children }: { children: ReactNode }) => <>{children}</>,
+  SheetContent: () => null,
   SheetHeader: ({ children }: { children: ReactNode }) => <>{children}</>,
   SheetTitle: ({ children }: { children: ReactNode }) => <>{children}</>,
 }));

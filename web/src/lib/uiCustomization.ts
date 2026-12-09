@@ -530,10 +530,10 @@ export function carouselCardWidthPx(
     size === "wide"
       ? WIDE_CAROUSEL_CARD_WIDTH_PX
       : slideWidth === "ranked"
-        ? RANKED_CAROUSEL_WIDTH_PX[size]
+        ? (RANKED_CAROUSEL_WIDTH_PX[size] ?? CAROUSEL_CARD_WIDTH_PX.standard)
         : slideWidth === "featured"
-          ? FEATURED_CAROUSEL_WIDTH_PX[size]
-          : CAROUSEL_CARD_WIDTH_PX[size];
+          ? (FEATURED_CAROUSEL_WIDTH_PX[size] ?? CAROUSEL_CARD_WIDTH_PX.standard)
+          : (CAROUSEL_CARD_WIDTH_PX[size] ?? CAROUSEL_CARD_WIDTH_PX.standard);
   return widthAt(table, viewportWidth);
 }
 
