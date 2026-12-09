@@ -93,7 +93,7 @@ it("refreshes the installation list when another install replaced the plugin fir
       problem(
         "conflict",
         409,
-        "Another install or update replaced this plugin while its package downloaded, so Silo didn't install it. Check the installed version and try again.",
+        "Another install or update replaced this plugin while its package downloaded, so WeFlix didn't install it. Check the installed version and try again.",
       ),
     );
   vi.stubGlobal("fetch", fetchMock);

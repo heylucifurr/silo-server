@@ -126,7 +126,7 @@ describe("issueSummary", () => {
             session_id: "sess-1",
             ended: false,
             play_method: "direct",
-            client_name: "Silo Web",
+            client_name: "WeFlix Web",
             client_version: "1.0",
             audio_track_index: 1,
             subtitle: null,
@@ -168,7 +168,7 @@ describe("issueSummary", () => {
     expect(summary).toContain("Version: 2160p HDR · HEVC");
     expect(summary).toContain("File: /media/tv/Severance/Season 01/S01E03.mkv (TV, Missing)");
     expect(summary).toContain("at 12:34");
-    expect(summary).toContain("Playback: direct, Silo Web 1.0, Audio track 1");
+    expect(summary).toContain("Playback: direct, WeFlix Web 1.0, Audio track 1");
     expect(summary).toContain(
       "Client: Subtitle delay -250 ms, Dropped frames 12, Decoder videotoolbox",
     );

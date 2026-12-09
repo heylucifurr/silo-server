@@ -2250,7 +2250,7 @@
   "settingsManifest.catalog.metadata_language.description": [
     {
       "type": 0,
-      "value": "A tartaléknyelv, amelyet a Silo a címekhez, leírásokhoz és borítóképekhez előnyben részesít."
+      "value": "A tartaléknyelv, amelyet a WeFlix a címekhez, leírásokhoz és borítóképekhez előnyben részesít."
     }
   ],
   "settingsManifest.catalog.metadata_language.label": [
@@ -2340,7 +2340,7 @@
   "settingsManifest.downloads.keep_watched.description": [
     {
       "type": 0,
-      "value": "A Silo nem javasolja a tárhely felszabadítását a már megnézett letöltésekből."
+      "value": "A WeFlix nem javasolja a tárhely felszabadítását a már megnézett letöltésekből."
     }
   ],
   "settingsManifest.downloads.keep_watched.label": [
@@ -2412,7 +2412,7 @@
   "settingsManifest.playback.audio_language.description": [
     {
       "type": 0,
-      "value": "Válassza ki, melyik beszélt nyelvet részesítse előnyben elsőként a Silo."
+      "value": "Válassza ki, melyik beszélt nyelvet részesítse előnyben elsőként a WeFlix."
     }
   ],
   "settingsManifest.playback.audio_language.label": [
@@ -2466,7 +2466,7 @@
   "settingsManifest.playback.auto_skip_intro.description": [
     {
       "type": 0,
-      "value": "A bevezetők automatikus átugrása, ha a Silo felismeri őket."
+      "value": "A bevezetők automatikus átugrása, ha a WeFlix felismeri őket."
     }
   ],
   "settingsManifest.playback.auto_skip_intro.label": [
@@ -2478,7 +2478,7 @@
   "settingsManifest.playback.auto_skip_recap.description": [
     {
       "type": 0,
-      "value": "Az „előző részek tartalmából” összefoglalók automatikus átugrása, ha a Silo felismeri őket."
+      "value": "Az „előző részek tartalmából” összefoglalók automatikus átugrása, ha a WeFlix felismeri őket."
     }
   ],
   "settingsManifest.playback.auto_skip_recap.label": [
@@ -2490,7 +2490,7 @@
   "settingsManifest.playback.buffering_quality_mode.description": [
     {
       "type": 0,
-      "value": "Mit tegyen a Silo Auto beállításnál, ha a lejátszás folyamatosan pufferel. A Silo mindig rákérdez, mielőtt csökkenti az Ön által választott minőséget."
+      "value": "Mit tegyen a WeFlix Auto beállításnál, ha a lejátszás folyamatosan pufferel. A WeFlix mindig rákérdez, mielőtt csökkenti az Ön által választott minőséget."
     }
   ],
   "settingsManifest.playback.buffering_quality_mode.label": [
@@ -2598,7 +2598,7 @@
   "settingsManifest.playback.intro_skip_mode.description": [
     {
       "type": 0,
-      "value": "Mit tegyen a Silo, amikor elkezdődik egy bevezető: hagyja, felajánlja a Bevezető átugrása gombot, vagy átugorja, és felajánlja a visszavonást."
+      "value": "Mit tegyen a WeFlix, amikor elkezdődik egy bevezető: hagyja, felajánlja a Bevezető átugrása gombot, vagy átugorja, és felajánlja a visszavonást."
     }
   ],
   "settingsManifest.playback.intro_skip_mode.label": [
@@ -2628,7 +2628,7 @@
   "settingsManifest.playback.max_bitrate_kbps.description": [
     {
       "type": 0,
-      "value": "Korlátozza, mekkora sávszélességet használhat a lejátszás. Korlát nélkül a Silo a választott felbontáshoz igazítja."
+      "value": "Korlátozza, mekkora sávszélességet használhat a lejátszás. Korlát nélkül a WeFlix a választott felbontáshoz igazítja."
     }
   ],
   "settingsManifest.playback.max_bitrate_kbps.label": [
@@ -2652,7 +2652,7 @@
   "settingsManifest.playback.preferred_quality.description": [
     {
       "type": 0,
-      "value": "Válassza ki, melyik minőséget részesítse előnyben a Silo."
+      "value": "Válassza ki, melyik minőséget részesítse előnyben a WeFlix."
     }
   ],
   "settingsManifest.playback.preferred_quality.label": [
@@ -2724,7 +2724,7 @@
   "settingsManifest.playback.show_marker_source.description": [
     {
       "type": 0,
-      "value": "Annak megjelenítése a Bevezető átugrása gomb felett, honnan származik az átugrás: a Silo saját felismeréséből, egy személytől vagy a jelölőt biztosító szolgáltatótól."
+      "value": "Annak megjelenítése a Bevezető átugrása gomb felett, honnan származik az átugrás: a WeFlix saját felismeréséből, egy személytől vagy a jelölőt biztosító szolgáltatótól."
     }
   ],
   "settingsManifest.playback.show_marker_source.label": [
@@ -2760,7 +2760,7 @@
   "settingsManifest.playback.subtitle_language.description": [
     {
       "type": 0,
-      "value": "Válassza ki, melyik feliratnyelvet részesítse előnyben elsőként a Silo."
+      "value": "Válassza ki, melyik feliratnyelvet részesítse előnyben elsőként a WeFlix."
     }
   ],
   "settingsManifest.playback.subtitle_language.label": [
@@ -2778,7 +2778,7 @@
   "settingsManifest.playback.subtitle_mode.description": [
     {
       "type": 0,
-      "value": "Mikor kapcsolja be a Silo a feliratokat."
+      "value": "Mikor kapcsolja be a WeFlix a feliratokat."
     }
   ],
   "settingsManifest.playback.subtitle_mode.label": [
@@ -3000,7 +3000,7 @@
   "settingsManifest.player.passout_threshold.description": [
     {
       "type": 0,
-      "value": "Hány epizód játszódjon le automatikusan, mielőtt a Silo megkérdezi, hogy még nézi-e. 0 esetén soha nem kérdez."
+      "value": "Hány epizód játszódjon le automatikusan, mielőtt a WeFlix megkérdezi, hogy még nézi-e. 0 esetén soha nem kérdez."
     }
   ],
   "settingsManifest.player.passout_threshold.label": [
@@ -3264,7 +3264,7 @@
   "settingsManifest.subtitle.matches_device.description": [
     {
       "type": 0,
-      "value": "Az operációs rendszer feliratstílusának használata a Silo stílusa helyett."
+      "value": "Az operációs rendszer feliratstílusának használata a WeFlix stílusa helyett."
     }
   ],
   "settingsManifest.subtitle.matches_device.label": [
@@ -3576,7 +3576,7 @@
   "settingsManifest.ui.theme.description": [
     {
       "type": 0,
-      "value": "A Silo felület színtémája."
+      "value": "A WeFlix felület színtémája."
     }
   ],
   "settingsManifest.ui.theme.label": [
@@ -5316,7 +5316,7 @@
   "web.admin.access.policy.baseline.intro": [
     {
       "type": 0,
-      "value": "Ezek a szabályok minden Silo-kiadással érkeznek, és mindig érvényesek — a Silo frissítése a felülbírálások érintése nélkül frissíti őket. Alább összefoglalók láthatók; az egyes kártyák alatti Rego-forrás a hiteles változat."
+      "value": "Ezek a szabályok minden WeFlix-kiadással érkeznek, és mindig érvényesek — a WeFlix frissítése a felülbírálások érintése nélkül frissíti őket. Alább összefoglalók láthatók; az egyes kártyák alatti Rego-forrás a hiteles változat."
     }
   ],
   "web.admin.access.policy.baseline.loadFailed": [
@@ -5856,7 +5856,7 @@
   "web.admin.access.policy.editor.disabledNote": [
     {
       "type": 0,
-      "value": "Ez a felülbírálás le van tiltva: a Silo alapszabályzata változatlanul érvényes, amíg a felülbírálások listájából újra nem engedélyezik."
+      "value": "Ez a felülbírálás le van tiltva: a WeFlix alapszabályzata változatlanul érvényes, amíg a felülbírálások listájából újra nem engedélyezik."
     }
   ],
   "web.admin.access.policy.editor.editsNotSaved": [
@@ -6454,7 +6454,7 @@
   "web.admin.access.policy.pipeline.baseline.title": [
     {
       "type": 0,
-      "value": "A Silo határozza meg az alapszabályokat"
+      "value": "A WeFlix határozza meg az alapszabályokat"
     }
   ],
   "web.admin.access.policy.pipeline.log.detail": [
@@ -6726,7 +6726,7 @@
   "web.admin.access.policy.subtitle": [
     {
       "type": 0,
-      "value": "A háztartás hozzáférési szabályai: mit enged a Silo alapértelmezés szerint, és hol szigoríthatja ezt."
+      "value": "A háztartás hozzáférési szabályai: mit enged a WeFlix alapértelmezés szerint, és hol szigoríthatja ezt."
     }
   ],
   "web.admin.access.policy.tab.baseline": [
@@ -9534,7 +9534,7 @@
   "web.admin.autoscan.activity.reason.noLibraryMatch": [
     {
       "type": 0,
-      "value": "Egyik Silo-könyvtármappa sem tartalmazza ezt az útvonalat. Adjon hozzá útvonal-leképezést ehhez a forráshoz, vagy ellenőrizze a könyvtár mappáit."
+      "value": "Egyik WeFlix-könyvtármappa sem tartalmazza ezt az útvonalat. Adjon hozzá útvonal-leképezést ehhez a forráshoz, vagy ellenőrizze a könyvtár mappáit."
     }
   ],
   "web.admin.autoscan.activity.reason.pathAmbiguous": [
@@ -9558,7 +9558,7 @@
   "web.admin.autoscan.activity.reason.pathNotInspectable": [
     {
       "type": 0,
-      "value": "A Silo nem tudta megvizsgálni ezt az útvonalat."
+      "value": "A WeFlix nem tudta megvizsgálni ezt az útvonalat."
     }
   ],
   "web.admin.autoscan.activity.reason.pathOutsideLibrary": [
@@ -9570,7 +9570,7 @@
   "web.admin.autoscan.activity.reason.pathPermissionDenied": [
     {
       "type": 0,
-      "value": "A Silo nem jogosult olvasni ezt az útvonalat."
+      "value": "A WeFlix nem jogosult olvasni ezt az útvonalat."
     }
   ],
   "web.admin.autoscan.activity.reason.pathRequired": [
@@ -10400,7 +10400,7 @@
   "web.admin.autoscan.connections.picker.reuseHelp": [
     {
       "type": 0,
-      "value": "A Silo már ismeri ezeket a hitelesítő adatokat — nem kell újra megadni őket."
+      "value": "A WeFlix már ismeri ezeket a hitelesítő adatokat — nem kell újra megadni őket."
     }
   ],
   "web.admin.autoscan.connections.picker.reuseOption": [
@@ -10452,7 +10452,7 @@
   "web.admin.autoscan.page.subtitle": [
     {
       "type": 0,
-      "value": "A Silo azonnal újra átvizsgál egy könyvtárat, amint valami megváltozik, ahelyett, hogy a következő ütemezett vizsgálatra várna. Adjon hozzá egy forrást mindenhez, amit figyelni szeretne."
+      "value": "A WeFlix azonnal újra átvizsgál egy könyvtárat, amint valami megváltozik, ahelyett, hogy a következő ütemezett vizsgálatra várna. Adjon hozzá egy forrást mindenhez, amit figyelni szeretne."
     }
   ],
   "web.admin.autoscan.page.switchLabel": [
@@ -10488,7 +10488,7 @@
   "web.admin.autoscan.pathMapping.poll.description": [
     {
       "type": 0,
-      "value": "Csak akkor szükséges, ha ez a forrás más útvonalakat jelent, mint amelyeket a Silo lát, például ha a Sonarr egy másik konténerben fut. Hagyja üresen, ha a két oldal egyezik."
+      "value": "Csak akkor szükséges, ha ez a forrás más útvonalakat jelent, mint amelyeket a WeFlix lát, például ha a Sonarr egy másik konténerben fut. Hagyja üresen, ha a két oldal egyezik."
     }
   ],
   "web.admin.autoscan.pathMapping.poll.empty": [
@@ -10562,7 +10562,7 @@
   "web.admin.autoscan.pathMapping.toLabel": [
     {
       "type": 0,
-      "value": "A Silo által használt útvonal"
+      "value": "A WeFlix által használt útvonal"
     }
   ],
   "web.admin.autoscan.pathMapping.webhook.description": [
@@ -10582,7 +10582,7 @@
     },
     {
       "type": 0,
-      "value": " útvonalát jelenti — a saját gyökérmappáját, nem a letöltőkliens munkamappáját. Ha ez a gyökérmappa eltér a Silo által látott útvonaltól, itt képezze le. Mindkét oldalon ugyanaz az útvonal? Adja meg kétszer."
+      "value": " útvonalát jelenti — a saját gyökérmappáját, nem a letöltőkliens munkamappáját. Ha ez a gyökérmappa eltér a WeFlix által látott útvonaltól, itt képezze le. Mindkét oldalon ugyanaz az útvonal? Adja meg kétszer."
     }
   ],
   "web.admin.autoscan.pathMapping.webhook.empty": [
@@ -10720,7 +10720,7 @@
   "web.admin.autoscan.rewrites.unmatched": [
     {
       "type": 0,
-      "value": "Nincs Silo-egyezés ("
+      "value": "Nincs WeFlix-egyezés ("
     },
     {
       "type": 1,
@@ -10740,7 +10740,7 @@
   "web.admin.autoscan.sourceDialog.addDescription": [
     {
       "type": 0,
-      "value": "Válassza ki, mit figyeljen a Silo. Minden forrás csak azt kéri, amire valóban szüksége van."
+      "value": "Válassza ki, mit figyeljen a WeFlix. Minden forrás csak azt kéri, amire valóban szüksége van."
     }
   ],
   "web.admin.autoscan.sourceDialog.addSource": [
@@ -10788,13 +10788,13 @@
   "web.admin.autoscan.sourceDialog.delivery.pollDescription": [
     {
       "type": 0,
-      "value": "A Silo ütemezetten lekérdez. A szolgáltatás oldalán semmit sem kell módosítani."
+      "value": "A WeFlix ütemezetten lekérdez. A szolgáltatás oldalán semmit sem kell módosítani."
     }
   ],
   "web.admin.autoscan.sourceDialog.delivery.pollTitle": [
     {
       "type": 0,
-      "value": "A Silo ellenőrzi a szolgáltatást"
+      "value": "A WeFlix ellenőrzi a szolgáltatást"
     }
   ],
   "web.admin.autoscan.sourceDialog.delivery.webhookDescription": [
@@ -10812,7 +10812,7 @@
   "web.admin.autoscan.sourceDialog.deliveryLabel": [
     {
       "type": 0,
-      "value": "Hogyan értesüljön a Silo a változásokról?"
+      "value": "Hogyan értesüljön a WeFlix a változásokról?"
     }
   ],
   "web.admin.autoscan.sourceDialog.editTitle": [
@@ -10984,7 +10984,7 @@
   "web.admin.autoscan.sourceDialog.pluginLabel": [
     {
       "type": 0,
-      "value": "Mit figyeljen a Silo?"
+      "value": "Mit figyeljen a WeFlix?"
     }
   ],
   "web.admin.autoscan.sourceDialog.problem.chooseServer": [
@@ -11044,7 +11044,7 @@
   "web.admin.autoscan.sourceDialog.step.how": [
     {
       "type": 0,
-      "value": "Hogyan értesül róla a Silo?"
+      "value": "Hogyan értesül róla a WeFlix?"
     }
   ],
   "web.admin.autoscan.sourceDialog.step.paths": [
@@ -11778,7 +11778,7 @@
   "web.admin.autoscan.webhook.instructions.otherTriggers": [
     {
       "type": 0,
-      "value": "A többi eseményindítót hagyja bejelöletlenül – a Silo figyelmen kívül hagyja őket."
+      "value": "A többi eseményindítót hagyja bejelöletlenül – a WeFlix figyelmen kívül hagyja őket."
     }
   ],
   "web.admin.autoscan.webhook.instructions.pasteURL": [
@@ -11838,7 +11838,7 @@
     },
     {
       "type": 0,
-      "value": " gombját is – a Silo elfogadja a tesztüzeneteket, és megjeleníti a kézbesítést ennél a forrásnál."
+      "value": " gombját is – a WeFlix elfogadja a tesztüzeneteket, és megjeleníti a kézbesítést ennél a forrásnál."
     }
   ],
   "web.admin.autoscan.webhook.instructions.triggersStep": [
@@ -11900,19 +11900,19 @@
   "web.admin.autoscan.webhook.trigger.anyFileDelete": [
     {
       "type": 0,
-      "value": "Amelyiket a szolgáltatás kínálja – így a Silo eltávolíthatja a törölt fájlokat."
+      "value": "Amelyiket a szolgáltatás kínálja – így a WeFlix eltávolíthatja a törölt fájlokat."
     }
   ],
   "web.admin.autoscan.webhook.trigger.anyTitleDelete": [
     {
       "type": 0,
-      "value": "Amelyiket a szolgáltatás kínálja – így a Silo eltávolíthatja a fájljaikkal együtt törölt címeket."
+      "value": "Amelyiket a szolgáltatás kínálja – így a WeFlix eltávolíthatja a fájljaikkal együtt törölt címeket."
     }
   ],
   "web.admin.autoscan.webhook.trigger.episodeFileDelete": [
     {
       "type": 0,
-      "value": "Így a Silo eltávolíthatja a törölt epizódokat, és nem maradnak halott bejegyzések."
+      "value": "Így a WeFlix eltávolíthatja a törölt epizódokat, és nem maradnak halott bejegyzések."
     }
   ],
   "web.admin.autoscan.webhook.trigger.fileImport": [
@@ -11930,25 +11930,25 @@
   "web.admin.autoscan.webhook.trigger.movieDelete": [
     {
       "type": 0,
-      "value": "Így a Silo eltávolíthatja a fájljaival együtt törölt filmet."
+      "value": "Így a WeFlix eltávolíthatja a fájljaival együtt törölt filmet."
     }
   ],
   "web.admin.autoscan.webhook.trigger.movieFileDelete": [
     {
       "type": 0,
-      "value": "Így a Silo eltávolíthatja a törölt filmeket, és nem maradnak halott bejegyzések."
+      "value": "Így a WeFlix eltávolíthatja a törölt filmeket, és nem maradnak halott bejegyzések."
     }
   ],
   "web.admin.autoscan.webhook.trigger.rename": [
     {
       "type": 0,
-      "value": "Akkor aktiválódik, amikor fájlokat átneveznek, így a Silo nem veszíti szem elől őket."
+      "value": "Akkor aktiválódik, amikor fájlokat átneveznek, így a WeFlix nem veszíti szem elől őket."
     }
   ],
   "web.admin.autoscan.webhook.trigger.seriesDelete": [
     {
       "type": 0,
-      "value": "Így a Silo eltávolíthatja a fájljaival együtt törölt sorozatot."
+      "value": "Így a WeFlix eltávolíthatja a fájljaival együtt törölt sorozatot."
     }
   ],
   "web.admin.autoscan.webhook.triggerHint.listAnd": [
@@ -12098,7 +12098,7 @@
   "web.admin.backups.command.groupDescription": [
     {
       "type": 0,
-      "value": "Lecseréli a teljes adatbázist, ezért a parancs futtatása előtt állítsa le a Silo szervert."
+      "value": "Lecseréli a teljes adatbázist, ezért a parancs futtatása előtt állítsa le a WeFlix szervert."
     }
   ],
   "web.admin.backups.command.hintBucket": [
@@ -12176,7 +12176,7 @@
   "web.admin.backups.content.introDescription": [
     {
       "type": 0,
-      "value": "Minden példányt nagyobbá tesz. Nélküle a Silo újra elemzi az évadot, amikor megérkezik a következő epizódja."
+      "value": "Minden példányt nagyobbá tesz. Nélküle a WeFlix újra elemzi az évadot, amikor megérkezik a következő epizódja."
     }
   ],
   "web.admin.backups.content.subtitles": [
@@ -12680,7 +12680,7 @@
   "web.admin.backups.error.noAnswer": [
     {
       "type": 0,
-      "value": "A szerver nem válaszolt. Ellenőrizze, hogy fut-e a Silo, majd próbálja újra."
+      "value": "A szerver nem válaszolt. Ellenőrizze, hogy fut-e a WeFlix, majd próbálja újra."
     }
   ],
   "web.admin.backups.error.notFound": [
@@ -12692,7 +12692,7 @@
   "web.admin.backups.header.subtitle": [
     {
       "type": 0,
-      "value": "A Silo minden éjjel elmenti az adatbázisát és a felhasználók által feltöltött fájlokat."
+      "value": "A WeFlix minden éjjel elmenti az adatbázisát és a felhasználók által feltöltött fájlokat."
     }
   ],
   "web.admin.backups.header.title": [
@@ -12772,7 +12772,7 @@
   "web.admin.backups.key.explanation": [
     {
       "type": 0,
-      "value": "A visszaállításukhoz a szerver SECRET_KEY kulcsa szükséges. A Silo soha nem jeleníti meg a kulcsot, és máshol nem tárol róla másolatot. Ha a kulcs csak a szerver .env fájljában létezik, és a lemez meghibásodik, ezek a biztonsági mentések nem állíthatók vissza, és senki sem tudja helyreállítani őket."
+      "value": "A visszaállításukhoz a szerver SECRET_KEY kulcsa szükséges. A WeFlix soha nem jeleníti meg a kulcsot, és máshol nem tárol róla másolatot. Ha a kulcs csak a szerver .env fájljában létezik, és a lemez meghibásodik, ezek a biztonsági mentések nem állíthatók vissza, és senki sem tudja helyreállítani őket."
     }
   ],
   "web.admin.backups.key.heading": [
@@ -13198,7 +13198,7 @@
   "web.admin.backups.location.bucketDescription": [
     {
       "type": 0,
-      "value": "A Silo privát S3-bucketjét használja (az avatarokkal és a diagnosztikai csomagokkal közösen), a SECRET_KEY kulccsal titkosítva."
+      "value": "A WeFlix privát S3-bucketjét használja (az avatarokkal és a diagnosztikai csomagokkal közösen), a SECRET_KEY kulccsal titkosítva."
     }
   ],
   "web.admin.backups.location.change": [
@@ -13216,7 +13216,7 @@
   "web.admin.backups.location.localDescription": [
     {
       "type": 0,
-      "value": "A Silo adatmappájában, ugyanazon a lemezen, ahol az adatbázis is van. Véd a sikertelen frissítések és a tévedések ellen, a lemez meghibásodása ellen nem."
+      "value": "A WeFlix adatmappájában, ugyanazon a lemezen, ahol az adatbázis is van. Véd a sikertelen frissítések és a tévedések ellen, a lemez meghibásodása ellen nem."
     }
   ],
   "web.admin.backups.location.noneDescription": [
@@ -15056,7 +15056,7 @@
   "web.admin.backups.restore.choose.recoveryPoint": [
     {
       "type": 0,
-      "value": "Mielőtt bármit módosítana, a Silo biztonsági mentést készít a szerver jelenlegi állapotáról. Ez a másolat helyreállítási pontként szolgál egy teljes visszaállításhoz."
+      "value": "Mielőtt bármit módosítana, a WeFlix biztonsági mentést készít a szerver jelenlegi állapotáról. Ez a másolat helyreállítási pontként szolgál egy teljes visszaállításhoz."
     }
   ],
   "web.admin.backups.restore.choose.review": [
@@ -15140,7 +15140,7 @@
   "web.admin.backups.restore.choose.summaryHeading": [
     {
       "type": 0,
-      "value": "A Silo a következőket teszi:"
+      "value": "A WeFlix a következőket teszi:"
     }
   ],
   "web.admin.backups.restore.counts.blockedLong": [
@@ -15578,7 +15578,7 @@
   "web.admin.backups.restore.heading.withVersion": [
     {
       "type": 0,
-      "value": "Silo "
+      "value": "WeFlix "
     },
     {
       "type": 1,
@@ -17414,19 +17414,19 @@
   "web.admin.backups.restore.reason.ambiguousAccount": [
     {
       "type": 0,
-      "value": "Itt több fiók is egyezik a felhasználónevével vagy e-mail-címével, ezért a Silo nem tudja megállapítani, melyikről van szó."
+      "value": "Itt több fiók is egyezik a felhasználónevével vagy e-mail-címével, ezért a WeFlix nem tudja megállapítani, melyikről van szó."
     }
   ],
   "web.admin.backups.restore.reason.ambiguousName": [
     {
       "type": 0,
-      "value": "Itt több gyűjteménynek is ez a neve, ezért a Silo nem tudja megállapítani, melyikhez adja hozzá."
+      "value": "Itt több gyűjteménynek is ez a neve, ezért a WeFlix nem tudja megállapítani, melyikhez adja hozzá."
     }
   ],
   "web.admin.backups.restore.reason.ambiguousProfile": [
     {
       "type": 0,
-      "value": "Az itteni fiókban több profilnak is ez a neve, ezért a Silo nem tudja megállapítani, melyikről van szó."
+      "value": "Az itteni fiókban több profilnak is ez a neve, ezért a WeFlix nem tudja megállapítani, melyikről van szó."
     }
   ],
   "web.admin.backups.restore.reason.changedSincePreview": [
@@ -17752,7 +17752,7 @@
   "web.admin.backups.restore.reportError.beforeRestoreBackupFailed": [
     {
       "type": 0,
-      "value": "A Silo nem tudott előbb biztonsági mentést készíteni erről a szerverről, ezért nem történt visszaállítás."
+      "value": "A WeFlix nem tudott előbb biztonsági mentést készíteni erről a szerverről, ezért nem történt visszaállítás."
     }
   ],
   "web.admin.backups.restore.reportError.busy": [
@@ -17812,7 +17812,7 @@
   "web.admin.backups.restore.review.duration": [
     {
       "type": 0,
-      "value": "Körülbelül egy percig tart. A Silo előbb biztonsági mentést készít erről a szerverről."
+      "value": "Körülbelül egy percig tart. A WeFlix előbb biztonsági mentést készít erről a szerverről."
     }
   ],
   "web.admin.backups.restore.review.leftOut": [
@@ -17836,7 +17836,7 @@
   "web.admin.backups.restore.review.refused": [
     {
       "type": 0,
-      "value": "A Silo nem indította el a visszaállítást. "
+      "value": "A WeFlix nem indította el a visszaállítást. "
     },
     {
       "type": 1,
@@ -17864,7 +17864,7 @@
   "web.admin.backups.restore.review.unauthenticated": [
     {
       "type": 0,
-      "value": "A Silo nem tudja megerősíteni, hogy ez a biztonsági mentés változatlan: más SECRET_KEY kulccsal készült, így bárki módosíthatta, aki írhatott a tárhelyére."
+      "value": "A WeFlix nem tudja megerősíteni, hogy ez a biztonsági mentés változatlan: más SECRET_KEY kulccsal készült, így bárki módosíthatta, aki írhatott a tárhelyére."
     }
   ],
   "web.admin.backups.restore.row.collectionAdds": [
@@ -18272,7 +18272,7 @@
   "web.admin.backups.restore.run.backsUpFirst": [
     {
       "type": 0,
-      "value": "A Silo előbb biztonsági mentést készít erről a szerverről."
+      "value": "A WeFlix előbb biztonsági mentést készít erről a szerverről."
     }
   ],
   "web.admin.backups.restore.run.canceled": [
@@ -18568,7 +18568,7 @@
   "web.admin.backups.restore.run.stopDescription": [
     {
       "type": 0,
-      "value": "A Silo az éppen feldolgozott elem után leáll. A már visszaállított elemek visszaállítva maradnak, és a jelentés felsorolja őket. Ugyanannak a visszaállításnak a későbbi újbóli futtatása biztonságos."
+      "value": "A WeFlix az éppen feldolgozott elem után leáll. A már visszaállított elemek visszaállítva maradnak, és a jelentés felsorolja őket. Ugyanannak a visszaállításnak a későbbi újbóli futtatása biztonságos."
     }
   ],
   "web.admin.backups.restore.run.stopTitle": [
@@ -18838,7 +18838,7 @@
   "web.admin.backups.restore.unverifiedBody": [
     {
       "type": 0,
-      "value": "Feltöltötték, vagy egy másik SECRET_KEY kulccsal készült, vagy a Silo olyan verziójával, amely nem rögzítette, milyen ellenőrzés szükséges hozzá. Aki módosíthatta a fájlt, azt is megváltoztathatta, mit állít vissza. Csak akkor nyissa meg, ha megbízik a forrásában. A külső szolgáltatásokhoz kapcsolódó beállítások és a bővítménybeállítások soha nem állíthatók vissza belőle."
+      "value": "Feltöltötték, vagy egy másik SECRET_KEY kulccsal készült, vagy a WeFlix olyan verziójával, amely nem rögzítette, milyen ellenőrzés szükséges hozzá. Aki módosíthatta a fájlt, azt is megváltoztathatta, mit állít vissza. Csak akkor nyissa meg, ha megbízik a forrásában. A külső szolgáltatásokhoz kapcsolódó beállítások és a bővítménybeállítások soha nem állíthatók vissza belőle."
     }
   ],
   "web.admin.backups.restore.unverifiedTitle": [
@@ -19114,7 +19114,7 @@
           "value": [
             {
               "type": 0,
-              "value": "A Silo a legújabb példányt őrzi meg."
+              "value": "A WeFlix a legújabb példányt őrzi meg."
             }
           ]
         },
@@ -19122,7 +19122,7 @@
           "value": [
             {
               "type": 0,
-              "value": "A Silo a legújabb "
+              "value": "A WeFlix a legújabb "
             },
             {
               "type": 1,
@@ -19834,7 +19834,7 @@
   "web.admin.backups.settings.loadFailed": [
     {
       "type": 0,
-      "value": "Nem sikerült beolvasni a biztonsági mentési beállításokat. Ellenőrizze, hogy fut-e a Silo, majd próbálja újra."
+      "value": "Nem sikerült beolvasni a biztonsági mentési beállításokat. Ellenőrizze, hogy fut-e a WeFlix, majd próbálja újra."
     }
   ],
   "web.admin.backups.settings.loading": [
@@ -20072,7 +20072,7 @@
   "web.admin.backups.table.siloVersion": [
     {
       "type": 0,
-      "value": "Silo verziója"
+      "value": "WeFlix verziója"
     }
   ],
   "web.admin.backups.table.size": [
@@ -20204,7 +20204,7 @@
   "web.admin.backups.upload.description": [
     {
       "type": 0,
-      "value": "Használjon visszaállítási csomagfájlt. Ilyet bármelyik Silo szerver Biztonsági mentések oldalán kaphat a Letöltés gombbal."
+      "value": "Használjon visszaállítási csomagfájlt. Ilyet bármelyik WeFlix szerver Biztonsági mentések oldalán kaphat a Letöltés gombbal."
     }
   ],
   "web.admin.backups.upload.drop": [
@@ -20382,7 +20382,7 @@
   "web.admin.backups.upload.noAnswer": [
     {
       "type": 0,
-      "value": "A szerver nem válaszolt. Ellenőrizze, hogy fut-e a Silo."
+      "value": "A szerver nem válaszolt. Ellenőrizze, hogy fut-e a WeFlix."
     }
   ],
   "web.admin.backups.upload.noAnswerShort": [
@@ -20438,7 +20438,7 @@
     },
     {
       "type": 0,
-      "value": ", Silo "
+      "value": ", WeFlix "
     },
     {
       "type": 1,
@@ -20510,13 +20510,13 @@
   "web.admin.backups.upload.rejected.newerSiloTitle": [
     {
       "type": 0,
-      "value": "Ez a biztonsági mentés a Silo egy újabb verziójából származik"
+      "value": "Ez a biztonsági mentés a WeFlix egy újabb verziójából származik"
     }
   ],
   "web.admin.backups.upload.rejected.notRestoreSetBody": [
     {
       "type": 0,
-      "value": "Használja a restore-set.tar fájlt, amelyet egy Silo szerver Biztonsági mentések oldalán a Letöltés gombbal kaphat meg."
+      "value": "Használja a restore-set.tar fájlt, amelyet egy WeFlix szerver Biztonsági mentések oldalán a Letöltés gombbal kaphat meg."
     }
   ],
   "web.admin.backups.upload.rejected.notRestoreSetTitle": [
@@ -20690,7 +20690,7 @@
   "web.admin.backups.uploads.siloVersion": [
     {
       "type": 0,
-      "value": "Silo "
+      "value": "WeFlix "
     },
     {
       "type": 1,
@@ -22078,7 +22078,7 @@
   "web.admin.catalogMaintenance.import.exportJobHelp": [
     {
       "type": 0,
-      "value": "A Silo közvetlenül a beállított üzemeltetési S3-bucketből tölti be a kiválasztott seedet."
+      "value": "A WeFlix közvetlenül a beállított üzemeltetési S3-bucketből tölti be a kiválasztott seedet."
     }
   ],
   "web.admin.catalogMaintenance.import.filePathHelp": [
@@ -22168,7 +22168,7 @@
     },
     {
       "type": 0,
-      "value": " katalógus-seed URL-t. A Silo importálás előtt a szerveren tölti le."
+      "value": " katalógus-seed URL-t. A WeFlix importálás előtt a szerveren tölti le."
     }
   ],
   "web.admin.catalogMaintenance.import.remoteUrlLabel": [
@@ -23444,7 +23444,7 @@
             },
             {
               "type": 0,
-              "value": " ezzel a szolgáltatói fiókkal fog bejelentkezni. Vészhelyzeti fiókként megtartja a Silo-jelszavát."
+              "value": " ezzel a szolgáltatói fiókkal fog bejelentkezni. Vészhelyzeti fiókként megtartja a WeFlix-jelszavát."
             }
           ]
         },
@@ -23456,7 +23456,7 @@
             },
             {
               "type": 0,
-              "value": " ezzel a szolgáltatói fiókkal fog bejelentkezni. A Silo-jelszavát is megtartja."
+              "value": " ezzel a szolgáltatói fiókkal fog bejelentkezni. A WeFlix-jelszavát is megtartja."
             }
           ]
         },
@@ -23562,7 +23562,7 @@
   "web.admin.common.adminUserSignIn.link.subjectHint": [
     {
       "type": 0,
-      "value": "A szolgáltató pontos azonosítója a személyhez, ahogy a Silo tárolja. OpenID Connect: a kibocsátó és az alanyazonosító | jellel összefűzve (Entra ID: bérlőazonosító és objektumazonosító). LDAP: a címtár egyedi azonosítója, például entryUUID vagy objectGUID. A Silo soha nem név vagy e-mail-cím alapján párosít."
+      "value": "A szolgáltató pontos azonosítója a személyhez, ahogy a WeFlix tárolja. OpenID Connect: a kibocsátó és az alanyazonosító | jellel összefűzve (Entra ID: bérlőazonosító és objektumazonosító). LDAP: a címtár egyedi azonosítója, például entryUUID vagy objectGUID. A WeFlix soha nem név vagy e-mail-cím alapján párosít."
     }
   ],
   "web.admin.common.adminUserSignIn.link.subjectPlaceholder": [
@@ -23600,7 +23600,7 @@
     },
     {
       "type": 0,
-      "value": " nem jelentkezhet be Silo-jelszóval."
+      "value": " nem jelentkezhet be WeFlix-jelszóval."
     }
   ],
   "web.admin.common.adminUserSignIn.password.on": [
@@ -23614,7 +23614,7 @@
     },
     {
       "type": 0,
-      "value": " bejelentkezhet Silo-jelszóval."
+      "value": " bejelentkezhet WeFlix-jelszóval."
     }
   ],
   "web.admin.common.adminUserSignIn.password.set": [
@@ -23666,7 +23666,7 @@
     },
     {
       "type": 0,
-      "value": " nem jelentkezhet be Silo-jelszóval, amíg vissza nem kapcsolják."
+      "value": " nem jelentkezhet be WeFlix-jelszóval, amíg vissza nem kapcsolják."
     }
   ],
   "web.admin.common.adminUserSignIn.provider.notEnabled": [
@@ -23776,7 +23776,7 @@
             },
             {
               "type": 0,
-              "value": " ehhez a szolgáltatói fiókhoz kötött Silo-alkalmazáskulcsait, és kijelentkezteti ezeket az eszközöket."
+              "value": " ehhez a szolgáltatói fiókhoz kötött WeFlix-alkalmazáskulcsait, és kijelentkezteti ezeket az eszközöket."
             }
           ]
         },
@@ -23792,7 +23792,7 @@
             },
             {
               "type": 0,
-              "value": " minden olyan Silo-alkalmazáskulcsát, amely ehhez a szolgáltatói fiókhoz kötött, ha van ilyen, és kijelentkezteti az érintett eszközöket."
+              "value": " minden olyan WeFlix-alkalmazáskulcsát, amely ehhez a szolgáltatói fiókhoz kötött, ha van ilyen, és kijelentkezteti az érintett eszközöket."
             }
           ]
         },
@@ -24241,7 +24241,7 @@
     },
     {
       "type": 0,
-      "value": " dimenziós vektorokat rögzít; a Silo 1 és "
+      "value": " dimenziós vektorokat rögzít; a WeFlix 1 és "
     },
     {
       "type": 1,
@@ -24327,7 +24327,7 @@
     },
     {
       "type": 0,
-      "value": " dimenziót ad vissza; a Silo legfeljebb "
+      "value": " dimenziót ad vissza; a WeFlix legfeljebb "
     },
     {
       "type": 1,
@@ -24523,13 +24523,13 @@
   "web.admin.common.connectionCheck.result.textAIUnreachable": [
     {
       "type": 0,
-      "value": "A Silo nem érte el a szöveges AI-szolgáltatót. Ellenőrizze a szolgáltató alap-URL-jét, és azt, hogy ez a szerver tud-e csatlakozni hozzá."
+      "value": "A WeFlix nem érte el a szöveges AI-szolgáltatót. Ellenőrizze a szolgáltató alap-URL-jét, és azt, hogy ez a szerver tud-e csatlakozni hozzá."
     }
   ],
   "web.admin.common.connectionCheck.result.textAIUnusableResponse": [
     {
       "type": 0,
-      "value": "A szöveges modell olyan választ adott, amelyet a Silo nem tud használni. Válasszon másik modellt."
+      "value": "A szöveges modell olyan választ adott, amelyet a WeFlix nem tud használni. Válasszon másik modellt."
     }
   ],
   "web.admin.common.deviceConnections.bufferingAction.accepted": [
@@ -26117,7 +26117,7 @@
   "web.admin.common.libraryEditor.boxSets.lookupNote": [
     {
       "type": 0,
-      "value": "A filmsorozatok akkor jelennek meg, amikor a Silo már lekérte a filmek gyűjteményeit; ez a mentés után a háttérben fut."
+      "value": "A filmsorozatok akkor jelennek meg, amikor a WeFlix már lekérte a filmek gyűjteményeit; ez a mentés után a háttérben fut."
     }
   ],
   "web.admin.common.libraryEditor.boxSets.minMovies": [
@@ -26545,7 +26545,7 @@
     },
     {
       "type": 0,
-      "value": " szolgáltatónál nincsenek epizódok egy sorozathoz, a Silo helyette a(z) "
+      "value": " szolgáltatónál nincsenek epizódok egy sorozathoz, a WeFlix helyette a(z) "
     },
     {
       "type": 1,
@@ -27003,7 +27003,7 @@
   "web.admin.common.libraryEditor.section.foldersDescription": [
     {
       "type": 0,
-      "value": "A Silo ezekben a mappákban keres médiát, és figyeli a változásaikat."
+      "value": "A WeFlix ezekben a mappákban keres médiát, és figyeli a változásaikat."
     }
   ],
   "web.admin.common.libraryEditor.section.general": [
@@ -28389,7 +28389,7 @@
   "web.admin.common.restartServer.confirmDescription": [
     {
       "type": 0,
-      "value": "A Silo leáll. Csak akkor indul el magától, ha egy szolgáltatáskezelő (például a Docker vagy a systemd) újraindítja; ellenkező esetben indítsa el újra saját maga. Az aktív streamek megszakadnak."
+      "value": "A WeFlix leáll. Csak akkor indul el magától, ha egy szolgáltatáskezelő (például a Docker vagy a systemd) újraindítja; ellenkező esetben indítsa el újra saját maga. Az aktív streamek megszakadnak."
     }
   ],
   "web.admin.common.restartServer.confirmTitle": [
@@ -28407,7 +28407,7 @@
   "web.admin.common.restartServer.shuttingDown": [
     {
       "type": 0,
-      "value": "A Silo leáll az újraindításhoz."
+      "value": "A WeFlix leáll az újraindításhoz."
     }
   ],
   "web.admin.common.scans.entireLibrary": [
@@ -34231,7 +34231,7 @@
   "web.admin.dashboard.widgets.serverResources.siloProcess": [
     {
       "type": 0,
-      "value": "Silo-folyamat"
+      "value": "WeFlix-folyamat"
     }
   ],
   "web.admin.dashboard.widgets.serverResources.title": [
@@ -37539,7 +37539,7 @@
             },
             {
               "type": 0,
-              "value": " eszközön a Silo alkalmazás a következő csatlakozáskor törli a letöltést."
+              "value": " eszközön a WeFlix alkalmazás a következő csatlakozáskor törli a letöltést."
             }
           ]
         },
@@ -37555,7 +37555,7 @@
             },
             {
               "type": 0,
-              "value": " eszközön a Silo alkalmazás a következő csatlakozáskor törli a letöltéseket."
+              "value": " eszközön a WeFlix alkalmazás a következő csatlakozáskor törli a letöltéseket."
             }
           ]
         }
@@ -37585,7 +37585,7 @@
             },
             {
               "type": 0,
-              "value": " eszközén a Silo alkalmazás a következő csatlakozáskor törli a letöltést."
+              "value": " eszközén a WeFlix alkalmazás a következő csatlakozáskor törli a letöltést."
             }
           ]
         },
@@ -37605,7 +37605,7 @@
             },
             {
               "type": 0,
-              "value": " eszközén a Silo alkalmazás a következő csatlakozáskor törli a letöltéseket."
+              "value": " eszközén a WeFlix alkalmazás a következő csatlakozáskor törli a letöltéseket."
             }
           ]
         }
@@ -38482,7 +38482,7 @@
     },
     {
       "type": 0,
-      "value": ". A keret túllépésekor a Silo idő előtt törli a gyorsítótárazott fájlokat, a legrégebben használtakkal kezdve. Azok a fájlok megmaradnak, amelyekre egy eszköz még vár."
+      "value": ". A keret túllépésekor a WeFlix idő előtt törli a gyorsítótárazott fájlokat, a legrégebben használtakkal kezdve. Azok a fájlok megmaradnak, amelyekre egy eszköz még vár."
     }
   ],
   "web.admin.downloads.location.budgetInput": [
@@ -41596,7 +41596,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Egy eszköz még vár rá. Ha törli, a Silo újra előkészíti az érintett eszközöknek. A hely végleges felszabadításához inkább vonja vissza a letöltéseket az Eszközmásolatok lapon."
+              "value": "Egy eszköz még vár rá. Ha törli, a WeFlix újra előkészíti az érintett eszközöknek. A hely végleges felszabadításához inkább vonja vissza a letöltéseket az Eszközmásolatok lapon."
             }
           ]
         },
@@ -41604,7 +41604,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Eszközök még várnak rájuk. Ha törli őket, a Silo újra előkészíti őket az érintett eszközöknek. A hely végleges felszabadításához inkább vonja vissza a letöltéseket az Eszközmásolatok lapon."
+              "value": "Eszközök még várnak rájuk. Ha törli őket, a WeFlix újra előkészíti őket az érintett eszközöknek. A hely végleges felszabadításához inkább vonja vissza a letöltéseket az Eszközmásolatok lapon."
             }
           ]
         }
@@ -42776,7 +42776,7 @@
   "web.admin.downloads.presentation.warning.untracked.body": [
     {
       "type": 0,
-      "value": "A Silo nem tartja nyilván ezeket a fájlokat, ezért a takarítás soha nem távolítja el őket."
+      "value": "A WeFlix nem tartja nyilván ezeket a fájlokat, ezért a takarítás soha nem távolítja el őket."
     }
   ],
   "web.admin.downloads.presentation.warning.untracked.title": [
@@ -43008,7 +43008,7 @@
   "web.admin.downloads.storage.card.recordsDrift": [
     {
       "type": 0,
-      "value": "A Silo nyilvántartása: "
+      "value": "A WeFlix nyilvántartása: "
     },
     {
       "type": 1,
@@ -43030,13 +43030,13 @@
   "web.admin.downloads.storage.card.recordsMatch": [
     {
       "type": 0,
-      "value": "A lemez tartalma egyezik a Silo nyilvántartásával"
+      "value": "A lemez tartalma egyezik a WeFlix nyilvántartásával"
     }
   ],
   "web.admin.downloads.storage.card.recordsMatchMeasured": [
     {
       "type": 0,
-      "value": "A lemez tartalma egyezik a Silo nyilvántartásával · mérve: "
+      "value": "A lemez tartalma egyezik a WeFlix nyilvántartásával · mérve: "
     },
     {
       "type": 1,
@@ -43046,7 +43046,7 @@
   "web.admin.downloads.storage.card.recordsUntracked": [
     {
       "type": 0,
-      "value": "A Silo nyilvántartása: "
+      "value": "A WeFlix nyilvántartása: "
     },
     {
       "type": 1,
@@ -43440,7 +43440,7 @@
   "web.admin.downloads.storage.stats.untrackedDetail": [
     {
       "type": 0,
-      "value": "nincs a Silo nyilvántartásában"
+      "value": "nincs a WeFlix nyilvántartásában"
     }
   ],
   "web.admin.downloads.storage.status.disabled": [
@@ -43488,7 +43488,7 @@
             },
             {
               "type": 0,
-              "value": " fájlban a legutóbbi ellenőrzéskor. A Silo előbb újra listázza a mappát, és csak azokat a fájlokat törli, amelyeket egyetlen előkészítettfájl-rekord sem tart nyilván, és amelyekbe egy órája semmi sem írt."
+              "value": " fájlban a legutóbbi ellenőrzéskor. A WeFlix előbb újra listázza a mappát, és csak azokat a fájlokat törli, amelyeket egyetlen előkészítettfájl-rekord sem tart nyilván, és amelyekbe egy órája semmi sem írt."
             }
           ]
         },
@@ -43508,7 +43508,7 @@
             },
             {
               "type": 0,
-              "value": " fájlban a legutóbbi ellenőrzéskor. A Silo előbb újra listázza a mappát, és csak azokat a fájlokat törli, amelyeket egyetlen előkészítettfájl-rekord sem tart nyilván, és amelyekbe egy órája semmi sem írt."
+              "value": " fájlban a legutóbbi ellenőrzéskor. A WeFlix előbb újra listázza a mappát, és csak azokat a fájlokat törli, amelyeket egyetlen előkészítettfájl-rekord sem tart nyilván, és amelyekbe egy órája semmi sem írt."
             }
           ]
         }
@@ -45222,7 +45222,7 @@
     },
     {
       "type": 0,
-      "value": " hozzárendelése Silo-felhasználóhoz és profilhoz:"
+      "value": " hozzárendelése WeFlix-felhasználóhoz és profilhoz:"
     }
   ],
   "web.admin.historyImport.discover.noMatches": [
@@ -45284,7 +45284,7 @@
   "web.admin.historyImport.discover.siloUser": [
     {
       "type": 0,
-      "value": "Silo-felhasználó"
+      "value": "WeFlix-felhasználó"
     }
   ],
   "web.admin.historyImport.discover.start": [
@@ -45448,7 +45448,7 @@
   "web.admin.historyImport.mappings.column.siloUser": [
     {
       "type": 0,
-      "value": "Silo-felhasználó"
+      "value": "WeFlix-felhasználó"
     }
   ],
   "web.admin.historyImport.mappings.column.sourceUser": [
@@ -45604,7 +45604,7 @@
   "web.admin.historyImport.page.subtitle": [
     {
       "type": 0,
-      "value": "Megtekintési előzmények importálása külső szerverekről Silo-felhasználók profiljaiba."
+      "value": "Megtekintési előzmények importálása külső szerverekről WeFlix-felhasználók profiljaiba."
     }
   ],
   "web.admin.historyImport.page.title": [
@@ -45622,7 +45622,7 @@
   "web.admin.historyImport.plexLimits.intro": [
     {
       "type": 0,
-      "value": "A Silo ennek a szervernek a lejátszási előzményeit olvassa, amelyek rögzítik, hogy egy személy mely címeket játszotta le végig, és mikor. Mást nem lát, ezért a következőket nem importálja:"
+      "value": "A WeFlix ennek a szervernek a lejátszási előzményeit olvassa, amelyek rögzítik, hogy egy személy mely címeket játszotta le végig, és mikor. Mást nem lát, ezért a következőket nem importálja:"
     }
   ],
   "web.admin.historyImport.plexLimits.markedWatched": [
@@ -46716,7 +46716,7 @@
   "web.admin.homeRows.more.restoreHelp": [
     {
       "type": 0,
-      "value": "Ezen az oldalon visszaállítja azokat a sorokat, amelyekkel a Silo indul."
+      "value": "Ezen az oldalon visszaállítja azokat a sorokat, amelyekkel a WeFlix indul."
     }
   ],
   "web.admin.homeRows.more.select": [
@@ -47062,7 +47062,7 @@
     },
     {
       "type": 0,
-      "value": ": lehet, hogy a visszaállítás megtörtént, de a Silo nem tudta ezt megerősíteni. Az ellenőrzéshez töltse be újra."
+      "value": ": lehet, hogy a visszaállítás megtörtént, de a WeFlix nem tudta ezt megerősíteni. Az ellenőrzéshez töltse be újra."
     }
   ],
   "web.admin.homeRows.row.cantCopyToLibraries": [
@@ -48926,19 +48926,19 @@
   "web.admin.insights.devices.protocol.silo": [
     {
       "type": 0,
-      "value": "Silo-alkalmazások"
+      "value": "WeFlix-alkalmazások"
     }
   ],
   "web.admin.insights.devices.protocol.subtitle": [
     {
       "type": 0,
-      "value": "Munkamenetek a Silo saját alkalmazásaiból és a Jellyfin-kompatibilitáson keresztül csatlakozó alkalmazásokból"
+      "value": "Munkamenetek a WeFlix saját alkalmazásaiból és a Jellyfin-kompatibilitáson keresztül csatlakozó alkalmazásokból"
     }
   ],
   "web.admin.insights.devices.protocol.title": [
     {
       "type": 0,
-      "value": "Silo-alkalmazások és Jellyfin-alkalmazások"
+      "value": "WeFlix-alkalmazások és Jellyfin-alkalmazások"
     }
   ],
   "web.admin.insights.devices.protocol.total": [
@@ -50902,7 +50902,7 @@
   "web.admin.issues.settings.general.destinationDescription": [
     {
       "type": 0,
-      "value": "A Silo minden problémát megőriz. A csatlakoztatott hibakövető is kap egy másolatot, és szinkronizálja az állapotváltozásokat."
+      "value": "A WeFlix minden problémát megőriz. A csatlakoztatott hibakövető is kap egy másolatot, és szinkronizálja az állapotváltozásokat."
     }
   ],
   "web.admin.issues.settings.general.enabled": [
@@ -50926,7 +50926,7 @@
   "web.admin.issues.settings.general.siloOnly": [
     {
       "type": 0,
-      "value": "Csak Silo"
+      "value": "Csak WeFlix"
     }
   ],
   "web.admin.issues.settings.loadFailed": [
@@ -53598,7 +53598,7 @@
   "web.admin.libraries.toast.ignoredDescription": [
     {
       "type": 0,
-      "value": "A Silo nem próbálja meg újra egyeztetni. A Figyelmen kívül hagyott nézetből visszaállíthatja."
+      "value": "A WeFlix nem próbálja meg újra egyeztetni. A Figyelmen kívül hagyott nézetből visszaállíthatja."
     }
   ],
   "web.admin.libraries.toast.importFailed": [
@@ -53814,7 +53814,7 @@
   "web.admin.libraries.toast.restoredDescription": [
     {
       "type": 0,
-      "value": "Újra a nem egyeztetett elemek listáján van, és a Silo ismét megpróbálja egyeztetni."
+      "value": "Újra a nem egyeztetett elemek listáján van, és a WeFlix ismét megpróbálja egyeztetni."
     }
   ],
   "web.admin.libraries.toast.rootOverrideRemoveFailed": [
@@ -53920,7 +53920,7 @@
   "web.admin.libraries.unmatched.ignoreTitle": [
     {
       "type": 0,
-      "value": "Az elem megjelölése szándékosan nem egyeztetettként: a Silo nem próbálja tovább egyeztetni, és áthelyezi a Figyelmen kívül hagyott nézetbe"
+      "value": "Az elem megjelölése szándékosan nem egyeztetettként: a WeFlix nem próbálja tovább egyeztetni, és áthelyezi a Figyelmen kívül hagyott nézetbe"
     }
   ],
   "web.admin.libraries.unmatched.restore": [
@@ -53942,7 +53942,7 @@
   "web.admin.libraries.unmatched.restoreTitle": [
     {
       "type": 0,
-      "value": "Az elem visszahelyezése a nem egyeztetett elemek listájára, hogy a Silo újra megpróbálja egyeztetni"
+      "value": "Az elem visszahelyezése a nem egyeztetett elemek listájára, hogy a WeFlix újra megpróbálja egyeztetni"
     }
   ],
   "web.admin.libraries.unmatched.searchAwaiting": [
@@ -57434,13 +57434,13 @@
   "web.admin.nodes.process.residentLabel": [
     {
       "type": 0,
-      "value": "Silo-folyamat RAM"
+      "value": "WeFlix-folyamat RAM"
     }
   ],
   "web.admin.nodes.process.residentTitle": [
     {
       "type": 0,
-      "value": "Ennek a Silo folyamatnak a rezidens memóriája, beleértve a natív foglalásokat és a megosztott leképezéseket. A gyermekfolyamatok memóriája külön szerepel; a Go-heap kivonása nem adja meg pontosan a natív memóriát."
+      "value": "Ennek a WeFlix folyamatnak a rezidens memóriája, beleértve a natív foglalásokat és a megosztott leképezéseket. A gyermekfolyamatok memóriája külön szerepel; a Go-heap kivonása nem adja meg pontosan a natív memóriát."
     }
   ],
   "web.admin.nodes.process.unmeasured": [
@@ -58222,7 +58222,7 @@
   "web.admin.plugins.catalog.groupSilo": [
     {
       "type": 0,
-      "value": "A Silo készítette"
+      "value": "A WeFlix készítette"
     }
   ],
   "web.admin.plugins.catalog.noMatches": [
@@ -58240,7 +58240,7 @@
   "web.admin.plugins.communityCatalog.description": [
     {
       "type": 0,
-      "value": "A Silo karbantartói ellenőrizték, hogy a leírtak szerint működnek, és biztonságosak a dokumentált használatra. Ezeket a bővítményeket továbbra is a közösség közreműködői tartják karban és támogatják."
+      "value": "A WeFlix karbantartói ellenőrizték, hogy a leírtak szerint működnek, és biztonságosak a dokumentált használatra. Ezeket a bővítményeket továbbra is a közösség közreműködői tartják karban és támogatják."
     }
   ],
   "web.admin.plugins.communityCatalog.hideConfirm": [
@@ -58439,7 +58439,7 @@
   "web.admin.plugins.detail.catalogErrorDescription": [
     {
       "type": 0,
-      "value": "Ez a bővítmény nincs telepítve, és a Silo nem tudta beolvasni a katalógust, hogy megkeresse benne."
+      "value": "Ez a bővítmény nincs telepítve, és a WeFlix nem tudta beolvasni a katalógust, hogy megkeresse benne."
     }
   ],
   "web.admin.plugins.detail.catalogErrorTitle": [
@@ -58463,7 +58463,7 @@
   "web.admin.plugins.detail.installationsErrorDescription": [
     {
       "type": 0,
-      "value": "A Silo nem tudta beolvasni a telepített bővítményeket. Próbálja újra egy kicsit később."
+      "value": "A WeFlix nem tudta beolvasni a telepített bővítményeket. Próbálja újra egy kicsit később."
     }
   ],
   "web.admin.plugins.detail.installationsErrorTitle": [
@@ -58553,7 +58553,7 @@
   "web.admin.plugins.detail.notFoundDescription": [
     {
       "type": 0,
-      "value": "Ez a bővítmény nincs telepítve, és egyik olyan katalógusban sem szerepel, amelyet a Silo lát."
+      "value": "Ez a bővítmény nincs telepítve, és egyik olyan katalógusban sem szerepel, amelyet a WeFlix lát."
     }
   ],
   "web.admin.plugins.detail.notFoundTitle": [
@@ -58593,7 +58593,7 @@
     },
     {
       "type": 0,
-      "value": " A jóváhagyott közösségi bővítmények ki vannak kapcsolva, ezért a Silo nem keres új verziókat a(z) "
+      "value": " A jóváhagyott közösségi bővítmények ki vannak kapcsolva, ezért a WeFlix nem keres új verziókat a(z) "
     },
     {
       "type": 1,
@@ -58673,7 +58673,7 @@
     },
     {
       "type": 0,
-      "value": ") le van tiltva, ezért a Silo nem keres új verziókat a(z) "
+      "value": ") le van tiltva, ezért a WeFlix nem keres új verziókat a(z) "
     },
     {
       "type": 1,
@@ -58745,7 +58745,7 @@
     },
     {
       "type": 0,
-      "value": " A bővítmény tárolója le van tiltva, ezért a Silo nem keres új verziókat a(z) "
+      "value": " A bővítmény tárolója le van tiltva, ezért a WeFlix nem keres új verziókat a(z) "
     },
     {
       "type": 1,
@@ -58867,7 +58867,7 @@
             },
             {
               "type": 0,
-              "value": " A Silo eddig "
+              "value": " A WeFlix eddig "
             },
             {
               "type": 1,
@@ -58901,7 +58901,7 @@
             },
             {
               "type": 0,
-              "value": " A Silo eddig "
+              "value": " A WeFlix eddig "
             },
             {
               "type": 1,
@@ -58945,7 +58945,7 @@
             },
             {
               "type": 0,
-              "value": " A Silo eddig "
+              "value": " A WeFlix eddig "
             },
             {
               "type": 1,
@@ -58987,7 +58987,7 @@
             },
             {
               "type": 0,
-              "value": " A Silo eddig "
+              "value": " A WeFlix eddig "
             },
             {
               "type": 1,
@@ -59039,7 +59039,7 @@
             },
             {
               "type": 0,
-              "value": " A Silo eddig "
+              "value": " A WeFlix eddig "
             },
             {
               "type": 1,
@@ -59073,7 +59073,7 @@
             },
             {
               "type": 0,
-              "value": " A Silo eddig "
+              "value": " A WeFlix eddig "
             },
             {
               "type": 1,
@@ -59111,7 +59111,7 @@
     },
     {
       "type": 0,
-      "value": " A Silo akkor próbálja újra, amikor legközelebb szüksége lesz a bővítményre."
+      "value": " A WeFlix akkor próbálja újra, amikor legközelebb szüksége lesz a bővítményre."
     }
   ],
   "web.admin.plugins.detail.tierNotice": [
@@ -59147,7 +59147,7 @@
   "web.admin.plugins.detail.uninstallDescription": [
     {
       "type": 0,
-      "value": "A Silo leállítja a bővítményt, majd eltávolítja a telepítését, a konfigurációját és a telepített fájljait. Ez nem vonható vissza."
+      "value": "A WeFlix leállítja a bővítményt, majd eltávolítja a telepítését, a konfigurációját és a telepített fájljait. Ez nem vonható vissza."
     }
   ],
   "web.admin.plugins.detail.uninstallMenu": [
@@ -59183,7 +59183,7 @@
       "children": [
         {
           "type": 0,
-          "value": "A Silo nem tudta frissíteni a(z) "
+          "value": "A WeFlix nem tudta frissíteni a(z) "
         },
         {
           "type": 1,
@@ -60045,13 +60045,13 @@
   "web.admin.plugins.repositories.description": [
     {
       "type": 0,
-      "value": "Itt keresi a Silo a bővítményeket."
+      "value": "Itt keresi a WeFlix a bővítményeket."
     }
   ],
   "web.admin.plugins.repositories.dialogDescription": [
     {
       "type": 0,
-      "value": "Az automatikus frissítésekhez adjon hozzá egy Silo-katalógusindex URL-t, vagy közvetlenül egy GitHub-, GitLab-, Forgejo- vagy Gitea-bővítménytárolót."
+      "value": "Az automatikus frissítésekhez adjon hozzá egy WeFlix-katalógusindex URL-t, vagy közvetlenül egy GitHub-, GitLab-, Forgejo- vagy Gitea-bővítménytárolót."
     }
   ],
   "web.admin.plugins.repositories.disable": [
@@ -60097,7 +60097,7 @@
   "web.admin.plugins.repositories.forgeHint": [
     {
       "type": 0,
-      "value": "A Silo azokat a kiadásokat olvassa be, amelyek platformonkénti binárisokat (például plugin-linux-amd64), checksums.txt és manifest.json fájlt tartalmaznak (a kiadáshoz csatolva vagy a tárolóban a kiadás címkéjénél)."
+      "value": "A WeFlix azokat a kiadásokat olvassa be, amelyek platformonkénti binárisokat (például plugin-linux-amd64), checksums.txt és manifest.json fájlt tartalmaznak (a kiadáshoz csatolva vagy a tárolóban a kiadás címkéjénél)."
     }
   ],
   "web.admin.plugins.repositories.heading": [
@@ -60115,7 +60115,7 @@
   "web.admin.plugins.repositories.managed": [
     {
       "type": 0,
-      "value": "A Silo kezeli"
+      "value": "A WeFlix kezeli"
     }
   ],
   "web.admin.plugins.repositories.name": [
@@ -60389,7 +60389,7 @@
   "web.admin.plugins.source.approvedCommunityNotice": [
     {
       "type": 0,
-      "value": "A Silo karbantartói ellenőrizték, hogy a leírtak szerint működik, és a dokumentált használatra biztonságos. A szerzője tartja karban és támogatja, nem a Silo projekt."
+      "value": "A WeFlix karbantartói ellenőrizték, hogy a leírtak szerint működik, és a dokumentált használatra biztonságos. A szerzője tartja karban és támogatja, nem a WeFlix projekt."
     }
   ],
   "web.admin.plugins.source.external": [
@@ -60401,13 +60401,13 @@
   "web.admin.plugins.source.externalNotice": [
     {
       "type": 0,
-      "value": "A Silo nem ellenőrizte ezt a bővítményt. Egy Ön által hozzáadott tárolóból származik, ezért csak akkor futtassa, ha megbízik a forrásában."
+      "value": "A WeFlix nem ellenőrizte ezt a bővítményt. Egy Ön által hozzáadott tárolóból származik, ezért csak akkor futtassa, ha megbízik a forrásában."
     }
   ],
   "web.admin.plugins.source.silo": [
     {
       "type": 0,
-      "value": "Silo által karbantartott"
+      "value": "WeFlix által karbantartott"
     }
   ],
   "web.admin.plugins.source.unverified": [
@@ -60419,7 +60419,7 @@
   "web.admin.plugins.source.unverifiedNotice": [
     {
       "type": 0,
-      "value": "Nincs egyik katalógusához sem kapcsolva, ezért a Silo nem tudja ellenőrizni, és frissítéseket sem kereshet hozzá. Csak akkor futtassa, ha megbízik a forrásában. A frissítéshez töltse fel az új verziót."
+      "value": "Nincs egyik katalógusához sem kapcsolva, ezért a WeFlix nem tudja ellenőrizni, és frissítéseket sem kereshet hozzá. Csak akkor futtassa, ha megbízik a forrásában. A frissítéshez töltse fel az új verziót."
     }
   ],
   "web.admin.plugins.status.missing": [
@@ -61271,7 +61271,7 @@
   "web.admin.recommendations.lock.body": [
     {
       "type": 0,
-      "value": "A Silo az elsőként használt beágyazási modellhez zárolja magát, hogy az összes tárolt beágyazás kompatibilis maradjon."
+      "value": "A WeFlix az elsőként használt beágyazási modellhez zárolja magát, hogy az összes tárolt beágyazás kompatibilis maradjon."
     }
   ],
   "web.admin.recommendations.lock.model": [
@@ -63039,7 +63039,7 @@
   "web.admin.requests.discoverPage.notice.default": [
     {
       "type": 0,
-      "value": "Ez az alapértelmezett elrendezés, amely a Silo alapértékeit követi, amíg meg nem változtatja."
+      "value": "Ez az alapértelmezett elrendezés, amely a WeFlix alapértékeit követi, amíg meg nem változtatja."
     }
   ],
   "web.admin.requests.discoverPage.notice.full": [
@@ -63121,13 +63121,13 @@
   "web.admin.requests.discoverPage.restore.description": [
     {
       "type": 0,
-      "value": "Mindenkinél visszaállítja a Felfedezés oldalt a Silo kezdeti soraira."
+      "value": "Mindenkinél visszaállítja a Felfedezés oldalt a WeFlix kezdeti soraira."
     }
   ],
   "web.admin.requests.discoverPage.restore.followsDefaults": [
     {
       "type": 0,
-      "value": "Az oldal ismét a Silo alapértékeit követi, amíg meg nem változtatja."
+      "value": "Az oldal ismét a WeFlix alapértékeit követi, amíg meg nem változtatja."
     }
   ],
   "web.admin.requests.discoverPage.restore.title": [
@@ -64299,7 +64299,7 @@
   "web.admin.requests.rowDialog.tmdbListLinkHelp": [
     {
       "type": 0,
-      "value": "Illesszen be egy nyilvános listát a themoviedb.org webhelyről. A Silo körülbelül 12 óránként újraolvassa."
+      "value": "Illesszen be egy nyilvános listát a themoviedb.org webhelyről. A WeFlix körülbelül 12 óránként újraolvassa."
     }
   ],
   "web.admin.requests.target.failed": [
@@ -65073,7 +65073,7 @@
   "web.admin.sessions.playback.toast.pauseFallback": [
     {
       "type": 0,
-      "value": "A szüneteltetés nem érte el közvetlenül a lejátszót. A Silo helyette hamarosan befejezi a munkamenetet."
+      "value": "A szüneteltetés nem érte el közvetlenül a lejátszót. A WeFlix helyette hamarosan befejezi a munkamenetet."
     }
   ],
   "web.admin.sessions.playback.toast.pauseSent": [
@@ -65123,7 +65123,7 @@
           "value": [
             {
               "type": 0,
-              "value": "A korábbi szüneteltetési kérést a szerver már elfogadta. A Silo nem érte el a lejátszót, és ütemezte a munkamenet befejezését. Új parancs küldéséhez válassza ismét a Szüneteltetés lehetőséget."
+              "value": "A korábbi szüneteltetési kérést a szerver már elfogadta. A WeFlix nem érte el a lejátszót, és ütemezte a munkamenet befejezését. Új parancs küldéséhez válassza ismét a Szüneteltetés lehetőséget."
             }
           ]
         },
@@ -65131,7 +65131,7 @@
           "value": [
             {
               "type": 0,
-              "value": "A korábbi folytatási kérést a szerver már elfogadta. A Silo nem érte el a lejátszót, és ütemezte a munkamenet befejezését. Új parancs küldéséhez válassza ismét a Folytatás lehetőséget."
+              "value": "A korábbi folytatási kérést a szerver már elfogadta. A WeFlix nem érte el a lejátszót, és ütemezte a munkamenet befejezését. Új parancs küldéséhez válassza ismét a Folytatás lehetőséget."
             }
           ]
         },
@@ -65139,7 +65139,7 @@
           "value": [
             {
               "type": 0,
-              "value": "A korábbi leállítási kérést a szerver már elfogadta. A Silo nem érte el a lejátszót, és ütemezte a munkamenet befejezését. Új parancs küldéséhez válassza ismét a Leállítás lehetőséget."
+              "value": "A korábbi leállítási kérést a szerver már elfogadta. A WeFlix nem érte el a lejátszót, és ütemezte a munkamenet befejezését. Új parancs küldéséhez válassza ismét a Leállítás lehetőséget."
             }
           ]
         }
@@ -65149,7 +65149,7 @@
   "web.admin.sessions.playback.toast.resumeFallback": [
     {
       "type": 0,
-      "value": "A folytatás nem érte el közvetlenül a lejátszót. A Silo helyette hamarosan befejezi a munkamenetet."
+      "value": "A folytatás nem érte el közvetlenül a lejátszót. A WeFlix helyette hamarosan befejezi a munkamenetet."
     }
   ],
   "web.admin.sessions.playback.toast.resumeSent": [
@@ -65161,7 +65161,7 @@
   "web.admin.sessions.playback.toast.stopFallback": [
     {
       "type": 0,
-      "value": "A leállítás nem érte el közvetlenül a lejátszót. A Silo helyette hamarosan befejezi a munkamenetet."
+      "value": "A leállítás nem érte el közvetlenül a lejátszót. A WeFlix helyette hamarosan befejezi a munkamenetet."
     }
   ],
   "web.admin.sessions.playback.toast.stopSent": [
@@ -65173,7 +65173,7 @@
   "web.admin.sessions.playback.toast.terminateFallback": [
     {
       "type": 0,
-      "value": "A megszakítás nem érte el közvetlenül a lejátszót. A Silo helyette hamarosan befejezi a munkamenetet."
+      "value": "A megszakítás nem érte el közvetlenül a lejátszót. A WeFlix helyette hamarosan befejezi a munkamenetet."
     }
   ],
   "web.admin.sessions.playback.toast.terminateReceipt": [
@@ -65415,7 +65415,7 @@
   "web.admin.settings.ai.chatgptConnection.deadline": [
     {
       "type": 0,
-      "value": "Tíz percen belül fejezze be. A Silo biztonságosan tárolja a csatlakoztatott fiók hitelesítő adatait az Ön szerverén."
+      "value": "Tíz percen belül fejezze be. A WeFlix biztonságosan tárolja a csatlakoztatott fiók hitelesítő adatait az Ön szerverén."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.dialogDescription": [
@@ -65563,7 +65563,7 @@
   "web.admin.settings.ai.chatgptConnection.step1": [
     {
       "type": 0,
-      "value": "Nyissa meg a ChatGPT-t, és engedélyezze, hogy a Silo használja a csomagját."
+      "value": "Nyissa meg a ChatGPT-t, és engedélyezze, hogy a WeFlix használja a csomagját."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.step2": [
@@ -65603,7 +65603,7 @@
   "web.admin.settings.ai.chatgptConnection.welcomeDescription": [
     {
       "type": 0,
-      "value": "A Silo jogosult szöveges AI-kérései az Ön ChatGPT-csomagját használják. A Silo hozzáférését és használati korlátait a ChatGPT beállításaiban kezelheti."
+      "value": "A WeFlix jogosult szöveges AI-kérései az Ön ChatGPT-csomagját használják. A WeFlix hozzáférését és használati korlátait a ChatGPT beállításaiban kezelheti."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.welcomeTitle": [
@@ -66019,7 +66019,7 @@
   "web.admin.settings.ai.providers.baseUrlLocal": [
     {
       "type": 0,
-      "value": "Olyan URL-t adjon meg, amelyet a Silo elér. Dockerben a localhost magára a Silo konténerre vonatkozik."
+      "value": "Olyan URL-t adjon meg, amelyet a WeFlix elér. Dockerben a localhost magára a WeFlix konténerre vonatkozik."
     }
   ],
   "web.admin.settings.ai.providers.baseUrlProxy": [
@@ -67079,7 +67079,7 @@
   "web.admin.settings.appearance.restoreDialog.description": [
     {
       "type": 0,
-      "value": "Visszaállítja a szerverszintű jelvény-alapértelmezéseket a Silo beépített beállításaira. A fő jelvénykapcsoló változatlan marad, és semmi sem lép érvénybe, amíg nem menti a módosításokat."
+      "value": "Visszaállítja a szerverszintű jelvény-alapértelmezéseket a WeFlix beépített beállításaira. A fő jelvénykapcsoló változatlan marad, és semmi sem lép érvénybe, amíg nem menti a módosításokat."
     }
   ],
   "web.admin.settings.appearance.restoreDialog.title": [
@@ -67277,7 +67277,7 @@
   "web.admin.settings.compatibilityProxies.advanced.webDirDescription": [
     {
       "type": 0,
-      "value": "Alapértelmezés szerint a Silo által kezelt mappa."
+      "value": "Alapértelmezés szerint a WeFlix által kezelt mappa."
     }
   ],
   "web.admin.settings.compatibilityProxies.advanced.webVersion": [
@@ -67887,7 +67887,7 @@
   "web.admin.settings.email.mailServerDescription": [
     {
       "type": 0,
-      "value": "A Silo ezen keresztül küldi a meghívókat, a jelszó-visszaállítási és az értesítési e-maileket."
+      "value": "A WeFlix ezen keresztül küldi a meghívókat, a jelszó-visszaállítási és az értesítési e-maileket."
     }
   ],
   "web.admin.settings.email.password": [
@@ -68055,7 +68055,7 @@
   "web.admin.settings.general.network.lanDiscovery.description": [
     {
       "type": 0,
-      "value": "Lehetővé teszi, hogy az ugyanazon a hálózaton lévő Silo-alkalmazások automatikusan megtalálják ezt a szervert. Multicast hálózatkezelés szükséges (Dockerben a host módot használja, ne az alapértelmezett bridge módot)."
+      "value": "Lehetővé teszi, hogy az ugyanazon a hálózaton lévő WeFlix-alkalmazások automatikusan megtalálják ezt a szervert. Multicast hálózatkezelés szükséges (Dockerben a host módot használja, ne az alapértelmezett bridge módot)."
     }
   ],
   "web.admin.settings.general.network.lanDiscovery.label": [
@@ -68079,7 +68079,7 @@
   "web.admin.settings.general.network.publicUrl.description": [
     {
       "type": 0,
-      "value": "A Silo elérésére használt HTTPS-cím. A WebSocket-kapcsolatokhoz, a bejelentkezési átirányításokhoz és az e-mail-hivatkozásokhoz szükséges."
+      "value": "A WeFlix elérésére használt HTTPS-cím. A WebSocket-kapcsolatokhoz, a bejelentkezési átirányításokhoz és az e-mail-hivatkozásokhoz szükséges."
     }
   ],
   "web.admin.settings.general.network.publicUrl.label": [
@@ -68649,7 +68649,7 @@
   "web.admin.settings.invitations.create.emailOptionBody": [
     {
       "type": 0,
-      "value": "A Silo e-mailben elküldi a linket. Ki is másolhatja."
+      "value": "A WeFlix e-mailben elküldi a linket. Ki is másolhatja."
     }
   ],
   "web.admin.settings.invitations.create.emailOptionUnavailable": [
@@ -69617,7 +69617,7 @@
   "web.admin.settings.lib.externalSignIn.checkStatus.unavailable": [
     {
       "type": 0,
-      "value": "Nem sikerült elérni a szolgáltatót; a Silo a következő frissítéskor újra megpróbálja"
+      "value": "Nem sikerült elérni a szolgáltatót; a WeFlix a következő frissítéskor újra megpróbálja"
     }
   ],
   "web.admin.settings.lib.externalSignIn.checkStatus.unsupported": [
@@ -69665,7 +69665,7 @@
   "web.admin.settings.lib.externalSignIn.problem.identityLinkedElsewhere": [
     {
       "type": 0,
-      "value": "Ez a szolgáltatói fiók már egy másik Silo-fiókhoz kapcsolódik. Előbb ott szüntesse meg a kapcsolatot."
+      "value": "Ez a szolgáltatói fiók már egy másik WeFlix-fiókhoz kapcsolódik. Előbb ott szüntesse meg a kapcsolatot."
     }
   ],
   "web.admin.settings.lib.externalSignIn.problem.lastSignInMethod": [
@@ -69807,7 +69807,7 @@
   "web.admin.settings.libraryMetadata.scanning.imageWorkers.description": [
     {
       "type": 0,
-      "value": "Hány borítóképet kódol a Silo egyszerre. A 0 CPU-magonként egyet használ."
+      "value": "Hány borítóképet kódol a WeFlix egyszerre. A 0 CPU-magonként egyet használ."
     }
   ],
   "web.admin.settings.libraryMetadata.scanning.imageWorkers.label": [
@@ -69831,7 +69831,7 @@
   "web.admin.settings.libraryMetadata.scanning.matcherWorkers.description": [
     {
       "type": 0,
-      "value": "Hány elemet egyeztet a Silo egyszerre a metaadat-szolgáltatókkal."
+      "value": "Hány elemet egyeztet a WeFlix egyszerre a metaadat-szolgáltatókkal."
     }
   ],
   "web.admin.settings.libraryMetadata.scanning.matcherWorkers.label": [
@@ -69873,7 +69873,7 @@
   "web.admin.settings.libraryMetadata.scanning.scannerWorkers.description": [
     {
       "type": 0,
-      "value": "Hány fájlt olvas be a Silo egyszerre."
+      "value": "Hány fájlt olvas be a WeFlix egyszerre."
     }
   ],
   "web.admin.settings.libraryMetadata.scanning.scannerWorkers.label": [
@@ -70213,7 +70213,7 @@
   "web.admin.settings.markers.provider.priorityDescription": [
     {
       "type": 0,
-      "value": "A Silo a legnagyobb megbízhatóságú jelölőt használja. Ha két szolgáltató egyformán megbízható, a kisebb számút részesíti előnyben."
+      "value": "A WeFlix a legnagyobb megbízhatóságú jelölőt használja. Ha két szolgáltató egyformán megbízható, a kisebb számút részesíti előnyben."
     }
   ],
   "web.admin.settings.markers.provider.priorityInvalid": [
@@ -71379,7 +71379,7 @@
   "web.admin.settings.network.direct.stunServers.description": [
     {
       "type": 0,
-      "value": "Legfeljebb 8 szerver, amely közli a Silóval a nyilvános címét; ha egy sincs megadva, a Silo az alapértelmezett szervereit használja."
+      "value": "Legfeljebb 8 szerver, amely közli a Silóval a nyilvános címét; ha egy sincs megadva, a WeFlix az alapértelmezett szervereit használja."
     }
   ],
   "web.admin.settings.network.direct.stunServers.label": [
@@ -71819,7 +71819,7 @@
   "web.admin.settings.nodeRouting.presets.standard": [
     {
       "type": 0,
-      "value": "Silo alapértelmezései"
+      "value": "WeFlix alapértelmezései"
     }
   ],
   "web.admin.settings.nodeRouting.preview.apiOnly": [
@@ -71923,7 +71923,7 @@
   "web.admin.settings.notifications.deliveryDescription": [
     {
       "type": 0,
-      "value": "Válassza ki, hová küldjön értesítéseket a Silo. Bármely csatornát beállíthat, mielőtt bekapcsolná."
+      "value": "Válassza ki, hová küldjön értesítéseket a WeFlix. Bármely csatornát beállíthat, mielőtt bekapcsolná."
     }
   ],
   "web.admin.settings.notifications.digestHour": [
@@ -72129,7 +72129,7 @@
     },
     {
       "type": 0,
-      "value": " – a Silo soha nem csatlakozik a gatewayhez; csak közvetlen üzeneteket küld."
+      "value": " – a WeFlix soha nem csatlakozik a gatewayhez; csak közvetlen üzeneteket küld."
     }
   ],
   "web.admin.settings.notifications.discord.guideCreate": [
@@ -72469,7 +72469,7 @@
   "web.admin.settings.notifications.email.mailMissingStatus": [
     {
       "type": 0,
-      "value": "Még nincs beállítva levelezőszerver. A Silo addig nem tud e-maileket küldeni, amíg be nem állít egyet az "
+      "value": "Még nincs beállítva levelezőszerver. A WeFlix addig nem tud e-maileket küldeni, amíg be nem állít egyet az "
     },
     {
       "type": 8,
@@ -72665,19 +72665,19 @@
   "web.admin.settings.notifications.relay.description": [
     {
       "type": 0,
-      "value": "Push-értesítések az iOS- és Android-alkalmazásokba a Silo továbbítóján keresztül (APNs és FCM)."
+      "value": "Push-értesítések az iOS- és Android-alkalmazásokba a WeFlix továbbítóján keresztül (APNs és FCM)."
     }
   ],
   "web.admin.settings.notifications.relay.expirationUnknown": [
     {
       "type": 0,
-      "value": "A hitelesítő adat lejárata ismeretlen. A Silo automatikusan frissíti."
+      "value": "A hitelesítő adat lejárata ismeretlen. A WeFlix automatikusan frissíti."
     }
   ],
   "web.admin.settings.notifications.relay.expired": [
     {
       "type": 0,
-      "value": "A hitelesítő adat lejárt. A Silo a következő push-értesítés előtt megújítja."
+      "value": "A hitelesítő adat lejárt. A WeFlix a következő push-értesítés előtt megújítja."
     }
   ],
   "web.admin.settings.notifications.relay.expires": [
@@ -72691,7 +72691,7 @@
     },
     {
       "type": 0,
-      "value": ". A Silo automatikusan megújítja."
+      "value": ". A WeFlix automatikusan megújítja."
     }
   ],
   "web.admin.settings.notifications.relay.noCredential": [
@@ -72703,7 +72703,7 @@
   "web.admin.settings.notifications.relay.notRegistered": [
     {
       "type": 0,
-      "value": "Még nincs regisztrálva. A Silo az első push-értesítéskor automatikusan regisztrál."
+      "value": "Még nincs regisztrálva. A WeFlix az első push-értesítéskor automatikusan regisztrál."
     }
   ],
   "web.admin.settings.notifications.relay.ready": [
@@ -72921,7 +72921,7 @@
   "web.admin.settings.notifications.serverChannels.deleteDescription": [
     {
       "type": 0,
-      "value": "A Silo a továbbiakban nem tesz közzé szervereseményeket ezen a csatornán. Ez nem vonható vissza."
+      "value": "A WeFlix a továbbiakban nem tesz közzé szervereseményeket ezen a csatornán. Ez nem vonható vissza."
     }
   ],
   "web.admin.settings.notifications.serverChannels.deleteTitle": [
@@ -73637,7 +73637,7 @@
   "web.admin.settings.notifications.serverChannelsCard.mentionRequesterDescription": [
     {
       "type": 0,
-      "value": "A nem összekapcsolt fiókoknál helyette a Silo-felhasználónév jelenik meg."
+      "value": "A nem összekapcsolt fiókoknál helyette a WeFlix-felhasználónév jelenik meg."
     }
   ],
   "web.admin.settings.notifications.serverChannelsCard.title": [
@@ -73855,7 +73855,7 @@
   "web.admin.settings.playback.hwAccel.description": [
     {
       "type": 0,
-      "value": "Az Auto beállítás a legjobb eszközt választja ki. Ha a GPU-s átkódolás indítása sikertelen, a Silo a szoftveres módra váltás előtt megpróbálja a CPU-s dekódolást GPU-s kódolással."
+      "value": "Az Auto beállítás a legjobb eszközt választja ki. Ha a GPU-s átkódolás indítása sikertelen, a WeFlix a szoftveres módra váltás előtt megpróbálja a CPU-s dekódolást GPU-s kódolással."
     }
   ],
   "web.admin.settings.playback.hwAccel.detected": [
@@ -74113,7 +74113,7 @@
   "web.admin.settings.playback.markers.modeDescription": [
     {
       "type": 0,
-      "value": "Az online jelölők elsőbbséget élveznek – a Silo kihagyja a helyi észlelést, ha már van mentett online bevezető- vagy stáblista-jelölő. A helyi észlelés CPU-t használ."
+      "value": "Az online jelölők elsőbbséget élveznek – a WeFlix kihagyja a helyi észlelést, ha már van mentett online bevezető- vagy stáblista-jelölő. A helyi észlelés CPU-t használ."
     }
   ],
   "web.admin.settings.playback.markers.modeLocal": [
@@ -74149,7 +74149,7 @@
   "web.admin.settings.playback.markers.onlineStorageStored": [
     {
       "type": 0,
-      "value": "A Silo menti az engedélyezett szolgáltatók, például a TheIntroDB jelölőit. Az Online jelölők szinkronizálása feladat alapértelmezés szerint naponta 03:00-kor (szeveridő szerint) lekéri a hiányzó jelölőket, és frissíti a mentett jelölőket."
+      "value": "A WeFlix menti az engedélyezett szolgáltatók, például a TheIntroDB jelölőit. Az Online jelölők szinkronizálása feladat alapértelmezés szerint naponta 03:00-kor (szeveridő szerint) lekéri a hiányzó jelölőket, és frissíti a mentett jelölőket."
     }
   ],
   "web.admin.settings.playback.markers.providersLink": [
@@ -74185,7 +74185,7 @@
   "web.admin.settings.playback.pausedPlayback.timeoutDescription": [
     {
       "type": 0,
-      "value": "Leállítja a szüneteltetett videós munkameneteket a Silo-alkalmazásokban, így felszabadítja a streameket és az átkódolásokat; a lejátszás ugyanonnan folytatódik. A Közös nézést, a kivetítést és a hangoskönyveket nem érinti. 0–1440 (a 0 kikapcsolja)."
+      "value": "Leállítja a szüneteltetett videós munkameneteket a WeFlix-alkalmazásokban, így felszabadítja a streameket és az átkódolásokat; a lejátszás ugyanonnan folytatódik. A Közös nézést, a kivetítést és a hangoskönyveket nem érinti. 0–1440 (a 0 kikapcsolja)."
     }
   ],
   "web.admin.settings.playback.previews.chapterExecution": [
@@ -74589,7 +74589,7 @@
   "web.admin.settings.playback.transcoding.enabledDescription": [
     {
       "type": 0,
-      "value": "Kikapcsolva a Silo soha nem kódolja újra a videót. Továbbra is újracsomagolja a fájlokat, és átalakítja a hangot, ha egy eszköz igényli."
+      "value": "Kikapcsolva a WeFlix soha nem kódolja újra a videót. Továbbra is újracsomagolja a fájlokat, és átalakítja a hangot, ha egy eszköz igényli."
     }
   ],
   "web.admin.settings.playback.transcoding.ffmpegPath": [
@@ -74943,7 +74943,7 @@
     },
     {
       "type": 0,
-      "value": " szolgáltatót, és eltávolítja a mentett hitelesítő adatait. Mentés után a Silo megmutatja, hogy ez a szerver alkalmazta-e a módosítást; más szerverek még a régebbi beállításokat használhatják."
+      "value": " szolgáltatót, és eltávolítja a mentett hitelesítő adatait. Mentés után a WeFlix megmutatja, hogy ez a szerver alkalmazta-e a módosítást; más szerverek még a régebbi beállításokat használhatják."
     }
   ],
   "web.admin.settings.providers.subtitles.clearTitle": [
@@ -75311,7 +75311,7 @@
   "web.admin.settings.redis.db.description": [
     {
       "type": 0,
-      "value": "Felülírja az URL-ben szereplő adatbázisszámot. A Redisen osztozó Silo szerverek mindegyikének saját számra van szüksége."
+      "value": "Felülírja az URL-ben szereplő adatbázisszámot. A Redisen osztozó WeFlix szerverek mindegyikének saját számra van szüksége."
     }
   ],
   "web.admin.settings.redis.db.label": [
@@ -78303,7 +78303,7 @@
   "web.admin.settings.requests.routing.standardDescription": [
     {
       "type": 0,
-      "value": "Válassza ki, hogyan válassza ki a Silo a szervert az egyes kérésekhez. A módosítások azonnal mentődnek."
+      "value": "Válassza ki, hogyan válassza ki a WeFlix a szervert az egyes kérésekhez. A módosítások azonnal mentődnek."
     }
   ],
   "web.admin.settings.requests.routingMode.advanced": [
@@ -78427,7 +78427,7 @@
     },
     {
       "type": 0,
-      "value": " A Silo a Speciális szabályokat használja, amíg át nem vált a Speciális módra, vagy el nem távolít egy szervert."
+      "value": " A WeFlix a Speciális szabályokat használja, amíg át nem vált a Speciális módra, vagy el nem távolít egy szervert."
     }
   ],
   "web.admin.settings.requests.routingMode.standardDescription": [
@@ -78599,7 +78599,7 @@
   "web.admin.settings.requests.serverEditor.deleteDescription": [
     {
       "type": 0,
-      "value": "A Silo többé nem küld kéréseket erre a szerverre, és a szervert közösen használó Autoscan-kapcsolatok elveszítik a kapcsolati adataikat."
+      "value": "A WeFlix többé nem küld kéréseket erre a szerverre, és a szervert közösen használó Autoscan-kapcsolatok elveszítik a kapcsolati adataikat."
     }
   ],
   "web.admin.settings.requests.serverEditor.deleteDescriptionClearsFallback": [
@@ -78611,7 +78611,7 @@
           "value": [
             {
               "type": 0,
-              "value": "A Silo többé nem küld kéréseket erre a szerverre, és a megosztott Autoscan-kapcsolatok elveszítik a kapcsolati adataikat. Ez a sorozatok „Minden más” útvonalát is törli, így a nem illeszkedő kérések egy másik szerver hozzáadásáig nem lesznek továbbítva."
+              "value": "A WeFlix többé nem küld kéréseket erre a szerverre, és a megosztott Autoscan-kapcsolatok elveszítik a kapcsolati adataikat. Ez a sorozatok „Minden más” útvonalát is törli, így a nem illeszkedő kérések egy másik szerver hozzáadásáig nem lesznek továbbítva."
             }
           ]
         },
@@ -78619,7 +78619,7 @@
           "value": [
             {
               "type": 0,
-              "value": "A Silo többé nem küld kéréseket erre a szerverre, és a megosztott Autoscan-kapcsolatok elveszítik a kapcsolati adataikat. Ez a filmek „Minden más” útvonalát is törli, így a nem illeszkedő kérések egy másik szerver hozzáadásáig nem lesznek továbbítva."
+              "value": "A WeFlix többé nem küld kéréseket erre a szerverre, és a megosztott Autoscan-kapcsolatok elveszítik a kapcsolati adataikat. Ez a filmek „Minden más” útvonalát is törli, így a nem illeszkedő kérések egy másik szerver hozzáadásáig nem lesznek továbbítva."
             }
           ]
         }
@@ -78655,7 +78655,7 @@
   "web.admin.settings.requests.serverEditor.description": [
     {
       "type": 0,
-      "value": "A Silo az útválasztási beállítások alapján küldi ide a jóváhagyott kéréseket."
+      "value": "A WeFlix az útválasztási beállítások alapján küldi ide a jóváhagyott kéréseket."
     }
   ],
   "web.admin.settings.requests.serverEditor.detected": [
@@ -80041,7 +80041,7 @@
   "web.admin.settings.search.general.setting.siloPublicUrl": [
     {
       "type": 0,
-      "value": "A Silo nyilvános URL-je"
+      "value": "A WeFlix nyilvános URL-je"
     }
   ],
   "web.admin.settings.search.general.setting.trustedProxies": [
@@ -80275,7 +80275,7 @@
   "web.admin.settings.search.meili.index.description": [
     {
       "type": 0,
-      "value": "Csak akkor szükséges, ha több Silo szerver egy Meilisearch-példányon osztozik."
+      "value": "Csak akkor szükséges, ha több WeFlix szerver egy Meilisearch-példányon osztozik."
     }
   ],
   "web.admin.settings.search.meili.index.label": [
@@ -80323,7 +80323,7 @@
   "web.admin.settings.search.meili.semantic.enablingWarning": [
     {
       "type": 0,
-      "value": "A bekapcsolás megváltoztatja az index formátumát. Mentés és újraindítás után a Silo automatikusan újraépíti az indexet. A kulcsszavas keresés az újraépítés alatt is elérhető marad."
+      "value": "A bekapcsolás megváltoztatja az index formátumát. Mentés és újraindítás után a WeFlix automatikusan újraépíti az indexet. A kulcsszavas keresés az újraépítés alatt is elérhető marad."
     }
   ],
   "web.admin.settings.search.meili.semantic.label": [
@@ -80515,7 +80515,7 @@
   "web.admin.settings.search.notifications.setting.siloPushRelay": [
     {
       "type": 0,
-      "value": "Silo Push Relay"
+      "value": "WeFlix Push Relay"
     }
   ],
   "web.admin.settings.search.notifications.setting.webPush": [
@@ -81213,7 +81213,7 @@
   "web.admin.settings.search.signIn.description": [
     {
       "type": 0,
-      "value": "Silo-jelszavak és regisztrációk, egyszeri bejelentkezés és hálózati bejelentkezés."
+      "value": "WeFlix-jelszavak és regisztrációk, egyszeri bejelentkezés és hálózati bejelentkezés."
     }
   ],
   "web.admin.settings.search.signIn.label": [
@@ -81327,7 +81327,7 @@
   "web.admin.settings.search.signIn.setting.siloPasswords": [
     {
       "type": 0,
-      "value": "Silo-jelszavak"
+      "value": "WeFlix-jelszavak"
     }
   ],
   "web.admin.settings.search.signIn.setting.singleSignOn": [
@@ -82435,7 +82435,7 @@
   "web.admin.settings.signIn.groupMapping.fallbackDescription": [
     {
       "type": 0,
-      "value": "Azoknak, akik az alábbi csoportok egyikében sincsenek, valamint mindenkinek, akinek a csoportjait a Silo nem tudta megerősíteni a frissítési token élettartamán belül."
+      "value": "Azoknak, akik az alábbi csoportok egyikében sincsenek, valamint mindenkinek, akinek a csoportjait a WeFlix nem tudta megerősíteni a frissítési token élettartamán belül."
     }
   ],
   "web.admin.settings.signIn.groupMapping.fallbackLabel": [
@@ -82771,7 +82771,7 @@
     },
     {
       "type": 0,
-      "value": " szolgáltatás új felhasználói az első bejelentkezéskor Silo-fiókot kapnak."
+      "value": " szolgáltatás új felhasználói az első bejelentkezéskor WeFlix-fiókot kapnak."
     }
   ],
   "web.admin.settings.signIn.network.changeFailed": [
@@ -82855,7 +82855,7 @@
     },
     {
       "type": 0,
-      "value": " Silo-rendszergazdához, "
+      "value": " WeFlix-rendszergazdához, "
     },
     {
       "type": 8,
@@ -82869,7 +82869,7 @@
     },
     {
       "type": 0,
-      "value": " normál felhasználóhoz. Bárki, aki szerkesztheti a szabályzatot, Silo-rendszergazdává teheti magát. Egy engedély eltávolítása változatlanul hagyja a szerepköröket; egy rendszergazda lefokozásához adjon "
+      "value": " normál felhasználóhoz. Bárki, aki szerkesztheti a szabályzatot, WeFlix-rendszergazdává teheti magát. Egy engedély eltávolítása változatlanul hagyja a szerepköröket; egy rendszergazda lefokozásához adjon "
     },
     {
       "type": 8,
@@ -83067,7 +83067,7 @@
   "web.admin.settings.signIn.page.demoAccountDescription": [
     {
       "type": 0,
-      "value": "Az a fiók, amelybe egy nyilvános bemutató minden látogatója bejelentkezik. Amíg a bemutató mód be van kapcsolva, a fiók neveivel és Silo-jelszavával végzett sikertelen bejelentkezések nem számítanak bele a névenkénti korlátba, amelyen egyébként minden látogató osztozna. A címenkénti kéréskorlátok nem változnak. Hagyja üresen, ha egyik fiókot sem szeretné megadni."
+      "value": "Az a fiók, amelybe egy nyilvános bemutató minden látogatója bejelentkezik. Amíg a bemutató mód be van kapcsolva, a fiók neveivel és WeFlix-jelszavával végzett sikertelen bejelentkezések nem számítanak bele a névenkénti korlátba, amelyen egyébként minden látogató osztozna. A címenkénti kéréskorlátok nem változnak. Hagyja üresen, ha egyik fiókot sem szeretné megadni."
     }
   ],
   "web.admin.settings.signIn.page.demoAccountLabel": [
@@ -83099,7 +83099,7 @@
   "web.admin.settings.signIn.page.emailMatchDescription": [
     {
       "type": 0,
-      "value": "Az első bejelentkezéskor az azonos e-mail-címmel rendelkező meglévő Silo-fiókhoz csatlakozik, ha a szolgáltató ellenőrzöttként jelöli meg azt. A rendszergazdai, tulajdonosi és vészhelyzeti fiókokat soha nem társítja."
+      "value": "Az első bejelentkezéskor az azonos e-mail-címmel rendelkező meglévő WeFlix-fiókhoz csatlakozik, ha a szolgáltató ellenőrzöttként jelöli meg azt. A rendszergazdai, tulajdonosi és vészhelyzeti fiókokat soha nem társítja."
     }
   ],
   "web.admin.settings.signIn.page.emailMatchLabel": [
@@ -83111,13 +83111,13 @@
   "web.admin.settings.signIn.page.emailMatchWarning": [
     {
       "type": 0,
-      "value": "Bárki, aki egy e-mail-címet irányít a szolgáltatónál, átveheti azt a Silo-fiókot, amelyik elsőként regisztrált vele vagy állította be (a Silo nem ellenőrzi az e-mail-címeket). A társítás mindenhol kijelentkezteti azt a fiókot, és törli az API-kulcsait. Csak akkor kapcsolja be, ha a szolgáltató minden e-mail-címet ellenőriz, és a felhasználók nem módosíthatják a sajátjukat."
+      "value": "Bárki, aki egy e-mail-címet irányít a szolgáltatónál, átveheti azt a WeFlix-fiókot, amelyik elsőként regisztrált vele vagy állította be (a WeFlix nem ellenőrzi az e-mail-címeket). A társítás mindenhol kijelentkezteti azt a fiókot, és törli az API-kulcsait. Csak akkor kapcsolja be, ha a szolgáltató minden e-mail-címet ellenőriz, és a felhasználók nem módosíthatják a sajátjukat."
     }
   ],
   "web.admin.settings.signIn.page.externalUnavailable": [
     {
       "type": 0,
-      "value": "A külső bejelentkezés nem érhető el ezen a szerveren. Csak Silo-jelszavakkal lehet bejelentkezni."
+      "value": "A külső bejelentkezés nem érhető el ezen a szerveren. Csak WeFlix-jelszavakkal lehet bejelentkezni."
     }
   ],
   "web.admin.settings.signIn.page.loading": [
@@ -83263,7 +83263,7 @@
   "web.admin.settings.signIn.page.passwordsGroup": [
     {
       "type": 0,
-      "value": "Silo-jelszavak"
+      "value": "WeFlix-jelszavak"
     }
   ],
   "web.admin.settings.signIn.page.publicSignupsDescription": [
@@ -83411,7 +83411,7 @@
     },
     {
       "type": 0,
-      "value": " szolgáltató bejelentkezéskor megerősíti valamelyik e-mail-címet, a Silo összekapcsolja az illető személyt a fiókjával."
+      "value": " szolgáltató bejelentkezéskor megerősíti valamelyik e-mail-címet, a WeFlix összekapcsolja az illető személyt a fiókjával."
     }
   ],
   "web.admin.settings.signIn.passwordsOff.matchHeading": [
@@ -83569,7 +83569,7 @@
   "web.admin.settings.signIn.provider.autoProvision.description": [
     {
       "type": 0,
-      "value": "Automatikusan létrehoz egy Silo-fiókot, amikor valaki először jelentkezik be a szolgáltatón keresztül. Kikapcsolt állapotban csak a már csatlakoztatott Silo-fiókok jelentkezhetnek be."
+      "value": "Automatikusan létrehoz egy WeFlix-fiókot, amikor valaki először jelentkezik be a szolgáltatón keresztül. Kikapcsolt állapotban csak a már csatlakoztatott WeFlix-fiókok jelentkezhetnek be."
     }
   ],
   "web.admin.settings.signIn.provider.autoProvision.label": [
@@ -83631,7 +83631,7 @@
     },
     {
       "type": 0,
-      "value": " szolgáltatást használók nem tudnak bejelentkezni, amíg újra be nem kapcsolja. A Silo-fiókjaik és a(z) "
+      "value": " szolgáltatást használók nem tudnak bejelentkezni, amíg újra be nem kapcsolja. A WeFlix-fiókjaik és a(z) "
     },
     {
       "type": 1,
@@ -83653,7 +83653,7 @@
     },
     {
       "type": 0,
-      "value": " szolgáltatás újra be nincs kapcsolva. A Silo-fiókok és a(z) "
+      "value": " szolgáltatás újra be nincs kapcsolva. A WeFlix-fiókok és a(z) "
     },
     {
       "type": 1,
@@ -83685,7 +83685,7 @@
     },
     {
       "type": 0,
-      "value": " kikapcsolva. Csak Silo-jelszavakkal lehet bejelentkezni."
+      "value": " kikapcsolva. Csak WeFlix-jelszavakkal lehet bejelentkezni."
     }
   ],
   "web.admin.settings.signIn.provider.binding.turnedOffBreakGlass": [
@@ -83911,13 +83911,13 @@
     },
     {
       "type": 0,
-      "value": " be van kapcsolva. Kapcsolja ki, hogy csak Silo-jelszavakkal lehessen bejelentkezni."
+      "value": " be van kapcsolva. Kapcsolja ki, hogy csak WeFlix-jelszavakkal lehessen bejelentkezni."
     }
   ],
   "web.admin.settings.signIn.provider.none.description": [
     {
       "type": 0,
-      "value": "Egyetlen bejelentkezési szolgáltató sincs bekapcsolva, ezért a felhasználók Silo-jelszavakkal jelentkeznek be. A beállításhoz válasszon fent egy szolgáltatót."
+      "value": "Egyetlen bejelentkezési szolgáltató sincs bekapcsolva, ezért a felhasználók WeFlix-jelszavakkal jelentkeznek be. A beállításhoz válasszon fent egy szolgáltatót."
     }
   ],
   "web.admin.settings.signIn.provider.none.turnOffActive": [
@@ -83933,7 +83933,7 @@
   "web.admin.settings.signIn.provider.register.description": [
     {
       "type": 0,
-      "value": "Hozzon létre egy bizalmas klienst a Silo számára, és adja hozzá ezt az átirányítási URI-t."
+      "value": "Hozzon létre egy bizalmas klienst a WeFlix számára, és adja hozzá ezt az átirányítási URI-t."
     }
   ],
   "web.admin.settings.signIn.provider.register.postLogoutUri": [
@@ -83995,7 +83995,7 @@
   "web.admin.settings.signIn.provider.register.title": [
     {
       "type": 0,
-      "value": "A Silo regisztrálása a szolgáltatónál"
+      "value": "A WeFlix regisztrálása a szolgáltatónál"
     }
   ],
   "web.admin.settings.signIn.provider.slot.groupLabel": [
@@ -84055,7 +84055,7 @@
   "web.admin.settings.signIn.provider.slot.noneDetail": [
     {
       "type": 0,
-      "value": "Csak Silo-jelszavak."
+      "value": "Csak WeFlix-jelszavak."
     }
   ],
   "web.admin.settings.signIn.provider.slot.noneTitle": [
@@ -84173,7 +84173,7 @@
   "web.admin.settings.signIn.provider.test.lookUpNote": [
     {
       "type": 0,
-      "value": "Adjon meg egy felhasználónevet az adott személy csoportjainak és Silo-szerepkörének előnézetéhez. Jelszóra nincs szükség."
+      "value": "Adjon meg egy felhasználónevet az adott személy csoportjainak és WeFlix-szerepkörének előnézetéhez. Jelszóra nincs szükség."
     }
   ],
   "web.admin.settings.signIn.provider.test.run": [
@@ -84369,7 +84369,7 @@
   "web.admin.settings.storage.backendDescription": [
     {
       "type": 0,
-      "value": "Hol tárolja a Silo a képeket, a feliratokat és a könyvtár egyéb fájljait."
+      "value": "Hol tárolja a WeFlix a képeket, a feliratokat és a könyvtár egyéb fájljait."
     }
   ],
   "web.admin.settings.storage.backendLocal": [
@@ -84429,7 +84429,7 @@
   "web.admin.settings.storage.dialog.description": [
     {
       "type": 0,
-      "value": "A Silo a váltás előtt ellenőrzi és átmásolja a kiválasztott fájlokat. Ha a nyilvános tárhely megváltozik, a könyvtári grafikák hivatkozásai az újraindítás után a háttérben frissülnek. A régi tárhely soha nem törlődik automatikusan."
+      "value": "A WeFlix a váltás előtt ellenőrzi és átmásolja a kiválasztott fájlokat. Ha a nyilvános tárhely megváltozik, a könyvtári grafikák hivatkozásai az újraindítás után a háttérben frissülnek. A régi tárhely soha nem törlődik automatikusan."
     }
   ],
   "web.admin.settings.storage.dialog.localPath": [
@@ -84661,7 +84661,7 @@
   "web.admin.settings.storage.manualRestart.body": [
     {
       "type": 0,
-      "value": "A Silo mentette az új tárhelybeállításokat, de nem tudott automatikusan újraindulni. Az új tárhely használatához indítsa újra a szervert."
+      "value": "A WeFlix mentette az új tárhelybeállításokat, de nem tudott automatikusan újraindulni. Az új tárhely használatához indítsa újra a szervert."
     }
   ],
   "web.admin.settings.storage.manualRestart.title": [
@@ -85039,25 +85039,25 @@
   "web.admin.settings.storage.s3.locationChangePrivate": [
     {
       "type": 0,
-      "value": "Mentéskor megnyílik a tárhely-áttelepítés. Kezdhet tiszta lappal, vagy átmásolhatja a profilképeket, a diagnosztikai csomagokat és a katalógusműveletek fájljait; a Silo a váltás előtt mindkét helyet ellenőrzi."
+      "value": "Mentéskor megnyílik a tárhely-áttelepítés. Kezdhet tiszta lappal, vagy átmásolhatja a profilképeket, a diagnosztikai csomagokat és a katalógusműveletek fájljait; a WeFlix a váltás előtt mindkét helyet ellenőrzi."
     }
   ],
   "web.admin.settings.storage.s3.locationChangeS3": [
     {
       "type": 0,
-      "value": "Mentéskor megnyílik a tárhely-áttelepítés. Kezdhet tiszta lappal, vagy átmásolhatja a fájlokat a jelenlegi S3-tárhelyről; a Silo a váltás előtt mindkét helyet ellenőrzi."
+      "value": "Mentéskor megnyílik a tárhely-áttelepítés. Kezdhet tiszta lappal, vagy átmásolhatja a fájlokat a jelenlegi S3-tárhelyről; a WeFlix a váltás előtt mindkét helyet ellenőrzi."
     }
   ],
   "web.admin.settings.storage.s3.locationUnlockedPrivate": [
     {
       "type": 0,
-      "value": "A Silo indításkor zárolja a beállított privát bucketet. Válassza ki, mielőtt profilképeket, diagnosztikai csomagokat vagy a katalógusműveletek fájljait tárolná; későbbi módosításához tárhely-áttelepítés szükséges."
+      "value": "A WeFlix indításkor zárolja a beállított privát bucketet. Válassza ki, mielőtt profilképeket, diagnosztikai csomagokat vagy a katalógusműveletek fájljait tárolná; későbbi módosításához tárhely-áttelepítés szükséges."
     }
   ],
   "web.admin.settings.storage.s3.locationUnlockedPublic": [
     {
       "type": 0,
-      "value": "A Silo zárolja ezt a helyet, amint eltárolja az első grafikát. A feltöltött posztereket, a gyűjteménygrafikákat és az arculati elemeket nem lehet újra letölteni, ezért a beolvasás előtt válassza ki a bucketet."
+      "value": "A WeFlix zárolja ezt a helyet, amint eltárolja az első grafikát. A feltöltött posztereket, a gyűjteménygrafikákat és az arculati elemeket nem lehet újra letölteni, ezért a beolvasás előtt válassza ki a bucketet."
     }
   ],
   "web.admin.settings.storage.s3.pathStyle": [
@@ -87285,7 +87285,7 @@
   "web.admin.tasks.task.backfill_attachment_bitrate.description": [
     {
       "type": 0,
-      "value": "Újra beolvassa azoknak az ASS-feliratot tartalmazó MKV-fájloknak a fejlécét, amelyeket még azelőtt vizsgált át a szerver, hogy a Silo kihagyta volna a beágyazott betűtípusokat a bitsebességből, így a szerver nem kódolja át őket olyan bitsebesség miatt, amely streameléskor nem is jelentkezik."
+      "value": "Újra beolvassa azoknak az ASS-feliratot tartalmazó MKV-fájloknak a fejlécét, amelyeket még azelőtt vizsgált át a szerver, hogy a WeFlix kihagyta volna a beágyazott betűtípusokat a bitsebességből, így a szerver nem kódolja át őket olyan bitsebesség miatt, amely streameléskor nem is jelentkezik."
     }
   ],
   "web.admin.tasks.task.backfill_attachment_bitrate.name": [
@@ -87309,7 +87309,7 @@
   "web.admin.tasks.task.backfill_hdr10_plus.description": [
     {
       "type": 0,
-      "value": "Fájlonként egyszer beolvassa azoknak a HDR-videóknak az első képkockáját, amelyeket még azelőtt vizsgált át a szerver, hogy a Silo felismerte volna a HDR10+ formátumot, így a HDR10+ formátumú fájlok HDR10+, nem pedig HDR10 címkét kapnak."
+      "value": "Fájlonként egyszer beolvassa azoknak a HDR-videóknak az első képkockáját, amelyeket még azelőtt vizsgált át a szerver, hogy a WeFlix felismerte volna a HDR10+ formátumot, így a HDR10+ formátumú fájlok HDR10+, nem pedig HDR10 címkét kapnak."
     }
   ],
   "web.admin.tasks.task.backfill_hdr10_plus.name": [
@@ -87321,7 +87321,7 @@
   "web.admin.tasks.task.backfill_matroska_track_numbers.description": [
     {
       "type": 0,
-      "value": "Fájlonként egyszer beolvassa azoknak a szöveges feliratot tartalmazó MKV-fájloknak a sávlistáját, amelyeket még azelőtt vizsgált át a szerver, hogy a Silo rögzítette volna a feliratsávok sorszámát, így az alkalmazások szerveroldali kinyerés nélkül is megjeleníthetik a beágyazott feliratokat."
+      "value": "Fájlonként egyszer beolvassa azoknak a szöveges feliratot tartalmazó MKV-fájloknak a sávlistáját, amelyeket még azelőtt vizsgált át a szerver, hogy a WeFlix rögzítette volna a feliratsávok sorszámát, így az alkalmazások szerveroldali kinyerés nélkül is megjeleníthetik a beágyazott feliratokat."
     }
   ],
   "web.admin.tasks.task.backfill_matroska_track_numbers.name": [
@@ -87741,7 +87741,7 @@
   "web.admin.tasks.task.reconcile_requests.description": [
     {
       "type": 0,
-      "value": "Összeveti a jóváhagyott és aktív médiakéréseket a Radarrral, a Sonarrral és a Silo katalógusával"
+      "value": "Összeveti a jóváhagyott és aktív médiakéréseket a Radarrral, a Sonarrral és a WeFlix katalógusával"
     }
   ],
   "web.admin.tasks.task.reconcile_requests.name": [
@@ -90573,7 +90573,7 @@
     },
     {
       "type": 0,
-      "value": " fiókjába. Ha az ő eszköze volt, újra hozzáadhatja a Silo alkalmazásban."
+      "value": " fiókjába. Ha az ő eszköze volt, újra hozzáadhatja a WeFlix alkalmazásban."
     }
   ],
   "web.admin.users.detail.appKeys.confirm.personKey": [
@@ -90593,7 +90593,7 @@
     },
     {
       "type": 0,
-      "value": " Silo alkalmazása új kulcsot állít be, amikor legközelebb bejelentkezve hozzáad egy eszközt."
+      "value": " WeFlix alkalmazása új kulcsot állít be, amikor legközelebb bejelentkezve hozzáad egy eszközt."
     }
   ],
   "web.admin.users.detail.appKeys.confirm.personKeyTitle": [
@@ -90637,7 +90637,7 @@
     },
     {
       "type": 0,
-      "value": " újra hozzáadhatja a Silo alkalmazásban."
+      "value": " újra hozzáadhatja a WeFlix alkalmazásban."
     }
   ],
   "web.admin.users.detail.appKeys.confirm.withdrawDescription": [
@@ -90665,7 +90665,7 @@
   "web.admin.users.detail.appKeys.description": [
     {
       "type": 0,
-      "value": "Eszközök és alkalmazások, amelyek jelszó nélkül, a Silo alkalmazással jelentkeznek be "
+      "value": "Eszközök és alkalmazások, amelyek jelszó nélkül, a WeFlix alkalmazással jelentkeznek be "
     },
     {
       "type": 1,
@@ -90679,7 +90679,7 @@
   "web.admin.users.detail.appKeys.empty": [
     {
       "type": 0,
-      "value": "Ennél a fióknál egyetlen eszköz sem használja a Silo alkalmazást."
+      "value": "Ennél a fióknál egyetlen eszköz sem használja a WeFlix alkalmazást."
     }
   ],
   "web.admin.users.detail.appKeys.loadFailed": [
@@ -90691,7 +90691,7 @@
   "web.admin.users.detail.appKeys.off": [
     {
       "type": 0,
-      "value": "A Silo alkalmazással történő bejelentkezés ki van kapcsolva ezen a szerveren, ezért ezek az eszközök nem tudnak bejelentkezni. Ettől még eltávolíthatja őket."
+      "value": "A WeFlix alkalmazással történő bejelentkezés ki van kapcsolva ezen a szerveren, ezért ezek az eszközök nem tudnak bejelentkezni. Ettől még eltávolíthatja őket."
     }
   ],
   "web.admin.users.detail.appKeys.ownerOnly": [
@@ -90703,7 +90703,7 @@
   "web.admin.users.detail.appKeys.personKey.description": [
     {
       "type": 0,
-      "value": "A Silo alkalmazás ezzel a kulccsal adja hozzá "
+      "value": "A WeFlix alkalmazás ezzel a kulccsal adja hozzá "
     },
     {
       "type": 1,
@@ -90733,7 +90733,7 @@
     },
     {
       "type": 0,
-      "value": " Silo alkalmazása akkor állít be egyet, amikor legközelebb bejelentkezve hozzáad egy eszközt."
+      "value": " WeFlix alkalmazása akkor állít be egyet, amikor legközelebb bejelentkezve hozzáad egy eszközt."
     }
   ],
   "web.admin.users.detail.appKeys.personKey.remove": [
@@ -96117,7 +96117,7 @@
   "web.admin.users.passwordResetDialog.linkHintNoUrl": [
     {
       "type": 0,
-      "value": "A visszaállítási hivatkozások létrehozásához állítsa be a Silo nyilvános URL-jét. "
+      "value": "A visszaállítási hivatkozások létrehozásához állítsa be a WeFlix nyilvános URL-jét. "
     },
     {
       "type": 8,
@@ -96267,7 +96267,7 @@
     },
     {
       "type": 0,
-      "value": " jelenleg nem tud Silo-jelszóval bejelentkezni. Jelszó beállításával a jelszavas bejelentkezés újra bekapcsol ennél a fióknál. A csatlakoztatott bejelentkezési szolgáltató továbbra is működik."
+      "value": " jelenleg nem tud WeFlix-jelszóval bejelentkezni. Jelszó beállításával a jelszavas bejelentkezés újra bekapcsol ennél a fióknál. A csatlakoztatott bejelentkezési szolgáltató továbbra is működik."
     }
   ],
   "web.admin.users.setPasswordDialog.descriptionServerOff": [
@@ -96277,7 +96277,7 @@
     },
     {
       "type": 0,
-      "value": " jelenleg nem tud Silo-jelszóval bejelentkezni. Jelszó beállításával a jelszavas bejelentkezés újra bekapcsol ennél a fióknál. A csatlakoztatott bejelentkezési szolgáltató továbbra is működik. A jelszavas bejelentkezés ki van kapcsolva a szerveren, ezért a jelszó csak azután működik, hogy újra bekapcsolják itt: Beállítások → Bejelentkezés."
+      "value": " jelenleg nem tud WeFlix-jelszóval bejelentkezni. Jelszó beállításával a jelszavas bejelentkezés újra bekapcsol ennél a fióknál. A csatlakoztatott bejelentkezési szolgáltató továbbra is működik. A jelszavas bejelentkezés ki van kapcsolva a szerveren, ezért a jelszó csak azután működik, hogy újra bekapcsolják itt: Beállítások → Bejelentkezés."
     }
   ],
   "web.admin.users.setPasswordDialog.done": [
@@ -96415,7 +96415,7 @@
     },
     {
       "type": 0,
-      "value": " számára, ha minden eszközét elvesztette. Egy olyan oldalt nyit meg, amely kódot ad a Silo alkalmazáshoz, vagy lehetővé teszi egy jelszó megadását. 24 óráig érvényes, és egy új hivatkozás felváltja az előzőt."
+      "value": " számára, ha minden eszközét elvesztette. Egy olyan oldalt nyit meg, amely kódot ad a WeFlix alkalmazáshoz, vagy lehetővé teszi egy jelszó megadását. 24 óráig érvényes, és egy új hivatkozás felváltja az előzőt."
     }
   ],
   "web.admin.users.signInLinkDialog.emailAction": [
@@ -97523,7 +97523,7 @@
   "web.audiobooks.player.intervalsShared": [
     {
       "type": 0,
-      "value": "A profilba mentve minden Silo-alkalmazáshoz"
+      "value": "A profilba mentve minden WeFlix-alkalmazáshoz"
     }
   ],
   "web.audiobooks.player.narratedBy": [
@@ -98089,7 +98089,7 @@
   "web.auth.activate.remotePlaybackApproveInApp": [
     {
       "type": 0,
-      "value": "Ez a kérés attól a Silo alkalmazástól érkezik, amely a lejátszást erre a TV-re küldte. Hagyja jóvá abban az alkalmazásban."
+      "value": "Ez a kérés attól a WeFlix alkalmazástól érkezik, amely a lejátszást erre a TV-re küldte. Hagyja jóvá abban az alkalmazásban."
     }
   ],
   "web.auth.activate.remotePlaybackCantApprove": [
@@ -98231,13 +98231,13 @@
   "web.auth.activate.result.remoteApproved": [
     {
       "type": 0,
-      "value": "Ezt a kérést jóváhagyták a Silo alkalmazásban."
+      "value": "Ezt a kérést jóváhagyták a WeFlix alkalmazásban."
     }
   ],
   "web.auth.activate.result.remoteCanceled": [
     {
       "type": 0,
-      "value": "A TV már nem várakozik. Küldje el újra a lejátszást a Silo alkalmazásból."
+      "value": "A TV már nem várakozik. Küldje el újra a lejátszást a WeFlix alkalmazásból."
     }
   ],
   "web.auth.activate.result.remoteDeclined": [
@@ -98249,7 +98249,7 @@
   "web.auth.activate.result.remoteExpired": [
     {
       "type": 0,
-      "value": "Ez a kérés lejárt. Küldje el újra a lejátszást a Silo alkalmazásból."
+      "value": "Ez a kérés lejárt. Küldje el újra a lejátszást a WeFlix alkalmazásból."
     }
   ],
   "web.auth.activate.result.tvAlreadySignedIn": [
@@ -98393,25 +98393,25 @@
   "web.auth.appCode.failed": [
     {
       "type": 0,
-      "value": "A Silo nem tudott kódot létrehozni. Próbálja újra."
+      "value": "A WeFlix nem tudott kódot létrehozni. Próbálja újra."
     }
   ],
   "web.auth.appCode.instructions": [
     {
       "type": 0,
-      "value": "Nyomja meg a Silo megnyitása gombot, hogy ezen az eszközön a Silo alkalmazásban folytassa. Ha az alkalmazás nincs telepítve, telepítse, térjen vissza erre a lapra, és nyomja meg újra a Silo megnyitása gombot."
+      "value": "Nyomja meg a WeFlix megnyitása gombot, hogy ezen az eszközön a WeFlix alkalmazásban folytassa. Ha az alkalmazás nincs telepítve, telepítse, térjen vissza erre a lapra, és nyomja meg újra a WeFlix megnyitása gombot."
     }
   ],
   "web.auth.appCode.noScanCode": [
     {
       "type": 0,
-      "value": "A szerver címe túl hosszú egy beolvasható kódhoz. Írja be a szervercímet és a kódot a Silo alkalmazásba, vagy másolja ki a kódot, és illessze be oda."
+      "value": "A szerver címe túl hosszú egy beolvasható kódhoz. Írja be a szervercímet és a kódot a WeFlix alkalmazásba, vagy másolja ki a kódot, és illessze be oda."
     }
   ],
   "web.auth.appCode.open": [
     {
       "type": 0,
-      "value": "Silo megnyitása"
+      "value": "WeFlix megnyitása"
     }
   ],
   "web.auth.appCode.renew": [
@@ -98423,19 +98423,19 @@
   "web.auth.appCode.scanCodeLabel": [
     {
       "type": 0,
-      "value": "Beolvasható kód a Silo alkalmazáshoz"
+      "value": "Beolvasható kód a WeFlix alkalmazáshoz"
     }
   ],
   "web.auth.appCode.scanCodeUnavailable": [
     {
       "type": 0,
-      "value": "Ehhez a szerverhez nem jeleníthető meg beolvasható kód. Írja be a szervercímet és a kódot a Silo alkalmazásba, vagy másolja ki a kódot, és illessze be oda."
+      "value": "Ehhez a szerverhez nem jeleníthető meg beolvasható kód. Írja be a szervercímet és a kódot a WeFlix alkalmazásba, vagy másolja ki a kódot, és illessze be oda."
     }
   ],
   "web.auth.appCode.scanHint": [
     {
       "type": 0,
-      "value": "Olvassa be ezt a Silo alkalmazás kódolvasójával, vagy írja be, illetve másolja ki az alábbi szervercímet és kódot."
+      "value": "Olvassa be ezt a WeFlix alkalmazás kódolvasójával, vagy írja be, illetve másolja ki az alábbi szervercímet és kódot."
     }
   ],
   "web.auth.appCode.serverAddress": [
@@ -98453,13 +98453,13 @@
   "web.auth.appCode.title": [
     {
       "type": 0,
-      "value": "Silo megnyitása"
+      "value": "WeFlix megnyitása"
     }
   ],
   "web.auth.appCode.typeInstructions": [
     {
       "type": 0,
-      "value": "A telefonján vagy táblagépén lévő Silo alkalmazásban adja hozzá ezt a szervert a címe alapján, és a fiók létrehozásához írja be ezt a kódot. Bárki, akinél a kód van, csatlakozhat Ön helyett, ezért ne ossza meg."
+      "value": "A telefonján vagy táblagépén lévő WeFlix alkalmazásban adja hozzá ezt a szervert a címe alapján, és a fiók létrehozásához írja be ezt a kódot. Bárki, akinél a kód van, csatlakozhat Ön helyett, ezért ne ossza meg."
     }
   ],
   "web.auth.appCode.typeTitle": [
@@ -98751,7 +98751,7 @@
   "web.auth.invite.descriptionWithApp": [
     {
       "type": 0,
-      "value": "Csatlakozzon a telefonján vagy táblagépén lévő Silo alkalmazással, vagy válasszon jelszót a bejelentkezéshez."
+      "value": "Csatlakozzon a telefonján vagy táblagépén lévő WeFlix alkalmazással, vagy válasszon jelszót a bejelentkezéshez."
     }
   ],
   "web.auth.invite.emailOptional": [
@@ -98785,13 +98785,13 @@
   "web.auth.invite.joinWithApp": [
     {
       "type": 0,
-      "value": "Csatlakozás a Silo alkalmazással"
+      "value": "Csatlakozás a WeFlix alkalmazással"
     }
   ],
   "web.auth.invite.joinWithAppInstead": [
     {
       "type": 0,
-      "value": "Csatlakozás inkább a Silo alkalmazással"
+      "value": "Csatlakozás inkább a WeFlix alkalmazással"
     }
   ],
   "web.auth.invite.loadFailed": [
@@ -99179,7 +99179,7 @@
   "web.auth.login.providerAutomaticHint": [
     {
       "type": 0,
-      "value": "Automatikus: a Silo-jelszóval rendelkező fiókok azzal jelentkeznek be, mindenki más a címtárral."
+      "value": "Automatikus: a WeFlix-jelszóval rendelkező fiókok azzal jelentkeznek be, mindenki más a címtárral."
     }
   ],
   "web.auth.login.providerLabel": [
@@ -99517,7 +99517,7 @@
   "web.auth.openInApp": [
     {
       "type": 0,
-      "value": "Megnyitás a Silo alkalmazásban"
+      "value": "Megnyitás a WeFlix alkalmazásban"
     }
   ],
   "web.auth.password": [
@@ -99899,19 +99899,19 @@
   "web.auth.signInLink.failed": [
     {
       "type": 0,
-      "value": "A Silo nem tudta megnyitni ezt a linket. Próbálja újra."
+      "value": "A WeFlix nem tudta megnyitni ezt a linket. Próbálja újra."
     }
   ],
   "web.auth.signInLink.installFirst": [
     {
       "type": 0,
-      "value": "A link egyszer használható, a kód pedig néhány percig érvényes. Először telepítse a Silo alkalmazást a telefonjára vagy táblagépére, majd nyomja meg a Folytatás gombot."
+      "value": "A link egyszer használható, a kód pedig néhány percig érvényes. Először telepítse a WeFlix alkalmazást a telefonjára vagy táblagépére, majd nyomja meg a Folytatás gombot."
     }
   ],
   "web.auth.signInLink.intro": [
     {
       "type": 0,
-      "value": "Egy rendszergazda azért küldte Önnek ezt a linket, hogy újra bejelentkezhessen. Folytassa, hogy kódot kapjon a Silo alkalmazáshoz, vagy hogy jelszót válasszon."
+      "value": "Egy rendszergazda azért küldte Önnek ezt a linket, hogy újra bejelentkezhessen. Folytassa, hogy kódot kapjon a WeFlix alkalmazáshoz, vagy hogy jelszót válasszon."
     }
   ],
   "web.auth.signInLink.keepOpen": [
@@ -99929,7 +99929,7 @@
   "web.auth.signInLink.leaveDescription": [
     {
       "type": 0,
-      "value": "A link felhasználódott. Ha elhagyja az oldalt, a Silo alkalmazáshoz kapott kód és a jelszó beállításának lehetősége elvész, és új linkre lesz szüksége."
+      "value": "A link felhasználódott. Ha elhagyja az oldalt, a WeFlix alkalmazáshoz kapott kód és a jelszó beállításának lehetősége elvész, és új linkre lesz szüksége."
     }
   ],
   "web.auth.signInLink.leaveTitle": [
@@ -99941,19 +99941,19 @@
   "web.auth.signInLink.noCodeAdministrator": [
     {
       "type": 0,
-      "value": "Ez egy rendszergazdai fiók, ezért ez a link csak jelszót állít be. Állítson be egyet, jelentkezzen be a szerver webhelyén, majd ott nyissa meg a Silo alkalmazást a fiókbeállításaiból."
+      "value": "Ez egy rendszergazdai fiók, ezért ez a link csak jelszót állít be. Állítson be egyet, jelentkezzen be a szerver webhelyén, majd ott nyissa meg a WeFlix alkalmazást a fiókbeállításaiból."
     }
   ],
   "web.auth.signInLink.noCodeAppKeysOff": [
     {
       "type": 0,
-      "value": "A Silo alkalmazás jelenleg nem tud bejelentkezni ezen a szerveren, ezért ez a link csak jelszót állít be."
+      "value": "A WeFlix alkalmazás jelenleg nem tud bejelentkezni ezen a szerveren, ezért ez a link csak jelszót állít be."
     }
   ],
   "web.auth.signInLink.passwordDescription": [
     {
       "type": 0,
-      "value": "A mentés ezt a fiókot minden eszközön kijelentkezteti. A Silo alkalmazással bejelentkezett eszközök maguktól újra bejelentkeznek."
+      "value": "A mentés ezt a fiókot minden eszközön kijelentkezteti. A WeFlix alkalmazással bejelentkezett eszközök maguktól újra bejelentkeznek."
     }
   ],
   "web.auth.signInLink.passwordSet": [
@@ -99965,7 +99965,7 @@
   "web.auth.signInLink.passwordSetLostDevices": [
     {
       "type": 0,
-      "value": "Az elveszett, Silo alkalmazást használó eszközök addig be tudnak jelentkezni, amíg el nem távolítja őket. Bejelentkezés után távolítsa el őket a fiókbeállításokban az eszközei közül."
+      "value": "Az elveszett, WeFlix alkalmazást használó eszközök addig be tudnak jelentkezni, amíg el nem távolítja őket. Bejelentkezés után távolítsa el őket a fiókbeállításokban az eszközei közül."
     }
   ],
   "web.auth.signInLink.passwordTitle": [
@@ -113378,7 +113378,7 @@
   "web.common.markers.sharingDisclosure": [
     {
       "type": 0,
-      "value": "Segítsen más Silo szervereknek átugrani a főcímeket, a stáblistákat, az összefoglalókat és az előzeteseket. A Silo megosztja a filmek, sorozatok és epizódok azonosítóit, az egyes fájlok hash értékét, méretét és hosszát, valamint a talált vagy Ön által szerkesztett jelölők időpontjait – beleértve a hiányzóként megjelölt szakaszokat is –, azzal együtt, hogy mindegyiket hogyan találta meg, és mennyire biztos benne. Fájlneveket, elérési utakat és a könyvtárlistát soha nem osztja meg."
+      "value": "Segítsen más WeFlix szervereknek átugrani a főcímeket, a stáblistákat, az összefoglalókat és az előzeteseket. A WeFlix megosztja a filmek, sorozatok és epizódok azonosítóit, az egyes fájlok hash értékét, méretét és hosszát, valamint a talált vagy Ön által szerkesztett jelölők időpontjait – beleértve a hiányzóként megjelölt szakaszokat is –, azzal együtt, hogy mindegyiket hogyan találta meg, és mennyire biztos benne. Fájlneveket, elérési utakat és a könyvtárlistát soha nem osztja meg."
     }
   ],
   "web.common.overlays.episodesLeft": [
@@ -113836,7 +113836,7 @@
   "web.common.signingSecret.description": [
     {
       "type": 0,
-      "value": "A Silo ezzel a titokkal írja alá a webhookokat, hogy a szolgáltatása ellenőrizni tudja őket. Mentse el most – csak egyszer jelenik meg, de lecserélheti, ha elveszik."
+      "value": "A WeFlix ezzel a titokkal írja alá a webhookokat, hogy a szolgáltatása ellenőrizni tudja őket. Mentse el most – csak egyszer jelenik meg, de lecserélheti, ha elveszik."
     }
   ],
   "web.common.signingSecret.saved": [
@@ -121034,7 +121034,7 @@
   "web.home.addRow.seasonal.sourceRecommendations": [
     {
       "type": 0,
-      "value": "Silo-ajánlások"
+      "value": "WeFlix-ajánlások"
     }
   ],
   "web.home.addRow.seasonal.sourceRecommendationsHint": [
@@ -121472,7 +121472,7 @@
   "web.home.layout.description": [
     {
       "type": 0,
-      "value": "Töltsön be egy másik profilból vagy egy másik Silo szerverről exportált elrendezést. Mentés előtt megnézheti, mi fog változni."
+      "value": "Töltsön be egy másik profilból vagy egy másik WeFlix szerverről exportált elrendezést. Mentés előtt megnézheti, mi fog változni."
     }
   ],
   "web.home.layout.fileLabel": [
@@ -121774,7 +121774,7 @@
   "web.home.layout.transfer.newerVersion": [
     {
       "type": 0,
-      "value": "Ez az export a Silo egy újabb verziójából származik."
+      "value": "Ez az export a WeFlix egy újabb verziójából származik."
     }
   ],
   "web.home.layout.transfer.noProfile": [
@@ -121786,7 +121786,7 @@
   "web.home.layout.transfer.notExport": [
     {
       "type": 0,
-      "value": "Ez nem egy Silo kezdőlap-elrendezésből készült export."
+      "value": "Ez nem egy WeFlix kezdőlap-elrendezésből készült export."
     }
   ],
   "web.home.layout.transfer.pageTooLarge": [
@@ -122138,7 +122138,7 @@
     },
     {
       "type": 0,
-      "value": ". Ha a Silo külön ehhez a sorhoz hozott létre gyűjteményt, azt is eltávolítja, ha semmi más nem használja."
+      "value": ". Ha a WeFlix külön ehhez a sorhoz hozott létre gyűjteményt, azt is eltávolítja, ha semmi más nem használja."
     }
   ],
   "web.home.rows.delete.reloadRow": [
@@ -122196,7 +122196,7 @@
             },
             {
               "type": 0,
-              "value": ". Ha a Silo külön ehhez a sorhoz hozott létre gyűjteményt, azt is eltávolítja, ha semmi más nem használja."
+              "value": ". Ha a WeFlix külön ehhez a sorhoz hozott létre gyűjteményt, azt is eltávolítja, ha semmi más nem használja."
             }
           ]
         },
@@ -122212,7 +122212,7 @@
             },
             {
               "type": 0,
-              "value": ". Ha a Silo külön valamelyikükhöz hozott létre gyűjteményt, azt is eltávolítja, ha semmi más nem használja."
+              "value": ". Ha a WeFlix külön valamelyikükhöz hozott létre gyűjteményt, azt is eltávolítja, ha semmi más nem használja."
             }
           ]
         }
@@ -125441,7 +125441,7 @@
     },
     {
       "type": 0,
-      "value": ") is visszaállnak a Silo alapértelmezett soraira, a gyűjteménysoraik pedig törlődnek."
+      "value": ") is visszaállnak a WeFlix alapértelmezett soraira, a gyűjteménysoraik pedig törlődnek."
     }
   ],
   "web.home.rows.restore.allFromLibrary": [
@@ -125455,7 +125455,7 @@
     },
     {
       "type": 0,
-      "value": ") is visszaáll a Silo alapértelmezett soraira, a gyűjteménysoraik pedig törlődnek. A Kezdőlap nem változik."
+      "value": ") is visszaáll a WeFlix alapértelmezett soraira, a gyűjteménysoraik pedig törlődnek. A Kezdőlap nem változik."
     }
   ],
   "web.home.rows.restore.alsoEveryLibrary": [
@@ -125467,7 +125467,7 @@
   "web.home.rows.restore.alsoHelp": [
     {
       "type": 0,
-      "value": "Ezek is visszaállnak a Silo alapértelmezett soraira: "
+      "value": "Ezek is visszaállnak a WeFlix alapértelmezett soraira: "
     },
     {
       "type": 1,
@@ -125533,7 +125533,7 @@
           "value": [
             {
               "type": 0,
-              "value": "A Kezdőlap visszaáll azokra a sorokra, amelyekkel a Silo indul."
+              "value": "A Kezdőlap visszaáll azokra a sorokra, amelyekkel a WeFlix indul."
             }
           ]
         },
@@ -125549,7 +125549,7 @@
             },
             {
               "type": 0,
-              "value": " oldal visszaáll azokra a sorokra, amelyekkel a Silo indul."
+              "value": " oldal visszaáll azokra a sorokra, amelyekkel a WeFlix indul."
             }
           ]
         },
@@ -125557,7 +125557,7 @@
           "value": [
             {
               "type": 0,
-              "value": "A Kezdőlap és minden könyvtároldal visszaáll azokra a sorokra, amelyekkel a Silo indul."
+              "value": "A Kezdőlap és minden könyvtároldal visszaáll azokra a sorokra, amelyekkel a WeFlix indul."
             }
           ]
         },
@@ -125565,7 +125565,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Minden könyvtároldal visszaáll azokra a sorokra, amelyekkel a Silo indul."
+              "value": "Minden könyvtároldal visszaáll azokra a sorokra, amelyekkel a WeFlix indul."
             }
           ]
         }
@@ -125828,7 +125828,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " sorát a Silo alapértelmezett sorai váltják fel."
+                      "value": " sorát a WeFlix alapértelmezett sorai váltják fel."
                     }
                   ]
                 },
@@ -125843,7 +125843,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " sorát a Silo alapértelmezett sorai váltják fel."
+                      "value": " sorát a WeFlix alapértelmezett sorai váltják fel."
                     }
                   ]
                 }
@@ -125878,7 +125878,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " sorát a Silo alapértelmezett sorai váltják fel."
+                      "value": " sorát a WeFlix alapértelmezett sorai váltják fel."
                     }
                   ]
                 },
@@ -125901,7 +125901,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " sorát a Silo alapértelmezett sorai váltják fel."
+                      "value": " sorát a WeFlix alapértelmezett sorai váltják fel."
                     }
                   ]
                 }
@@ -125923,7 +125923,7 @@
           "value": [
             {
               "type": 0,
-              "value": "A Kezdőlap megkapja a Silo alapértelmezett sorait."
+              "value": "A Kezdőlap megkapja a WeFlix alapértelmezett sorait."
             }
           ]
         },
@@ -125939,7 +125939,7 @@
             },
             {
               "type": 0,
-              "value": " oldal megkapja a Silo alapértelmezett sorait."
+              "value": " oldal megkapja a WeFlix alapértelmezett sorait."
             }
           ]
         }
@@ -129168,7 +129168,7 @@
   "web.item.episodeOrder.appliedBody": [
     {
       "type": 0,
-      "value": "A Silo újraszámozza az epizódokat. A megtekintési előzmények az egyes epizódoknál maradnak."
+      "value": "A WeFlix újraszámozza az epizódokat. A megtekintési előzmények az egyes epizódoknál maradnak."
     }
   ],
   "web.item.episodeOrder.appliedDone": [
@@ -129244,7 +129244,7 @@
   "web.item.episodeOrder.description": [
     {
       "type": 0,
-      "value": "Válassza ki, hogy a Silo melyik szolgáltató sorrendjét használja ehhez a sorozathoz, és hogyan legyenek elrendezve az évadai."
+      "value": "Válassza ki, hogy a WeFlix melyik szolgáltató sorrendjét használja ehhez a sorozathoz, és hogyan legyenek elrendezve az évadai."
     }
   ],
   "web.item.episodeOrder.discardBody": [
@@ -129290,7 +129290,7 @@
   "web.item.episodeOrder.files.help": [
     {
       "type": 0,
-      "value": "Így olvassa a Silo a fájlneveket: az S02E05 ennek a sorrendnek a 2. évada, 5. epizódja. Ezután minden epizód oda kerül, ahová a fenti sorrend teszi."
+      "value": "Így olvassa a WeFlix a fájlneveket: az S02E05 ennek a sorrendnek a 2. évada, 5. epizódja. Ezután minden epizód oda kerül, ahová a fenti sorrend teszi."
     }
   ],
   "web.item.episodeOrder.files.label": [
@@ -129320,7 +129320,7 @@
   "web.item.episodeOrder.footer": [
     {
       "type": 0,
-      "value": "A megtekintési előzmények, a haladás és az értékelések az egyes epizódoknál maradnak. A lemezen lévő fájlokat a Silo soha nem nevezi át és nem helyezi át."
+      "value": "A megtekintési előzmények, a haladás és az értékelések az egyes epizódoknál maradnak. A lemezen lévő fájlokat a WeFlix soha nem nevezi át és nem helyezi át."
     }
   ],
   "web.item.episodeOrder.kind.absolute": [
@@ -133110,7 +133110,7 @@
   "web.notifications.pushPrivacy.relay": [
     {
       "type": 0,
-      "value": "Ha a push-értesítések be vannak kapcsolva, az Ön szervere tartalom nélküli kérést küld a Silo push-továbbítójának az Apple Push Notification service vagy a Firebase Cloud Messaging szolgáltatáson keresztüli kézbesítéshez. A továbbító "
+      "value": "Ha a push-értesítések be vannak kapcsolva, az Ön szervere tartalom nélküli kérést küld a WeFlix push-továbbítójának az Apple Push Notification service vagy a Firebase Cloud Messaging szolgáltatáson keresztüli kézbesítéshez. A továbbító "
     },
     {
       "type": 8,
@@ -134846,7 +134846,7 @@
   "web.player.error.connectionLost.message": [
     {
       "type": 0,
-      "value": "A Silo kapcsolata a szerverrel megszakadt, és nem sikerült újracsatlakozni. Ellenőrizze a kapcsolatot, majd próbálja újra, hogy ott folytathassa, ahol abbahagyta."
+      "value": "A WeFlix kapcsolata a szerverrel megszakadt, és nem sikerült újracsatlakozni. Ellenőrizze a kapcsolatot, majd próbálja újra, hogy ott folytathassa, ahol abbahagyta."
     }
   ],
   "web.player.error.conversionUnavailable.message": [
@@ -134858,7 +134858,7 @@
   "web.player.error.conversionUnsupported.message": [
     {
       "type": 0,
-      "value": "A Silo nem tudja ezt a fájlt olyan formátumra konvertálni, amelyet ez az eszköz le tud játszani."
+      "value": "A WeFlix nem tudja ezt a fájlt olyan formátumra konvertálni, amelyet ez az eszköz le tud játszani."
     }
   ],
   "web.player.error.conversionUnsupported.title": [
@@ -134954,7 +134954,7 @@
   "web.player.error.noPlayableVersion.message": [
     {
       "type": 0,
-      "value": "A Silo nem talált módot a fájl lejátszására ezen az eszközön. Próbáljon ki egy másik verziót, ha van ilyen."
+      "value": "A WeFlix nem talált módot a fájl lejátszására ezen az eszközön. Próbáljon ki egy másik verziót, ha van ilyen."
     }
   ],
   "web.player.error.noPlayableVersion.title": [
@@ -135072,7 +135072,7 @@
   "web.player.error.sourceMetadataIncomplete.message": [
     {
       "type": 0,
-      "value": "A Silo még nem rendelkezik elég információval a fájlról a lejátszás megtervezéséhez. Próbálja újra, amikor befejeződött a beolvasás."
+      "value": "A WeFlix még nem rendelkezik elég információval a fájlról a lejátszás megtervezéséhez. Próbálja újra, amikor befejeződött a beolvasás."
     }
   ],
   "web.player.error.sourceMetadataIncomplete.title": [
@@ -136566,7 +136566,7 @@
   "web.player.unreadableFile.title": [
     {
       "type": 0,
-      "value": "A Silo nem tudta beolvasni ezt a fájlt. Úgy tűnik, üres vagy sérült."
+      "value": "A WeFlix nem tudta beolvasni ezt a fájlt. Úgy tűnik, üres vagy sérült."
     }
   ],
   "web.player.upNext.autoplay": [
@@ -136854,7 +136854,7 @@
   "web.player.watch.startFailed": [
     {
       "type": 0,
-      "value": "A Silo nem tudta elindítani a lejátszást."
+      "value": "A WeFlix nem tudta elindítani a lejátszást."
     }
   ],
   "web.player.watch.subtitleTrackUnusable": [
@@ -140268,7 +140268,7 @@
   "web.requests.hub.statusFailed": [
     {
       "type": 0,
-      "value": "A Silo vagy a letöltési automatizálás hibába ütközött. Eltávolíthatja, ha semmi sem érkezett meg."
+      "value": "A WeFlix vagy a letöltési automatizálás hibába ütközött. Eltávolíthatja, ha semmi sem érkezett meg."
     }
   ],
   "web.requests.hub.statusHelp": [
@@ -141842,7 +141842,7 @@
     },
     {
       "type": 0,
-      "value": " szolgáltatóval. Ezután a Silo-jelszavával jelentkezzen be. A szerver csak akkor engedi ezt, ha a fiókjába még más módon is be tud jelentkezni."
+      "value": " szolgáltatóval. Ezután a WeFlix-jelszavával jelentkezzen be. A szerver csak akkor engedi ezt, ha a fiókjába még más módon is be tud jelentkezni."
     }
   ],
   "web.settings.accountSignIn.disconnectTitle": [
@@ -141920,7 +141920,7 @@
     },
     {
       "type": 0,
-      "value": " szolgáltató az egyetlen módja annak, hogy bejelentkezzen a fiókjába, ezért nem választható le. Előbb kérjen meg egy rendszergazdát, hogy állítson be Önnek egy Silo-jelszót."
+      "value": " szolgáltató az egyetlen módja annak, hogy bejelentkezzen a fiókjába, ezért nem választható le. Előbb kérjen meg egy rendszergazdát, hogy állítson be Önnek egy WeFlix-jelszót."
     }
   ],
   "web.settings.accountSignIn.error.networkIdentityRequired": [
@@ -141948,7 +141948,7 @@
   "web.settings.accountSignIn.error.noLocalPassword": [
     {
       "type": 0,
-      "value": "A fiókjához nem tartozik Silo-jelszó, amellyel ezt megerősíthetné. Kérjen meg egy rendszergazdát, hogy csatlakoztassa Önnek a szolgáltatót."
+      "value": "A fiókjához nem tartozik WeFlix-jelszó, amellyel ezt megerősíthetné. Kérjen meg egy rendszergazdát, hogy csatlakoztassa Önnek a szolgáltatót."
     }
   ],
   "web.settings.accountSignIn.error.passwordExpired": [
@@ -142012,7 +142012,7 @@
   "web.settings.accountSignIn.error.wrongPassword": [
     {
       "type": 0,
-      "value": "Ez nem a jelenlegi Silo-jelszava."
+      "value": "Ez nem a jelenlegi WeFlix-jelszava."
     }
   ],
   "web.settings.accountSignIn.history.connected": [
@@ -142060,7 +142060,7 @@
   "web.settings.accountSignIn.intro.credentials": [
     {
       "type": 0,
-      "value": "Erősítse meg a Silo-jelszavát, majd adja meg a(z) "
+      "value": "Erősítse meg a WeFlix-jelszavát, majd adja meg a(z) "
     },
     {
       "type": 1,
@@ -142068,7 +142068,7 @@
     },
     {
       "type": 0,
-      "value": " szolgáltatónál használt felhasználónevét és jelszavát. Ezután a Silo-jelszava helyett a(z) "
+      "value": " szolgáltatónál használt felhasználónevét és jelszavát. Ezután a WeFlix-jelszava helyett a(z) "
     },
     {
       "type": 1,
@@ -142082,7 +142082,7 @@
   "web.settings.accountSignIn.intro.network": [
     {
       "type": 0,
-      "value": "Erősítse meg a Silo-jelszavát, hogy csatlakoztassa az ezen az eszközön használt "
+      "value": "Erősítse meg a WeFlix-jelszavát, hogy csatlakoztassa az ezen az eszközön használt "
     },
     {
       "type": 1,
@@ -142090,7 +142090,7 @@
     },
     {
       "type": 0,
-      "value": " fiókot. Ezután a Silo-jelszava helyett a(z) "
+      "value": " fiókot. Ezután a WeFlix-jelszava helyett a(z) "
     },
     {
       "type": 1,
@@ -142104,7 +142104,7 @@
   "web.settings.accountSignIn.intro.networkOwner": [
     {
       "type": 0,
-      "value": "Erősítse meg a Silo-jelszavát, hogy csatlakoztassa "
+      "value": "Erősítse meg a WeFlix-jelszavát, hogy csatlakoztassa "
     },
     {
       "type": 1,
@@ -142120,7 +142120,7 @@
     },
     {
       "type": 0,
-      "value": " fiókját ezen az eszközön. Ezután a Silo-jelszava helyett a(z) "
+      "value": " fiókját ezen az eszközön. Ezután a WeFlix-jelszava helyett a(z) "
     },
     {
       "type": 1,
@@ -142134,7 +142134,7 @@
   "web.settings.accountSignIn.intro.oauth": [
     {
       "type": 0,
-      "value": "Erősítse meg a Silo-jelszavát, majd jelentkezzen be itt: "
+      "value": "Erősítse meg a WeFlix-jelszavát, majd jelentkezzen be itt: "
     },
     {
       "type": 1,
@@ -142142,7 +142142,7 @@
     },
     {
       "type": 0,
-      "value": ". Ezután a Silo-jelszava helyett a(z) "
+      "value": ". Ezután a WeFlix-jelszava helyett a(z) "
     },
     {
       "type": 1,
@@ -142206,7 +142206,7 @@
   "web.settings.accountSignIn.siloPassword": [
     {
       "type": 0,
-      "value": "Silo-jelszó"
+      "value": "WeFlix-jelszó"
     }
   ],
   "web.settings.accountSignIn.title": [
@@ -142646,7 +142646,7 @@
     },
     {
       "type": 0,
-      "value": " eszköz a Silo alkalmazással bejelentkezhet a fiókjába, amíg el nem távolítja. Csak akkor hagyja jóvá, ha az imént állította be."
+      "value": " eszköz a WeFlix alkalmazással bejelentkezhet a fiókjába, amíg el nem távolítja. Csak akkor hagyja jóvá, ha az imént állította be."
     }
   ],
   "web.settings.appKeys.confirm.approveTitle": [
@@ -142680,7 +142680,7 @@
     },
     {
       "type": 0,
-      "value": " eszköz nem tud majd bejelentkezni a fiókjába. Ha az Öné volt, adja hozzá újra a Silo alkalmazásban."
+      "value": " eszköz nem tud majd bejelentkezni a fiókjába. Ha az Öné volt, adja hozzá újra a WeFlix alkalmazásban."
     }
   ],
   "web.settings.appKeys.confirm.denyTitle": [
@@ -142714,7 +142714,7 @@
     },
     {
       "type": 0,
-      "value": " eszköz eltávolítása azonnal kijelentkezteti az eszközt, és letiltja a kulcsát: azzal többé nem tud bejelentkezni. Ha újra használni szeretné, adja hozzá újra a Silo alkalmazásban."
+      "value": " eszköz eltávolítása azonnal kijelentkezteti az eszközt, és letiltja a kulcsát: azzal többé nem tud bejelentkezni. Ha újra használni szeretné, adja hozzá újra a WeFlix alkalmazásban."
     }
   ],
   "web.settings.appKeys.confirm.removeTitle": [
@@ -142784,7 +142784,7 @@
   "web.settings.appKeys.description": [
     {
       "type": 0,
-      "value": "Eszközök és alkalmazások, amelyek jelszó nélkül, a Silo alkalmazással bejelentkeznek a fiókjába."
+      "value": "Eszközök és alkalmazások, amelyek jelszó nélkül, a WeFlix alkalmazással bejelentkeznek a fiókjába."
     }
   ],
   "web.settings.appKeys.devices.title": [
@@ -142796,7 +142796,7 @@
   "web.settings.appKeys.empty": [
     {
       "type": 0,
-      "value": "Egyetlen eszköz sem használja a Silo alkalmazást a fiókjában."
+      "value": "Egyetlen eszköz sem használja a WeFlix alkalmazást a fiókjában."
     }
   ],
   "web.settings.appKeys.footnote": [
@@ -142820,13 +142820,13 @@
   "web.settings.appKeys.off": [
     {
       "type": 0,
-      "value": "A Silo alkalmazással történő bejelentkezés ki van kapcsolva ezen a szerveren, ezért ezek az eszközök nem tudnak bejelentkezni, és a várakozó eszközök nem hagyhatók jóvá. Ettől még eltávolíthatja őket."
+      "value": "A WeFlix alkalmazással történő bejelentkezés ki van kapcsolva ezen a szerveren, ezért ezek az eszközök nem tudnak bejelentkezni, és a várakozó eszközök nem hagyhatók jóvá. Ettől még eltávolíthatja őket."
     }
   ],
   "web.settings.appKeys.personKey.description": [
     {
       "type": 0,
-      "value": "A Silo alkalmazás ezzel a kulccsal adja hozzá az új eszközeit. Beállítva: "
+      "value": "A WeFlix alkalmazás ezzel a kulccsal adja hozzá az új eszközeit. Beállítva: "
     },
     {
       "type": 1,
@@ -142840,7 +142840,7 @@
   "web.settings.appKeys.personKey.none": [
     {
       "type": 0,
-      "value": "Nincs fiókkulcs. A Silo alkalmazás akkor állít be egyet, amikor legközelebb bejelentkezve hozzáad egy eszközt."
+      "value": "Nincs fiókkulcs. A WeFlix alkalmazás akkor állít be egyet, amikor legközelebb bejelentkezve hozzáad egy eszközt."
     }
   ],
   "web.settings.appKeys.personKey.title": [
@@ -142876,7 +142876,7 @@
   "web.settings.appKeys.refreshLabel": [
     {
       "type": 0,
-      "value": "Silo alkalmazást használó eszközök frissítése"
+      "value": "WeFlix alkalmazást használó eszközök frissítése"
     }
   ],
   "web.settings.appKeys.removed": [
@@ -142956,7 +142956,7 @@
   "web.settings.appKeys.row.kindDevice": [
     {
       "type": 0,
-      "value": "Silo alkalmazás"
+      "value": "WeFlix alkalmazás"
     }
   ],
   "web.settings.appKeys.row.lastUsed": [
@@ -143016,7 +143016,7 @@
   "web.settings.appKeys.row.viaPersonKey": [
     {
       "type": 0,
-      "value": "Egy másik eszközön futó Silo alkalmazás adta hozzá"
+      "value": "Egy másik eszközön futó WeFlix alkalmazás adta hozzá"
     }
   ],
   "web.settings.appKeys.row.viaSession": [
@@ -143054,7 +143054,7 @@
   "web.settings.appKeys.signsBackIn": [
     {
       "type": 0,
-      "value": "A Silo alkalmazással bejelentkezett eszközök maguktól újra bejelentkeznek. Ennek megállításához "
+      "value": "A WeFlix alkalmazással bejelentkezett eszközök maguktól újra bejelentkeznek. Ennek megállításához "
     },
     {
       "type": 8,
@@ -143074,19 +143074,19 @@
   "web.settings.appKeys.title": [
     {
       "type": 0,
-      "value": "Silo alkalmazást használó eszközök"
+      "value": "WeFlix alkalmazást használó eszközök"
     }
   ],
   "web.settings.appKeys.unavailable": [
     {
       "type": 0,
-      "value": "A Silo alkalmazással történő bejelentkezés nem érhető el ezen a szerveren, ezért ezek az eszközök nem tudnak bejelentkezni. Ettől még eltávolíthatja őket."
+      "value": "A WeFlix alkalmazással történő bejelentkezés nem érhető el ezen a szerveren, ezért ezek az eszközök nem tudnak bejelentkezni. Ettől még eltávolíthatja őket."
     }
   ],
   "web.settings.appKeys.waiting.description": [
     {
       "type": 0,
-      "value": "Egy új eszköz azt kérte, hogy a Silo alkalmazással bejelentkezhessen a fiókjába. Csak akkor hagyja jóvá, ha az imént állította be."
+      "value": "Egy új eszköz azt kérte, hogy a WeFlix alkalmazással bejelentkezhessen a fiókjába. Csak akkor hagyja jóvá, ha az imént állította be."
     }
   ],
   "web.settings.appKeys.waiting.title": [
@@ -143302,7 +143302,7 @@
   "web.settings.connectApps.appType.silo": [
     {
       "type": 0,
-      "value": "Silo-alkalmazás vagy webhely"
+      "value": "WeFlix-alkalmazás vagy webhely"
     }
   ],
   "web.settings.connectApps.appTypeLabel": [
@@ -143396,7 +143396,7 @@
   "web.settings.connectApps.jellyfinFormatNote": [
     {
       "type": 0,
-      "value": "A Jellyfin-alkalmazások csak két mezőt kínálnak, és sosem kérnek profilt, ezért a profilnév és a PIN-kód itt hozzá van fűzve. Ezt a formátumot a Silo bejelentkezési képernyője elutasítja."
+      "value": "A Jellyfin-alkalmazások csak két mezőt kínálnak, és sosem kérnek profilt, ezért a profilnév és a PIN-kód itt hozzá van fűzve. Ezt a formátumot a WeFlix bejelentkezési képernyője elutasítja."
     }
   ],
   "web.settings.connectApps.loadFailed.body": [
@@ -143430,19 +143430,19 @@
     },
     {
       "type": 0,
-      "value": " szolgáltatáson keresztül, és a bejelentkezési képernyőn válassza a „Folytatás mint” lehetőséget. Nem kell Silo-jelszót beírnia."
+      "value": " szolgáltatáson keresztül, és a bejelentkezési képernyőn válassza a „Folytatás mint” lehetőséget. Nem kell WeFlix-jelszót beírnia."
     }
   ],
   "web.settings.connectApps.noJellyfinSignIn.externalProvider": [
     {
       "type": 0,
-      "value": "Külső szolgáltatón keresztül jelentkezik be, nem Silo-jelszóval, a kompatibilitási API pedig csak Silo-jelszavakat fogad el. Használjon Silo-alkalmazást, vagy kérdezzen meg egy rendszergazdát egy jelszavas bejelentkezésű fiókról."
+      "value": "Külső szolgáltatón keresztül jelentkezik be, nem WeFlix-jelszóval, a kompatibilitási API pedig csak WeFlix-jelszavakat fogad el. Használjon WeFlix-alkalmazást, vagy kérdezzen meg egy rendszergazdát egy jelszavas bejelentkezésű fiókról."
     }
   ],
   "web.settings.connectApps.noJellyfinSignIn.passwordSignInOff": [
     {
       "type": 0,
-      "value": "Egy rendszergazda kikapcsolta a jelszavas bejelentkezést ezen a szerveren, a kompatibilitási API pedig csak Silo-jelszavakat fogad el. Használjon inkább Silo-alkalmazást."
+      "value": "Egy rendszergazda kikapcsolta a jelszavas bejelentkezést ezen a szerveren, a kompatibilitási API pedig csak WeFlix-jelszavakat fogad el. Használjon inkább WeFlix-alkalmazást."
     }
   ],
   "web.settings.connectApps.noJellyfinSignIn.title": [
@@ -143454,13 +143454,13 @@
   "web.settings.connectApps.noSiloSignIn.body": [
     {
       "type": 0,
-      "value": "A Silo bejelentkezési képernyői nem kínálnak olyan jelszavas bejelentkezést, amelyet használhatna, és nincs bejelentkezési szolgáltatóhoz kapcsolva. Kapcsoljon hozzá egyet a Beállítások → Fiók oldalon, vagy kérdezzen meg egy rendszergazdát."
+      "value": "A WeFlix bejelentkezési képernyői nem kínálnak olyan jelszavas bejelentkezést, amelyet használhatna, és nincs bejelentkezési szolgáltatóhoz kapcsolva. Kapcsoljon hozzá egyet a Beállítások → Fiók oldalon, vagy kérdezzen meg egy rendszergazdát."
     }
   ],
   "web.settings.connectApps.noSiloSignIn.recoveryBody": [
     {
       "type": 0,
-      "value": "A jelszavas bejelentkezés ki van kapcsolva ezen a szerveren, ezért a Silo alkalmazásai és TV-s alkalmazásai elrejtik a jelszóűrlapot. Helyreállítási fiókként ez a fiók továbbra is használhatja a jelszavát ezen a webhelyen: "
+      "value": "A jelszavas bejelentkezés ki van kapcsolva ezen a szerveren, ezért a WeFlix alkalmazásai és TV-s alkalmazásai elrejtik a jelszóűrlapot. Helyreállítási fiókként ez a fiók továbbra is használhatja a jelszavát ezen a webhelyen: "
     },
     {
       "type": 8,
@@ -143494,7 +143494,7 @@
   "web.settings.connectApps.noSiloSignIn.recoveryTitle": [
     {
       "type": 0,
-      "value": "A Silo telefonos alkalmazásai nem kínálnak bejelentkezési módot ehhez a fiókhoz"
+      "value": "A WeFlix telefonos alkalmazásai nem kínálnak bejelentkezési módot ehhez a fiókhoz"
     }
   ],
   "web.settings.connectApps.noSiloSignIn.title": [
@@ -143514,7 +143514,7 @@
     },
     {
       "type": 0,
-      "value": " szolgáltatásban használt jelszava, nem Silo-jelszó. A profil PIN-kódját az alkalmazás külön kéri."
+      "value": " szolgáltatásban használt jelszava, nem WeFlix-jelszó. A profil PIN-kódját az alkalmazás külön kéri."
     }
   ],
   "web.settings.connectApps.password.pin": [
@@ -143592,7 +143592,7 @@
     },
     {
       "type": 0,
-      "value": " lehetőséget a bejelentkezési képernyőn, és jelentkezzen be ott. Nem kell Silo-jelszót beírnia."
+      "value": " lehetőséget a bejelentkezési képernyőn, és jelentkezzen be ott. Nem kell WeFlix-jelszót beírnia."
     }
   ],
   "web.settings.connectApps.provider.noPublicAddress": [
@@ -143632,7 +143632,7 @@
   "web.settings.connectApps.scope.jellyfinBody": [
     {
       "type": 0,
-      "value": "Infuse, Swiftfin, JellyCon, Findroid, Jellyfin Media Player. Ezek a hitelesítő adatok nem működnek a Silo bejelentkezési képernyőjén."
+      "value": "Infuse, Swiftfin, JellyCon, Findroid, Jellyfin Media Player. Ezek a hitelesítő adatok nem működnek a WeFlix bejelentkezési képernyőjén."
     }
   ],
   "web.settings.connectApps.scope.jellyfinTitle": [
@@ -143644,19 +143644,19 @@
   "web.settings.connectApps.scope.siloBody": [
     {
       "type": 0,
-      "value": "A Silo iPhone-, Apple TV-, Android- és Android TV-alkalmazásai, valamint ez a webhely."
+      "value": "A WeFlix iPhone-, Apple TV-, Android- és Android TV-alkalmazásai, valamint ez a webhely."
     }
   ],
   "web.settings.connectApps.scope.siloBodyTyped": [
     {
       "type": 0,
-      "value": "A Silo iPhone-, Apple TV-, Android- és Android TV-alkalmazásai, valamint ez a webhely. Itt egyik mezőhöz se fűzzön # jelet."
+      "value": "A WeFlix iPhone-, Apple TV-, Android- és Android TV-alkalmazásai, valamint ez a webhely. Itt egyik mezőhöz se fűzzön # jelet."
     }
   ],
   "web.settings.connectApps.scope.siloTitle": [
     {
       "type": 0,
-      "value": "A Silo saját alkalmazásaihoz"
+      "value": "A WeFlix saját alkalmazásaihoz"
     }
   ],
   "web.settings.connectApps.server.compatHint": [
@@ -143704,7 +143704,7 @@
   "web.settings.connectApps.troubleshooting.hashPasswordAnswer": [
     {
       "type": 0,
-      "value": "Írja be teljes egészében, és ettől függetlenül fűzze hozzá a #PIN-t. A Silo csak az utolsó # jelnél választja szét."
+      "value": "Írja be teljes egészében, és ettől függetlenül fűzze hozzá a #PIN-t. A WeFlix csak az utolsó # jelnél választja szét."
     }
   ],
   "web.settings.connectApps.troubleshooting.hashPasswordQuestion": [
@@ -143766,7 +143766,7 @@
   "web.settings.connectApps.troubleshooting.siloAddressQuestion": [
     {
       "type": 0,
-      "value": "A Silo-alkalmazás címét használta"
+      "value": "A WeFlix-alkalmazás címét használta"
     }
   ],
   "web.settings.connectApps.troubleshooting.title": [
@@ -143874,7 +143874,7 @@
   "web.settings.device.capabilitiesFailed.body": [
     {
       "type": 0,
-      "value": "Az eszközvezérlők nem érhetők el, amíg a Silo meg nem erősíti, hogy a szerver mely beállításokat támogatja."
+      "value": "Az eszközvezérlők nem érhetők el, amíg a WeFlix meg nem erősíti, hogy a szerver mely beállításokat támogatja."
     }
   ],
   "web.settings.device.capabilitiesFailed.checking": [
@@ -144064,7 +144064,7 @@
     },
     {
       "type": 0,
-      "value": " Ez az oldal azt mutatja, hogyan van beállítva a Silo az egyes eszközökön — nem azt, hogy ki mit nézett. A megtekintési előzmények minden profilnál privátak maradnak."
+      "value": " Ez az oldal azt mutatja, hogyan van beállítva a WeFlix az egyes eszközökön — nem azt, hogy ki mit nézett. A megtekintési előzmények minden profilnál privátak maradnak."
     }
   ],
   "web.settings.device.rename": [
@@ -145552,7 +145552,7 @@
   "web.settings.historyImport.subtitle": [
     {
       "type": 0,
-      "value": "Megtekintési előzmények importálása egy külső médiaszerverről egy Silo-profilba."
+      "value": "Megtekintési előzmények importálása egy külső médiaszerverről egy WeFlix-profilba."
     }
   ],
   "web.settings.historyImport.summary.empty": [
@@ -145882,7 +145882,7 @@
   "web.settings.interface.menuDescription": [
     {
       "type": 0,
-      "value": "A Silo tetején látható hivatkozások a webböngészőkben. A keresés és a profil mindig ott van."
+      "value": "A WeFlix tetején látható hivatkozások a webböngészőkben. A keresés és a profil mindig ott van."
     }
   ],
   "web.settings.interface.menuDeviceOverride": [
@@ -146100,7 +146100,7 @@
   "web.settings.interface.unsupportedDescription": [
     {
       "type": 0,
-      "value": "A poszterméret és a menü akkor módosítható, ha a szerveren a Silo újabb verziója fut."
+      "value": "A poszterméret és a menü akkor módosítható, ha a szerveren a WeFlix újabb verziója fut."
     }
   ],
   "web.settings.interface.unsupportedTitle": [
@@ -147172,7 +147172,7 @@
   "web.settings.notifications.discord.description": [
     {
       "type": 0,
-      "value": "Fiókszintű: a Silo bot közvetlen üzeneteket küld az ebben a fiókban lévő összes profilról. Önnek és a botnak közös Discord-szerveren kell lennie."
+      "value": "Fiókszintű: a WeFlix bot közvetlen üzeneteket küld az ebben a fiókban lévő összes profilról. Önnek és a botnak közös Discord-szerveren kell lennie."
     }
   ],
   "web.settings.notifications.discord.enableHint": [
@@ -147516,7 +147516,7 @@
   "web.settings.notifications.push.description": [
     {
       "type": 0,
-      "value": "Akkor is értesítést kaphat, ha a Silo be van zárva. Az értesítések végponttól végpontig titkosítottak – a böngésző gyártójának push-szolgáltatása soha nem látja a tartalmukat."
+      "value": "Akkor is értesítést kaphat, ha a WeFlix be van zárva. Az értesítések végponttól végpontig titkosítottak – a böngésző gyártójának push-szolgáltatása soha nem látja a tartalmukat."
     }
   ],
   "web.settings.notifications.push.disable": [
@@ -148126,49 +148126,49 @@
   "web.settings.openInSilo.action": [
     {
       "type": 0,
-      "value": "Kód kérése a Silo alkalmazáshoz"
+      "value": "Kód kérése a WeFlix alkalmazáshoz"
     }
   ],
   "web.settings.openInSilo.codeInstructions": [
     {
       "type": 0,
-      "value": "A telefonján vagy táblagépén futó Silo alkalmazásban adja hozzá ezt a szervert a címe alapján, és írja be ezt a kódot. A kóddal bárki bejelentkezhet ebbe a fiókba, ezért ne ossza meg senkivel."
+      "value": "A telefonján vagy táblagépén futó WeFlix alkalmazásban adja hozzá ezt a szervert a címe alapján, és írja be ezt a kódot. A kóddal bárki bejelentkezhet ebbe a fiókba, ezért ne ossza meg senkivel."
     }
   ],
   "web.settings.openInSilo.codeTitle": [
     {
       "type": 0,
-      "value": "Kód a Silo alkalmazáshoz"
+      "value": "Kód a WeFlix alkalmazáshoz"
     }
   ],
   "web.settings.openInSilo.description": [
     {
       "type": 0,
-      "value": "A telefonján vagy táblagépén futó Silo alkalmazás bejelentkeztetése ebbe a fiókba, jelszó nélkül."
+      "value": "A telefonján vagy táblagépén futó WeFlix alkalmazás bejelentkeztetése ebbe a fiókba, jelszó nélkül."
     }
   ],
   "web.settings.openInSilo.loadFailed": [
     {
       "type": 0,
-      "value": "Nem sikerült ellenőrizni, hogy ez a böngésző kérhet-e kódot a Silo alkalmazáshoz."
+      "value": "Nem sikerült ellenőrizni, hogy ez a böngésző kérhet-e kódot a WeFlix alkalmazáshoz."
     }
   ],
   "web.settings.openInSilo.mainProfileOnly": [
     {
       "type": 0,
-      "value": "Kódot a Silo alkalmazáshoz csak a háztartás fő profilja kérhet. Váltson arra a profilra, és próbálja újra."
+      "value": "Kódot a WeFlix alkalmazáshoz csak a háztartás fő profilja kérhet. Váltson arra a profilra, és próbálja újra."
     }
   ],
   "web.settings.openInSilo.pinDescription": [
     {
       "type": 0,
-      "value": "A Silo alkalmazáshoz tartozó kód kéréséhez adja meg a fő profil PIN-kódját."
+      "value": "A WeFlix alkalmazáshoz tartozó kód kéréséhez adja meg a fő profil PIN-kódját."
     }
   ],
   "web.settings.openInSilo.title": [
     {
       "type": 0,
-      "value": "Silo alkalmazás"
+      "value": "WeFlix alkalmazás"
     }
   ],
   "web.settings.overlays.accent.amber": [
@@ -149556,7 +149556,7 @@
   "web.settings.playback.maxBitrate.description": [
     {
       "type": 0,
-      "value": "Korlátozza, mennyi sávszélességet használhat a lejátszás. A „Nincs korlát” beállításnál a Silo a választott felbontáshoz igazítja."
+      "value": "Korlátozza, mennyi sávszélességet használhat a lejátszás. A „Nincs korlát” beállításnál a WeFlix a választott felbontáshoz igazítja."
     }
   ],
   "web.settings.playback.maxBitrate.saveFailed": [
@@ -149670,7 +149670,7 @@
   "web.settings.playback.seek.description": [
     {
       "type": 0,
-      "value": "Mennyit ugrik a visszatekerés és az előretekerés. Ezek az aktív profilhoz tartoznak, és követik azt a támogatott Silo-alkalmazásokban."
+      "value": "Mennyit ugrik a visszatekerés és az előretekerés. Ezek az aktív profilhoz tartoznak, és követik azt a támogatott WeFlix-alkalmazásokban."
     }
   ],
   "web.settings.playback.seek.discoveryFailed": [
@@ -149800,13 +149800,13 @@
   "web.settings.playback.skipping.introModeUnknown": [
     {
       "type": 0,
-      "value": "Akkor érhető el, ha a Silo ellenőrizte, mit támogat ez a szerver."
+      "value": "Akkor érhető el, ha a WeFlix ellenőrizte, mit támogat ez a szerver."
     }
   ],
   "web.settings.playback.skipping.recapDescription": [
     {
       "type": 0,
-      "value": "Az „Előző részek tartalmából…” összefoglalók automatikus átugrása, ha a Silo felismeri őket."
+      "value": "Az „Előző részek tartalmából…” összefoglalók automatikus átugrása, ha a WeFlix felismeri őket."
     }
   ],
   "web.settings.playback.skipping.title": [
@@ -151216,7 +151216,7 @@
   "web.settings.signInAgain.useApp": [
     {
       "type": 0,
-      "value": "Az eszközeit a Silo alkalmazásban kezelheti."
+      "value": "Az eszközeit a WeFlix alkalmazásban kezelheti."
     }
   ],
   "web.settings.signedInSessions.loadFailed": [
@@ -151462,7 +151462,7 @@
   "web.settings.subtitleAppearance.subtitles.description": [
     {
       "type": 0,
-      "value": "Milyen feliratot válasszon a Silo ehhez a profilhoz."
+      "value": "Milyen feliratot válasszon a WeFlix ehhez a profilhoz."
     }
   ],
   "web.settings.subtitleAppearance.subtitles.forcedDescription": [
@@ -153012,7 +153012,7 @@
   "web.settings.watchProviders.toggle.watchlistOrder.description": [
     {
       "type": 0,
-      "value": "A Silo figyelőlista sorrendje a(z) "
+      "value": "A WeFlix figyelőlista sorrendje a(z) "
     },
     {
       "type": 1,
@@ -153074,7 +153074,7 @@
   "web.settings.webhooks.add.description": [
     {
       "type": 0,
-      "value": "Hozzon létre szolgáltatóspecifikus webhook-végpontot, és válassza ki az alapértelmezett Silo-profilt."
+      "value": "Hozzon létre szolgáltatóspecifikus webhook-végpontot, és válassza ki az alapértelmezett WeFlix-profilt."
     }
   ],
   "web.settings.webhooks.add.embyNamePlaceholder": [
@@ -153558,7 +153558,7 @@
   "web.settings.webhooks.mapping.description": [
     {
       "type": 0,
-      "value": "Rendeljen minden külső felhasználót egy Silo-profilhoz. A hozzá nem rendelt felhasználókat a rendszer figyelmen kívül hagyja."
+      "value": "Rendeljen minden külső felhasználót egy WeFlix-profilhoz. A hozzá nem rendelt felhasználókat a rendszer figyelmen kívül hagyja."
     }
   ],
   "web.settings.webhooks.mapping.empty": [
@@ -153806,7 +153806,7 @@
   "web.settings.webhooks.setup.emby.noteFavorites": [
     {
       "type": 0,
-      "value": "Szinkronizálja a kedvenceket a hozzárendelt Silo profilba."
+      "value": "Szinkronizálja a kedvenceket a hozzárendelt WeFlix profilba."
     }
   ],
   "web.settings.webhooks.setup.emby.noteMarkPlayed": [
@@ -153818,7 +153818,7 @@
   "web.settings.webhooks.setup.emby.notePlaybackOther": [
     {
       "type": 0,
-      "value": "A Silo csak a befejezést rögzíti, a folyamatban lévő állapotot nem."
+      "value": "A WeFlix csak a befejezést rögzíti, a folyamatban lévő állapotot nem."
     }
   ],
   "web.settings.webhooks.setup.emby.notePlaybackStop": [
@@ -154092,7 +154092,7 @@
     },
     {
       "type": 0,
-      "value": " eseményt a lejátszottnak vagy nem lejátszottnak jelölt elemekhez. A User Data Saved lejátszás közben is aktiválódik; ezeket a kézbesítéseket a Silo figyelmen kívül hagyja. A "
+      "value": " eseményt a lejátszottnak vagy nem lejátszottnak jelölt elemekhez. A User Data Saved lejátszás közben is aktiválódik; ezeket a kézbesítéseket a WeFlix figyelmen kívül hagyja. A "
     },
     {
       "type": 8,
@@ -154106,7 +154106,7 @@
     },
     {
       "type": 0,
-      "value": " maradjon kikapcsolva – a Silo figyelmen kívül hagyja, és nagy forgalmat generál."
+      "value": " maradjon kikapcsolva – a WeFlix figyelmen kívül hagyja, és nagy forgalmat generál."
     }
   ],
   "web.settings.webhooks.setup.jellyfin.step5": [
@@ -154280,7 +154280,7 @@
   "web.settings.yourData.import.notAnExport": [
     {
       "type": 0,
-      "value": "Ez a fájl nem a Silóból származó profilexport, vagy a Silo egy újabb verziójából származik."
+      "value": "Ez a fájl nem a Silóból származó profilexport, vagy a WeFlix egy újabb verziójából származik."
     }
   ],
   "web.settings.yourData.import.title": [
@@ -154500,13 +154500,13 @@
   "web.setup.connect.lede": [
     {
       "type": 0,
-      "value": "A Silo saját iOS-, Android- és TV-alkalmazásai azonnal működnek. A Silo a Jellyfinhez készült alkalmazásoknak is tud válaszolni."
+      "value": "A WeFlix saját iOS-, Android- és TV-alkalmazásai azonnal működnek. A WeFlix a Jellyfinhez készült alkalmazásoknak is tud válaszolni."
     }
   ],
   "web.setup.connect.sectionCaption": [
     {
       "type": 0,
-      "value": "Az Infuse, a Findroid, a VidHub, a Swiftfin és más alkalmazások a Silo kompatibilitási API-ján keresztül biztosítják a bejelentkezést és a lejátszást."
+      "value": "Az Infuse, a Findroid, a VidHub, a Swiftfin és más alkalmazások a WeFlix kompatibilitási API-ján keresztül biztosítják a bejelentkezést és a lejátszást."
     }
   ],
   "web.setup.connect.sectionTitle": [
@@ -154524,7 +154524,7 @@
   "web.setup.connect.summarySiloOnly": [
     {
       "type": 0,
-      "value": "Csak Silo-alkalmazások"
+      "value": "Csak WeFlix-alkalmazások"
     }
   ],
   "web.setup.connect.title": [
@@ -154542,7 +154542,7 @@
   "web.setup.done.ledeEmpty": [
     {
       "type": 0,
-      "value": "Ha készen áll, adjon hozzá egy könyvtárat az adminisztrációs felületen, és a Silo megkezdi a beolvasást."
+      "value": "Ha készen áll, adjon hozzá egy könyvtárat az adminisztrációs felületen, és a WeFlix megkezdi a beolvasást."
     }
   ],
   "web.setup.done.ledeLibraries": [
@@ -154578,7 +154578,7 @@
   "web.setup.done.start": [
     {
       "type": 0,
-      "value": "A Silo használatának megkezdése"
+      "value": "A WeFlix használatának megkezdése"
     }
   ],
   "web.setup.done.starting": [
@@ -154590,7 +154590,7 @@
   "web.setup.done.title": [
     {
       "type": 0,
-      "value": "A Silo készen áll"
+      "value": "A WeFlix készen áll"
     }
   ],
   "web.setup.features.downloads": [
@@ -154656,7 +154656,7 @@
   "web.setup.features.onlineMarkersDescription": [
     {
       "type": 0,
-      "value": "A TheIntroDB és a Silo jelölőszolgáltatása megkeresi az intrókat, a stáblistákat, az összefoglalókat és más átugorható szakaszokat. A TheIntroDB alapértelmezés szerint telepítve van. Az online jelölők elsőbbséget élveznek a helyi felismeréssel szemben."
+      "value": "A TheIntroDB és a WeFlix jelölőszolgáltatása megkeresi az intrókat, a stáblistákat, az összefoglalókat és más átugorható szakaszokat. A TheIntroDB alapértelmezés szerint telepítve van. Az online jelölők elsőbbséget élveznek a helyi felismeréssel szemben."
     }
   ],
   "web.setup.features.onlineMarkersLabel": [
@@ -154674,7 +154674,7 @@
   "web.setup.features.pushDescription": [
     {
       "type": 0,
-      "value": "Az iOS- és Android-alkalmazásokba a Silo nyílt forráskódú továbbítóján keresztül kézbesít. Alapértelmezés szerint be van kapcsolva."
+      "value": "Az iOS- és Android-alkalmazásokba a WeFlix nyílt forráskódú továbbítóján keresztül kézbesít. Alapértelmezés szerint be van kapcsolva."
     }
   ],
   "web.setup.features.pushDisclosureHide": [
@@ -154758,7 +154758,7 @@
   "web.setup.features.storageStoredDescription": [
     {
       "type": 0,
-      "value": "A Silo menti a jelölőket az engedélyezett szolgáltatóktól, például a TheIntroDB-ből. Az „Online jelölők szinkronizálása” feladat alapértelmezés szerint naponta 03:00-kor (szerveridő) lekéri a hiányzó jelölőket, és frissíti a mentetteket."
+      "value": "A WeFlix menti a jelölőket az engedélyezett szolgáltatóktól, például a TheIntroDB-ből. Az „Online jelölők szinkronizálása” feladat alapértelmezés szerint naponta 03:00-kor (szerveridő) lekéri a hiányzó jelölőket, és frissíti a mentetteket."
     }
   ],
   "web.setup.features.summaryNone": [
@@ -154824,7 +154824,7 @@
   "web.setup.library.deleteDescription": [
     {
       "type": 0,
-      "value": "Eltávolítja a könyvtárat és mindent, amit a Silo megtudott róla. A lemezen lévő fájlok érintetlenek maradnak."
+      "value": "Eltávolítja a könyvtárat és mindent, amit a WeFlix megtudott róla. A lemezen lévő fájlok érintetlenek maradnak."
     }
   ],
   "web.setup.library.deleteLabel": [
@@ -155070,7 +155070,7 @@
   "web.setup.playback.lede": [
     {
       "type": 0,
-      "value": "Ha egy eszköz nem tud lejátszani egy fájlt eredeti formájában, a Silo menet közben átalakítja. GPU-val ez kevés erőforrást igényel; GPU nélkül a CPU végzi."
+      "value": "Ha egy eszköz nem tud lejátszani egy fájlt eredeti formájában, a WeFlix menet közben átalakítja. GPU-val ez kevés erőforrást igényel; GPU nélkül a CPU végzi."
     }
   ],
   "web.setup.playback.pathsTitle": [
@@ -155106,7 +155106,7 @@
   "web.setup.playback.toneMapCaption": [
     {
       "type": 0,
-      "value": "A HDR-videót SDR-re alakítja a HDR megjelenítésére nem képes kijelzőkhöz. Minden módszert engedélyezni kell, mielőtt a Silo használná."
+      "value": "A HDR-videót SDR-re alakítja a HDR megjelenítésére nem képes kijelzőkhöz. Minden módszert engedélyezni kell, mielőtt a WeFlix használná."
     }
   ],
   "web.setup.playback.toneMapTitle": [
@@ -155138,7 +155138,7 @@
   "web.setup.playback.transcodingDescription": [
     {
       "type": 0,
-      "value": "Ki állásban a videó soha nem lesz újrakódolva. A Silo ettől még újracsomagolja a fájlokat, és átalakítja a hangot az ezt igénylő eszközökhöz."
+      "value": "Ki állásban a videó soha nem lesz újrakódolva. A WeFlix ettől még újracsomagolja a fájlokat, és átalakítja a hangot az ezt igénylő eszközökhöz."
     }
   ],
   "web.setup.playback.transcodingLabel": [
@@ -155264,7 +155264,7 @@
   "web.setup.server.trustedProxiesDescription": [
     {
       "type": 0,
-      "value": "A Silo ezekből a proxytartományokból olvassa ki a kliens valódi címét. Ha üresen hagyja, csak a magánhálózatok számítanak megbízhatónak."
+      "value": "A WeFlix ezekből a proxytartományokból olvassa ki a kliens valódi címét. Ha üresen hagyja, csak a magánhálózatok számítanak megbízhatónak."
     }
   ],
   "web.setup.server.trustedProxiesLabel": [
@@ -155282,7 +155282,7 @@
   "web.setup.storage.applyingBody": [
     {
       "type": 0,
-      "value": "A Silo újraindul, hogy az új tárhelyet használja. A beállítás folytatódik, amint a Silo újra elérhető."
+      "value": "A WeFlix újraindul, hogy az új tárhelyet használja. A beállítás folytatódik, amint a WeFlix újra elérhető."
     }
   ],
   "web.setup.storage.applyingTitle": [
@@ -155318,7 +155318,7 @@
   "web.setup.storage.backendDescription": [
     {
       "type": 0,
-      "value": "Ahol a Silo a képeket, a feliratokat és a könyvtár egyéb fájljait tárolja."
+      "value": "Ahol a WeFlix a képeket, a feliratokat és a könyvtár egyéb fájljait tárolja."
     }
   ],
   "web.setup.storage.backendLabel": [
@@ -155474,7 +155474,7 @@
   "web.setup.storage.privateLocked": [
     {
       "type": 0,
-      "value": "Zárolva: a Silo indításkor rögzíti a beállított privát bucketet, akkor is, ha üres. A tárolt könyvtárfájlok szintén zárolják ezt a helyet. Az Admin › Szerver › Tárhely oldalon módosítható."
+      "value": "Zárolva: a WeFlix indításkor rögzíti a beállított privát bucketet, akkor is, ha üres. A tárolt könyvtárfájlok szintén zárolják ezt a helyet. Az Admin › Szerver › Tárhely oldalon módosítható."
     }
   ],
   "web.setup.storage.privateTitle": [
@@ -155570,13 +155570,13 @@
   "web.setup.storage.restartSlowBody": [
     {
       "type": 0,
-      "value": "A Silo csak akkor indul el újra magától, ha a Docker, a Kubernetes vagy a systemd úgy van beállítva, hogy újraindítsa. Ellenkező esetben indítsa el újra a Silót saját maga. A beállítás folytatódik, amint a Silo újra elérhető."
+      "value": "A WeFlix csak akkor indul el újra magától, ha a Docker, a Kubernetes vagy a systemd úgy van beállítva, hogy újraindítsa. Ellenkező esetben indítsa el újra a Silót saját maga. A beállítás folytatódik, amint a WeFlix újra elérhető."
     }
   ],
   "web.setup.storage.restartSlowTitle": [
     {
       "type": 0,
-      "value": "A Silo még nem indult újra"
+      "value": "A WeFlix még nem indult újra"
     }
   ],
   "web.setup.storage.saveFailed": [
@@ -155700,7 +155700,7 @@
   "web.setup.subtitles.lede": [
     {
       "type": 0,
-      "value": "Ha egy fájlhoz nincs felirat a kívánt nyelven, a Silo letöltheti. Minden forráshoz saját ingyenes fiók vagy API-kulcs szükséges."
+      "value": "Ha egy fájlhoz nincs felirat a kívánt nyelven, a WeFlix letöltheti. Minden forráshoz saját ingyenes fiók vagy API-kulcs szükséges."
     }
   ],
   "web.setup.subtitles.listLoadFailed": [
@@ -156652,7 +156652,7 @@
   "web.subtitles.sync.failure.noAudio": [
     {
       "type": 0,
-      "value": "A videóban nincs olyan hang, amelyet a Silo be tud olvasni."
+      "value": "A videóban nincs olyan hang, amelyet a WeFlix be tud olvasni."
     }
   ],
   "web.subtitles.sync.failure.subtitleChanged": [
@@ -159018,7 +159018,7 @@
   "web.watchTogether.invite.body": [
     {
       "type": 0,
-      "value": "Nyissa meg ezt a meghívót a Silo alkalmazásban, vagy folytassa a böngészőben."
+      "value": "Nyissa meg ezt a meghívót a WeFlix alkalmazásban, vagy folytassa a böngészőben."
     }
   ],
   "web.watchTogether.invite.continueBrowser": [
@@ -159042,7 +159042,7 @@
   "web.watchTogether.invite.openApp": [
     {
       "type": 0,
-      "value": "Megnyitás a Silo alkalmazásban"
+      "value": "Megnyitás a WeFlix alkalmazásban"
     }
   ],
   "web.watchTogether.invite.title": [

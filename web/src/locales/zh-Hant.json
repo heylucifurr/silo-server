@@ -2225,7 +2225,7 @@
   "settingsManifest.catalog.metadata_language.description": [
     {
       "type": 0,
-      "value": "Silo 在標題、簡介和圖片上優先使用的備用語言。"
+      "value": "WeFlix 在標題、簡介和圖片上優先使用的備用語言。"
     }
   ],
   "settingsManifest.catalog.metadata_language.label": [
@@ -2387,7 +2387,7 @@
   "settingsManifest.playback.audio_language.description": [
     {
       "type": 0,
-      "value": "選擇 Silo 優先使用的語音語言。"
+      "value": "選擇 WeFlix 優先使用的語音語言。"
     }
   ],
   "settingsManifest.playback.audio_language.label": [
@@ -2441,7 +2441,7 @@
   "settingsManifest.playback.auto_skip_intro.description": [
     {
       "type": 0,
-      "value": "Silo 偵測到片頭時自動略過。"
+      "value": "WeFlix 偵測到片頭時自動略過。"
     }
   ],
   "settingsManifest.playback.auto_skip_intro.label": [
@@ -2453,7 +2453,7 @@
   "settingsManifest.playback.auto_skip_recap.description": [
     {
       "type": 0,
-      "value": "Silo 偵測到「前情提要」時自動略過。"
+      "value": "WeFlix 偵測到「前情提要」時自動略過。"
     }
   ],
   "settingsManifest.playback.auto_skip_recap.label": [
@@ -2465,7 +2465,7 @@
   "settingsManifest.playback.buffering_quality_mode.description": [
     {
       "type": 0,
-      "value": "設為自動時，若播放持續緩衝，Silo 要怎麼處理。降低你手動選擇的畫質前，Silo 一律會先詢問。"
+      "value": "設為自動時，若播放持續緩衝，WeFlix 要怎麼處理。降低你手動選擇的畫質前，WeFlix 一律會先詢問。"
     }
   ],
   "settingsManifest.playback.buffering_quality_mode.label": [
@@ -2573,7 +2573,7 @@
   "settingsManifest.playback.intro_skip_mode.description": [
     {
       "type": 0,
-      "value": "片頭開始時 Silo 要怎麼處理：不處理、顯示「略過片頭」按鈕，或自動略過並提供復原選項。"
+      "value": "片頭開始時 WeFlix 要怎麼處理：不處理、顯示「略過片頭」按鈕，或自動略過並提供復原選項。"
     }
   ],
   "settingsManifest.playback.intro_skip_mode.label": [
@@ -2603,7 +2603,7 @@
   "settingsManifest.playback.max_bitrate_kbps.description": [
     {
       "type": 0,
-      "value": "限制播放可使用的頻寬。不設上限時，Silo 會依所選解析度自動決定。"
+      "value": "限制播放可使用的頻寬。不設上限時，WeFlix 會依所選解析度自動決定。"
     }
   ],
   "settingsManifest.playback.max_bitrate_kbps.label": [
@@ -2627,7 +2627,7 @@
   "settingsManifest.playback.preferred_quality.description": [
     {
       "type": 0,
-      "value": "選擇 Silo 優先使用的畫質。"
+      "value": "選擇 WeFlix 優先使用的畫質。"
     }
   ],
   "settingsManifest.playback.preferred_quality.label": [
@@ -2699,7 +2699,7 @@
   "settingsManifest.playback.show_marker_source.description": [
     {
       "type": 0,
-      "value": "在「略過片頭」按鈕上方顯示略過標記的來源：Silo 自己的偵測、人工標記，或提供標記的提供者。"
+      "value": "在「略過片頭」按鈕上方顯示略過標記的來源：WeFlix 自己的偵測、人工標記，或提供標記的提供者。"
     }
   ],
   "settingsManifest.playback.show_marker_source.label": [
@@ -2735,7 +2735,7 @@
   "settingsManifest.playback.subtitle_language.description": [
     {
       "type": 0,
-      "value": "選擇 Silo 優先使用的字幕語言。"
+      "value": "選擇 WeFlix 優先使用的字幕語言。"
     }
   ],
   "settingsManifest.playback.subtitle_language.label": [
@@ -2753,7 +2753,7 @@
   "settingsManifest.playback.subtitle_mode.description": [
     {
       "type": 0,
-      "value": "Silo 何時要開啟字幕。"
+      "value": "WeFlix 何時要開啟字幕。"
     }
   ],
   "settingsManifest.playback.subtitle_mode.label": [
@@ -2975,7 +2975,7 @@
   "settingsManifest.player.passout_threshold.description": [
     {
       "type": 0,
-      "value": "自動播放幾集後，Silo 會詢問你是否還在觀看。設為 0 則永不詢問。"
+      "value": "自動播放幾集後，WeFlix 會詢問你是否還在觀看。設為 0 則永不詢問。"
     }
   ],
   "settingsManifest.player.passout_threshold.label": [
@@ -3239,7 +3239,7 @@
   "settingsManifest.subtitle.matches_device.description": [
     {
       "type": 0,
-      "value": "使用作業系統的字幕樣式，而非 Silo 的樣式。"
+      "value": "使用作業系統的字幕樣式，而非 WeFlix 的樣式。"
     }
   ],
   "settingsManifest.subtitle.matches_device.label": [
@@ -3551,7 +3551,7 @@
   "settingsManifest.ui.theme.description": [
     {
       "type": 0,
-      "value": "Silo 介面的色彩主題。"
+      "value": "WeFlix 介面的色彩主題。"
     }
   ],
   "settingsManifest.ui.theme.label": [
@@ -5227,7 +5227,7 @@
   "web.admin.access.policy.baseline.intro": [
     {
       "type": 0,
-      "value": "這些規則隨每個 Silo 版本一同發布，且一律適用——升級 Silo 會更新這些規則，不會影響你的覆寫設定。以下為摘要；每張卡片下方的 Rego 原始碼才是權威版本。"
+      "value": "這些規則隨每個 WeFlix 版本一同發布，且一律適用——升級 WeFlix 會更新這些規則，不會影響你的覆寫設定。以下為摘要；每張卡片下方的 Rego 原始碼才是權威版本。"
     }
   ],
   "web.admin.access.policy.baseline.loadFailed": [
@@ -5771,7 +5771,7 @@
   "web.admin.access.policy.editor.disabledNote": [
     {
       "type": 0,
-      "value": "此覆寫已停用：在從覆寫清單重新啟用之前，會照常套用 Silo 基準原則。"
+      "value": "此覆寫已停用：在從覆寫清單重新啟用之前，會照常套用 WeFlix 基準原則。"
     }
   ],
   "web.admin.access.policy.editor.editsNotSaved": [
@@ -6369,7 +6369,7 @@
   "web.admin.access.policy.pipeline.baseline.title": [
     {
       "type": 0,
-      "value": "Silo 決定基準"
+      "value": "WeFlix 決定基準"
     }
   ],
   "web.admin.access.policy.pipeline.log.detail": [
@@ -6641,7 +6641,7 @@
   "web.admin.access.policy.subtitle": [
     {
       "type": 0,
-      "value": "家庭存取規則：Silo 預設允許的內容，以及你可以收緊的地方。"
+      "value": "家庭存取規則：WeFlix 預設允許的內容，以及你可以收緊的地方。"
     }
   ],
   "web.admin.access.policy.tab.baseline": [
@@ -9261,7 +9261,7 @@
   "web.admin.autoscan.activity.reason.noLibraryMatch": [
     {
       "type": 0,
-      "value": "沒有任何 Silo 媒體庫資料夾包含此路徑。請為此來源新增路徑對應，或檢查媒體庫資料夾。"
+      "value": "沒有任何 WeFlix 媒體庫資料夾包含此路徑。請為此來源新增路徑對應，或檢查媒體庫資料夾。"
     }
   ],
   "web.admin.autoscan.activity.reason.pathAmbiguous": [
@@ -9285,7 +9285,7 @@
   "web.admin.autoscan.activity.reason.pathNotInspectable": [
     {
       "type": 0,
-      "value": "Silo 無法檢查此路徑。"
+      "value": "WeFlix 無法檢查此路徑。"
     }
   ],
   "web.admin.autoscan.activity.reason.pathOutsideLibrary": [
@@ -9297,7 +9297,7 @@
   "web.admin.autoscan.activity.reason.pathPermissionDenied": [
     {
       "type": 0,
-      "value": "Silo 沒有讀取此路徑的權限。"
+      "value": "WeFlix 沒有讀取此路徑的權限。"
     }
   ],
   "web.admin.autoscan.activity.reason.pathRequired": [
@@ -10031,7 +10031,7 @@
   "web.admin.autoscan.connections.picker.reuseHelp": [
     {
       "type": 0,
-      "value": "Silo 已有這些憑證 — 不必再次輸入。"
+      "value": "WeFlix 已有這些憑證 — 不必再次輸入。"
     }
   ],
   "web.admin.autoscan.connections.picker.reuseOption": [
@@ -10083,7 +10083,7 @@
   "web.admin.autoscan.page.subtitle": [
     {
       "type": 0,
-      "value": "只要有變更，Silo 就會立即重新掃描媒體庫，不必等到下次排程掃描。為每個你想監看的項目新增一個來源。"
+      "value": "只要有變更，WeFlix 就會立即重新掃描媒體庫，不必等到下次排程掃描。為每個你想監看的項目新增一個來源。"
     }
   ],
   "web.admin.autoscan.page.switchLabel": [
@@ -10119,7 +10119,7 @@
   "web.admin.autoscan.pathMapping.poll.description": [
     {
       "type": 0,
-      "value": "只有在此來源回報的路徑與 Silo 看到的路徑不同時才需要，例如 Sonarr 在另一個容器中執行時。若兩邊相同，請留空。"
+      "value": "只有在此來源回報的路徑與 WeFlix 看到的路徑不同時才需要，例如 Sonarr 在另一個容器中執行時。若兩邊相同，請留空。"
     }
   ],
   "web.admin.autoscan.pathMapping.poll.empty": [
@@ -10178,7 +10178,7 @@
   "web.admin.autoscan.pathMapping.toLabel": [
     {
       "type": 0,
-      "value": "Silo 使用的路徑"
+      "value": "WeFlix 使用的路徑"
     }
   ],
   "web.admin.autoscan.pathMapping.webhook.description": [
@@ -10198,7 +10198,7 @@
     },
     {
       "type": 0,
-      "value": "路徑，也就是它們的根資料夾，而不是下載用戶端的工作目錄。如果該根資料夾與 Silo 看到的路徑不同，請在這裡設定對應。兩邊路徑相同？請輸入兩次。"
+      "value": "路徑，也就是它們的根資料夾，而不是下載用戶端的工作目錄。如果該根資料夾與 WeFlix 看到的路徑不同，請在這裡設定對應。兩邊路徑相同？請輸入兩次。"
     }
   ],
   "web.admin.autoscan.pathMapping.webhook.empty": [
@@ -10325,7 +10325,7 @@
   "web.admin.autoscan.rewrites.unmatched": [
     {
       "type": 0,
-      "value": "Silo 中無相符項目（"
+      "value": "WeFlix 中無相符項目（"
     },
     {
       "type": 1,
@@ -10345,7 +10345,7 @@
   "web.admin.autoscan.sourceDialog.addDescription": [
     {
       "type": 0,
-      "value": "選擇你要 Silo 監看的內容。每個來源只會要求實際需要的資訊。"
+      "value": "選擇你要 WeFlix 監看的內容。每個來源只會要求實際需要的資訊。"
     }
   ],
   "web.admin.autoscan.sourceDialog.addSource": [
@@ -10393,13 +10393,13 @@
   "web.admin.autoscan.sourceDialog.delivery.pollDescription": [
     {
       "type": 0,
-      "value": "Silo 會依排程詢問。不需要在上游更改任何設定。"
+      "value": "WeFlix 會依排程詢問。不需要在上游更改任何設定。"
     }
   ],
   "web.admin.autoscan.sourceDialog.delivery.pollTitle": [
     {
       "type": 0,
-      "value": "Silo 檢查服務"
+      "value": "WeFlix 檢查服務"
     }
   ],
   "web.admin.autoscan.sourceDialog.delivery.webhookDescription": [
@@ -10411,13 +10411,13 @@
   "web.admin.autoscan.sourceDialog.delivery.webhookTitle": [
     {
       "type": 0,
-      "value": "服務通知 Silo"
+      "value": "服務通知 WeFlix"
     }
   ],
   "web.admin.autoscan.sourceDialog.deliveryLabel": [
     {
       "type": 0,
-      "value": "Silo 該如何得知變更？"
+      "value": "WeFlix 該如何得知變更？"
     }
   ],
   "web.admin.autoscan.sourceDialog.editTitle": [
@@ -10589,7 +10589,7 @@
   "web.admin.autoscan.sourceDialog.pluginLabel": [
     {
       "type": 0,
-      "value": "Silo 該監看什麼？"
+      "value": "WeFlix 該監看什麼？"
     }
   ],
   "web.admin.autoscan.sourceDialog.problem.chooseServer": [
@@ -11379,7 +11379,7 @@
   "web.admin.autoscan.webhook.instructions.otherTriggers": [
     {
       "type": 0,
-      "value": "其他觸發條件都不要勾選，Silo 會忽略它們。"
+      "value": "其他觸發條件都不要勾選，WeFlix 會忽略它們。"
     }
   ],
   "web.admin.autoscan.webhook.instructions.pasteURL": [
@@ -11439,7 +11439,7 @@
     },
     {
       "type": 0,
-      "value": " 按鈕，Silo 會接受測試內容，並在此來源上顯示該次傳送。"
+      "value": " 按鈕，WeFlix 會接受測試內容，並在此來源上顯示該次傳送。"
     }
   ],
   "web.admin.autoscan.webhook.instructions.triggersStep": [
@@ -11501,19 +11501,19 @@
   "web.admin.autoscan.webhook.trigger.anyFileDelete": [
     {
       "type": 0,
-      "value": "視你的服務提供哪一項而定，讓 Silo 移除你已刪除的檔案。"
+      "value": "視你的服務提供哪一項而定，讓 WeFlix 移除你已刪除的檔案。"
     }
   ],
   "web.admin.autoscan.webhook.trigger.anyTitleDelete": [
     {
       "type": 0,
-      "value": "視你的服務提供哪一項而定，讓 Silo 移除你連同檔案一起刪除的作品。"
+      "value": "視你的服務提供哪一項而定，讓 WeFlix 移除你連同檔案一起刪除的作品。"
     }
   ],
   "web.admin.autoscan.webhook.trigger.episodeFileDelete": [
     {
       "type": 0,
-      "value": "讓 Silo 移除你已刪除的集數，而不是留下失效的項目。"
+      "value": "讓 WeFlix 移除你已刪除的集數，而不是留下失效的項目。"
     }
   ],
   "web.admin.autoscan.webhook.trigger.fileImport": [
@@ -11531,25 +11531,25 @@
   "web.admin.autoscan.webhook.trigger.movieDelete": [
     {
       "type": 0,
-      "value": "讓 Silo 移除你連同檔案一起刪除的電影。"
+      "value": "讓 WeFlix 移除你連同檔案一起刪除的電影。"
     }
   ],
   "web.admin.autoscan.webhook.trigger.movieFileDelete": [
     {
       "type": 0,
-      "value": "讓 Silo 移除你已刪除的電影，而不是留下失效的項目。"
+      "value": "讓 WeFlix 移除你已刪除的電影，而不是留下失效的項目。"
     }
   ],
   "web.admin.autoscan.webhook.trigger.rename": [
     {
       "type": 0,
-      "value": "在檔案重新命名時觸發，讓 Silo 不會遺失這些檔案。"
+      "value": "在檔案重新命名時觸發，讓 WeFlix 不會遺失這些檔案。"
     }
   ],
   "web.admin.autoscan.webhook.trigger.seriesDelete": [
     {
       "type": 0,
-      "value": "讓 Silo 移除你連同檔案一起刪除的影集。"
+      "value": "讓 WeFlix 移除你連同檔案一起刪除的影集。"
     }
   ],
   "web.admin.autoscan.webhook.triggerHint.listAnd": [
@@ -11699,7 +11699,7 @@
   "web.admin.backups.command.groupDescription": [
     {
       "type": 0,
-      "value": "這會取代整個資料庫，因此請在執行此指令前先停止 Silo。"
+      "value": "這會取代整個資料庫，因此請在執行此指令前先停止 WeFlix。"
     }
   ],
   "web.admin.backups.command.hintBucket": [
@@ -11777,7 +11777,7 @@
   "web.admin.backups.content.introDescription": [
     {
       "type": 0,
-      "value": "會讓每份備份變大。若不包含，Silo 會在某一季的下一集加入時重新分析該季。"
+      "value": "會讓每份備份變大。若不包含，WeFlix 會在某一季的下一集加入時重新分析該季。"
     }
   ],
   "web.admin.backups.content.subtitles": [
@@ -12197,7 +12197,7 @@
   "web.admin.backups.error.noAnswer": [
     {
       "type": 0,
-      "value": "伺服器沒有回應。請確認 Silo 正在執行，然後再試一次。"
+      "value": "伺服器沒有回應。請確認 WeFlix 正在執行，然後再試一次。"
     }
   ],
   "web.admin.backups.error.notFound": [
@@ -12209,7 +12209,7 @@
   "web.admin.backups.header.subtitle": [
     {
       "type": 0,
-      "value": "Silo 每晚都會儲存其資料庫和使用者上傳的檔案。"
+      "value": "WeFlix 每晚都會儲存其資料庫和使用者上傳的檔案。"
     }
   ],
   "web.admin.backups.header.title": [
@@ -12289,7 +12289,7 @@
   "web.admin.backups.key.explanation": [
     {
       "type": 0,
-      "value": "還原備份需要此伺服器的 SECRET_KEY。Silo 絕不會顯示此金鑰，也不會在其他地方保存副本。如果金鑰只存在於此伺服器的 .env 檔案中，而磁碟發生故障，這些備份將無法還原，也沒有人能救回。"
+      "value": "還原備份需要此伺服器的 SECRET_KEY。WeFlix 絕不會顯示此金鑰，也不會在其他地方保存副本。如果金鑰只存在於此伺服器的 .env 檔案中，而磁碟發生故障，這些備份將無法還原，也沒有人能救回。"
     }
   ],
   "web.admin.backups.key.heading": [
@@ -12715,7 +12715,7 @@
   "web.admin.backups.location.bucketDescription": [
     {
       "type": 0,
-      "value": "使用 Silo 的私人 S3 儲存貯體（與大頭貼和診斷套件共用），並以你的 SECRET_KEY 加密。"
+      "value": "使用 WeFlix 的私人 S3 儲存貯體（與大頭貼和診斷套件共用），並以你的 SECRET_KEY 加密。"
     }
   ],
   "web.admin.backups.location.change": [
@@ -12733,7 +12733,7 @@
   "web.admin.backups.location.localDescription": [
     {
       "type": 0,
-      "value": "存放在 Silo 的資料資料夾中，與資料庫位於同一個磁碟。可應付升級失敗和操作失誤，但無法應付磁碟故障。"
+      "value": "存放在 WeFlix 的資料資料夾中，與資料庫位於同一個磁碟。可應付升級失敗和操作失誤，但無法應付磁碟故障。"
     }
   ],
   "web.admin.backups.location.noneDescription": [
@@ -14053,7 +14053,7 @@
   "web.admin.backups.restore.choose.recoveryPoint": [
     {
       "type": 0,
-      "value": "在進行任何變更前，Silo 會先備份此伺服器目前的狀態。該副本可作為完整還原的還原點。"
+      "value": "在進行任何變更前，WeFlix 會先備份此伺服器目前的狀態。該副本可作為完整還原的還原點。"
     }
   ],
   "web.admin.backups.restore.choose.review": [
@@ -14125,7 +14125,7 @@
   "web.admin.backups.restore.choose.summaryHeading": [
     {
       "type": 0,
-      "value": "Silo 將會"
+      "value": "WeFlix 將會"
     }
   ],
   "web.admin.backups.restore.counts.blockedLong": [
@@ -14471,7 +14471,7 @@
   "web.admin.backups.restore.heading.withVersion": [
     {
       "type": 0,
-      "value": "以 Silo "
+      "value": "以 WeFlix "
     },
     {
       "type": 1,
@@ -15995,19 +15995,19 @@
   "web.admin.backups.restore.reason.ambiguousAccount": [
     {
       "type": 0,
-      "value": "此處有多個帳號與其使用者名稱或電子郵件相符，因此 Silo 無法判斷是哪一個。"
+      "value": "此處有多個帳號與其使用者名稱或電子郵件相符，因此 WeFlix 無法判斷是哪一個。"
     }
   ],
   "web.admin.backups.restore.reason.ambiguousName": [
     {
       "type": 0,
-      "value": "此處有多個合輯使用此名稱，因此 Silo 無法判斷要新增至哪一個。"
+      "value": "此處有多個合輯使用此名稱，因此 WeFlix 無法判斷要新增至哪一個。"
     }
   ],
   "web.admin.backups.restore.reason.ambiguousProfile": [
     {
       "type": 0,
-      "value": "此處的帳號上有多個個人檔案使用此名稱，因此 Silo 無法判斷是哪一個。"
+      "value": "此處的帳號上有多個個人檔案使用此名稱，因此 WeFlix 無法判斷是哪一個。"
     }
   ],
   "web.admin.backups.restore.reason.changedSincePreview": [
@@ -16289,7 +16289,7 @@
   "web.admin.backups.restore.reportError.beforeRestoreBackupFailed": [
     {
       "type": 0,
-      "value": "Silo 無法先備份此伺服器，因此未還原任何項目。"
+      "value": "WeFlix 無法先備份此伺服器，因此未還原任何項目。"
     }
   ],
   "web.admin.backups.restore.reportError.busy": [
@@ -16345,7 +16345,7 @@
   "web.admin.backups.restore.review.duration": [
     {
       "type": 0,
-      "value": "約需一分鐘。Silo 會先備份此伺服器。"
+      "value": "約需一分鐘。WeFlix 會先備份此伺服器。"
     }
   ],
   "web.admin.backups.restore.review.leftOut": [
@@ -16369,7 +16369,7 @@
   "web.admin.backups.restore.review.refused": [
     {
       "type": 0,
-      "value": "Silo 未開始還原。"
+      "value": "WeFlix 未開始還原。"
     },
     {
       "type": 1,
@@ -16397,7 +16397,7 @@
   "web.admin.backups.restore.review.unauthenticated": [
     {
       "type": 0,
-      "value": "Silo 無法確認此備份未經變更：它是以不同的 SECRET_KEY 寫入，因此任何能寫入其儲存空間的人都可能已更改它。"
+      "value": "WeFlix 無法確認此備份未經變更：它是以不同的 SECRET_KEY 寫入，因此任何能寫入其儲存空間的人都可能已更改它。"
     }
   ],
   "web.admin.backups.restore.row.collectionAdds": [
@@ -16761,7 +16761,7 @@
   "web.admin.backups.restore.run.backsUpFirst": [
     {
       "type": 0,
-      "value": "Silo 會先備份此伺服器。"
+      "value": "WeFlix 會先備份此伺服器。"
     }
   ],
   "web.admin.backups.restore.run.canceled": [
@@ -17037,7 +17037,7 @@
   "web.admin.backups.restore.run.stopDescription": [
     {
       "type": 0,
-      "value": "Silo 會在處理完目前的項目後停止。已還原的項目會維持還原狀態，並列在報告中。稍後再次執行相同的還原是安全的。"
+      "value": "WeFlix 會在處理完目前的項目後停止。已還原的項目會維持還原狀態，並列在報告中。稍後再次執行相同的還原是安全的。"
     }
   ],
   "web.admin.backups.restore.run.stopTitle": [
@@ -17307,7 +17307,7 @@
   "web.admin.backups.restore.unverifiedBody": [
     {
       "type": 0,
-      "value": "此備份可能是上傳的、以不同的 SECRET_KEY 寫入的，或是由未記錄所需驗證方式的 Silo 版本建立的。任何能修改此檔案的人，都可能已變更其還原的內容。請僅在你信任其來源時開啟。連線至外部服務的設定和外掛程式設定一律不會從此備份還原。"
+      "value": "此備份可能是上傳的、以不同的 SECRET_KEY 寫入的，或是由未記錄所需驗證方式的 WeFlix 版本建立的。任何能修改此檔案的人，都可能已變更其還原的內容。請僅在你信任其來源時開啟。連線至外部服務的設定和外掛程式設定一律不會從此備份還原。"
     }
   ],
   "web.admin.backups.restore.unverifiedTitle": [
@@ -17555,7 +17555,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo 會保留最新的 "
+              "value": "WeFlix 會保留最新的 "
             },
             {
               "type": 1,
@@ -18189,7 +18189,7 @@
   "web.admin.backups.settings.loadFailed": [
     {
       "type": 0,
-      "value": "無法讀取備份設定。請確認 Silo 正在執行，然後再試一次。"
+      "value": "無法讀取備份設定。請確認 WeFlix 正在執行，然後再試一次。"
     }
   ],
   "web.admin.backups.settings.loading": [
@@ -18411,7 +18411,7 @@
   "web.admin.backups.table.siloVersion": [
     {
       "type": 0,
-      "value": "Silo 版本"
+      "value": "WeFlix 版本"
     }
   ],
   "web.admin.backups.table.size": [
@@ -18543,7 +18543,7 @@
   "web.admin.backups.upload.description": [
     {
       "type": 0,
-      "value": "請使用還原集檔案。你可以在任一 Silo 伺服器的備份頁面中，透過「下載」取得。"
+      "value": "請使用還原集檔案。你可以在任一 WeFlix 伺服器的備份頁面中，透過「下載」取得。"
     }
   ],
   "web.admin.backups.upload.drop": [
@@ -18697,7 +18697,7 @@
   "web.admin.backups.upload.noAnswer": [
     {
       "type": 0,
-      "value": "伺服器沒有回應。請確認 Silo 正在執行。"
+      "value": "伺服器沒有回應。請確認 WeFlix 正在執行。"
     }
   ],
   "web.admin.backups.upload.noAnswerShort": [
@@ -18753,7 +18753,7 @@
     },
     {
       "type": 0,
-      "value": "，Silo "
+      "value": "，WeFlix "
     },
     {
       "type": 1,
@@ -18825,13 +18825,13 @@
   "web.admin.backups.upload.rejected.newerSiloTitle": [
     {
       "type": 0,
-      "value": "此備份來自較新版本的 Silo"
+      "value": "此備份來自較新版本的 WeFlix"
     }
   ],
   "web.admin.backups.upload.rejected.notRestoreSetBody": [
     {
       "type": 0,
-      "value": "請使用在 Silo 伺服器備份頁面中透過「下載」取得的 restore-set.tar 檔案。"
+      "value": "請使用在 WeFlix 伺服器備份頁面中透過「下載」取得的 restore-set.tar 檔案。"
     }
   ],
   "web.admin.backups.upload.rejected.notRestoreSetTitle": [
@@ -19005,7 +19005,7 @@
   "web.admin.backups.uploads.siloVersion": [
     {
       "type": 0,
-      "value": "Silo "
+      "value": "WeFlix "
     },
     {
       "type": 1,
@@ -20125,7 +20125,7 @@
   "web.admin.catalogMaintenance.import.exportJobHelp": [
     {
       "type": 0,
-      "value": "Silo 會直接從設定的營運用 S3 儲存貯體載入所選的種子檔。"
+      "value": "WeFlix 會直接從設定的營運用 S3 儲存貯體載入所選的種子檔。"
     }
   ],
   "web.admin.catalogMaintenance.import.filePathHelp": [
@@ -20215,7 +20215,7 @@
     },
     {
       "type": 0,
-      "value": " 目錄種子檔 URL。Silo 會先在伺服器端下載再匯入。"
+      "value": " 目錄種子檔 URL。WeFlix 會先在伺服器端下載再匯入。"
     }
   ],
   "web.admin.catalogMaintenance.import.remoteUrlLabel": [
@@ -21387,7 +21387,7 @@
             },
             {
               "type": 0,
-              "value": " 將使用此提供者帳號登入。作為緊急存取帳號，會保留其 Silo 密碼。"
+              "value": " 將使用此提供者帳號登入。作為緊急存取帳號，會保留其 WeFlix 密碼。"
             }
           ]
         },
@@ -21399,7 +21399,7 @@
             },
             {
               "type": 0,
-              "value": " 將使用此提供者帳號登入，同時保留其 Silo 密碼。"
+              "value": " 將使用此提供者帳號登入，同時保留其 WeFlix 密碼。"
             }
           ]
         },
@@ -21505,7 +21505,7 @@
   "web.admin.common.adminUserSignIn.link.subjectHint": [
     {
       "type": 0,
-      "value": "提供者為此人設定的確切 ID，與 Silo 儲存的內容一致。OpenID Connect：以 | 連接的簽發者與主體（Entra ID：租用戶 ID 與物件 ID）。LDAP：目錄的唯一 ID，例如 entryUUID 或 objectGUID。Silo 絕不以名稱或電子郵件比對。"
+      "value": "提供者為此人設定的確切 ID，與 WeFlix 儲存的內容一致。OpenID Connect：以 | 連接的簽發者與主體（Entra ID：租用戶 ID 與物件 ID）。LDAP：目錄的唯一 ID，例如 entryUUID 或 objectGUID。WeFlix 絕不以名稱或電子郵件比對。"
     }
   ],
   "web.admin.common.adminUserSignIn.link.subjectPlaceholder": [
@@ -21543,7 +21543,7 @@
     },
     {
       "type": 0,
-      "value": " 無法使用 Silo 密碼登入。"
+      "value": " 無法使用 WeFlix 密碼登入。"
     }
   ],
   "web.admin.common.adminUserSignIn.password.on": [
@@ -21557,7 +21557,7 @@
     },
     {
       "type": 0,
-      "value": " 可以使用 Silo 密碼登入。"
+      "value": " 可以使用 WeFlix 密碼登入。"
     }
   ],
   "web.admin.common.adminUserSignIn.password.set": [
@@ -21609,7 +21609,7 @@
     },
     {
       "type": 0,
-      "value": " 無法使用 Silo 密碼登入。"
+      "value": " 無法使用 WeFlix 密碼登入。"
     }
   ],
   "web.admin.common.adminUserSignIn.provider.notEnabled": [
@@ -21715,7 +21715,7 @@
             },
             {
               "type": 0,
-              "value": " 與此提供者帳號綁定的 Silo App 金鑰會被移除，相關裝置也會登出。"
+              "value": " 與此提供者帳號綁定的 WeFlix App 金鑰會被移除，相關裝置也會登出。"
             }
           ]
         },
@@ -21727,7 +21727,7 @@
             },
             {
               "type": 0,
-              "value": " 若有與此提供者帳號綁定的 Silo App 金鑰，都會被移除，相關裝置也會登出。"
+              "value": " 若有與此提供者帳號綁定的 WeFlix App 金鑰，都會被移除，相關裝置也會登出。"
             }
           ]
         },
@@ -22176,7 +22176,7 @@
     },
     {
       "type": 0,
-      "value": " 維向量；Silo 可儲存 1 到 "
+      "value": " 維向量；WeFlix 可儲存 1 到 "
     },
     {
       "type": 1,
@@ -22262,7 +22262,7 @@
     },
     {
       "type": 0,
-      "value": " 個維度；Silo 最多只能儲存 "
+      "value": " 個維度；WeFlix 最多只能儲存 "
     },
     {
       "type": 1,
@@ -22330,7 +22330,7 @@
   "web.admin.common.connectionCheck.result.speechNoTimestamps": [
     {
       "type": 0,
-      "value": "語音轉文字模型不會傳回含時間戳記的片段，而 Silo 需要這些片段才能製作字幕。請選擇支援片段時間戳記的模型，例如 OpenAI 的 whisper-1。"
+      "value": "語音轉文字模型不會傳回含時間戳記的片段，而 WeFlix 需要這些片段才能製作字幕。請選擇支援片段時間戳記的模型，例如 OpenAI 的 whisper-1。"
     }
   ],
   "web.admin.common.connectionCheck.result.speechNotFound": [
@@ -22458,13 +22458,13 @@
   "web.admin.common.connectionCheck.result.textAIUnreachable": [
     {
       "type": 0,
-      "value": "Silo 無法連線至文字 AI 提供者。請檢查提供者的基本 URL，並確認此伺服器可以連線至該提供者。"
+      "value": "WeFlix 無法連線至文字 AI 提供者。請檢查提供者的基本 URL，並確認此伺服器可以連線至該提供者。"
     }
   ],
   "web.admin.common.connectionCheck.result.textAIUnusableResponse": [
     {
       "type": 0,
-      "value": "文字模型傳回了 Silo 無法使用的回應。請選擇其他模型。"
+      "value": "文字模型傳回了 WeFlix 無法使用的回應。請選擇其他模型。"
     }
   ],
   "web.admin.common.deviceConnections.bufferingAction.accepted": [
@@ -23894,7 +23894,7 @@
   "web.admin.common.libraryEditor.boxSets.lookupNote": [
     {
       "type": 0,
-      "value": "Silo 查詢完你的電影所屬合輯後，系列電影就會出現；查詢會在你儲存後於背景執行。"
+      "value": "WeFlix 查詢完你的電影所屬合輯後，系列電影就會出現；查詢會在你儲存後於背景執行。"
     }
   ],
   "web.admin.common.libraryEditor.boxSets.minMovies": [
@@ -24326,7 +24326,7 @@
     },
     {
       "type": 0,
-      "value": " 沒有某部影集的集數資料時，Silo 會改用 "
+      "value": " 沒有某部影集的集數資料時，WeFlix 會改用 "
     },
     {
       "type": 1,
@@ -24756,7 +24756,7 @@
   "web.admin.common.libraryEditor.section.foldersDescription": [
     {
       "type": 0,
-      "value": "Silo 會掃描這些資料夾中的媒體，並監看其變更。"
+      "value": "WeFlix 會掃描這些資料夾中的媒體，並監看其變更。"
     }
   ],
   "web.admin.common.libraryEditor.section.general": [
@@ -25992,7 +25992,7 @@
   "web.admin.common.restartServer.confirmDescription": [
     {
       "type": 0,
-      "value": "Silo 將會關閉。只有在 Docker 或 systemd 等服務管理程式重新啟動它時，才會自動恢復執行；否則請自行再次啟動。進行中的串流將會中斷。"
+      "value": "WeFlix 將會關閉。只有在 Docker 或 systemd 等服務管理程式重新啟動它時，才會自動恢復執行；否則請自行再次啟動。進行中的串流將會中斷。"
     }
   ],
   "web.admin.common.restartServer.confirmTitle": [
@@ -26010,7 +26010,7 @@
   "web.admin.common.restartServer.shuttingDown": [
     {
       "type": 0,
-      "value": "Silo 正在關閉以重新啟動。"
+      "value": "WeFlix 正在關閉以重新啟動。"
     }
   ],
   "web.admin.common.scans.entireLibrary": [
@@ -31196,7 +31196,7 @@
   "web.admin.dashboard.widgets.serverResources.siloProcess": [
     {
       "type": 0,
-      "value": "Silo 處理程序"
+      "value": "WeFlix 處理程序"
     }
   ],
   "web.admin.dashboard.widgets.serverResources.title": [
@@ -34037,7 +34037,7 @@
             },
             {
               "type": 0,
-              "value": " 上的 Silo App 會在下次連線時刪除下載項目。"
+              "value": " 上的 WeFlix App 會在下次連線時刪除下載項目。"
             }
           ]
         }
@@ -34067,7 +34067,7 @@
             },
             {
               "type": 0,
-              "value": " 上的 Silo App 會在下次連線時刪除下載項目。"
+              "value": " 上的 WeFlix App 會在下次連線時刪除下載項目。"
             }
           ]
         }
@@ -34809,7 +34809,7 @@
     },
     {
       "type": 0,
-      "value": "。超過配額時，Silo 會提早刪除快取檔案，從最久未使用的開始。仍有裝置在等待的檔案會保留。"
+      "value": "。超過配額時，WeFlix 會提早刪除快取檔案，從最久未使用的開始。仍有裝置在等待的檔案會保留。"
     }
   ],
   "web.admin.downloads.location.budgetInput": [
@@ -37446,7 +37446,7 @@
           "value": [
             {
               "type": 0,
-              "value": "仍有裝置在等待這些檔案。若刪除，Silo 會為這些裝置重新準備。若要永久釋放空間，請改在裝置副本分頁撤銷下載。"
+              "value": "仍有裝置在等待這些檔案。若刪除，WeFlix 會為這些裝置重新準備。若要永久釋放空間，請改在裝置副本分頁撤銷下載。"
             }
           ]
         }
@@ -38382,7 +38382,7 @@
   "web.admin.downloads.presentation.warning.untracked.body": [
     {
       "type": 0,
-      "value": "Silo 沒有這些檔案的記錄，因此清理作業永遠不會移除它們。"
+      "value": "WeFlix 沒有這些檔案的記錄，因此清理作業永遠不會移除它們。"
     }
   ],
   "web.admin.downloads.presentation.warning.untracked.title": [
@@ -38590,7 +38590,7 @@
   "web.admin.downloads.storage.card.recordsDrift": [
     {
       "type": 0,
-      "value": "Silo 的記錄顯示 "
+      "value": "WeFlix 的記錄顯示 "
     },
     {
       "type": 1,
@@ -38612,13 +38612,13 @@
   "web.admin.downloads.storage.card.recordsMatch": [
     {
       "type": 0,
-      "value": "磁碟上的內容與 Silo 的記錄相符"
+      "value": "磁碟上的內容與 WeFlix 的記錄相符"
     }
   ],
   "web.admin.downloads.storage.card.recordsMatchMeasured": [
     {
       "type": 0,
-      "value": "磁碟上的內容與 Silo 的記錄相符 · 測量於 "
+      "value": "磁碟上的內容與 WeFlix 的記錄相符 · 測量於 "
     },
     {
       "type": 1,
@@ -38628,7 +38628,7 @@
   "web.admin.downloads.storage.card.recordsUntracked": [
     {
       "type": 0,
-      "value": "Silo 的記錄顯示 "
+      "value": "WeFlix 的記錄顯示 "
     },
     {
       "type": 1,
@@ -38966,7 +38966,7 @@
   "web.admin.downloads.storage.stats.untrackedDetail": [
     {
       "type": 0,
-      "value": "不在 Silo 的記錄中"
+      "value": "不在 WeFlix 的記錄中"
     }
   ],
   "web.admin.downloads.storage.status.disabled": [
@@ -39018,7 +39018,7 @@
             },
             {
               "type": 0,
-              "value": "。Silo 會先重新列出目錄，並只刪除沒有對應已準備檔案記錄、且一小時內未被寫入的檔案。"
+              "value": "。WeFlix 會先重新列出目錄，並只刪除沒有對應已準備檔案記錄、且一小時內未被寫入的檔案。"
             }
           ]
         }
@@ -40634,7 +40634,7 @@
     },
     {
       "type": 0,
-      "value": " 對應至 Silo 使用者和個人檔案："
+      "value": " 對應至 WeFlix 使用者和個人檔案："
     }
   ],
   "web.admin.historyImport.discover.noMatches": [
@@ -40696,7 +40696,7 @@
   "web.admin.historyImport.discover.siloUser": [
     {
       "type": 0,
-      "value": "Silo 使用者"
+      "value": "WeFlix 使用者"
     }
   ],
   "web.admin.historyImport.discover.start": [
@@ -40860,7 +40860,7 @@
   "web.admin.historyImport.mappings.column.siloUser": [
     {
       "type": 0,
-      "value": "Silo 使用者"
+      "value": "WeFlix 使用者"
     }
   ],
   "web.admin.historyImport.mappings.column.sourceUser": [
@@ -41016,7 +41016,7 @@
   "web.admin.historyImport.page.subtitle": [
     {
       "type": 0,
-      "value": "將外部伺服器的觀看記錄匯入 Silo 使用者的個人檔案。"
+      "value": "將外部伺服器的觀看記錄匯入 WeFlix 使用者的個人檔案。"
     }
   ],
   "web.admin.historyImport.page.title": [
@@ -41034,7 +41034,7 @@
   "web.admin.historyImport.plexLimits.intro": [
     {
       "type": 0,
-      "value": "Silo 會讀取此伺服器的播放記錄，其中記錄了每個人完整播放過的每部作品及播放時間。Silo 無法看到其他任何內容，因此以下項目不會匯入："
+      "value": "WeFlix 會讀取此伺服器的播放記錄，其中記錄了每個人完整播放過的每部作品及播放時間。WeFlix 無法看到其他任何內容，因此以下項目不會匯入："
     }
   ],
   "web.admin.historyImport.plexLimits.markedWatched": [
@@ -41852,7 +41852,7 @@
   "web.admin.historyImport.tokenDialog.apiKeyIntro": [
     {
       "type": 0,
-      "value": "此金鑰用於探索伺服器上的使用者，並將他們的觀看記錄匯入 Silo。"
+      "value": "此金鑰用於探索伺服器上的使用者，並將他們的觀看記錄匯入 WeFlix。"
     }
   ],
   "web.admin.historyImport.tokenDialog.email": [
@@ -42050,7 +42050,7 @@
   "web.admin.homeRows.more.restoreHelp": [
     {
       "type": 0,
-      "value": "將此頁面還原為 Silo 一開始提供的列。"
+      "value": "將此頁面還原為 WeFlix 一開始提供的列。"
     }
   ],
   "web.admin.homeRows.more.select": [
@@ -42298,7 +42298,7 @@
     },
     {
       "type": 0,
-      "value": "：可能已還原，但 Silo 無法確認。請重新載入以檢查。"
+      "value": "：可能已還原，但 WeFlix 無法確認。請重新載入以檢查。"
     }
   ],
   "web.admin.homeRows.row.cantCopyToLibraries": [
@@ -43945,19 +43945,19 @@
   "web.admin.insights.devices.protocol.silo": [
     {
       "type": 0,
-      "value": "Silo App"
+      "value": "WeFlix App"
     }
   ],
   "web.admin.insights.devices.protocol.subtitle": [
     {
       "type": 0,
-      "value": "來自 Silo 自家 App 以及透過 Jellyfin 相容性連線之 App 的工作階段"
+      "value": "來自 WeFlix 自家 App 以及透過 Jellyfin 相容性連線之 App 的工作階段"
     }
   ],
   "web.admin.insights.devices.protocol.title": [
     {
       "type": 0,
-      "value": "Silo App 與 Jellyfin App"
+      "value": "WeFlix App 與 Jellyfin App"
     }
   ],
   "web.admin.insights.devices.protocol.total": [
@@ -45751,7 +45751,7 @@
   "web.admin.issues.settings.general.destinationDescription": [
     {
       "type": 0,
-      "value": "Silo 一律會保留所有問題。已連結的追蹤系統也會收到一份副本，並同步狀態變更。"
+      "value": "WeFlix 一律會保留所有問題。已連結的追蹤系統也會收到一份副本，並同步狀態變更。"
     }
   ],
   "web.admin.issues.settings.general.enabled": [
@@ -45775,7 +45775,7 @@
   "web.admin.issues.settings.general.siloOnly": [
     {
       "type": 0,
-      "value": "僅限 Silo"
+      "value": "僅限 WeFlix"
     }
   ],
   "web.admin.issues.settings.loadFailed": [
@@ -46542,7 +46542,7 @@
     },
     {
       "type": 0,
-      "value": " 的問題將不再與其同步。現有問題會保留在 Silo 和追蹤系統中。"
+      "value": " 的問題將不再與其同步。現有問題會保留在 WeFlix 和追蹤系統中。"
     }
   ],
   "web.admin.issues.trackers.deleteConfirm.title": [
@@ -46750,7 +46750,7 @@
   "web.admin.issues.trackers.empty": [
     {
       "type": 0,
-      "value": "尚無追蹤系統。問題會保留在 Silo 中。"
+      "value": "尚無追蹤系統。問題會保留在 WeFlix 中。"
     }
   ],
   "web.admin.issues.trackers.label": [
@@ -48227,7 +48227,7 @@
   "web.admin.libraries.toast.ignoredDescription": [
     {
       "type": 0,
-      "value": "Silo 不會再嘗試比對此項目。你可以從「已忽略」檢視中還原。"
+      "value": "WeFlix 不會再嘗試比對此項目。你可以從「已忽略」檢視中還原。"
     }
   ],
   "web.admin.libraries.toast.importFailed": [
@@ -48419,7 +48419,7 @@
   "web.admin.libraries.toast.restoredDescription": [
     {
       "type": 0,
-      "value": "此項目已回到未比對清單，Silo 會再次嘗試比對。"
+      "value": "此項目已回到未比對清單，WeFlix 會再次嘗試比對。"
     }
   ],
   "web.admin.libraries.toast.rootOverrideRemoveFailed": [
@@ -48525,7 +48525,7 @@
   "web.admin.libraries.unmatched.ignoreTitle": [
     {
       "type": 0,
-      "value": "將此項目標示為刻意不比對：Silo 會停止嘗試比對，並將其移至「已忽略」檢視"
+      "value": "將此項目標示為刻意不比對：WeFlix 會停止嘗試比對，並將其移至「已忽略」檢視"
     }
   ],
   "web.admin.libraries.unmatched.restore": [
@@ -48547,7 +48547,7 @@
   "web.admin.libraries.unmatched.restoreTitle": [
     {
       "type": 0,
-      "value": "將此項目放回未比對清單，讓 Silo 再次嘗試比對"
+      "value": "將此項目放回未比對清單，讓 WeFlix 再次嘗試比對"
     }
   ],
   "web.admin.libraries.unmatched.searchAwaiting": [
@@ -51906,13 +51906,13 @@
   "web.admin.nodes.process.residentLabel": [
     {
       "type": 0,
-      "value": "Silo 處理程序記憶體"
+      "value": "WeFlix 處理程序記憶體"
     }
   ],
   "web.admin.nodes.process.residentTitle": [
     {
       "type": 0,
-      "value": "此 Silo 處理程序的常駐記憶體，包含原生配置與共用對應。子處理程序的記憶體另計；減去 Go 堆積並不能得出精確的原生記憶體。"
+      "value": "此 WeFlix 處理程序的常駐記憶體，包含原生配置與共用對應。子處理程序的記憶體另計；減去 Go 堆積並不能得出精確的原生記憶體。"
     }
   ],
   "web.admin.nodes.process.unmeasured": [
@@ -52695,7 +52695,7 @@
   "web.admin.plugins.catalog.groupSilo": [
     {
       "type": 0,
-      "value": "由 Silo 製作"
+      "value": "由 WeFlix 製作"
     }
   ],
   "web.admin.plugins.catalog.noMatches": [
@@ -52713,7 +52713,7 @@
   "web.admin.plugins.communityCatalog.description": [
     {
       "type": 0,
-      "value": "已由 Silo 維護者審查，確認能如說明運作，且在其記載的用途下可安全使用。這些外掛程式仍由社群貢獻者維護與支援。"
+      "value": "已由 WeFlix 維護者審查，確認能如說明運作，且在其記載的用途下可安全使用。這些外掛程式仍由社群貢獻者維護與支援。"
     }
   ],
   "web.admin.plugins.communityCatalog.hideConfirm": [
@@ -52892,7 +52892,7 @@
   "web.admin.plugins.detail.catalogErrorDescription": [
     {
       "type": 0,
-      "value": "此外掛程式尚未安裝，且 Silo 無法讀取目錄來查詢它。"
+      "value": "此外掛程式尚未安裝，且 WeFlix 無法讀取目錄來查詢它。"
     }
   ],
   "web.admin.plugins.detail.catalogErrorTitle": [
@@ -52916,7 +52916,7 @@
   "web.admin.plugins.detail.installationsErrorDescription": [
     {
       "type": 0,
-      "value": "Silo 無法讀取已安裝的外掛程式。請稍後再試一次。"
+      "value": "WeFlix 無法讀取已安裝的外掛程式。請稍後再試一次。"
     }
   ],
   "web.admin.plugins.detail.installationsErrorTitle": [
@@ -53006,7 +53006,7 @@
   "web.admin.plugins.detail.notFoundDescription": [
     {
       "type": 0,
-      "value": "此外掛程式尚未安裝，也不在 Silo 可見的任何目錄中。"
+      "value": "此外掛程式尚未安裝，也不在 WeFlix 可見的任何目錄中。"
     }
   ],
   "web.admin.plugins.detail.notFoundTitle": [
@@ -53046,7 +53046,7 @@
     },
     {
       "type": 0,
-      "value": "已核准的社群外掛程式已關閉，因此 Silo 不會尋找 "
+      "value": "已核准的社群外掛程式已關閉，因此 WeFlix 不會尋找 "
     },
     {
       "type": 1,
@@ -53126,7 +53126,7 @@
     },
     {
       "type": 0,
-      "value": " 已停用，因此 Silo 不會尋找 "
+      "value": " 已停用，因此 WeFlix 不會尋找 "
     },
     {
       "type": 1,
@@ -53198,7 +53198,7 @@
     },
     {
       "type": 0,
-      "value": "其儲存庫已停用，因此 Silo 不會尋找 "
+      "value": "其儲存庫已停用，因此 WeFlix 不會尋找 "
     },
     {
       "type": 1,
@@ -53316,7 +53316,7 @@
             },
             {
               "type": 0,
-              "value": "Silo 已將它重新啟動 "
+              "value": "WeFlix 已將它重新啟動 "
             },
             {
               "type": 1,
@@ -53356,7 +53356,7 @@
             },
             {
               "type": 0,
-              "value": "Silo 已將它重新啟動 "
+              "value": "WeFlix 已將它重新啟動 "
             },
             {
               "type": 1,
@@ -53404,7 +53404,7 @@
             },
             {
               "type": 0,
-              "value": "Silo 已將它重新啟動 "
+              "value": "WeFlix 已將它重新啟動 "
             },
             {
               "type": 1,
@@ -53438,7 +53438,7 @@
     },
     {
       "type": 0,
-      "value": "Silo 會在下次需要此外掛程式時再試一次。"
+      "value": "WeFlix 會在下次需要此外掛程式時再試一次。"
     }
   ],
   "web.admin.plugins.detail.tierNotice": [
@@ -53470,7 +53470,7 @@
   "web.admin.plugins.detail.uninstallDescription": [
     {
       "type": 0,
-      "value": "Silo 會停止此外掛程式，然後移除其安裝項目、設定和已安裝的檔案。此動作無法復原。"
+      "value": "WeFlix 會停止此外掛程式，然後移除其安裝項目、設定和已安裝的檔案。此動作無法復原。"
     }
   ],
   "web.admin.plugins.detail.uninstallMenu": [
@@ -53506,7 +53506,7 @@
       "children": [
         {
           "type": 0,
-          "value": "Silo 無法將 "
+          "value": "WeFlix 無法將 "
         },
         {
           "type": 1,
@@ -54018,7 +54018,7 @@
   "web.admin.plugins.page.subtitle": [
     {
       "type": 0,
-      "value": "為 Silo 新增中繼資料來源、播放標記、請求路由和觀看同步。"
+      "value": "為 WeFlix 新增中繼資料來源、播放標記、請求路由和觀看同步。"
     }
   ],
   "web.admin.plugins.page.title": [
@@ -54332,13 +54332,13 @@
   "web.admin.plugins.repositories.description": [
     {
       "type": 0,
-      "value": "Silo 尋找外掛程式的位置。"
+      "value": "WeFlix 尋找外掛程式的位置。"
     }
   ],
   "web.admin.plugins.repositories.dialogDescription": [
     {
       "type": 0,
-      "value": "新增 Silo 目錄索引網址，或直接新增 GitHub、GitLab、Forgejo 或 Gitea 外掛程式儲存庫以自動更新。"
+      "value": "新增 WeFlix 目錄索引網址，或直接新增 GitHub、GitLab、Forgejo 或 Gitea 外掛程式儲存庫以自動更新。"
     }
   ],
   "web.admin.plugins.repositories.disable": [
@@ -54384,7 +54384,7 @@
   "web.admin.plugins.repositories.forgeHint": [
     {
       "type": 0,
-      "value": "Silo 會讀取包含平台二進位檔（例如 plugin-linux-amd64）、checksums.txt 和 manifest.json（附加於發行版本，或位於儲存庫中該發行版本的標籤）的發行版本。"
+      "value": "WeFlix 會讀取包含平台二進位檔（例如 plugin-linux-amd64）、checksums.txt 和 manifest.json（附加於發行版本，或位於儲存庫中該發行版本的標籤）的發行版本。"
     }
   ],
   "web.admin.plugins.repositories.heading": [
@@ -54402,7 +54402,7 @@
   "web.admin.plugins.repositories.managed": [
     {
       "type": 0,
-      "value": "由 Silo 管理"
+      "value": "由 WeFlix 管理"
     }
   ],
   "web.admin.plugins.repositories.name": [
@@ -54680,7 +54680,7 @@
   "web.admin.plugins.source.approvedCommunityNotice": [
     {
       "type": 0,
-      "value": "已由 Silo 維護者審查，確認能如說明運作，且在其記載的用途下可安全使用。此外掛程式由其作者維護與支援，而非 Silo 專案。"
+      "value": "已由 WeFlix 維護者審查，確認能如說明運作，且在其記載的用途下可安全使用。此外掛程式由其作者維護與支援，而非 WeFlix 專案。"
     }
   ],
   "web.admin.plugins.source.external": [
@@ -54692,13 +54692,13 @@
   "web.admin.plugins.source.externalNotice": [
     {
       "type": 0,
-      "value": "Silo 尚未審查此外掛程式。它來自你新增的儲存庫，因此請只在信任其來源時執行。"
+      "value": "WeFlix 尚未審查此外掛程式。它來自你新增的儲存庫，因此請只在信任其來源時執行。"
     }
   ],
   "web.admin.plugins.source.silo": [
     {
       "type": 0,
-      "value": "由 Silo 維護"
+      "value": "由 WeFlix 維護"
     }
   ],
   "web.admin.plugins.source.unverified": [
@@ -54710,7 +54710,7 @@
   "web.admin.plugins.source.unverifiedNotice": [
     {
       "type": 0,
-      "value": "它未連結至你的任何目錄，因此 Silo 無法驗證它或檢查更新。請只在信任其來源時執行。若要更新，請上傳新版本。"
+      "value": "它未連結至你的任何目錄，因此 WeFlix 無法驗證它或檢查更新。請只在信任其來源時執行。若要更新，請上傳新版本。"
     }
   ],
   "web.admin.plugins.status.missing": [
@@ -55144,7 +55144,7 @@
   "web.admin.recommendations.external.skipNoLock": [
     {
       "type": 0,
-      "value": "請先執行嵌入向量作業，讓 Silo 有媒體庫向量可供比對。"
+      "value": "請先執行嵌入向量作業，讓 WeFlix 有媒體庫向量可供比對。"
     }
   ],
   "web.admin.recommendations.external.skipNoProvider": [
@@ -55490,7 +55490,7 @@
   "web.admin.recommendations.lock.body": [
     {
       "type": 0,
-      "value": "Silo 會鎖定為第一個使用的嵌入模型，讓所有已儲存的嵌入向量保持相容。"
+      "value": "WeFlix 會鎖定為第一個使用的嵌入模型，讓所有已儲存的嵌入向量保持相容。"
     }
   ],
   "web.admin.recommendations.lock.model": [
@@ -56931,7 +56931,7 @@
   "web.admin.requests.discoverPage.notice.default": [
     {
       "type": 0,
-      "value": "這是預設版面配置，在你變更前會沿用 Silo 的預設值。"
+      "value": "這是預設版面配置，在你變更前會沿用 WeFlix 的預設值。"
     }
   ],
   "web.admin.requests.discoverPage.notice.full": [
@@ -56998,13 +56998,13 @@
   "web.admin.requests.discoverPage.restore.description": [
     {
       "type": 0,
-      "value": "所有人的探索頁都會回到 Silo 最初的列。"
+      "value": "所有人的探索頁都會回到 WeFlix 最初的列。"
     }
   ],
   "web.admin.requests.discoverPage.restore.followsDefaults": [
     {
       "type": 0,
-      "value": "在你變更前，此頁面會再次沿用 Silo 的預設值。"
+      "value": "在你變更前，此頁面會再次沿用 WeFlix 的預設值。"
     }
   ],
   "web.admin.requests.discoverPage.restore.title": [
@@ -58153,7 +58153,7 @@
   "web.admin.requests.rowDialog.tmdbListLinkHelp": [
     {
       "type": 0,
-      "value": "貼上 themoviedb.org 的公開清單。Silo 約每 12 小時重新讀取一次。"
+      "value": "貼上 themoviedb.org 的公開清單。WeFlix 約每 12 小時重新讀取一次。"
     }
   ],
   "web.admin.requests.target.failed": [
@@ -58875,7 +58875,7 @@
   "web.admin.sessions.playback.toast.pauseFallback": [
     {
       "type": 0,
-      "value": "暫停指令無法直接傳送至播放器。Silo 將改為在稍後結束此工作階段。"
+      "value": "暫停指令無法直接傳送至播放器。WeFlix 將改為在稍後結束此工作階段。"
     }
   ],
   "web.admin.sessions.playback.toast.pauseSent": [
@@ -58925,7 +58925,7 @@
           "value": [
             {
               "type": 0,
-              "value": "你先前的暫停請求已被接受。Silo 無法連線至播放器，已排程結束此工作階段。再次選擇「暫停」即可傳送新指令。"
+              "value": "你先前的暫停請求已被接受。WeFlix 無法連線至播放器，已排程結束此工作階段。再次選擇「暫停」即可傳送新指令。"
             }
           ]
         },
@@ -58933,7 +58933,7 @@
           "value": [
             {
               "type": 0,
-              "value": "你先前的繼續播放請求已被接受。Silo 無法連線至播放器，已排程結束此工作階段。再次選擇「繼續播放」即可傳送新指令。"
+              "value": "你先前的繼續播放請求已被接受。WeFlix 無法連線至播放器，已排程結束此工作階段。再次選擇「繼續播放」即可傳送新指令。"
             }
           ]
         },
@@ -58941,7 +58941,7 @@
           "value": [
             {
               "type": 0,
-              "value": "你先前的停止請求已被接受。Silo 無法連線至播放器，已排程結束此工作階段。再次選擇「停止」即可傳送新指令。"
+              "value": "你先前的停止請求已被接受。WeFlix 無法連線至播放器，已排程結束此工作階段。再次選擇「停止」即可傳送新指令。"
             }
           ]
         }
@@ -58951,7 +58951,7 @@
   "web.admin.sessions.playback.toast.resumeFallback": [
     {
       "type": 0,
-      "value": "繼續播放指令無法直接傳送至播放器。Silo 將改為在稍後結束此工作階段。"
+      "value": "繼續播放指令無法直接傳送至播放器。WeFlix 將改為在稍後結束此工作階段。"
     }
   ],
   "web.admin.sessions.playback.toast.resumeSent": [
@@ -58963,7 +58963,7 @@
   "web.admin.sessions.playback.toast.stopFallback": [
     {
       "type": 0,
-      "value": "停止指令無法直接傳送至播放器。Silo 將改為在稍後結束此工作階段。"
+      "value": "停止指令無法直接傳送至播放器。WeFlix 將改為在稍後結束此工作階段。"
     }
   ],
   "web.admin.sessions.playback.toast.stopSent": [
@@ -58975,7 +58975,7 @@
   "web.admin.sessions.playback.toast.terminateFallback": [
     {
       "type": 0,
-      "value": "終止指令無法直接傳送至播放器。Silo 將改為在稍後結束此工作階段。"
+      "value": "終止指令無法直接傳送至播放器。WeFlix 將改為在稍後結束此工作階段。"
     }
   ],
   "web.admin.sessions.playback.toast.terminateReceipt": [
@@ -59217,7 +59217,7 @@
   "web.admin.settings.ai.chatgptConnection.deadline": [
     {
       "type": 0,
-      "value": "請在十分鐘內完成。Silo 會將已連結帳號的憑證安全地儲存在你的伺服器上。"
+      "value": "請在十分鐘內完成。WeFlix 會將已連結帳號的憑證安全地儲存在你的伺服器上。"
     }
   ],
   "web.admin.settings.ai.chatgptConnection.dialogDescription": [
@@ -59273,7 +59273,7 @@
   "web.admin.settings.ai.chatgptConnection.disconnectedLocally": [
     {
       "type": 0,
-      "value": "已從 Silo 移除，但 ChatGPT 無法確認中斷連結。請檢查 ChatGPT 用量設定以撤銷存取權。"
+      "value": "已從 WeFlix 移除，但 ChatGPT 無法確認中斷連結。請檢查 ChatGPT 用量設定以撤銷存取權。"
     }
   ],
   "web.admin.settings.ai.chatgptConnection.gotIt": [
@@ -59365,7 +59365,7 @@
   "web.admin.settings.ai.chatgptConnection.step1": [
     {
       "type": 0,
-      "value": "開啟 ChatGPT，並允許 Silo 使用你的方案。"
+      "value": "開啟 ChatGPT，並允許 WeFlix 使用你的方案。"
     }
   ],
   "web.admin.settings.ai.chatgptConnection.step2": [
@@ -59405,7 +59405,7 @@
   "web.admin.settings.ai.chatgptConnection.welcomeDescription": [
     {
       "type": 0,
-      "value": "Silo 中符合資格的文字 AI 請求會使用你的 ChatGPT 方案。你可以在 ChatGPT 設定中管理 Silo 的存取權和用量限制。"
+      "value": "WeFlix 中符合資格的文字 AI 請求會使用你的 ChatGPT 方案。你可以在 ChatGPT 設定中管理 WeFlix 的存取權和用量限制。"
     }
   ],
   "web.admin.settings.ai.chatgptConnection.welcomeTitle": [
@@ -59813,7 +59813,7 @@
   "web.admin.settings.ai.providers.baseUrlLocal": [
     {
       "type": 0,
-      "value": "請使用 Silo 可連線的網址。在 Docker 中，localhost 指的是 Silo 容器本身。"
+      "value": "請使用 WeFlix 可連線的網址。在 Docker 中，localhost 指的是 WeFlix 容器本身。"
     }
   ],
   "web.admin.settings.ai.providers.baseUrlProxy": [
@@ -60834,7 +60834,7 @@
   "web.admin.settings.appearance.restoreDialog.description": [
     {
       "type": 0,
-      "value": "將全伺服器的徽章預設值重設為 Silo 的內建設定。主要徽章開關會維持不變，且在儲存前不會套用任何變更。"
+      "value": "將全伺服器的徽章預設值重設為 WeFlix 的內建設定。主要徽章開關會維持不變，且在儲存前不會套用任何變更。"
     }
   ],
   "web.admin.settings.appearance.restoreDialog.title": [
@@ -61036,7 +61036,7 @@
   "web.admin.settings.compatibilityProxies.advanced.webDirDescription": [
     {
       "type": 0,
-      "value": "預設為 Silo 管理的資料夾。"
+      "value": "預設為 WeFlix 管理的資料夾。"
     }
   ],
   "web.admin.settings.compatibilityProxies.advanced.webVersion": [
@@ -61646,7 +61646,7 @@
   "web.admin.settings.email.mailServerDescription": [
     {
       "type": 0,
-      "value": "Silo 會透過此伺服器傳送邀請、密碼重設與通知電子郵件。"
+      "value": "WeFlix 會透過此伺服器傳送邀請、密碼重設與通知電子郵件。"
     }
   ],
   "web.admin.settings.email.password": [
@@ -61814,7 +61814,7 @@
   "web.admin.settings.general.network.lanDiscovery.description": [
     {
       "type": 0,
-      "value": "讓同一網路上的 Silo App 自動找到此伺服器。需要多點傳送網路（在 Docker 中請使用 host 模式，而非預設的 bridge）。"
+      "value": "讓同一網路上的 WeFlix App 自動找到此伺服器。需要多點傳送網路（在 Docker 中請使用 host 模式，而非預設的 bridge）。"
     }
   ],
   "web.admin.settings.general.network.lanDiscovery.label": [
@@ -61838,7 +61838,7 @@
   "web.admin.settings.general.network.publicUrl.description": [
     {
       "type": 0,
-      "value": "用於連線至 Silo 的 HTTPS 位址。WebSocket 連線、登入重新導向與電子郵件連結都需要此位址。"
+      "value": "用於連線至 WeFlix 的 HTTPS 位址。WebSocket 連線、登入重新導向與電子郵件連結都需要此位址。"
     }
   ],
   "web.admin.settings.general.network.publicUrl.label": [
@@ -62392,7 +62392,7 @@
   "web.admin.settings.invitations.create.emailOptionBody": [
     {
       "type": 0,
-      "value": "Silo 會以電子郵件寄送連結，你也可以複製連結。"
+      "value": "WeFlix 會以電子郵件寄送連結，你也可以複製連結。"
     }
   ],
   "web.admin.settings.invitations.create.emailOptionUnavailable": [
@@ -63364,7 +63364,7 @@
   "web.admin.settings.lib.externalSignIn.checkStatus.unavailable": [
     {
       "type": 0,
-      "value": "無法連線至提供者；Silo 會在下次重新整理時重試"
+      "value": "無法連線至提供者；WeFlix 會在下次重新整理時重試"
     }
   ],
   "web.admin.settings.lib.externalSignIn.checkStatus.unsupported": [
@@ -63412,7 +63412,7 @@
   "web.admin.settings.lib.externalSignIn.problem.identityLinkedElsewhere": [
     {
       "type": 0,
-      "value": "該提供者帳號已連結至另一個 Silo 帳號。請先在該帳號中解除連結。"
+      "value": "該提供者帳號已連結至另一個 WeFlix 帳號。請先在該帳號中解除連結。"
     }
   ],
   "web.admin.settings.lib.externalSignIn.problem.lastSignInMethod": [
@@ -63554,7 +63554,7 @@
   "web.admin.settings.libraryMetadata.scanning.imageWorkers.description": [
     {
       "type": 0,
-      "value": "Silo 同時編碼的圖片數量。0 表示每個 CPU 核心使用一個。"
+      "value": "WeFlix 同時編碼的圖片數量。0 表示每個 CPU 核心使用一個。"
     }
   ],
   "web.admin.settings.libraryMetadata.scanning.imageWorkers.label": [
@@ -63578,7 +63578,7 @@
   "web.admin.settings.libraryMetadata.scanning.matcherWorkers.description": [
     {
       "type": 0,
-      "value": "Silo 同時向中繼資料提供者比對的項目數量。"
+      "value": "WeFlix 同時向中繼資料提供者比對的項目數量。"
     }
   ],
   "web.admin.settings.libraryMetadata.scanning.matcherWorkers.label": [
@@ -63620,7 +63620,7 @@
   "web.admin.settings.libraryMetadata.scanning.scannerWorkers.description": [
     {
       "type": 0,
-      "value": "Silo 同時讀取的檔案數量。"
+      "value": "WeFlix 同時讀取的檔案數量。"
     }
   ],
   "web.admin.settings.libraryMetadata.scanning.scannerWorkers.label": [
@@ -63960,7 +63960,7 @@
   "web.admin.settings.markers.provider.priorityDescription": [
     {
       "type": 0,
-      "value": "Silo 會使用信賴度最高的標記。兩個提供者信賴度相同時，會優先使用數字較小者。"
+      "value": "WeFlix 會使用信賴度最高的標記。兩個提供者信賴度相同時，會優先使用數字較小者。"
     }
   ],
   "web.admin.settings.markers.provider.priorityInvalid": [
@@ -65070,7 +65070,7 @@
   "web.admin.settings.network.direct.stunServers.description": [
     {
       "type": 0,
-      "value": "最多 8 個用來告知 Silo 其公用位址的伺服器；若未設定，Silo 會使用預設伺服器。"
+      "value": "最多 8 個用來告知 WeFlix 其公用位址的伺服器；若未設定，WeFlix 會使用預設伺服器。"
     }
   ],
   "web.admin.settings.network.direct.stunServers.label": [
@@ -65286,7 +65286,7 @@
     },
     {
       "type": 0,
-      "value": " 網路存取 Silo，無需連接埠轉送。"
+      "value": " 網路存取 WeFlix，無需連接埠轉送。"
     }
   ],
   "web.admin.settings.network.provider.noHosts": [
@@ -65502,7 +65502,7 @@
   "web.admin.settings.nodeRouting.presets.standard": [
     {
       "type": 0,
-      "value": "Silo 預設值"
+      "value": "WeFlix 預設值"
     }
   ],
   "web.admin.settings.nodeRouting.preview.apiOnly": [
@@ -65606,7 +65606,7 @@
   "web.admin.settings.notifications.deliveryDescription": [
     {
       "type": 0,
-      "value": "選擇 Silo 傳送通知的目的地。你可以先設定任何管道，再將其開啟。"
+      "value": "選擇 WeFlix 傳送通知的目的地。你可以先設定任何管道，再將其開啟。"
     }
   ],
   "web.admin.settings.notifications.digestHour": [
@@ -65812,7 +65812,7 @@
     },
     {
       "type": 0,
-      "value": "——Silo 從不連線至 Gateway，只會傳送私人訊息。"
+      "value": "——WeFlix 從不連線至 Gateway，只會傳送私人訊息。"
     }
   ],
   "web.admin.settings.notifications.discord.guideCreate": [
@@ -66166,7 +66166,7 @@
     },
     {
       "type": 0,
-      "value": "中完成設定，Silo 才能傳送電子郵件。"
+      "value": "中完成設定，WeFlix 才能傳送電子郵件。"
     }
   ],
   "web.admin.settings.notifications.email.mailReady": [
@@ -66348,19 +66348,19 @@
   "web.admin.settings.notifications.relay.description": [
     {
       "type": 0,
-      "value": "透過 Silo 的轉送伺服器（APNs 和 FCM）將推播通知傳送至 iOS 和 Android App。"
+      "value": "透過 WeFlix 的轉送伺服器（APNs 和 FCM）將推播通知傳送至 iOS 和 Android App。"
     }
   ],
   "web.admin.settings.notifications.relay.expirationUnknown": [
     {
       "type": 0,
-      "value": "憑證到期時間不明。Silo 會自動重新整理。"
+      "value": "憑證到期時間不明。WeFlix 會自動重新整理。"
     }
   ],
   "web.admin.settings.notifications.relay.expired": [
     {
       "type": 0,
-      "value": "憑證已過期。Silo 會在下次推播前續約。"
+      "value": "憑證已過期。WeFlix 會在下次推播前續約。"
     }
   ],
   "web.admin.settings.notifications.relay.expires": [
@@ -66374,7 +66374,7 @@
     },
     {
       "type": 0,
-      "value": " 到期。Silo 會自動續約。"
+      "value": " 到期。WeFlix 會自動續約。"
     }
   ],
   "web.admin.settings.notifications.relay.noCredential": [
@@ -66386,7 +66386,7 @@
   "web.admin.settings.notifications.relay.notRegistered": [
     {
       "type": 0,
-      "value": "尚未註冊。Silo 會在首次推播時自動註冊。"
+      "value": "尚未註冊。WeFlix 會在首次推播時自動註冊。"
     }
   ],
   "web.admin.settings.notifications.relay.ready": [
@@ -66600,7 +66600,7 @@
   "web.admin.settings.notifications.serverChannels.deleteDescription": [
     {
       "type": 0,
-      "value": "Silo 將停止發布伺服器事件到此頻道。此動作無法復原。"
+      "value": "WeFlix 將停止發布伺服器事件到此頻道。此動作無法復原。"
     }
   ],
   "web.admin.settings.notifications.serverChannels.deleteTitle": [
@@ -67292,7 +67292,7 @@
   "web.admin.settings.notifications.serverChannelsCard.mentionRequesterDescription": [
     {
       "type": 0,
-      "value": "未連結的帳號會改為顯示其 Silo 使用者名稱。"
+      "value": "未連結的帳號會改為顯示其 WeFlix 使用者名稱。"
     }
   ],
   "web.admin.settings.notifications.serverChannelsCard.title": [
@@ -67510,7 +67510,7 @@
   "web.admin.settings.playback.hwAccel.description": [
     {
       "type": 0,
-      "value": "「自動」會選擇最佳裝置。若 GPU 轉碼無法啟動，Silo 會先嘗試 CPU 解碼搭配 GPU 編碼，再改用軟體轉碼。"
+      "value": "「自動」會選擇最佳裝置。若 GPU 轉碼無法啟動，WeFlix 會先嘗試 CPU 解碼搭配 GPU 編碼，再改用軟體轉碼。"
     }
   ],
   "web.admin.settings.playback.hwAccel.detected": [
@@ -67596,7 +67596,7 @@
     },
     {
       "type": 0,
-      "value": " 需要 Silo 直接在 macOS 上執行，而非在 Docker 中"
+      "value": " 需要 WeFlix 直接在 macOS 上執行，而非在 Docker 中"
     }
   ],
   "web.admin.settings.playback.hwAccel.needsNativeMacNode": [
@@ -67776,7 +67776,7 @@
   "web.admin.settings.playback.markers.modeDescription": [
     {
       "type": 0,
-      "value": "線上標記優先——若已儲存線上的片頭或片尾標記，Silo 會略過本機偵測。本機偵測會使用 CPU。"
+      "value": "線上標記優先——若已儲存線上的片頭或片尾標記，WeFlix 會略過本機偵測。本機偵測會使用 CPU。"
     }
   ],
   "web.admin.settings.playback.markers.modeLocal": [
@@ -67812,7 +67812,7 @@
   "web.admin.settings.playback.markers.onlineStorageStored": [
     {
       "type": 0,
-      "value": "Silo 會儲存來自已啟用提供者（例如 TheIntroDB）的標記。「同步線上標記」任務預設會在每天 03:00（伺服器時間）擷取缺少的標記，並重新整理已儲存的標記。"
+      "value": "WeFlix 會儲存來自已啟用提供者（例如 TheIntroDB）的標記。「同步線上標記」任務預設會在每天 03:00（伺服器時間）擷取缺少的標記，並重新整理已儲存的標記。"
     }
   ],
   "web.admin.settings.playback.markers.providersLink": [
@@ -67848,7 +67848,7 @@
   "web.admin.settings.playback.pausedPlayback.timeoutDescription": [
     {
       "type": 0,
-      "value": "結束 Silo App 中暫停的影片工作階段，以釋放串流和轉碼資源；重新播放時會從同一位置繼續。不影響一起看、投放或有聲書。0–1440（0 表示關閉）。"
+      "value": "結束 WeFlix App 中暫停的影片工作階段，以釋放串流和轉碼資源；重新播放時會從同一位置繼續。不影響一起看、投放或有聲書。0–1440（0 表示關閉）。"
     }
   ],
   "web.admin.settings.playback.previews.chapterExecution": [
@@ -68220,7 +68220,7 @@
   "web.admin.settings.playback.transcoding.enabledDescription": [
     {
       "type": 0,
-      "value": "關閉時，Silo 絕不重新編碼影片，但仍會在裝置需要時重新封裝檔案並轉換音訊。"
+      "value": "關閉時，WeFlix 絕不重新編碼影片，但仍會在裝置需要時重新封裝檔案並轉換音訊。"
     }
   ],
   "web.admin.settings.playback.transcoding.ffmpegPath": [
@@ -68574,7 +68574,7 @@
     },
     {
       "type": 0,
-      "value": " 並移除其已儲存的憑證。儲存後，Silo 會顯示此伺服器是否已套用變更；其他伺服器可能仍在使用較舊的設定。"
+      "value": " 並移除其已儲存的憑證。儲存後，WeFlix 會顯示此伺服器是否已套用變更；其他伺服器可能仍在使用較舊的設定。"
     }
   ],
   "web.admin.settings.providers.subtitles.clearTitle": [
@@ -68942,7 +68942,7 @@
   "web.admin.settings.redis.db.description": [
     {
       "type": 0,
-      "value": "覆寫 URL 中的資料庫編號。共用同一個 Redis 的每台 Silo 伺服器都需要使用各自的編號。"
+      "value": "覆寫 URL 中的資料庫編號。共用同一個 Redis 的每台 WeFlix 伺服器都需要使用各自的編號。"
     }
   ],
   "web.admin.settings.redis.db.label": [
@@ -71971,7 +71971,7 @@
   "web.admin.settings.requests.routing.standardDescription": [
     {
       "type": 0,
-      "value": "選擇 Silo 如何為每個請求挑選伺服器。變更會立即儲存。"
+      "value": "選擇 WeFlix 如何為每個請求挑選伺服器。變更會立即儲存。"
     }
   ],
   "web.admin.settings.requests.routingMode.advanced": [
@@ -72087,7 +72087,7 @@
     },
     {
       "type": 0,
-      "value": "在你切換至「進階」或移除伺服器之前，Silo 會使用你的「進階」規則。"
+      "value": "在你切換至「進階」或移除伺服器之前，WeFlix 會使用你的「進階」規則。"
     }
   ],
   "web.admin.settings.requests.routingMode.standardDescription": [
@@ -72263,7 +72263,7 @@
   "web.admin.settings.requests.serverEditor.deleteDescription": [
     {
       "type": 0,
-      "value": "Silo 會停止向此伺服器傳送請求，任何共用此伺服器的 Autoscan 連線也會失去連線詳細資料。"
+      "value": "WeFlix 會停止向此伺服器傳送請求，任何共用此伺服器的 Autoscan 連線也會失去連線詳細資料。"
     }
   ],
   "web.admin.settings.requests.serverEditor.deleteDescriptionClearsFallback": [
@@ -72275,7 +72275,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo 會停止向此伺服器傳送請求，共用的 Autoscan 連線也會失去連線詳細資料。這也會清除影集的「其他全部」，因此在你新增其他伺服器前，未符合規則的請求將不會被分派。"
+              "value": "WeFlix 會停止向此伺服器傳送請求，共用的 Autoscan 連線也會失去連線詳細資料。這也會清除影集的「其他全部」，因此在你新增其他伺服器前，未符合規則的請求將不會被分派。"
             }
           ]
         },
@@ -72283,7 +72283,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo 會停止向此伺服器傳送請求，共用的 Autoscan 連線也會失去連線詳細資料。這也會清除電影的「其他全部」，因此在你新增其他伺服器前，未符合規則的請求將不會被分派。"
+              "value": "WeFlix 會停止向此伺服器傳送請求，共用的 Autoscan 連線也會失去連線詳細資料。這也會清除電影的「其他全部」，因此在你新增其他伺服器前，未符合規則的請求將不會被分派。"
             }
           ]
         }
@@ -72319,7 +72319,7 @@
   "web.admin.settings.requests.serverEditor.description": [
     {
       "type": 0,
-      "value": "Silo 會根據你的路由設定，將已核准的請求傳送到這裡。"
+      "value": "WeFlix 會根據你的路由設定，將已核准的請求傳送到這裡。"
     }
   ],
   "web.admin.settings.requests.serverEditor.detected": [
@@ -73665,7 +73665,7 @@
   "web.admin.settings.search.general.setting.siloPublicUrl": [
     {
       "type": 0,
-      "value": "Silo 公開網址"
+      "value": "WeFlix 公開網址"
     }
   ],
   "web.admin.settings.search.general.setting.trustedProxies": [
@@ -73899,7 +73899,7 @@
   "web.admin.settings.search.meili.index.description": [
     {
       "type": 0,
-      "value": "僅在多部 Silo 伺服器共用同一個 Meilisearch 時需要。"
+      "value": "僅在多部 WeFlix 伺服器共用同一個 Meilisearch 時需要。"
     }
   ],
   "web.admin.settings.search.meili.index.label": [
@@ -73947,7 +73947,7 @@
   "web.admin.settings.search.meili.semantic.enablingWarning": [
     {
       "type": 0,
-      "value": "啟用此功能會變更索引格式。儲存並重新啟動後，Silo 會自動重建索引。重建期間仍可使用關鍵字搜尋。"
+      "value": "啟用此功能會變更索引格式。儲存並重新啟動後，WeFlix 會自動重建索引。重建期間仍可使用關鍵字搜尋。"
     }
   ],
   "web.admin.settings.search.meili.semantic.label": [
@@ -74139,7 +74139,7 @@
   "web.admin.settings.search.notifications.setting.siloPushRelay": [
     {
       "type": 0,
-      "value": "Silo 推播中繼"
+      "value": "WeFlix 推播中繼"
     }
   ],
   "web.admin.settings.search.notifications.setting.webPush": [
@@ -74837,7 +74837,7 @@
   "web.admin.settings.search.signIn.description": [
     {
       "type": 0,
-      "value": "Silo 密碼與註冊、單一登入，以及網路登入。"
+      "value": "WeFlix 密碼與註冊、單一登入，以及網路登入。"
     }
   ],
   "web.admin.settings.search.signIn.label": [
@@ -74951,7 +74951,7 @@
   "web.admin.settings.search.signIn.setting.siloPasswords": [
     {
       "type": 0,
-      "value": "Silo 密碼"
+      "value": "WeFlix 密碼"
     }
   ],
   "web.admin.settings.search.signIn.setting.singleSignOn": [
@@ -76006,7 +76006,7 @@
   "web.admin.settings.signIn.groupMapping.fallbackDescription": [
     {
       "type": 0,
-      "value": "適用於不屬於下方任何群組的使用者，以及 Silo 無法在重新整理權杖有效期內確認其群組的使用者。"
+      "value": "適用於不屬於下方任何群組的使用者，以及 WeFlix 無法在重新整理權杖有效期內確認其群組的使用者。"
     }
   ],
   "web.admin.settings.signIn.groupMapping.fallbackLabel": [
@@ -76320,7 +76320,7 @@
     },
     {
       "type": 0,
-      "value": " 使用者會在首次登入時取得 Silo 帳號。"
+      "value": " 使用者會在首次登入時取得 WeFlix 帳號。"
     }
   ],
   "web.admin.settings.signIn.network.changeFailed": [
@@ -76408,7 +76408,7 @@
     },
     {
       "type": 0,
-      "value": " 為 Silo 管理員，"
+      "value": " 為 WeFlix 管理員，"
     },
     {
       "type": 8,
@@ -76422,7 +76422,7 @@
     },
     {
       "type": 0,
-      "value": " 為一般使用者。任何能編輯該政策的使用者都能將自己設為 Silo 管理員。移除授權不會變更既有角色；若要降級管理員，請授予 "
+      "value": " 為一般使用者。任何能編輯該政策的使用者都能將自己設為 WeFlix 管理員。移除授權不會變更既有角色；若要降級管理員，請授予 "
     },
     {
       "type": 8,
@@ -76596,7 +76596,7 @@
   "web.admin.settings.signIn.page.demoAccountDescription": [
     {
       "type": 0,
-      "value": "公開示範的所有訪客都會登入此帳號。示範模式開啟時，使用此帳號的名稱及其 Silo 密碼登入失敗的次數不會計入每個名稱的限制，否則所有訪客都會共用這個限制。依位址計算的請求限制維持不變。留空表示不指定任何帳號。"
+      "value": "公開示範的所有訪客都會登入此帳號。示範模式開啟時，使用此帳號的名稱及其 WeFlix 密碼登入失敗的次數不會計入每個名稱的限制，否則所有訪客都會共用這個限制。依位址計算的請求限制維持不變。留空表示不指定任何帳號。"
     }
   ],
   "web.admin.settings.signIn.page.demoAccountLabel": [
@@ -76628,7 +76628,7 @@
   "web.admin.settings.signIn.page.emailMatchDescription": [
     {
       "type": 0,
-      "value": "首次登入時，若提供者將該電子郵件標記為已驗證，便會連結至具有相同電子郵件的現有 Silo 帳號。管理員、擁有者和緊急存取帳號絕不會被比對。"
+      "value": "首次登入時，若提供者將該電子郵件標記為已驗證，便會連結至具有相同電子郵件的現有 WeFlix 帳號。管理員、擁有者和緊急存取帳號絕不會被比對。"
     }
   ],
   "web.admin.settings.signIn.page.emailMatchLabel": [
@@ -76640,13 +76640,13 @@
   "web.admin.settings.signIn.page.emailMatchWarning": [
     {
       "type": 0,
-      "value": "任何在你的提供者端掌控某個電子郵件的人，都能接管最先註冊或設定該電子郵件的 Silo 帳號（Silo 不會驗證電子郵件）。比對成功後，該帳號會在所有地方登出，並刪除其 API 金鑰。只有在你的提供者會驗證每個電子郵件，且使用者無法自行變更時，才開啟此選項。"
+      "value": "任何在你的提供者端掌控某個電子郵件的人，都能接管最先註冊或設定該電子郵件的 WeFlix 帳號（WeFlix 不會驗證電子郵件）。比對成功後，該帳號會在所有地方登出，並刪除其 API 金鑰。只有在你的提供者會驗證每個電子郵件，且使用者無法自行變更時，才開啟此選項。"
     }
   ],
   "web.admin.settings.signIn.page.externalUnavailable": [
     {
       "type": 0,
-      "value": "此伺服器無法使用外部登入。使用者只能使用 Silo 密碼登入。"
+      "value": "此伺服器無法使用外部登入。使用者只能使用 WeFlix 密碼登入。"
     }
   ],
   "web.admin.settings.signIn.page.loading": [
@@ -76792,7 +76792,7 @@
   "web.admin.settings.signIn.page.passwordsGroup": [
     {
       "type": 0,
-      "value": "Silo 密碼"
+      "value": "WeFlix 密碼"
     }
   ],
   "web.admin.settings.signIn.page.publicSignupsDescription": [
@@ -76925,7 +76925,7 @@
     },
     {
       "type": 0,
-      "value": " 在登入時確認其中一個電子郵件地址，Silo 就會將該使用者連結至其帳號。"
+      "value": " 在登入時確認其中一個電子郵件地址，WeFlix 就會將該使用者連結至其帳號。"
     }
   ],
   "web.admin.settings.signIn.passwordsOff.matchHeading": [
@@ -77057,7 +77057,7 @@
   "web.admin.settings.signIn.provider.autoProvision.description": [
     {
       "type": 0,
-      "value": "使用者首次透過你的提供者登入時，自動建立 Silo 帳號。關閉時，只有已連結的 Silo 帳號才能登入。"
+      "value": "使用者首次透過你的提供者登入時，自動建立 WeFlix 帳號。關閉時，只有已連結的 WeFlix 帳號才能登入。"
     }
   ],
   "web.admin.settings.signIn.provider.autoProvision.label": [
@@ -77119,7 +77119,7 @@
     },
     {
       "type": 0,
-      "value": " 的使用者在重新開啟前都無法登入。其 Silo 帳號和 "
+      "value": " 的使用者在重新開啟前都無法登入。其 WeFlix 帳號和 "
     },
     {
       "type": 1,
@@ -77141,7 +77141,7 @@
     },
     {
       "type": 0,
-      "value": " 重新開啟前，只有緊急存取管理員能登入。Silo 帳號及其 "
+      "value": " 重新開啟前，只有緊急存取管理員能登入。WeFlix 帳號及其 "
     },
     {
       "type": 1,
@@ -77173,7 +77173,7 @@
     },
     {
       "type": 0,
-      "value": " 已關閉。使用者只能使用 Silo 密碼登入。"
+      "value": " 已關閉。使用者只能使用 WeFlix 密碼登入。"
     }
   ],
   "web.admin.settings.signIn.provider.binding.turnedOffBreakGlass": [
@@ -77403,13 +77403,13 @@
     },
     {
       "type": 0,
-      "value": " 已開啟。將其關閉即可只使用 Silo 密碼登入。"
+      "value": " 已開啟。將其關閉即可只使用 WeFlix 密碼登入。"
     }
   ],
   "web.admin.settings.signIn.provider.none.description": [
     {
       "type": 0,
-      "value": "目前沒有開啟任何登入提供者，因此使用者以 Silo 密碼登入。請在上方選擇提供者以進行設定。"
+      "value": "目前沒有開啟任何登入提供者，因此使用者以 WeFlix 密碼登入。請在上方選擇提供者以進行設定。"
     }
   ],
   "web.admin.settings.signIn.provider.none.turnOffActive": [
@@ -77425,7 +77425,7 @@
   "web.admin.settings.signIn.provider.register.description": [
     {
       "type": 0,
-      "value": "為 Silo 建立機密用戶端，並將此重新導向 URI 加入其中。"
+      "value": "為 WeFlix 建立機密用戶端，並將此重新導向 URI 加入其中。"
     }
   ],
   "web.admin.settings.signIn.provider.register.postLogoutUri": [
@@ -77487,7 +77487,7 @@
   "web.admin.settings.signIn.provider.register.title": [
     {
       "type": 0,
-      "value": "在你的提供者註冊 Silo"
+      "value": "在你的提供者註冊 WeFlix"
     }
   ],
   "web.admin.settings.signIn.provider.slot.groupLabel": [
@@ -77547,7 +77547,7 @@
   "web.admin.settings.signIn.provider.slot.noneDetail": [
     {
       "type": 0,
-      "value": "僅使用 Silo 密碼。"
+      "value": "僅使用 WeFlix 密碼。"
     }
   ],
   "web.admin.settings.signIn.provider.slot.noneTitle": [
@@ -77669,7 +77669,7 @@
   "web.admin.settings.signIn.provider.test.lookUpNote": [
     {
       "type": 0,
-      "value": "輸入使用者名稱即可預覽該使用者的群組與 Silo 角色。不需要密碼。"
+      "value": "輸入使用者名稱即可預覽該使用者的群組與 WeFlix 角色。不需要密碼。"
     }
   ],
   "web.admin.settings.signIn.provider.test.run": [
@@ -77846,7 +77846,7 @@
   "web.admin.settings.storage.backendDescription": [
     {
       "type": 0,
-      "value": "Silo 存放圖片、字幕及其他媒體庫檔案的位置。"
+      "value": "WeFlix 存放圖片、字幕及其他媒體庫檔案的位置。"
     }
   ],
   "web.admin.settings.storage.backendLocal": [
@@ -77906,7 +77906,7 @@
   "web.admin.settings.storage.dialog.description": [
     {
       "type": 0,
-      "value": "Silo 會在切換前先驗證並複製你選取的檔案。若公開儲存空間變更，媒體庫圖片連結會在重新啟動後於背景更新。你的舊儲存空間絕不會自動刪除。"
+      "value": "WeFlix 會在切換前先驗證並複製你選取的檔案。若公開儲存空間變更，媒體庫圖片連結會在重新啟動後於背景更新。你的舊儲存空間絕不會自動刪除。"
     }
   ],
   "web.admin.settings.storage.dialog.localPath": [
@@ -78138,7 +78138,7 @@
   "web.admin.settings.storage.manualRestart.body": [
     {
       "type": 0,
-      "value": "你的新儲存空間設定已儲存，但 Silo 無法自動重新啟動。請重新啟動伺服器以使用新的儲存空間。"
+      "value": "你的新儲存空間設定已儲存，但 WeFlix 無法自動重新啟動。請重新啟動伺服器以使用新的儲存空間。"
     }
   ],
   "web.admin.settings.storage.manualRestart.title": [
@@ -78516,25 +78516,25 @@
   "web.admin.settings.storage.s3.locationChangePrivate": [
     {
       "type": 0,
-      "value": "儲存後會開啟儲存空間轉移。你可以全新開始，或複製個人檔案頭像、診斷套件和目錄作業檔案；Silo 會在切換前驗證這兩個位置。"
+      "value": "儲存後會開啟儲存空間轉移。你可以全新開始，或複製個人檔案頭像、診斷套件和目錄作業檔案；WeFlix 會在切換前驗證這兩個位置。"
     }
   ],
   "web.admin.settings.storage.s3.locationChangeS3": [
     {
       "type": 0,
-      "value": "儲存後會開啟儲存空間轉移。你可以全新開始，或從目前的 S3 位置複製檔案；Silo 會在切換前驗證這兩個位置。"
+      "value": "儲存後會開啟儲存空間轉移。你可以全新開始，或從目前的 S3 位置複製檔案；WeFlix 會在切換前驗證這兩個位置。"
     }
   ],
   "web.admin.settings.storage.s3.locationUnlockedPrivate": [
     {
       "type": 0,
-      "value": "Silo 會在啟動時鎖定已設定的私人儲存貯體。請在儲存個人檔案頭像、診斷套件或目錄作業檔案前選好儲存貯體；之後若要變更，需要進行儲存空間轉移。"
+      "value": "WeFlix 會在啟動時鎖定已設定的私人儲存貯體。請在儲存個人檔案頭像、診斷套件或目錄作業檔案前選好儲存貯體；之後若要變更，需要進行儲存空間轉移。"
     }
   ],
   "web.admin.settings.storage.s3.locationUnlockedPublic": [
     {
       "type": 0,
-      "value": "Silo 儲存第一張圖片後，就會鎖定此位置。上傳的海報、合輯圖片和品牌圖片無法重新下載，因此請在掃描前選好儲存貯體。"
+      "value": "WeFlix 儲存第一張圖片後，就會鎖定此位置。上傳的海報、合輯圖片和品牌圖片無法重新下載，因此請在掃描前選好儲存貯體。"
     }
   ],
   "web.admin.settings.storage.s3.pathStyle": [
@@ -80696,7 +80696,7 @@
   "web.admin.tasks.task.backfill_attachment_bitrate.description": [
     {
       "type": 0,
-      "value": "重新讀取 Silo 開始將內嵌字型排除於位元速率之外以前所掃描、含 ASS 字幕的 MKV 檔案標頭，避免這些檔案因串流時不會用到的位元速率而被轉碼。"
+      "value": "重新讀取 WeFlix 開始將內嵌字型排除於位元速率之外以前所掃描、含 ASS 字幕的 MKV 檔案標頭，避免這些檔案因串流時不會用到的位元速率而被轉碼。"
     }
   ],
   "web.admin.tasks.task.backfill_attachment_bitrate.name": [
@@ -80720,7 +80720,7 @@
   "web.admin.tasks.task.backfill_hdr10_plus.description": [
     {
       "type": 0,
-      "value": "讀取 Silo 能偵測 HDR10+ 之前所掃描的 HDR 影片第一個影格，每個檔案只讀一次，讓 HDR10+ 檔案標示為 HDR10+ 而非 HDR10。"
+      "value": "讀取 WeFlix 能偵測 HDR10+ 之前所掃描的 HDR 影片第一個影格，每個檔案只讀一次，讓 HDR10+ 檔案標示為 HDR10+ 而非 HDR10。"
     }
   ],
   "web.admin.tasks.task.backfill_hdr10_plus.name": [
@@ -80732,7 +80732,7 @@
   "web.admin.tasks.task.backfill_matroska_track_numbers.description": [
     {
       "type": 0,
-      "value": "讀取 Silo 記錄字幕軌編號之前所掃描、含文字字幕的 MKV 檔案軌道清單，每個檔案只讀一次，讓 App 不需伺服器擷取即可顯示內嵌字幕。"
+      "value": "讀取 WeFlix 記錄字幕軌編號之前所掃描、含文字字幕的 MKV 檔案軌道清單，每個檔案只讀一次，讓 App 不需伺服器擷取即可顯示內嵌字幕。"
     }
   ],
   "web.admin.tasks.task.backfill_matroska_track_numbers.name": [
@@ -81152,7 +81152,7 @@
   "web.admin.tasks.task.reconcile_requests.description": [
     {
       "type": 0,
-      "value": "將已核准和進行中的媒體請求與 Radarr、Sonarr 及 Silo 目錄進行核對"
+      "value": "將已核准和進行中的媒體請求與 Radarr、Sonarr 及 WeFlix 目錄進行核對"
     }
   ],
   "web.admin.tasks.task.reconcile_requests.name": [
@@ -83703,7 +83703,7 @@
     },
     {
       "type": 0,
-      "value": " 的帳號。如果這是對方的裝置，對方可以在 Silo App 中重新新增。"
+      "value": " 的帳號。如果這是對方的裝置，對方可以在 WeFlix App 中重新新增。"
     }
   ],
   "web.admin.users.detail.appKeys.confirm.personKey": [
@@ -83723,7 +83723,7 @@
     },
     {
       "type": 0,
-      "value": " 下次在登入狀態下新增裝置時，其 Silo App 會設定新的金鑰。"
+      "value": " 下次在登入狀態下新增裝置時，其 WeFlix App 會設定新的金鑰。"
     }
   ],
   "web.admin.users.detail.appKeys.confirm.personKeyTitle": [
@@ -83767,7 +83767,7 @@
     },
     {
       "type": 0,
-      "value": " 需要在 Silo App 中重新新增。"
+      "value": " 需要在 WeFlix App 中重新新增。"
     }
   ],
   "web.admin.users.detail.appKeys.confirm.withdrawDescription": [
@@ -83791,7 +83791,7 @@
   "web.admin.users.detail.appKeys.description": [
     {
       "type": 0,
-      "value": "透過 Silo App 登入 "
+      "value": "透過 WeFlix App 登入 "
     },
     {
       "type": 1,
@@ -83805,7 +83805,7 @@
   "web.admin.users.detail.appKeys.empty": [
     {
       "type": 0,
-      "value": "此帳號沒有任何裝置使用 Silo App。"
+      "value": "此帳號沒有任何裝置使用 WeFlix App。"
     }
   ],
   "web.admin.users.detail.appKeys.loadFailed": [
@@ -83817,7 +83817,7 @@
   "web.admin.users.detail.appKeys.off": [
     {
       "type": 0,
-      "value": "此伺服器已關閉 Silo App 登入，因此這些裝置無法登入。你仍可以移除它們。"
+      "value": "此伺服器已關閉 WeFlix App 登入，因此這些裝置無法登入。你仍可以移除它們。"
     }
   ],
   "web.admin.users.detail.appKeys.ownerOnly": [
@@ -83829,7 +83829,7 @@
   "web.admin.users.detail.appKeys.personKey.description": [
     {
       "type": 0,
-      "value": "Silo App 會使用此金鑰新增 "
+      "value": "WeFlix App 會使用此金鑰新增 "
     },
     {
       "type": 1,
@@ -83859,7 +83859,7 @@
     },
     {
       "type": 0,
-      "value": " 下次在登入狀態下新增裝置時，其 Silo App 會設定一組金鑰。"
+      "value": " 下次在登入狀態下新增裝置時，其 WeFlix App 會設定一組金鑰。"
     }
   ],
   "web.admin.users.detail.appKeys.personKey.remove": [
@@ -88609,7 +88609,7 @@
   "web.admin.users.list.subtitle": [
     {
       "type": 0,
-      "value": "管理 Silo 使用者的存取權限、預設值和邀請流程。"
+      "value": "管理 WeFlix 使用者的存取權限、預設值和邀請流程。"
     }
   ],
   "web.admin.users.list.tab.invitations": [
@@ -88965,7 +88965,7 @@
   "web.admin.users.passwordResetDialog.linkHintNoUrl": [
     {
       "type": 0,
-      "value": "請設定 Silo 公開網址以建立重設連結。"
+      "value": "請設定 WeFlix 公開網址以建立重設連結。"
     },
     {
       "type": 8,
@@ -89119,7 +89119,7 @@
     },
     {
       "type": 0,
-      "value": " 目前無法使用 Silo 密碼登入。設定密碼後，此帳號將重新開啟密碼登入。已連結的登入提供者仍可繼續使用。"
+      "value": " 目前無法使用 WeFlix 密碼登入。設定密碼後，此帳號將重新開啟密碼登入。已連結的登入提供者仍可繼續使用。"
     }
   ],
   "web.admin.users.setPasswordDialog.descriptionServerOff": [
@@ -89129,7 +89129,7 @@
     },
     {
       "type": 0,
-      "value": " 目前無法使用 Silo 密碼登入。設定密碼後，此帳號將重新開啟密碼登入。已連結的登入提供者仍可繼續使用。伺服器已關閉密碼登入，因此必須在「設定 → 登入」中重新開啟後，此密碼才能使用。"
+      "value": " 目前無法使用 WeFlix 密碼登入。設定密碼後，此帳號將重新開啟密碼登入。已連結的登入提供者仍可繼續使用。伺服器已關閉密碼登入，因此必須在「設定 → 登入」中重新開啟後，此密碼才能使用。"
     }
   ],
   "web.admin.users.setPasswordDialog.done": [
@@ -89267,7 +89267,7 @@
     },
     {
       "type": 0,
-      "value": " 在遺失所有裝置時使用的單次連結。它會開啟一個頁面，提供 Silo App 用的代碼，或讓對方選擇密碼。連結有效 24 小時，建立新連結會取代上一個。"
+      "value": " 在遺失所有裝置時使用的單次連結。它會開啟一個頁面，提供 WeFlix App 用的代碼，或讓對方選擇密碼。連結有效 24 小時，建立新連結會取代上一個。"
     }
   ],
   "web.admin.users.signInLinkDialog.emailAction": [
@@ -89369,7 +89369,7 @@
     },
     {
       "type": 0,
-      "value": " 在此伺服器的網站上透過提供者登入，然後使用其帳號設定中的「在 Silo 中開啟」。"
+      "value": " 在此伺服器的網站上透過提供者登入，然後使用其帳號設定中的「在 WeFlix 中開啟」。"
     }
   ],
   "web.admin.users.signInLinkDialog.title": [
@@ -90200,7 +90200,7 @@
   "web.audiobooks.player.intervalsShared": [
     {
       "type": 0,
-      "value": "已儲存到你的個人檔案，適用於所有 Silo App"
+      "value": "已儲存到你的個人檔案，適用於所有 WeFlix App"
     }
   ],
   "web.audiobooks.player.narratedBy": [
@@ -90706,7 +90706,7 @@
   "web.auth.activate.remotePlaybackApproveInApp": [
     {
       "type": 0,
-      "value": "這個請求來自將播放內容傳送到這台電視的 Silo App。請在該 App 中核准。"
+      "value": "這個請求來自將播放內容傳送到這台電視的 WeFlix App。請在該 App 中核准。"
     }
   ],
   "web.auth.activate.remotePlaybackCantApprove": [
@@ -90844,13 +90844,13 @@
   "web.auth.activate.result.remoteApproved": [
     {
       "type": 0,
-      "value": "這個請求已在 Silo App 中核准。"
+      "value": "這個請求已在 WeFlix App 中核准。"
     }
   ],
   "web.auth.activate.result.remoteCanceled": [
     {
       "type": 0,
-      "value": "電視已停止等待。請再次從 Silo App 傳送播放內容。"
+      "value": "電視已停止等待。請再次從 WeFlix App 傳送播放內容。"
     }
   ],
   "web.auth.activate.result.remoteDeclined": [
@@ -90862,7 +90862,7 @@
   "web.auth.activate.result.remoteExpired": [
     {
       "type": 0,
-      "value": "這個請求已過期。請再次從 Silo App 傳送播放內容。"
+      "value": "這個請求已過期。請再次從 WeFlix App 傳送播放內容。"
     }
   ],
   "web.auth.activate.result.tvAlreadySignedIn": [
@@ -91006,25 +91006,25 @@
   "web.auth.appCode.failed": [
     {
       "type": 0,
-      "value": "Silo 無法產生代碼。請再試一次。"
+      "value": "WeFlix 無法產生代碼。請再試一次。"
     }
   ],
   "web.auth.appCode.instructions": [
     {
       "type": 0,
-      "value": "按下「開啟 Silo」，即可在這部裝置上的 Silo App 中繼續。如果尚未安裝 App，請先安裝，再回到此分頁並再次按下「開啟 Silo」。"
+      "value": "按下「開啟 WeFlix」，即可在這部裝置上的 WeFlix App 中繼續。如果尚未安裝 App，請先安裝，再回到此分頁並再次按下「開啟 WeFlix」。"
     }
   ],
   "web.auth.appCode.noScanCode": [
     {
       "type": 0,
-      "value": "此伺服器的位址太長，無法產生 QR 碼。請在 Silo App 中輸入伺服器位址和代碼，或複製代碼後貼到 App 中。"
+      "value": "此伺服器的位址太長，無法產生 QR 碼。請在 WeFlix App 中輸入伺服器位址和代碼，或複製代碼後貼到 App 中。"
     }
   ],
   "web.auth.appCode.open": [
     {
       "type": 0,
-      "value": "開啟 Silo"
+      "value": "開啟 WeFlix"
     }
   ],
   "web.auth.appCode.renew": [
@@ -91036,19 +91036,19 @@
   "web.auth.appCode.scanCodeLabel": [
     {
       "type": 0,
-      "value": "供 Silo App 掃描的 QR 碼"
+      "value": "供 WeFlix App 掃描的 QR 碼"
     }
   ],
   "web.auth.appCode.scanCodeUnavailable": [
     {
       "type": 0,
-      "value": "無法為此伺服器顯示 QR 碼。請在 Silo App 中輸入伺服器位址和代碼，或複製代碼後貼到 App 中。"
+      "value": "無法為此伺服器顯示 QR 碼。請在 WeFlix App 中輸入伺服器位址和代碼，或複製代碼後貼到 App 中。"
     }
   ],
   "web.auth.appCode.scanHint": [
     {
       "type": 0,
-      "value": "請使用 Silo App 中的掃描器掃描此 QR 碼，或輸入、複製下方的伺服器位址和代碼。"
+      "value": "請使用 WeFlix App 中的掃描器掃描此 QR 碼，或輸入、複製下方的伺服器位址和代碼。"
     }
   ],
   "web.auth.appCode.serverAddress": [
@@ -91066,13 +91066,13 @@
   "web.auth.appCode.title": [
     {
       "type": 0,
-      "value": "開啟 Silo"
+      "value": "開啟 WeFlix"
     }
   ],
   "web.auth.appCode.typeInstructions": [
     {
       "type": 0,
-      "value": "在你手機或平板電腦上的 Silo App 中，以位址新增此伺服器，並輸入此代碼來建立你的帳號。任何取得此代碼的人都能代替你加入，因此請勿分享。"
+      "value": "在你手機或平板電腦上的 WeFlix App 中，以位址新增此伺服器，並輸入此代碼來建立你的帳號。任何取得此代碼的人都能代替你加入，因此請勿分享。"
     }
   ],
   "web.auth.appCode.typeTitle": [
@@ -91328,7 +91328,7 @@
     },
     {
       "type": 0,
-      "value": " 透過其登入提供者新增使用者。請在此網站上使用該提供者登入，然後從你的帳號設定開啟 Silo。"
+      "value": " 透過其登入提供者新增使用者。請在此網站上使用該提供者登入，然後從你的帳號設定開啟 WeFlix。"
     }
   ],
   "web.auth.invite.created": [
@@ -91360,7 +91360,7 @@
   "web.auth.invite.descriptionWithApp": [
     {
       "type": 0,
-      "value": "使用手機或平板電腦上的 Silo App 加入，或選擇密碼來登入。"
+      "value": "使用手機或平板電腦上的 WeFlix App 加入，或選擇密碼來登入。"
     }
   ],
   "web.auth.invite.emailOptional": [
@@ -91394,13 +91394,13 @@
   "web.auth.invite.joinWithApp": [
     {
       "type": 0,
-      "value": "使用 Silo App 加入"
+      "value": "使用 WeFlix App 加入"
     }
   ],
   "web.auth.invite.joinWithAppInstead": [
     {
       "type": 0,
-      "value": "改用 Silo App 加入"
+      "value": "改用 WeFlix App 加入"
     }
   ],
   "web.auth.invite.loadFailed": [
@@ -91780,7 +91780,7 @@
   "web.auth.login.providerAutomaticHint": [
     {
       "type": 0,
-      "value": "自動：設有 Silo 密碼的帳號會使用該密碼登入，其他人則透過目錄登入。"
+      "value": "自動：設有 WeFlix 密碼的帳號會使用該密碼登入，其他人則透過目錄登入。"
     }
   ],
   "web.auth.login.providerLabel": [
@@ -92082,7 +92082,7 @@
   "web.auth.openInApp": [
     {
       "type": 0,
-      "value": "在 Silo App 中開啟"
+      "value": "在 WeFlix App 中開啟"
     }
   ],
   "web.auth.password": [
@@ -92434,19 +92434,19 @@
   "web.auth.signInLink.failed": [
     {
       "type": 0,
-      "value": "Silo 無法開啟此連結。請再試一次。"
+      "value": "WeFlix 無法開啟此連結。請再試一次。"
     }
   ],
   "web.auth.signInLink.installFirst": [
     {
       "type": 0,
-      "value": "此連結只能使用一次，代碼的有效時間為幾分鐘。請先在手機或平板電腦上安裝 Silo App，再按下「繼續」。"
+      "value": "此連結只能使用一次，代碼的有效時間為幾分鐘。請先在手機或平板電腦上安裝 WeFlix App，再按下「繼續」。"
     }
   ],
   "web.auth.signInLink.intro": [
     {
       "type": 0,
-      "value": "管理員傳送此連結給你，讓你可以重新登入。請繼續以取得 Silo App 的代碼，或選擇密碼。"
+      "value": "管理員傳送此連結給你，讓你可以重新登入。請繼續以取得 WeFlix App 的代碼，或選擇密碼。"
     }
   ],
   "web.auth.signInLink.keepOpen": [
@@ -92464,7 +92464,7 @@
   "web.auth.signInLink.leaveDescription": [
     {
       "type": 0,
-      "value": "此連結已使用過。如果你離開，Silo App 的代碼和設定密碼的機會都會消失，你將需要新的連結。"
+      "value": "此連結已使用過。如果你離開，WeFlix App 的代碼和設定密碼的機會都會消失，你將需要新的連結。"
     }
   ],
   "web.auth.signInLink.leaveTitle": [
@@ -92476,19 +92476,19 @@
   "web.auth.signInLink.noCodeAdministrator": [
     {
       "type": 0,
-      "value": "這是管理員帳號，因此此連結只能設定密碼。請設定密碼、在此伺服器的網站上登入，然後從該處的帳號設定開啟 Silo App。"
+      "value": "這是管理員帳號，因此此連結只能設定密碼。請設定密碼、在此伺服器的網站上登入，然後從該處的帳號設定開啟 WeFlix App。"
     }
   ],
   "web.auth.signInLink.noCodeAppKeysOff": [
     {
       "type": 0,
-      "value": "Silo App 目前無法在此伺服器上登入，因此此連結只能設定密碼。"
+      "value": "WeFlix App 目前無法在此伺服器上登入，因此此連結只能設定密碼。"
     }
   ],
   "web.auth.signInLink.passwordDescription": [
     {
       "type": 0,
-      "value": "儲存後，此帳號會在所有裝置上登出。使用 Silo App 登入的裝置會自動重新登入。"
+      "value": "儲存後，此帳號會在所有裝置上登出。使用 WeFlix App 登入的裝置會自動重新登入。"
     }
   ],
   "web.auth.signInLink.passwordSet": [
@@ -92500,7 +92500,7 @@
   "web.auth.signInLink.passwordSetLostDevices": [
     {
       "type": 0,
-      "value": "使用 Silo App 的遺失裝置在你移除之前仍可登入。登入後，請在帳號設定的裝置中移除這些裝置。"
+      "value": "使用 WeFlix App 的遺失裝置在你移除之前仍可登入。登入後，請在帳號設定的裝置中移除這些裝置。"
     }
   ],
   "web.auth.signInLink.passwordTitle": [
@@ -104699,7 +104699,7 @@
   "web.common.markers.sharingDisclosure": [
     {
       "type": 0,
-      "value": "協助其他 Silo 伺服器略過片頭、片尾、前情提要和預告。Silo 會分享電影、影集和集的 ID、每個檔案的雜湊值、大小和長度，以及 Silo 找到或你編輯的標記時間（包括你標記為缺少的區塊），並附上每個標記的找到方式和可信程度。Silo 絕不會分享檔案名稱、路徑或你的媒體庫清單。"
+      "value": "協助其他 WeFlix 伺服器略過片頭、片尾、前情提要和預告。WeFlix 會分享電影、影集和集的 ID、每個檔案的雜湊值、大小和長度，以及 WeFlix 找到或你編輯的標記時間（包括你標記為缺少的區塊），並附上每個標記的找到方式和可信程度。WeFlix 絕不會分享檔案名稱、路徑或你的媒體庫清單。"
     }
   ],
   "web.common.overlays.episodesLeft": [
@@ -105101,7 +105101,7 @@
   "web.common.signingSecret.description": [
     {
       "type": 0,
-      "value": "Silo 會使用這組密鑰簽署 Webhook，讓你的服務可以驗證。請立即儲存，這組密鑰只會顯示一次，但如果遺失仍可輪替。"
+      "value": "WeFlix 會使用這組密鑰簽署 Webhook，讓你的服務可以驗證。請立即儲存，這組密鑰只會顯示一次，但如果遺失仍可輪替。"
     }
   ],
   "web.common.signingSecret.saved": [
@@ -111897,7 +111897,7 @@
   "web.home.addRow.seasonal.sourceRecommendations": [
     {
       "type": 0,
-      "value": "Silo 推薦"
+      "value": "WeFlix 推薦"
     }
   ],
   "web.home.addRow.seasonal.sourceRecommendationsHint": [
@@ -112355,7 +112355,7 @@
   "web.home.layout.description": [
     {
       "type": 0,
-      "value": "載入從其他個人檔案或其他 Silo 伺服器匯出的版面配置。儲存前你會先看到有哪些變更。"
+      "value": "載入從其他個人檔案或其他 WeFlix 伺服器匯出的版面配置。儲存前你會先看到有哪些變更。"
     }
   ],
   "web.home.layout.fileLabel": [
@@ -112650,7 +112650,7 @@
   "web.home.layout.transfer.newerVersion": [
     {
       "type": 0,
-      "value": "此匯出檔來自較新版本的 Silo。"
+      "value": "此匯出檔來自較新版本的 WeFlix。"
     }
   ],
   "web.home.layout.transfer.noProfile": [
@@ -112662,7 +112662,7 @@
   "web.home.layout.transfer.notExport": [
     {
       "type": 0,
-      "value": "這不是 Silo 首頁版面配置的匯出檔。"
+      "value": "這不是 WeFlix 首頁版面配置的匯出檔。"
     }
   ],
   "web.home.layout.transfer.pageTooLarge": [
@@ -112999,7 +112999,7 @@
     },
     {
       "type": 0,
-      "value": " 中移除。如果 Silo 專為此列建立了合輯，且沒有其他地方使用該合輯，也會一併移除。"
+      "value": " 中移除。如果 WeFlix 專為此列建立了合輯，且沒有其他地方使用該合輯，也會一併移除。"
     }
   ],
   "web.home.rows.delete.reloadRow": [
@@ -113050,7 +113050,7 @@
             },
             {
               "type": 0,
-              "value": " 中移除。如果 Silo 專為其中某一列建立了合輯，且沒有其他地方使用該合輯，也會一併移除。"
+              "value": " 中移除。如果 WeFlix 專為其中某一列建立了合輯，且沒有其他地方使用該合輯，也會一併移除。"
             }
           ]
         }
@@ -116144,7 +116144,7 @@
     },
     {
       "type": 0,
-      "value": "）也會還原為 Silo 的預設列，其合輯列也會被移除。"
+      "value": "）也會還原為 WeFlix 的預設列，其合輯列也會被移除。"
     }
   ],
   "web.home.rows.restore.allFromLibrary": [
@@ -116158,7 +116158,7 @@
     },
     {
       "type": 0,
-      "value": "）也會還原為 Silo 的預設列，其合輯列也會被移除。首頁不會變更。"
+      "value": "）也會還原為 WeFlix 的預設列，其合輯列也會被移除。首頁不會變更。"
     }
   ],
   "web.home.rows.restore.alsoEveryLibrary": [
@@ -116174,7 +116174,7 @@
     },
     {
       "type": 0,
-      "value": " 也會還原為 Silo 的預設列。"
+      "value": " 也會還原為 WeFlix 的預設列。"
     }
   ],
   "web.home.rows.restore.alsoOtherLibraries": [
@@ -116232,7 +116232,7 @@
           "value": [
             {
               "type": 0,
-              "value": "首頁將還原為 Silo 最初的列。"
+              "value": "首頁將還原為 WeFlix 最初的列。"
             }
           ]
         },
@@ -116248,7 +116248,7 @@
             },
             {
               "type": 0,
-              "value": "」頁面將還原為 Silo 最初的列。"
+              "value": "」頁面將還原為 WeFlix 最初的列。"
             }
           ]
         },
@@ -116256,7 +116256,7 @@
           "value": [
             {
               "type": 0,
-              "value": "首頁和所有媒體庫頁面將還原為 Silo 最初的列。"
+              "value": "首頁和所有媒體庫頁面將還原為 WeFlix 最初的列。"
             }
           ]
         },
@@ -116264,7 +116264,7 @@
           "value": [
             {
               "type": 0,
-              "value": "所有媒體庫頁面將還原為 Silo 最初的列。"
+              "value": "所有媒體庫頁面將還原為 WeFlix 最初的列。"
             }
           ]
         }
@@ -116516,7 +116516,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " 列將由 Silo 的預設列取代。"
+                      "value": " 列將由 WeFlix 的預設列取代。"
                     }
                   ]
                 }
@@ -116551,7 +116551,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " 列將由 Silo 的預設列取代。"
+                      "value": " 列將由 WeFlix 的預設列取代。"
                     }
                   ]
                 }
@@ -116573,7 +116573,7 @@
           "value": [
             {
               "type": 0,
-              "value": "首頁將套用 Silo 的預設列。"
+              "value": "首頁將套用 WeFlix 的預設列。"
             }
           ]
         },
@@ -116589,7 +116589,7 @@
             },
             {
               "type": 0,
-              "value": "」頁面將套用 Silo 的預設列。"
+              "value": "」頁面將套用 WeFlix 的預設列。"
             }
           ]
         }
@@ -118192,19 +118192,19 @@
   "web.issues.report.descriptionChannels": [
     {
       "type": 0,
-      "value": "讓管理員知道哪裡有問題。此伺服器上的其他人在 Silo 中看不到，但此問題也會連同你的名稱，一併傳送至管理員使用的通知頻道。"
+      "value": "讓管理員知道哪裡有問題。此伺服器上的其他人在 WeFlix 中看不到，但此問題也會連同你的名稱，一併傳送至管理員使用的通知頻道。"
     }
   ],
   "web.issues.report.descriptionTracker": [
     {
       "type": 0,
-      "value": "在 Silo 中，只有你和管理員可以看到你的回報。此回報也會連同你的名稱，一併傳送至管理員使用的問題追蹤系統。"
+      "value": "在 WeFlix 中，只有你和管理員可以看到你的回報。此回報也會連同你的名稱，一併傳送至管理員使用的問題追蹤系統。"
     }
   ],
   "web.issues.report.descriptionTrackerAndChannels": [
     {
       "type": 0,
-      "value": "讓管理員知道哪裡有問題。此伺服器上的其他人在 Silo 中看不到，但此問題也會連同你的名稱，一併傳送至管理員使用的問題追蹤系統和通知頻道。"
+      "value": "讓管理員知道哪裡有問題。此伺服器上的其他人在 WeFlix 中看不到，但此問題也會連同你的名稱，一併傳送至管理員使用的問題追蹤系統和通知頻道。"
     }
   ],
   "web.issues.report.error.disabled": [
@@ -119691,7 +119691,7 @@
   "web.item.episodeOrder.appliedBody": [
     {
       "type": 0,
-      "value": "Silo 正在重新編號各集。觀看記錄會保留在每一集上。"
+      "value": "WeFlix 正在重新編號各集。觀看記錄會保留在每一集上。"
     }
   ],
   "web.item.episodeOrder.appliedDone": [
@@ -119767,7 +119767,7 @@
   "web.item.episodeOrder.description": [
     {
       "type": 0,
-      "value": "選擇 Silo 對這部影集使用哪個提供者的順序，以及各季的排列方式。"
+      "value": "選擇 WeFlix 對這部影集使用哪個提供者的順序，以及各季的排列方式。"
     }
   ],
   "web.item.episodeOrder.discardBody": [
@@ -119813,7 +119813,7 @@
   "web.item.episodeOrder.files.help": [
     {
       "type": 0,
-      "value": "Silo 讀取檔案名稱的方式：S02E05 是此順序的第 2 季第 5 集。接著每一集會放到上方順序所指定的位置。"
+      "value": "WeFlix 讀取檔案名稱的方式：S02E05 是此順序的第 2 季第 5 集。接著每一集會放到上方順序所指定的位置。"
     }
   ],
   "web.item.episodeOrder.files.label": [
@@ -123373,7 +123373,7 @@
   "web.notifications.pushPrivacy.relay": [
     {
       "type": 0,
-      "value": "啟用推播通知後，你的伺服器會向 Silo 的推播中繼服務傳送不含內容的請求，以透過 Apple Push Notification service 或 Firebase Cloud Messaging 傳送通知。此中繼服務"
+      "value": "啟用推播通知後，你的伺服器會向 WeFlix 的推播中繼服務傳送不含內容的請求，以透過 Apple Push Notification service 或 Firebase Cloud Messaging 傳送通知。此中繼服務"
     },
     {
       "type": 8,
@@ -124699,7 +124699,7 @@
   "web.player.connection.lostDetail": [
     {
       "type": 0,
-      "value": "Silo 無法重新連線至伺服器。"
+      "value": "WeFlix 無法重新連線至伺服器。"
     }
   ],
   "web.player.connection.lostTitle": [
@@ -124999,7 +124999,7 @@
   "web.player.error.connectionLost.message": [
     {
       "type": 0,
-      "value": "Silo 與伺服器的連線已中斷，且無法重新連線。請檢查你的連線，然後再試一次，從上次停止的地方繼續。"
+      "value": "WeFlix 與伺服器的連線已中斷，且無法重新連線。請檢查你的連線，然後再試一次，從上次停止的地方繼續。"
     }
   ],
   "web.player.error.conversionUnavailable.message": [
@@ -125011,7 +125011,7 @@
   "web.player.error.conversionUnsupported.message": [
     {
       "type": 0,
-      "value": "Silo 無法將此檔案轉換為此裝置可播放的格式。"
+      "value": "WeFlix 無法將此檔案轉換為此裝置可播放的格式。"
     }
   ],
   "web.player.error.conversionUnsupported.title": [
@@ -125107,7 +125107,7 @@
   "web.player.error.noPlayableVersion.message": [
     {
       "type": 0,
-      "value": "Silo 找不到在此裝置上播放此檔案的方式。請嘗試其他可用的版本。"
+      "value": "WeFlix 找不到在此裝置上播放此檔案的方式。請嘗試其他可用的版本。"
     }
   ],
   "web.player.error.noPlayableVersion.title": [
@@ -125195,19 +125195,19 @@
   "web.player.error.serverError.start": [
     {
       "type": 0,
-      "value": "Silo 目前無法開始播放。請再試一次。"
+      "value": "WeFlix 目前無法開始播放。請再試一次。"
     }
   ],
   "web.player.error.serverError.update": [
     {
       "type": 0,
-      "value": "Silo 目前無法更新播放。請再試一次。"
+      "value": "WeFlix 目前無法更新播放。請再試一次。"
     }
   ],
   "web.player.error.serverUnreachable": [
     {
       "type": 0,
-      "value": "Silo 無法連線至伺服器。請檢查你的連線，然後再試一次。"
+      "value": "WeFlix 無法連線至伺服器。請檢查你的連線，然後再試一次。"
     }
   ],
   "web.player.error.sessionExpired.message": [
@@ -125225,7 +125225,7 @@
   "web.player.error.sourceMetadataIncomplete.message": [
     {
       "type": 0,
-      "value": "Silo 對此檔案的了解尚不足以規劃播放。請在掃描完成後再試一次。"
+      "value": "WeFlix 對此檔案的了解尚不足以規劃播放。請在掃描完成後再試一次。"
     }
   ],
   "web.player.error.sourceMetadataIncomplete.title": [
@@ -125249,7 +125249,7 @@
   "web.player.error.sourceUnreadable.message": [
     {
       "type": 0,
-      "value": "Silo 無法讀取此檔案。檔案似乎是空的或已損毀。請替換檔案，然後重新掃描媒體庫。"
+      "value": "WeFlix 無法讀取此檔案。檔案似乎是空的或已損毀。請替換檔案，然後重新掃描媒體庫。"
     }
   ],
   "web.player.error.sourceUnreadable.title": [
@@ -125273,7 +125273,7 @@
   "web.player.error.subtitleUnusable.message": [
     {
       "type": 0,
-      "value": "Silo 無法為此裝置準備所選的字幕。請改用其他字幕軌。"
+      "value": "WeFlix 無法為此裝置準備所選的字幕。請改用其他字幕軌。"
     }
   ],
   "web.player.error.transcodeLimitReached.title": [
@@ -126656,7 +126656,7 @@
   "web.player.unreadableFile.title": [
     {
       "type": 0,
-      "value": "Silo 無法讀取此檔案，檔案似乎是空的或已損毀。"
+      "value": "WeFlix 無法讀取此檔案，檔案似乎是空的或已損毀。"
     }
   ],
   "web.player.upNext.autoplay": [
@@ -126898,7 +126898,7 @@
   "web.player.watch.startFailed": [
     {
       "type": 0,
-      "value": "Silo 無法開始播放。"
+      "value": "WeFlix 無法開始播放。"
     }
   ],
   "web.player.watch.subtitleTrackUnusable": [
@@ -130122,7 +130122,7 @@
   "web.requests.hub.statusFailed": [
     {
       "type": 0,
-      "value": "Silo 或下載自動化發生錯誤。如果沒有送達任何內容，你可以將其移除。"
+      "value": "WeFlix 或下載自動化發生錯誤。如果沒有送達任何內容，你可以將其移除。"
     }
   ],
   "web.requests.hub.statusHelp": [
@@ -131585,7 +131585,7 @@
     },
     {
       "type": 0,
-      "value": " 登入。之後請使用你的 Silo 密碼登入。只有在你的帳號仍能以其他方式登入時，伺服器才允許這項操作。"
+      "value": " 登入。之後請使用你的 WeFlix 密碼登入。只有在你的帳號仍能以其他方式登入時，伺服器才允許這項操作。"
     }
   ],
   "web.settings.accountSignIn.disconnectTitle": [
@@ -131659,7 +131659,7 @@
     },
     {
       "type": 0,
-      "value": " 是你帳號唯一的登入方式，因此無法中斷連結。請先請管理員為你設定 Silo 密碼。"
+      "value": " 是你帳號唯一的登入方式，因此無法中斷連結。請先請管理員為你設定 WeFlix 密碼。"
     }
   ],
   "web.settings.accountSignIn.error.networkIdentityRequired": [
@@ -131687,7 +131687,7 @@
   "web.settings.accountSignIn.error.noLocalPassword": [
     {
       "type": 0,
-      "value": "你的帳號沒有可用來確認的 Silo 密碼。請請管理員為你連結提供者。"
+      "value": "你的帳號沒有可用來確認的 WeFlix 密碼。請請管理員為你連結提供者。"
     }
   ],
   "web.settings.accountSignIn.error.passwordExpired": [
@@ -131751,7 +131751,7 @@
   "web.settings.accountSignIn.error.wrongPassword": [
     {
       "type": 0,
-      "value": "這不是你目前的 Silo 密碼。"
+      "value": "這不是你目前的 WeFlix 密碼。"
     }
   ],
   "web.settings.accountSignIn.history.connected": [
@@ -131799,7 +131799,7 @@
   "web.settings.accountSignIn.intro.credentials": [
     {
       "type": 0,
-      "value": "請確認你的 Silo 密碼，然後輸入你的 "
+      "value": "請確認你的 WeFlix 密碼，然後輸入你的 "
     },
     {
       "type": 1,
@@ -131815,13 +131815,13 @@
     },
     {
       "type": 0,
-      "value": " 登入，而不是 Silo 密碼。"
+      "value": " 登入，而不是 WeFlix 密碼。"
     }
   ],
   "web.settings.accountSignIn.intro.network": [
     {
       "type": 0,
-      "value": "請確認你的 Silo 密碼，以連結這部裝置上的 "
+      "value": "請確認你的 WeFlix 密碼，以連結這部裝置上的 "
     },
     {
       "type": 1,
@@ -131837,13 +131837,13 @@
     },
     {
       "type": 0,
-      "value": " 登入，而不是 Silo 密碼。"
+      "value": " 登入，而不是 WeFlix 密碼。"
     }
   ],
   "web.settings.accountSignIn.intro.networkOwner": [
     {
       "type": 0,
-      "value": "請確認你的 Silo 密碼，以連結這部裝置上 "
+      "value": "請確認你的 WeFlix 密碼，以連結這部裝置上 "
     },
     {
       "type": 1,
@@ -131867,13 +131867,13 @@
     },
     {
       "type": 0,
-      "value": " 登入，而不是 Silo 密碼。"
+      "value": " 登入，而不是 WeFlix 密碼。"
     }
   ],
   "web.settings.accountSignIn.intro.oauth": [
     {
       "type": 0,
-      "value": "請確認你的 Silo 密碼，然後在 "
+      "value": "請確認你的 WeFlix 密碼，然後在 "
     },
     {
       "type": 1,
@@ -131889,7 +131889,7 @@
     },
     {
       "type": 0,
-      "value": " 登入，而不是 Silo 密碼。"
+      "value": " 登入，而不是 WeFlix 密碼。"
     }
   ],
   "web.settings.accountSignIn.linked": [
@@ -131945,7 +131945,7 @@
   "web.settings.accountSignIn.siloPassword": [
     {
       "type": 0,
-      "value": "Silo 密碼"
+      "value": "WeFlix 密碼"
     }
   ],
   "web.settings.accountSignIn.title": [
@@ -132267,7 +132267,7 @@
   "web.settings.apiKeys.subtitle": [
     {
       "type": 0,
-      "value": "金鑰可讓指令碼和 App 在不使用你密碼的情況下讀取和更新你的 Silo 資料。"
+      "value": "金鑰可讓指令碼和 App 在不使用你密碼的情況下讀取和更新你的 WeFlix 資料。"
     }
   ],
   "web.settings.apiKeys.title": [
@@ -132365,7 +132365,7 @@
     },
     {
       "type": 0,
-      "value": " 將可以使用 Silo App 登入你的帳號，直到你將其移除為止。請只在你剛設定好這部裝置時才核准。"
+      "value": " 將可以使用 WeFlix App 登入你的帳號，直到你將其移除為止。請只在你剛設定好這部裝置時才核准。"
     }
   ],
   "web.settings.appKeys.confirm.approveTitle": [
@@ -132395,7 +132395,7 @@
     },
     {
       "type": 0,
-      "value": " 將無法登入你的帳號。如果這是你的裝置，請在 Silo App 中重新新增。"
+      "value": " 將無法登入你的帳號。如果這是你的裝置，請在 WeFlix App 中重新新增。"
     }
   ],
   "web.settings.appKeys.confirm.denyTitle": [
@@ -132429,7 +132429,7 @@
     },
     {
       "type": 0,
-      "value": " 會立即將其登出並停用其金鑰：這部裝置將無法再用該金鑰登入。若要再次使用，請在 Silo App 中重新新增。"
+      "value": " 會立即將其登出並停用其金鑰：這部裝置將無法再用該金鑰登入。若要再次使用，請在 WeFlix App 中重新新增。"
     }
   ],
   "web.settings.appKeys.confirm.removeTitle": [
@@ -132495,7 +132495,7 @@
   "web.settings.appKeys.description": [
     {
       "type": 0,
-      "value": "使用 Silo App 登入你帳號（無需密碼）的裝置和 App。"
+      "value": "使用 WeFlix App 登入你帳號（無需密碼）的裝置和 App。"
     }
   ],
   "web.settings.appKeys.devices.title": [
@@ -132507,7 +132507,7 @@
   "web.settings.appKeys.empty": [
     {
       "type": 0,
-      "value": "你的帳號沒有任何裝置使用 Silo App。"
+      "value": "你的帳號沒有任何裝置使用 WeFlix App。"
     }
   ],
   "web.settings.appKeys.footnote": [
@@ -132531,13 +132531,13 @@
   "web.settings.appKeys.off": [
     {
       "type": 0,
-      "value": "這台伺服器已關閉 Silo App 登入，因此這些裝置無法登入，等待中的裝置也無法核准。你仍然可以移除這些裝置。"
+      "value": "這台伺服器已關閉 WeFlix App 登入，因此這些裝置無法登入，等待中的裝置也無法核准。你仍然可以移除這些裝置。"
     }
   ],
   "web.settings.appKeys.personKey.description": [
     {
       "type": 0,
-      "value": "你的 Silo App 會使用這個金鑰新增你的新裝置。設定時間："
+      "value": "你的 WeFlix App 會使用這個金鑰新增你的新裝置。設定時間："
     },
     {
       "type": 1,
@@ -132551,7 +132551,7 @@
   "web.settings.appKeys.personKey.none": [
     {
       "type": 0,
-      "value": "沒有帳號金鑰。下次你在登入狀態下新增裝置時，Silo App 會設定一個。"
+      "value": "沒有帳號金鑰。下次你在登入狀態下新增裝置時，WeFlix App 會設定一個。"
     }
   ],
   "web.settings.appKeys.personKey.title": [
@@ -132587,7 +132587,7 @@
   "web.settings.appKeys.refreshLabel": [
     {
       "type": 0,
-      "value": "重新整理 Silo App 裝置"
+      "value": "重新整理 WeFlix App 裝置"
     }
   ],
   "web.settings.appKeys.removed": [
@@ -132671,7 +132671,7 @@
   "web.settings.appKeys.row.kindDevice": [
     {
       "type": 0,
-      "value": "Silo App"
+      "value": "WeFlix App"
     }
   ],
   "web.settings.appKeys.row.lastUsed": [
@@ -132735,7 +132735,7 @@
   "web.settings.appKeys.row.viaPersonKey": [
     {
       "type": 0,
-      "value": "由另一部裝置上的 Silo App 新增"
+      "value": "由另一部裝置上的 WeFlix App 新增"
     }
   ],
   "web.settings.appKeys.row.viaSession": [
@@ -132777,7 +132777,7 @@
   "web.settings.appKeys.signsBackIn": [
     {
       "type": 0,
-      "value": "使用 Silo App 登入的裝置會自動重新登入。"
+      "value": "使用 WeFlix App 登入的裝置會自動重新登入。"
     },
     {
       "type": 8,
@@ -132797,19 +132797,19 @@
   "web.settings.appKeys.title": [
     {
       "type": 0,
-      "value": "Silo App 裝置"
+      "value": "WeFlix App 裝置"
     }
   ],
   "web.settings.appKeys.unavailable": [
     {
       "type": 0,
-      "value": "這台伺服器無法使用 Silo App 登入，因此這些裝置無法登入。你仍然可以移除這些裝置。"
+      "value": "這台伺服器無法使用 WeFlix App 登入，因此這些裝置無法登入。你仍然可以移除這些裝置。"
     }
   ],
   "web.settings.appKeys.waiting.description": [
     {
       "type": 0,
-      "value": "有新裝置要求使用 Silo App 登入你的帳號。請只在你剛設定好這部裝置時才核准。"
+      "value": "有新裝置要求使用 WeFlix App 登入你的帳號。請只在你剛設定好這部裝置時才核准。"
     }
   ],
   "web.settings.appKeys.waiting.title": [
@@ -133029,7 +133029,7 @@
   "web.settings.connectApps.appType.silo": [
     {
       "type": 0,
-      "value": "Silo App 或網站"
+      "value": "WeFlix App 或網站"
     }
   ],
   "web.settings.connectApps.appTypeLabel": [
@@ -133123,7 +133123,7 @@
   "web.settings.connectApps.jellyfinFormatNote": [
     {
       "type": 0,
-      "value": "Jellyfin App 只提供兩個欄位，也不會要求選擇個人檔案，因此個人檔案名稱和 PIN 會附加在這裡。Silo 登入畫面不接受這種格式。"
+      "value": "Jellyfin App 只提供兩個欄位，也不會要求選擇個人檔案，因此個人檔案名稱和 PIN 會附加在這裡。WeFlix 登入畫面不接受這種格式。"
     }
   ],
   "web.settings.connectApps.loadFailed.body": [
@@ -133157,19 +133157,19 @@
     },
     {
       "type": 0,
-      "value": " 開啟伺服器，然後在登入畫面選擇「以……身分繼續」。不需要輸入 Silo 密碼。"
+      "value": " 開啟伺服器，然後在登入畫面選擇「以……身分繼續」。不需要輸入 WeFlix 密碼。"
     }
   ],
   "web.settings.connectApps.noJellyfinSignIn.externalProvider": [
     {
       "type": 0,
-      "value": "此帳號透過外部提供者登入，而非使用 Silo 密碼，但相容 API 只接受 Silo 密碼。請使用 Silo App，或向管理員詢問可用密碼登入的帳號。"
+      "value": "此帳號透過外部提供者登入，而非使用 WeFlix 密碼，但相容 API 只接受 WeFlix 密碼。請使用 WeFlix App，或向管理員詢問可用密碼登入的帳號。"
     }
   ],
   "web.settings.connectApps.noJellyfinSignIn.passwordSignInOff": [
     {
       "type": 0,
-      "value": "管理員已關閉此伺服器的密碼登入，而相容 API 只接受 Silo 密碼。請改用 Silo App。"
+      "value": "管理員已關閉此伺服器的密碼登入，而相容 API 只接受 WeFlix 密碼。請改用 WeFlix App。"
     }
   ],
   "web.settings.connectApps.noJellyfinSignIn.title": [
@@ -133181,13 +133181,13 @@
   "web.settings.connectApps.noSiloSignIn.body": [
     {
       "type": 0,
-      "value": "Silo 的登入畫面沒有此帳號可用的密碼登入方式，且此帳號未連結任何登入提供者。請在「設定 → 帳號」中連結一個，或詢問管理員。"
+      "value": "WeFlix 的登入畫面沒有此帳號可用的密碼登入方式，且此帳號未連結任何登入提供者。請在「設定 → 帳號」中連結一個，或詢問管理員。"
     }
   ],
   "web.settings.connectApps.noSiloSignIn.recoveryBody": [
     {
       "type": 0,
-      "value": "此伺服器已關閉密碼登入，因此 Silo 的 App 和電視會隱藏密碼表單。此帳號是復原帳號，仍可在此網站的 "
+      "value": "此伺服器已關閉密碼登入，因此 WeFlix 的 App 和電視會隱藏密碼表單。此帳號是復原帳號，仍可在此網站的 "
     },
     {
       "type": 8,
@@ -133221,7 +133221,7 @@
   "web.settings.connectApps.noSiloSignIn.recoveryTitle": [
     {
       "type": 0,
-      "value": "Silo 手機 App 未提供此帳號可用的登入方式"
+      "value": "WeFlix 手機 App 未提供此帳號可用的登入方式"
     }
   ],
   "web.settings.connectApps.noSiloSignIn.title": [
@@ -133241,7 +133241,7 @@
     },
     {
       "type": 0,
-      "value": " 密碼，而非 Silo 密碼。個人檔案 PIN 會在 App 中另外詢問。"
+      "value": " 密碼，而非 WeFlix 密碼。個人檔案 PIN 會在 App 中另外詢問。"
     }
   ],
   "web.settings.connectApps.password.pin": [
@@ -133311,7 +133311,7 @@
     },
     {
       "type": 0,
-      "value": " 並在該處登入。不需要輸入 Silo 密碼。"
+      "value": " 並在該處登入。不需要輸入 WeFlix 密碼。"
     }
   ],
   "web.settings.connectApps.provider.noPublicAddress": [
@@ -133351,7 +133351,7 @@
   "web.settings.connectApps.scope.jellyfinBody": [
     {
       "type": 0,
-      "value": "Infuse、Swiftfin、JellyCon、Findroid、Jellyfin Media Player。這些登入憑證無法用於 Silo 登入畫面。"
+      "value": "Infuse、Swiftfin、JellyCon、Findroid、Jellyfin Media Player。這些登入憑證無法用於 WeFlix 登入畫面。"
     }
   ],
   "web.settings.connectApps.scope.jellyfinTitle": [
@@ -133363,19 +133363,19 @@
   "web.settings.connectApps.scope.siloBody": [
     {
       "type": 0,
-      "value": "適用於 iPhone、Apple TV、Android、Android TV 版 Silo 及此網站。"
+      "value": "適用於 iPhone、Apple TV、Android、Android TV 版 WeFlix 及此網站。"
     }
   ],
   "web.settings.connectApps.scope.siloBodyTyped": [
     {
       "type": 0,
-      "value": "適用於 iPhone、Apple TV、Android、Android TV 版 Silo 及此網站。請勿在這裡的任一欄位加上 #。"
+      "value": "適用於 iPhone、Apple TV、Android、Android TV 版 WeFlix 及此網站。請勿在這裡的任一欄位加上 #。"
     }
   ],
   "web.settings.connectApps.scope.siloTitle": [
     {
       "type": 0,
-      "value": "適用於 Silo 自家 App"
+      "value": "適用於 WeFlix 自家 App"
     }
   ],
   "web.settings.connectApps.server.compatHint": [
@@ -133423,7 +133423,7 @@
   "web.settings.connectApps.troubleshooting.hashPasswordAnswer": [
     {
       "type": 0,
-      "value": "請完整輸入密碼，並照樣加上 #PIN。Silo 只會以最後一個 # 分隔。"
+      "value": "請完整輸入密碼，並照樣加上 #PIN。WeFlix 只會以最後一個 # 分隔。"
     }
   ],
   "web.settings.connectApps.troubleshooting.hashPasswordQuestion": [
@@ -133485,7 +133485,7 @@
   "web.settings.connectApps.troubleshooting.siloAddressQuestion": [
     {
       "type": 0,
-      "value": "你使用了 Silo App 的位址"
+      "value": "你使用了 WeFlix App 的位址"
     }
   ],
   "web.settings.connectApps.troubleshooting.title": [
@@ -133597,7 +133597,7 @@
   "web.settings.device.capabilitiesFailed.body": [
     {
       "type": 0,
-      "value": "在 Silo 確認這部伺服器支援哪些設定之前，裝置控制項會維持無法使用。"
+      "value": "在 WeFlix 確認這部伺服器支援哪些設定之前，裝置控制項會維持無法使用。"
     }
   ],
   "web.settings.device.capabilitiesFailed.checking": [
@@ -133775,7 +133775,7 @@
     },
     {
       "type": 0,
-      "value": "此頁面顯示 Silo 在每部裝置上的設定方式，而不是任何人看過的內容。觀看記錄會在各個人檔案中保持私密。"
+      "value": "此頁面顯示 WeFlix 在每部裝置上的設定方式，而不是任何人看過的內容。觀看記錄會在各個人檔案中保持私密。"
     }
   ],
   "web.settings.device.rename": [
@@ -135127,7 +135127,7 @@
   "web.settings.historyImport.subtitle": [
     {
       "type": 0,
-      "value": "將外部媒體伺服器的觀看紀錄匯入 Silo 個人檔案。"
+      "value": "將外部媒體伺服器的觀看紀錄匯入 WeFlix 個人檔案。"
     }
   ],
   "web.settings.historyImport.summary.empty": [
@@ -135461,7 +135461,7 @@
   "web.settings.interface.menuDescription": [
     {
       "type": 0,
-      "value": "你的網頁瀏覽器中 Silo 頂端的連結。搜尋和你的個人檔案一律會顯示。"
+      "value": "你的網頁瀏覽器中 WeFlix 頂端的連結。搜尋和你的個人檔案一律會顯示。"
     }
   ],
   "web.settings.interface.menuDeviceOverride": [
@@ -135687,7 +135687,7 @@
   "web.settings.interface.unsupportedDescription": [
     {
       "type": 0,
-      "value": "你的伺服器執行較新版本的 Silo 後，即可變更海報大小和選單。"
+      "value": "你的伺服器執行較新版本的 WeFlix 後，即可變更海報大小和選單。"
     }
   ],
   "web.settings.interface.unsupportedTitle": [
@@ -135741,7 +135741,7 @@
   "web.settings.layout.subtitle": [
     {
       "type": 0,
-      "value": "讓 Silo 依你喜歡的方式運作。"
+      "value": "讓 WeFlix 依你喜歡的方式運作。"
     }
   ],
   "web.settings.layout.title": [
@@ -136113,7 +136113,7 @@
   "web.settings.nav.connectApps.description": [
     {
       "type": 0,
-      "value": "Silo 和 Jellyfin 相容 App 的登入資訊。"
+      "value": "WeFlix 和 Jellyfin 相容 App 的登入資訊。"
     }
   ],
   "web.settings.nav.devices.description": [
@@ -136725,7 +136725,7 @@
   "web.settings.notifications.discord.description": [
     {
       "type": 0,
-      "value": "整個帳號適用：Silo 機器人會傳送私人訊息，涵蓋此帳號的所有個人檔案。你必須和機器人位於同一個 Discord 伺服器。"
+      "value": "整個帳號適用：WeFlix 機器人會傳送私人訊息，涵蓋此帳號的所有個人檔案。你必須和機器人位於同一個 Discord 伺服器。"
     }
   ],
   "web.settings.notifications.discord.enableHint": [
@@ -137061,7 +137061,7 @@
   "web.settings.notifications.push.description": [
     {
       "type": 0,
-      "value": "即使 Silo 已關閉也能收到通知。通知採用端對端加密，瀏覽器廠商的推播服務永遠無法看到內容。"
+      "value": "即使 WeFlix 已關閉也能收到通知。通知採用端對端加密，瀏覽器廠商的推播服務永遠無法看到內容。"
     }
   ],
   "web.settings.notifications.push.disable": [
@@ -137663,49 +137663,49 @@
   "web.settings.openInSilo.action": [
     {
       "type": 0,
-      "value": "取得 Silo App 代碼"
+      "value": "取得 WeFlix App 代碼"
     }
   ],
   "web.settings.openInSilo.codeInstructions": [
     {
       "type": 0,
-      "value": "在你手機或平板電腦上的 Silo App 中，以位址新增這台伺服器並輸入這組代碼。任何擁有這組代碼的人都能登入這個帳號，所以請勿分享。"
+      "value": "在你手機或平板電腦上的 WeFlix App 中，以位址新增這台伺服器並輸入這組代碼。任何擁有這組代碼的人都能登入這個帳號，所以請勿分享。"
     }
   ],
   "web.settings.openInSilo.codeTitle": [
     {
       "type": 0,
-      "value": "Silo App 代碼"
+      "value": "WeFlix App 代碼"
     }
   ],
   "web.settings.openInSilo.description": [
     {
       "type": 0,
-      "value": "讓你手機或平板電腦上的 Silo App 登入這個帳號，無需密碼。"
+      "value": "讓你手機或平板電腦上的 WeFlix App 登入這個帳號，無需密碼。"
     }
   ],
   "web.settings.openInSilo.loadFailed": [
     {
       "type": 0,
-      "value": "無法確認這個瀏覽器是否可以取得 Silo App 代碼。"
+      "value": "無法確認這個瀏覽器是否可以取得 WeFlix App 代碼。"
     }
   ],
   "web.settings.openInSilo.mainProfileOnly": [
     {
       "type": 0,
-      "value": "只有家庭的主要個人檔案可以取得 Silo App 代碼。請切換至主要個人檔案後再試一次。"
+      "value": "只有家庭的主要個人檔案可以取得 WeFlix App 代碼。請切換至主要個人檔案後再試一次。"
     }
   ],
   "web.settings.openInSilo.pinDescription": [
     {
       "type": 0,
-      "value": "輸入主要個人檔案的 PIN 以取得 Silo App 代碼。"
+      "value": "輸入主要個人檔案的 PIN 以取得 WeFlix App 代碼。"
     }
   ],
   "web.settings.openInSilo.title": [
     {
       "type": 0,
-      "value": "Silo App"
+      "value": "WeFlix App"
     }
   ],
   "web.settings.overlays.accent.amber": [
@@ -139089,7 +139089,7 @@
   "web.settings.playback.maxBitrate.description": [
     {
       "type": 0,
-      "value": "限制播放可使用的頻寬。選擇「無限制」時，Silo 會依所選解析度自動決定。"
+      "value": "限制播放可使用的頻寬。選擇「無限制」時，WeFlix 會依所選解析度自動決定。"
     }
   ],
   "web.settings.playback.maxBitrate.saveFailed": [
@@ -139203,7 +139203,7 @@
   "web.settings.playback.seek.description": [
     {
       "type": 0,
-      "value": "倒轉和快轉每次跳躍的長度。這些設定屬於目前的個人檔案，並會在支援的 Silo App 間同步。"
+      "value": "倒轉和快轉每次跳躍的長度。這些設定屬於目前的個人檔案，並會在支援的 WeFlix App 間同步。"
     }
   ],
   "web.settings.playback.seek.discoveryFailed": [
@@ -139321,13 +139321,13 @@
   "web.settings.playback.skipping.introModeUnknown": [
     {
       "type": 0,
-      "value": "Silo 確認這部伺服器支援的功能後即可使用。"
+      "value": "WeFlix 確認這部伺服器支援的功能後即可使用。"
     }
   ],
   "web.settings.playback.skipping.recapDescription": [
     {
       "type": 0,
-      "value": "Silo 偵測到「前情提要……」時自動跳過。"
+      "value": "WeFlix 偵測到「前情提要……」時自動跳過。"
     }
   ],
   "web.settings.playback.skipping.title": [
@@ -140598,7 +140598,7 @@
   "web.settings.signInAgain.useApp": [
     {
       "type": 0,
-      "value": "請在 Silo App 中管理你的裝置。"
+      "value": "請在 WeFlix App 中管理你的裝置。"
     }
   ],
   "web.settings.signedInSessions.loadFailed": [
@@ -140844,7 +140844,7 @@
   "web.settings.subtitleAppearance.subtitles.description": [
     {
       "type": 0,
-      "value": "Silo 為此個人檔案選擇的字幕。"
+      "value": "WeFlix 為此個人檔案選擇的字幕。"
     }
   ],
   "web.settings.subtitleAppearance.subtitles.forcedDescription": [
@@ -142366,7 +142366,7 @@
     },
     {
       "type": 0,
-      "value": " 的排序方式排列你的 Silo 待看清單。不在 "
+      "value": " 的排序方式排列你的 WeFlix 待看清單。不在 "
     },
     {
       "type": 1,
@@ -142420,7 +142420,7 @@
   "web.settings.webhooks.add.description": [
     {
       "type": 0,
-      "value": "建立提供者專屬的 Webhook 端點，並選擇預設的 Silo 個人檔案。"
+      "value": "建立提供者專屬的 Webhook 端點，並選擇預設的 WeFlix 個人檔案。"
     }
   ],
   "web.settings.webhooks.add.embyNamePlaceholder": [
@@ -142900,7 +142900,7 @@
   "web.settings.webhooks.mapping.description": [
     {
       "type": 0,
-      "value": "將每位外部使用者對應至一個 Silo 個人檔案。未對應的使用者會被忽略。"
+      "value": "將每位外部使用者對應至一個 WeFlix 個人檔案。未對應的使用者會被忽略。"
     }
   ],
   "web.settings.webhooks.mapping.empty": [
@@ -143120,7 +143120,7 @@
   "web.settings.webhooks.setup.emby.noteFavorites": [
     {
       "type": 0,
-      "value": "將最愛同步至對應的 Silo 個人檔案。"
+      "value": "將最愛同步至對應的 WeFlix 個人檔案。"
     }
   ],
   "web.settings.webhooks.setup.emby.noteMarkPlayed": [
@@ -143132,7 +143132,7 @@
   "web.settings.webhooks.setup.emby.notePlaybackOther": [
     {
       "type": 0,
-      "value": "Silo 只記錄是否看完，不記錄播放中的狀態。"
+      "value": "WeFlix 只記錄是否看完，不記錄播放中的狀態。"
     }
   ],
   "web.settings.webhooks.setup.emby.notePlaybackStop": [
@@ -143406,7 +143406,7 @@
     },
     {
       "type": 0,
-      "value": " 以同步標記為已播放或未播放的項目。User Data Saved 在播放期間也會觸發，Silo 會忽略這些傳送。請將 "
+      "value": " 以同步標記為已播放或未播放的項目。User Data Saved 在播放期間也會觸發，WeFlix 會忽略這些傳送。請將 "
     },
     {
       "type": 8,
@@ -143420,7 +143420,7 @@
     },
     {
       "type": 0,
-      "value": " 保持關閉：Silo 會忽略此事件，而且它會產生大量流量。"
+      "value": " 保持關閉：WeFlix 會忽略此事件，而且它會產生大量流量。"
     }
   ],
   "web.settings.webhooks.setup.jellyfin.step5": [
@@ -143498,7 +143498,7 @@
   "web.settings.webhooks.setup.plex.step4": [
     {
       "type": 0,
-      "value": "有人手動將項目標記為已觀看或未觀看時，Plex 不會傳送 Webhook，因此只有播放事件會傳到 Silo。"
+      "value": "有人手動將項目標記為已觀看或未觀看時，Plex 不會傳送 Webhook，因此只有播放事件會傳到 WeFlix。"
     }
   ],
   "web.settings.webhooks.setup.title": [
@@ -143594,7 +143594,7 @@
   "web.settings.yourData.import.notAnExport": [
     {
       "type": 0,
-      "value": "此檔案不是 Silo 的個人檔案匯出，或來自較新版本的 Silo。"
+      "value": "此檔案不是 WeFlix 的個人檔案匯出，或來自較新版本的 WeFlix。"
     }
   ],
   "web.settings.yourData.import.title": [
@@ -143814,13 +143814,13 @@
   "web.setup.connect.lede": [
     {
       "type": 0,
-      "value": "Silo 自家的 iOS、Android 和電視 App 開箱即用，也能回應為 Jellyfin 打造的 App。"
+      "value": "WeFlix 自家的 iOS、Android 和電視 App 開箱即用，也能回應為 Jellyfin 打造的 App。"
     }
   ],
   "web.setup.connect.sectionCaption": [
     {
       "type": 0,
-      "value": "Infuse、Findroid、VidHub、Swiftfin 等 App 可透過 Silo 的相容性 API 登入和播放。"
+      "value": "Infuse、Findroid、VidHub、Swiftfin 等 App 可透過 WeFlix 的相容性 API 登入和播放。"
     }
   ],
   "web.setup.connect.sectionTitle": [
@@ -143838,7 +143838,7 @@
   "web.setup.connect.summarySiloOnly": [
     {
       "type": 0,
-      "value": "僅限 Silo App"
+      "value": "僅限 WeFlix App"
     }
   ],
   "web.setup.connect.title": [
@@ -143856,7 +143856,7 @@
   "web.setup.done.ledeEmpty": [
     {
       "type": 0,
-      "value": "準備好後，從管理區新增媒體庫，Silo 就會開始掃描。"
+      "value": "準備好後，從管理區新增媒體庫，WeFlix 就會開始掃描。"
     }
   ],
   "web.setup.done.ledeLibraries": [
@@ -143892,7 +143892,7 @@
   "web.setup.done.start": [
     {
       "type": 0,
-      "value": "開始使用 Silo"
+      "value": "開始使用 WeFlix"
     }
   ],
   "web.setup.done.starting": [
@@ -143904,7 +143904,7 @@
   "web.setup.done.title": [
     {
       "type": 0,
-      "value": "Silo 已就緒"
+      "value": "WeFlix 已就緒"
     }
   ],
   "web.setup.features.downloads": [
@@ -143970,13 +143970,13 @@
   "web.setup.features.onlineMarkersDescription": [
     {
       "type": 0,
-      "value": "TheIntroDB 和 Silo 的標記服務會找出你可以略過的片頭、片尾、前情提要及其他片段。TheIntroDB 預設已安裝。線上標記優先於本機偵測。"
+      "value": "TheIntroDB 和 WeFlix 的標記服務會找出你可以略過的片頭、片尾、前情提要及其他片段。TheIntroDB 預設已安裝。線上標記優先於本機偵測。"
     }
   ],
   "web.setup.features.onlineMarkersLabel": [
     {
       "type": 0,
-      "value": "來自 TheIntroDB 和 Silo 的略過標記"
+      "value": "來自 TheIntroDB 和 WeFlix 的略過標記"
     }
   ],
   "web.setup.features.providerTitle": [
@@ -143988,7 +143988,7 @@
   "web.setup.features.pushDescription": [
     {
       "type": 0,
-      "value": "透過 Silo 的開放原始碼中繼服務傳送至 iOS 和 Android App。預設為開啟。"
+      "value": "透過 WeFlix 的開放原始碼中繼服務傳送至 iOS 和 Android App。預設為開啟。"
     }
   ],
   "web.setup.features.pushDisclosureHide": [
@@ -144042,7 +144042,7 @@
   "web.setup.features.shareMarkersLabel": [
     {
       "type": 0,
-      "value": "與 Silo 分享標記"
+      "value": "與 WeFlix 分享標記"
     }
   ],
   "web.setup.features.storageLabel": [
@@ -144072,7 +144072,7 @@
   "web.setup.features.storageStoredDescription": [
     {
       "type": 0,
-      "value": "Silo 會儲存來自已啟用提供者（例如 TheIntroDB）的標記。「同步線上標記」任務預設每天 03:00（伺服器時間）擷取缺少的標記，並重新整理已儲存的標記。"
+      "value": "WeFlix 會儲存來自已啟用提供者（例如 TheIntroDB）的標記。「同步線上標記」任務預設每天 03:00（伺服器時間）擷取缺少的標記，並重新整理已儲存的標記。"
     }
   ],
   "web.setup.features.summaryNone": [
@@ -144138,7 +144138,7 @@
   "web.setup.library.deleteDescription": [
     {
       "type": 0,
-      "value": "移除這個媒體庫，以及 Silo 為它取得的所有資訊。磁碟上的檔案不受影響。"
+      "value": "移除這個媒體庫，以及 WeFlix 為它取得的所有資訊。磁碟上的檔案不受影響。"
     }
   ],
   "web.setup.library.deleteLabel": [
@@ -144202,7 +144202,7 @@
   "web.setup.library.lede": [
     {
       "type": 0,
-      "value": "將 Silo 指向存放檔案的資料夾。每個媒體庫只存放一種媒體，並依各自的排程掃描。"
+      "value": "將 WeFlix 指向存放檔案的資料夾。每個媒體庫只存放一種媒體，並依各自的排程掃描。"
     }
   ],
   "web.setup.library.listTitle": [
@@ -144372,7 +144372,7 @@
   "web.setup.playback.lede": [
     {
       "type": 0,
-      "value": "當裝置無法直接播放檔案時，Silo 會即時轉換。有 GPU 時負擔很小；沒有 GPU 時則由 CPU 執行。"
+      "value": "當裝置無法直接播放檔案時，WeFlix 會即時轉換。有 GPU 時負擔很小；沒有 GPU 時則由 CPU 執行。"
     }
   ],
   "web.setup.playback.pathsTitle": [
@@ -144408,7 +144408,7 @@
   "web.setup.playback.toneMapCaption": [
     {
       "type": 0,
-      "value": "將 HDR 影片轉換為 SDR，供無法顯示 HDR 的螢幕使用。每種方式都必須先允許，Silo 才會使用。"
+      "value": "將 HDR 影片轉換為 SDR，供無法顯示 HDR 的螢幕使用。每種方式都必須先允許，WeFlix 才會使用。"
     }
   ],
   "web.setup.playback.toneMapTitle": [
@@ -144440,7 +144440,7 @@
   "web.setup.playback.transcodingDescription": [
     {
       "type": 0,
-      "value": "關閉時絕不重新編碼影片。Silo 仍會為有需要的裝置重新封裝檔案及轉換音訊。"
+      "value": "關閉時絕不重新編碼影片。WeFlix 仍會為有需要的裝置重新封裝檔案及轉換音訊。"
     }
   ],
   "web.setup.playback.transcodingLabel": [
@@ -144566,7 +144566,7 @@
   "web.setup.server.trustedProxiesDescription": [
     {
       "type": 0,
-      "value": "Silo 會從這些代理伺服器範圍讀取用戶端的真實位址。留空則只信任私人網路。"
+      "value": "WeFlix 會從這些代理伺服器範圍讀取用戶端的真實位址。留空則只信任私人網路。"
     }
   ],
   "web.setup.server.trustedProxiesLabel": [
@@ -144584,7 +144584,7 @@
   "web.setup.storage.applyingBody": [
     {
       "type": 0,
-      "value": "Silo 正在重新啟動以使用新的儲存空間。重新啟動完成後，設定會繼續進行。"
+      "value": "WeFlix 正在重新啟動以使用新的儲存空間。重新啟動完成後，設定會繼續進行。"
     }
   ],
   "web.setup.storage.applyingTitle": [
@@ -144620,7 +144620,7 @@
   "web.setup.storage.backendDescription": [
     {
       "type": 0,
-      "value": "Silo 存放圖片、字幕和其他媒體庫資源的位置。"
+      "value": "WeFlix 存放圖片、字幕和其他媒體庫資源的位置。"
     }
   ],
   "web.setup.storage.backendLabel": [
@@ -144776,7 +144776,7 @@
   "web.setup.storage.privateLocked": [
     {
       "type": 0,
-      "value": "已鎖定：Silo 會在啟動時記錄已設定的私人儲存貯體，即使它是空的。已儲存的媒體庫資源也會鎖定這個位置。請在「管理 › 伺服器 › 儲存空間」變更。"
+      "value": "已鎖定：WeFlix 會在啟動時記錄已設定的私人儲存貯體，即使它是空的。已儲存的媒體庫資源也會鎖定這個位置。請在「管理 › 伺服器 › 儲存空間」變更。"
     }
   ],
   "web.setup.storage.privateTitle": [
@@ -144872,13 +144872,13 @@
   "web.setup.storage.restartSlowBody": [
     {
       "type": 0,
-      "value": "只有在 Docker、Kubernetes 或 systemd 設定為自動重新啟動 Silo 時，Silo 才會自行重新啟動。否則，請自行再次啟動 Silo。重新啟動完成後，設定會繼續進行。"
+      "value": "只有在 Docker、Kubernetes 或 systemd 設定為自動重新啟動 WeFlix 時，WeFlix 才會自行重新啟動。否則，請自行再次啟動 WeFlix。重新啟動完成後，設定會繼續進行。"
     }
   ],
   "web.setup.storage.restartSlowTitle": [
     {
       "type": 0,
-      "value": "Silo 尚未重新啟動"
+      "value": "WeFlix 尚未重新啟動"
     }
   ],
   "web.setup.storage.saveFailed": [
@@ -145002,7 +145002,7 @@
   "web.setup.subtitles.lede": [
     {
       "type": 0,
-      "value": "當檔案沒有使用者想要的語言字幕時，Silo 可以自動取得。每個來源都需要各自的免費帳號或 API 金鑰。"
+      "value": "當檔案沒有使用者想要的語言字幕時，WeFlix 可以自動取得。每個來源都需要各自的免費帳號或 API 金鑰。"
     }
   ],
   "web.setup.subtitles.listLoadFailed": [
@@ -145901,7 +145901,7 @@
   "web.subtitles.sync.failure.noAudio": [
     {
       "type": 0,
-      "value": "這部影片沒有 Silo 可讀取的音訊。"
+      "value": "這部影片沒有 WeFlix 可讀取的音訊。"
     }
   ],
   "web.subtitles.sync.failure.subtitleChanged": [
@@ -148169,7 +148169,7 @@
   "web.watchTogether.invite.body": [
     {
       "type": 0,
-      "value": "在 Silo App 中開啟這則邀請，或在瀏覽器中繼續。"
+      "value": "在 WeFlix App 中開啟這則邀請，或在瀏覽器中繼續。"
     }
   ],
   "web.watchTogether.invite.continueBrowser": [
@@ -148193,7 +148193,7 @@
   "web.watchTogether.invite.openApp": [
     {
       "type": 0,
-      "value": "在 Silo App 中開啟"
+      "value": "在 WeFlix App 中開啟"
     }
   ],
   "web.watchTogether.invite.title": [

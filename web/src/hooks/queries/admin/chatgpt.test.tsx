@@ -416,7 +416,7 @@ it.each([
   }
 });
 
-it("refreshes an expired Silo token while preserving the captured write authority", async () => {
+it("refreshes an expired WeFlix token while preserving the captured write authority", async () => {
   setRefreshToken("refresh-a");
   const actual = await vi.importActual<typeof import("@/api/v2/request")>("@/api/v2/request");
   request.mockImplementation(actual.v2);

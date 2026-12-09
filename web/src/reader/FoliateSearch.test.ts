@@ -27,7 +27,7 @@ function firstExcerpt(strs: string[], query: string): Excerpt | undefined {
   return findAll(strs, query)[0]?.excerpt;
 }
 
-// The excerpt foliate built before Silo bounded it: whitespace normalized
+// The excerpt foliate built before WeFlix bounded it: whitespace normalized
 // across each whole text node.
 function wholeNodeExcerpt(strs: string[], range: Match["range"]): Pick<Excerpt, "pre" | "post"> {
   const normalize = (str: string) => str.replace(/\s+/g, " ");

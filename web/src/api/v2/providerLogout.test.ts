@@ -53,7 +53,7 @@ it("never navigates to a non-http URL", async () => {
   expect(navigate).not.toHaveBeenCalled();
 });
 
-it("leaves the provider alone when asked to end only the Silo session", async () => {
+it("leaves the provider alone when asked to end only the WeFlix session", async () => {
   const calls = stubFetch(json(200, { end_session_url: "https://id.example.test/logout" }));
   const navigate = vi.fn();
   await endSessionWithProvider("tok", navigate, { withProvider: false });
@@ -61,7 +61,7 @@ it("leaves the provider alone when asked to end only the Silo session", async ()
   expect(navigate).not.toHaveBeenCalled();
 });
 
-it("logs out of Silo when the provider lookup hangs past its bound", async () => {
+it("logs out of WeFlix when the provider lookup hangs past its bound", async () => {
   const bound = new AbortController();
   const timeout = vi.spyOn(AbortSignal, "timeout").mockReturnValue(bound.signal);
   try {

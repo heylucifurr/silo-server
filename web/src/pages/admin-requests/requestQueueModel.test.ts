@@ -39,7 +39,7 @@ describe("requestQueueActions", () => {
       ["cancel", "delete"],
     ],
     // Nothing left to send for it, but an admin can still delete it: the
-    // delete closes the Silo record and removes the request from its server.
+    // delete closes the WeFlix record and removes the request from its server.
     ["approved and sent", { status: "approved", outcome: "active", targets: sent }, ["delete"]],
     ["queued", { status: "queued", outcome: "active", targets: sent }, ["delete"]],
     // Admin cancel accepts only an active request, so a failed one offers Retry alone.

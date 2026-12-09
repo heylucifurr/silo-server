@@ -2299,7 +2299,7 @@
   "settingsManifest.catalog.metadata_language.description": [
     {
       "type": 0,
-      "value": "Rezerves valoda, kurai Silo dod priekšroku nosaukumiem, aprakstiem un attēliem."
+      "value": "Rezerves valoda, kurai WeFlix dod priekšroku nosaukumiem, aprakstiem un attēliem."
     }
   ],
   "settingsManifest.catalog.metadata_language.label": [
@@ -2461,7 +2461,7 @@
   "settingsManifest.playback.audio_language.description": [
     {
       "type": 0,
-      "value": "Izvēlieties, kurai runātajai valodai Silo jādod priekšroka vispirms."
+      "value": "Izvēlieties, kurai runātajai valodai WeFlix jādod priekšroka vispirms."
     }
   ],
   "settingsManifest.playback.audio_language.label": [
@@ -2515,7 +2515,7 @@
   "settingsManifest.playback.auto_skip_intro.description": [
     {
       "type": 0,
-      "value": "Automātiski izlaiž ievadus, ja Silo tos spēj noteikt."
+      "value": "Automātiski izlaiž ievadus, ja WeFlix tos spēj noteikt."
     }
   ],
   "settingsManifest.playback.auto_skip_intro.label": [
@@ -2527,7 +2527,7 @@
   "settingsManifest.playback.auto_skip_recap.description": [
     {
       "type": 0,
-      "value": "Automātiski izlaiž iepriekšējo epizožu kopsavilkumus, ja Silo tos spēj noteikt."
+      "value": "Automātiski izlaiž iepriekšējo epizožu kopsavilkumus, ja WeFlix tos spēj noteikt."
     }
   ],
   "settingsManifest.playback.auto_skip_recap.label": [
@@ -2539,7 +2539,7 @@
   "settingsManifest.playback.buffering_quality_mode.description": [
     {
       "type": 0,
-      "value": "Ko Silo dara ar kvalitāti „Auto”, ja atskaņošana atkārtoti buferizējas. Pirms jūsu izvēlētās kvalitātes pazemināšanas Silo vienmēr jautā."
+      "value": "Ko WeFlix dara ar kvalitāti „Auto”, ja atskaņošana atkārtoti buferizējas. Pirms jūsu izvēlētās kvalitātes pazemināšanas WeFlix vienmēr jautā."
     }
   ],
   "settingsManifest.playback.buffering_quality_mode.label": [
@@ -2647,7 +2647,7 @@
   "settingsManifest.playback.intro_skip_mode.description": [
     {
       "type": 0,
-      "value": "Ko Silo dara, kad sākas ievads: neko nedara, piedāvā pogu „Izlaist ievadu” vai izlaiž to un piedāvā atsaukšanu."
+      "value": "Ko WeFlix dara, kad sākas ievads: neko nedara, piedāvā pogu „Izlaist ievadu” vai izlaiž to un piedāvā atsaukšanu."
     }
   ],
   "settingsManifest.playback.intro_skip_mode.label": [
@@ -2677,7 +2677,7 @@
   "settingsManifest.playback.max_bitrate_kbps.description": [
     {
       "type": 0,
-      "value": "Ierobežo, cik daudz joslas platuma atskaņošana drīkst izmantot. Ja ierobežojuma nav, Silo izvēlas atbilstoši izvēlētajai izšķirtspējai."
+      "value": "Ierobežo, cik daudz joslas platuma atskaņošana drīkst izmantot. Ja ierobežojuma nav, WeFlix izvēlas atbilstoši izvēlētajai izšķirtspējai."
     }
   ],
   "settingsManifest.playback.max_bitrate_kbps.label": [
@@ -2701,7 +2701,7 @@
   "settingsManifest.playback.preferred_quality.description": [
     {
       "type": 0,
-      "value": "Izvēlieties kvalitāti, kurai Silo jādod priekšroka."
+      "value": "Izvēlieties kvalitāti, kurai WeFlix jādod priekšroka."
     }
   ],
   "settingsManifest.playback.preferred_quality.label": [
@@ -2773,7 +2773,7 @@
   "settingsManifest.playback.show_marker_source.description": [
     {
       "type": 0,
-      "value": "Virs pogas „Izlaist ievadu” rāda, no kurienes ir izlaišana: Silo noteikšana, cilvēks vai nodrošinātājs, kas sniedza marķieri."
+      "value": "Virs pogas „Izlaist ievadu” rāda, no kurienes ir izlaišana: WeFlix noteikšana, cilvēks vai nodrošinātājs, kas sniedza marķieri."
     }
   ],
   "settingsManifest.playback.show_marker_source.label": [
@@ -2809,7 +2809,7 @@
   "settingsManifest.playback.subtitle_language.description": [
     {
       "type": 0,
-      "value": "Izvēlieties, kurai subtitru valodai Silo jādod priekšroka vispirms."
+      "value": "Izvēlieties, kurai subtitru valodai WeFlix jādod priekšroka vispirms."
     }
   ],
   "settingsManifest.playback.subtitle_language.label": [
@@ -2827,7 +2827,7 @@
   "settingsManifest.playback.subtitle_mode.description": [
     {
       "type": 0,
-      "value": "Kad Silo jāieslēdz subtitri."
+      "value": "Kad WeFlix jāieslēdz subtitri."
     }
   ],
   "settingsManifest.playback.subtitle_mode.label": [
@@ -3049,7 +3049,7 @@
   "settingsManifest.player.passout_threshold.description": [
     {
       "type": 0,
-      "value": "Cik epizodes tiek automātiski atskaņotas, pirms Silo jautā, vai jūs vēl skatāties. 0 – nekad nejautāt."
+      "value": "Cik epizodes tiek automātiski atskaņotas, pirms WeFlix jautā, vai jūs vēl skatāties. 0 – nekad nejautāt."
     }
   ],
   "settingsManifest.player.passout_threshold.label": [
@@ -3313,7 +3313,7 @@
   "settingsManifest.subtitle.matches_device.description": [
     {
       "type": 0,
-      "value": "Izmantot operētājsistēmas parakstu stilu, nevis Silo stilu."
+      "value": "Izmantot operētājsistēmas parakstu stilu, nevis WeFlix stilu."
     }
   ],
   "settingsManifest.subtitle.matches_device.label": [
@@ -3625,7 +3625,7 @@
   "settingsManifest.ui.theme.description": [
     {
       "type": 0,
-      "value": "Silo saskarnes krāsu motīvs."
+      "value": "WeFlix saskarnes krāsu motīvs."
     }
   ],
   "settingsManifest.ui.theme.label": [
@@ -5549,7 +5549,7 @@
   "web.admin.access.policy.baseline.intro": [
     {
       "type": 0,
-      "value": "Šīs kārtulas tiek piegādātas ar katru Silo laidienu un vienmēr tiek piemērotas – Silo jaunināšana tās atjaunina, neietekmējot jūsu pielāgojumus. Zemāk ir kopsavilkumi; autoritatīvā versija ir Rego avots zem katras kartītes."
+      "value": "Šīs kārtulas tiek piegādātas ar katru WeFlix laidienu un vienmēr tiek piemērotas – WeFlix jaunināšana tās atjaunina, neietekmējot jūsu pielāgojumus. Zemāk ir kopsavilkumi; autoritatīvā versija ir Rego avots zem katras kartītes."
     }
   ],
   "web.admin.access.policy.baseline.loadFailed": [
@@ -6089,7 +6089,7 @@
   "web.admin.access.policy.editor.disabledNote": [
     {
       "type": 0,
-      "value": "Šis pārrakstījums ir atspējots: Silo bāzes politika tiek piemērota bez izmaiņām, līdz pārrakstījumu atkal iespējo pārrakstījumu sarakstā."
+      "value": "Šis pārrakstījums ir atspējots: WeFlix bāzes politika tiek piemērota bez izmaiņām, līdz pārrakstījumu atkal iespējo pārrakstījumu sarakstā."
     }
   ],
   "web.admin.access.policy.editor.editsNotSaved": [
@@ -6691,7 +6691,7 @@
   "web.admin.access.policy.pipeline.baseline.title": [
     {
       "type": 0,
-      "value": "Silo nosaka bāzes līmeni"
+      "value": "WeFlix nosaka bāzes līmeni"
     }
   ],
   "web.admin.access.policy.pipeline.log.detail": [
@@ -6967,7 +6967,7 @@
   "web.admin.access.policy.subtitle": [
     {
       "type": 0,
-      "value": "Mājsaimniecības piekļuves noteikumi: ko Silo atļauj pēc noklusējuma un kur jūs tos padarāt stingrākus."
+      "value": "Mājsaimniecības piekļuves noteikumi: ko WeFlix atļauj pēc noklusējuma un kur jūs tos padarāt stingrākus."
     }
   ],
   "web.admin.access.policy.tab.baseline": [
@@ -10011,7 +10011,7 @@
   "web.admin.autoscan.activity.reason.noLibraryMatch": [
     {
       "type": 0,
-      "value": "Neviena Silo bibliotēkas mape nesatur šo ceļu. Pievienojiet šim avotam ceļu kartējumu vai pārbaudiet bibliotēku mapes."
+      "value": "Neviena WeFlix bibliotēkas mape nesatur šo ceļu. Pievienojiet šim avotam ceļu kartējumu vai pārbaudiet bibliotēku mapes."
     }
   ],
   "web.admin.autoscan.activity.reason.pathAmbiguous": [
@@ -10035,7 +10035,7 @@
   "web.admin.autoscan.activity.reason.pathNotInspectable": [
     {
       "type": 0,
-      "value": "Silo neizdevās pārbaudīt šo ceļu."
+      "value": "WeFlix neizdevās pārbaudīt šo ceļu."
     }
   ],
   "web.admin.autoscan.activity.reason.pathOutsideLibrary": [
@@ -10047,7 +10047,7 @@
   "web.admin.autoscan.activity.reason.pathPermissionDenied": [
     {
       "type": 0,
-      "value": "Silo nav atļaujas lasīt šo ceļu."
+      "value": "WeFlix nav atļaujas lasīt šo ceļu."
     }
   ],
   "web.admin.autoscan.activity.reason.pathRequired": [
@@ -10989,7 +10989,7 @@
   "web.admin.autoscan.connections.picker.reuseHelp": [
     {
       "type": 0,
-      "value": "Silo jau ir šie akreditācijas dati – tie nav jāievada vēlreiz."
+      "value": "WeFlix jau ir šie akreditācijas dati – tie nav jāievada vēlreiz."
     }
   ],
   "web.admin.autoscan.connections.picker.reuseOption": [
@@ -11041,7 +11041,7 @@
   "web.admin.autoscan.page.subtitle": [
     {
       "type": 0,
-      "value": "Silo atkārtoti skenē bibliotēku, tiklīdz kaut kas mainās, negaidot nākamo ieplānoto skenēšanu. Pievienojiet avotu katram objektam, ko vēlaties uzraudzīt."
+      "value": "WeFlix atkārtoti skenē bibliotēku, tiklīdz kaut kas mainās, negaidot nākamo ieplānoto skenēšanu. Pievienojiet avotu katram objektam, ko vēlaties uzraudzīt."
     }
   ],
   "web.admin.autoscan.page.switchLabel": [
@@ -11077,7 +11077,7 @@
   "web.admin.autoscan.pathMapping.poll.description": [
     {
       "type": 0,
-      "value": "Nepieciešams tikai tad, ja šis avots ziņo ceļus, kas atšķiras no tiem, ko redz Silo, piemēram, ja Sonarr darbojas citā konteinerā. Atstājiet tukšu, ja abas puses sakrīt."
+      "value": "Nepieciešams tikai tad, ja šis avots ziņo ceļus, kas atšķiras no tiem, ko redz WeFlix, piemēram, ja Sonarr darbojas citā konteinerā. Atstājiet tukšu, ja abas puses sakrīt."
     }
   ],
   "web.admin.autoscan.pathMapping.poll.empty": [
@@ -11166,7 +11166,7 @@
   "web.admin.autoscan.pathMapping.toLabel": [
     {
       "type": 0,
-      "value": "Ceļš, ko izmanto Silo"
+      "value": "Ceļš, ko izmanto WeFlix"
     }
   ],
   "web.admin.autoscan.pathMapping.webhook.description": [
@@ -11186,7 +11186,7 @@
     },
     {
       "type": 0,
-      "value": " ceļu – savu saknes mapi, nevis lejupielādes klienta darba direktoriju. Ja šī saknes mape atšķiras no ceļa, ko redz Silo, kartējiet to šeit. Abās pusēs vienāds ceļš? Ievadiet to divreiz."
+      "value": " ceļu – savu saknes mapi, nevis lejupielādes klienta darba direktoriju. Ja šī saknes mape atšķiras no ceļa, ko redz WeFlix, kartējiet to šeit. Abās pusēs vienāds ceļš? Ievadiet to divreiz."
     }
   ],
   "web.admin.autoscan.pathMapping.webhook.empty": [
@@ -11335,7 +11335,7 @@
   "web.admin.autoscan.rewrites.unmatched": [
     {
       "type": 0,
-      "value": "Nav Silo atbilstības ("
+      "value": "Nav WeFlix atbilstības ("
     },
     {
       "type": 1,
@@ -11355,7 +11355,7 @@
   "web.admin.autoscan.sourceDialog.addDescription": [
     {
       "type": 0,
-      "value": "Atlasiet, ko Silo jāuzrauga. Katrs avots prasa tikai to, kas tam patiešām nepieciešams."
+      "value": "Atlasiet, ko WeFlix jāuzrauga. Katrs avots prasa tikai to, kas tam patiešām nepieciešams."
     }
   ],
   "web.admin.autoscan.sourceDialog.addSource": [
@@ -11403,13 +11403,13 @@
   "web.admin.autoscan.sourceDialog.delivery.pollDescription": [
     {
       "type": 0,
-      "value": "Silo pārbauda pēc grafika. Darbojas bez izmaiņām pakalpojuma pusē."
+      "value": "WeFlix pārbauda pēc grafika. Darbojas bez izmaiņām pakalpojuma pusē."
     }
   ],
   "web.admin.autoscan.sourceDialog.delivery.pollTitle": [
     {
       "type": 0,
-      "value": "Silo pārbauda pakalpojumu"
+      "value": "WeFlix pārbauda pakalpojumu"
     }
   ],
   "web.admin.autoscan.sourceDialog.delivery.webhookDescription": [
@@ -11421,13 +11421,13 @@
   "web.admin.autoscan.sourceDialog.delivery.webhookTitle": [
     {
       "type": 0,
-      "value": "Pakalpojums paziņo Silo"
+      "value": "Pakalpojums paziņo WeFlix"
     }
   ],
   "web.admin.autoscan.sourceDialog.deliveryLabel": [
     {
       "type": 0,
-      "value": "Kā Silo jāuzzina par izmaiņām?"
+      "value": "Kā WeFlix jāuzzina par izmaiņām?"
     }
   ],
   "web.admin.autoscan.sourceDialog.editTitle": [
@@ -11599,7 +11599,7 @@
   "web.admin.autoscan.sourceDialog.pluginLabel": [
     {
       "type": 0,
-      "value": "Ko Silo jāuzrauga?"
+      "value": "Ko WeFlix jāuzrauga?"
     }
   ],
   "web.admin.autoscan.sourceDialog.problem.chooseServer": [
@@ -12429,7 +12429,7 @@
   "web.admin.autoscan.webhook.instructions.otherTriggers": [
     {
       "type": 0,
-      "value": "Visus pārējos aktivizētājus atstājiet neatzīmētus – Silo tos ignorē."
+      "value": "Visus pārējos aktivizētājus atstājiet neatzīmētus – WeFlix tos ignorē."
     }
   ],
   "web.admin.autoscan.webhook.instructions.pasteURL": [
@@ -12489,7 +12489,7 @@
     },
     {
       "type": 0,
-      "value": " – Silo pieņem testa datus un parādīs piegādi šajā avotā."
+      "value": " – WeFlix pieņem testa datus un parādīs piegādi šajā avotā."
     }
   ],
   "web.admin.autoscan.webhook.instructions.triggersStep": [
@@ -12551,19 +12551,19 @@
   "web.admin.autoscan.webhook.trigger.anyFileDelete": [
     {
       "type": 0,
-      "value": "Jebkurš, ko piedāvā jūsu pakalpojums – ļauj Silo noņemt failus, kurus izņēmāt."
+      "value": "Jebkurš, ko piedāvā jūsu pakalpojums – ļauj WeFlix noņemt failus, kurus izņēmāt."
     }
   ],
   "web.admin.autoscan.webhook.trigger.anyTitleDelete": [
     {
       "type": 0,
-      "value": "Jebkurš, ko piedāvā jūsu pakalpojums – ļauj Silo noņemt nosaukumus, kurus izdzēsāt kopā ar to failiem."
+      "value": "Jebkurš, ko piedāvā jūsu pakalpojums – ļauj WeFlix noņemt nosaukumus, kurus izdzēsāt kopā ar to failiem."
     }
   ],
   "web.admin.autoscan.webhook.trigger.episodeFileDelete": [
     {
       "type": 0,
-      "value": "Ļauj Silo noņemt epizodes, kuras izņēmāt, nevis atstāt nederīgus ierakstus."
+      "value": "Ļauj WeFlix noņemt epizodes, kuras izņēmāt, nevis atstāt nederīgus ierakstus."
     }
   ],
   "web.admin.autoscan.webhook.trigger.fileImport": [
@@ -12581,25 +12581,25 @@
   "web.admin.autoscan.webhook.trigger.movieDelete": [
     {
       "type": 0,
-      "value": "Ļauj Silo noņemt filmu, kuru izdzēsāt kopā ar tās failiem."
+      "value": "Ļauj WeFlix noņemt filmu, kuru izdzēsāt kopā ar tās failiem."
     }
   ],
   "web.admin.autoscan.webhook.trigger.movieFileDelete": [
     {
       "type": 0,
-      "value": "Ļauj Silo noņemt filmas, kuras izņēmāt, nevis atstāt nederīgus ierakstus."
+      "value": "Ļauj WeFlix noņemt filmas, kuras izņēmāt, nevis atstāt nederīgus ierakstus."
     }
   ],
   "web.admin.autoscan.webhook.trigger.rename": [
     {
       "type": 0,
-      "value": "Aktivizējas, kad faili tiek pārdēvēti, lai Silo tos nepazaudētu."
+      "value": "Aktivizējas, kad faili tiek pārdēvēti, lai WeFlix tos nepazaudētu."
     }
   ],
   "web.admin.autoscan.webhook.trigger.seriesDelete": [
     {
       "type": 0,
-      "value": "Ļauj Silo noņemt seriālu, kuru izdzēsāt kopā ar tā failiem."
+      "value": "Ļauj WeFlix noņemt seriālu, kuru izdzēsāt kopā ar tā failiem."
     }
   ],
   "web.admin.autoscan.webhook.triggerHint.listAnd": [
@@ -12749,7 +12749,7 @@
   "web.admin.backups.command.groupDescription": [
     {
       "type": 0,
-      "value": "Tiek aizstāta visa datubāze, tāpēc pirms šīs komandas izpildes apturiet Silo."
+      "value": "Tiek aizstāta visa datubāze, tāpēc pirms šīs komandas izpildes apturiet WeFlix."
     }
   ],
   "web.admin.backups.command.hintBucket": [
@@ -12827,7 +12827,7 @@
   "web.admin.backups.content.introDescription": [
     {
       "type": 0,
-      "value": "Palielina katras kopijas izmēru. Bez tiem Silo analizē sezonu atkārtoti, kad pienāk tās nākamā epizode."
+      "value": "Palielina katras kopijas izmēru. Bez tiem WeFlix analizē sezonu atkārtoti, kad pienāk tās nākamā epizode."
     }
   ],
   "web.admin.backups.content.subtitles": [
@@ -13415,7 +13415,7 @@
   "web.admin.backups.error.noAnswer": [
     {
       "type": 0,
-      "value": "Serveris neatbildēja. Pārbaudiet, vai Silo darbojas, un mēģiniet vēlreiz."
+      "value": "Serveris neatbildēja. Pārbaudiet, vai WeFlix darbojas, un mēģiniet vēlreiz."
     }
   ],
   "web.admin.backups.error.notFound": [
@@ -13427,7 +13427,7 @@
   "web.admin.backups.header.subtitle": [
     {
       "type": 0,
-      "value": "Katru nakti Silo saglabā savu datubāzi un lietotāju augšupielādētos failus."
+      "value": "Katru nakti WeFlix saglabā savu datubāzi un lietotāju augšupielādētos failus."
     }
   ],
   "web.admin.backups.header.title": [
@@ -13507,7 +13507,7 @@
   "web.admin.backups.key.explanation": [
     {
       "type": 0,
-      "value": "Lai atjaunotu kādu no tiem, ir vajadzīga šī servera atslēga SECRET_KEY. Silo nekad nerāda atslēgu un neglabā tās kopiju nekur citur. Ja atslēga ir tikai šī servera .env failā un disks sabojājas, šos dublējumus nevar atjaunot un neviens tos nevarēs atgūt."
+      "value": "Lai atjaunotu kādu no tiem, ir vajadzīga šī servera atslēga SECRET_KEY. WeFlix nekad nerāda atslēgu un neglabā tās kopiju nekur citur. Ja atslēga ir tikai šī servera .env failā un disks sabojājas, šos dublējumus nevar atjaunot un neviens tos nevarēs atgūt."
     }
   ],
   "web.admin.backups.key.heading": [
@@ -13933,7 +13933,7 @@
   "web.admin.backups.location.bucketDescription": [
     {
       "type": 0,
-      "value": "Izmanto Silo privāto S3 segmentu (kopīgu ar avatāriem un diagnostikas pakotnēm), šifrējot ar jūsu atslēgu SECRET_KEY."
+      "value": "Izmanto WeFlix privāto S3 segmentu (kopīgu ar avatāriem un diagnostikas pakotnēm), šifrējot ar jūsu atslēgu SECRET_KEY."
     }
   ],
   "web.admin.backups.location.change": [
@@ -13951,7 +13951,7 @@
   "web.admin.backups.location.localDescription": [
     {
       "type": 0,
-      "value": "Silo datu mapē, tajā pašā diskā, kur datubāze. Pasargā no neveiksmīgas jaunināšanas un kļūdām, bet ne no diska bojājuma."
+      "value": "WeFlix datu mapē, tajā pašā diskā, kur datubāze. Pasargā no neveiksmīgas jaunināšanas un kļūdām, bet ne no diska bojājuma."
     }
   ],
   "web.admin.backups.location.noneDescription": [
@@ -16707,7 +16707,7 @@
   "web.admin.backups.restore.choose.recoveryPoint": [
     {
       "type": 0,
-      "value": "Pirms jebkādām izmaiņām Silo saglabā šī servera pašreizējā stāvokļa dublējumu. Šī kopija ir atkopšanas punkts pilnai atjaunošanai."
+      "value": "Pirms jebkādām izmaiņām WeFlix saglabā šī servera pašreizējā stāvokļa dublējumu. Šī kopija ir atkopšanas punkts pilnai atjaunošanai."
     }
   ],
   "web.admin.backups.restore.choose.review": [
@@ -16803,7 +16803,7 @@
   "web.admin.backups.restore.choose.summaryHeading": [
     {
       "type": 0,
-      "value": "Silo veiks šādas darbības"
+      "value": "WeFlix veiks šādas darbības"
     }
   ],
   "web.admin.backups.restore.counts.blockedLong": [
@@ -17337,7 +17337,7 @@
   "web.admin.backups.restore.heading.withVersion": [
     {
       "type": 0,
-      "value": "ar Silo "
+      "value": "ar WeFlix "
     },
     {
       "type": 1,
@@ -17665,7 +17665,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo izvēlējās arī: "
+              "value": "WeFlix izvēlējās arī: "
             },
             {
               "type": 1,
@@ -17681,7 +17681,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo izvēlējās arī: "
+              "value": "WeFlix izvēlējās arī: "
             },
             {
               "type": 1,
@@ -17697,7 +17697,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo izvēlējās arī: "
+              "value": "WeFlix izvēlējās arī: "
             },
             {
               "type": 1,
@@ -17721,7 +17721,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo noņēma atlasi arī: "
+              "value": "WeFlix noņēma atlasi arī: "
             },
             {
               "type": 1,
@@ -17737,7 +17737,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo noņēma atlasi arī: "
+              "value": "WeFlix noņēma atlasi arī: "
             },
             {
               "type": 1,
@@ -17753,7 +17753,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo noņēma atlasi arī: "
+              "value": "WeFlix noņēma atlasi arī: "
             },
             {
               "type": 1,
@@ -19453,19 +19453,19 @@
   "web.admin.backups.restore.reason.ambiguousAccount": [
     {
       "type": 0,
-      "value": "Šeit tā lietotājvārdam vai e-pasta adresei atbilst vairāki konti, tāpēc Silo nevar noteikt, kurš tas ir."
+      "value": "Šeit tā lietotājvārdam vai e-pasta adresei atbilst vairāki konti, tāpēc WeFlix nevar noteikt, kurš tas ir."
     }
   ],
   "web.admin.backups.restore.reason.ambiguousName": [
     {
       "type": 0,
-      "value": "Šeit šāds nosaukums ir vairākām kolekcijām, tāpēc Silo nevar noteikt, kurai pievienot."
+      "value": "Šeit šāds nosaukums ir vairākām kolekcijām, tāpēc WeFlix nevar noteikt, kurai pievienot."
     }
   ],
   "web.admin.backups.restore.reason.ambiguousProfile": [
     {
       "type": 0,
-      "value": "Šeit šāds nosaukums ir vairākiem šī konta profiliem, tāpēc Silo nevar noteikt, kurš tas ir."
+      "value": "Šeit šāds nosaukums ir vairākiem šī konta profiliem, tāpēc WeFlix nevar noteikt, kurš tas ir."
     }
   ],
   "web.admin.backups.restore.reason.changedSincePreview": [
@@ -19851,7 +19851,7 @@
   "web.admin.backups.restore.reportError.beforeRestoreBackupFailed": [
     {
       "type": 0,
-      "value": "Silo neizdevās vispirms saglabāt šī servera dublējumu, tāpēc nekas netika atjaunots."
+      "value": "WeFlix neizdevās vispirms saglabāt šī servera dublējumu, tāpēc nekas netika atjaunots."
     }
   ],
   "web.admin.backups.restore.reportError.busy": [
@@ -19911,7 +19911,7 @@
   "web.admin.backups.restore.review.duration": [
     {
       "type": 0,
-      "value": "Aizņem aptuveni minūti. Silo vispirms izveido šī servera dublējumu."
+      "value": "Aizņem aptuveni minūti. WeFlix vispirms izveido šī servera dublējumu."
     }
   ],
   "web.admin.backups.restore.review.leftOut": [
@@ -19935,7 +19935,7 @@
   "web.admin.backups.restore.review.refused": [
     {
       "type": 0,
-      "value": "Silo nesāka atjaunošanu. "
+      "value": "WeFlix nesāka atjaunošanu. "
     },
     {
       "type": 1,
@@ -19963,7 +19963,7 @@
   "web.admin.backups.restore.review.unauthenticated": [
     {
       "type": 0,
-      "value": "Silo nevar apstiprināt, ka šis dublējums nav mainīts: tas tika ierakstīts ar citu SECRET_KEY, tāpēc ikviens, kas varēja rakstīt tā krātuvē, varēja to mainīt."
+      "value": "WeFlix nevar apstiprināt, ka šis dublējums nav mainīts: tas tika ierakstīts ar citu SECRET_KEY, tāpēc ikviens, kas varēja rakstīt tā krātuvē, varēja to mainīt."
     }
   ],
   "web.admin.backups.restore.row.collectionAdds": [
@@ -20463,7 +20463,7 @@
   "web.admin.backups.restore.run.backsUpFirst": [
     {
       "type": 0,
-      "value": "Silo vispirms izveido šī servera dublējumu."
+      "value": "WeFlix vispirms izveido šī servera dublējumu."
     }
   ],
   "web.admin.backups.restore.run.canceled": [
@@ -20819,7 +20819,7 @@
   "web.admin.backups.restore.run.stopDescription": [
     {
       "type": 0,
-      "value": "Silo apstāsies pēc pašreizējā vienuma apstrādes. Jau atjaunotie vienumi paliks atjaunoti, un tie būs norādīti atskaitē. To pašu atjaunošanu vēlāk var droši palaist vēlreiz."
+      "value": "WeFlix apstāsies pēc pašreizējā vienuma apstrādes. Jau atjaunotie vienumi paliks atjaunoti, un tie būs norādīti atskaitē. To pašu atjaunošanu vēlāk var droši palaist vēlreiz."
     }
   ],
   "web.admin.backups.restore.run.stopTitle": [
@@ -21089,7 +21089,7 @@
   "web.admin.backups.restore.unverifiedBody": [
     {
       "type": 0,
-      "value": "Tas tika augšupielādēts, izveidots ar citu atslēgu SECRET_KEY vai ar Silo versiju, kas nesaglabāja to, kas vajadzīgs tā pārbaudei. Ikviens, kas varēja mainīt failu, varēja mainīt arī to, ko tas atjauno. Atveriet to tikai tad, ja uzticaties tā avotam. Iestatījumi, kas savieno ar ārējiem pakalpojumiem, un spraudņu iestatījumi no tā nekad netiek atjaunoti."
+      "value": "Tas tika augšupielādēts, izveidots ar citu atslēgu SECRET_KEY vai ar WeFlix versiju, kas nesaglabāja to, kas vajadzīgs tā pārbaudei. Ikviens, kas varēja mainīt failu, varēja mainīt arī to, ko tas atjauno. Atveriet to tikai tad, ja uzticaties tā avotam. Iestatījumi, kas savieno ar ārējiem pakalpojumiem, un spraudņu iestatījumi no tā nekad netiek atjaunoti."
     }
   ],
   "web.admin.backups.restore.unverifiedTitle": [
@@ -21417,7 +21417,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo glabā "
+              "value": "WeFlix glabā "
             },
             {
               "type": 1,
@@ -21433,7 +21433,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo glabā "
+              "value": "WeFlix glabā "
             },
             {
               "type": 1,
@@ -21449,7 +21449,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo glabā "
+              "value": "WeFlix glabā "
             },
             {
               "type": 1,
@@ -22207,7 +22207,7 @@
   "web.admin.backups.settings.loadFailed": [
     {
       "type": 0,
-      "value": "Neizdevās nolasīt dublēšanas iestatījumus. Pārbaudiet, vai Silo darbojas, un mēģiniet vēlreiz."
+      "value": "Neizdevās nolasīt dublēšanas iestatījumus. Pārbaudiet, vai WeFlix darbojas, un mēģiniet vēlreiz."
     }
   ],
   "web.admin.backups.settings.loading": [
@@ -22453,7 +22453,7 @@
   "web.admin.backups.table.siloVersion": [
     {
       "type": 0,
-      "value": "Silo versija"
+      "value": "WeFlix versija"
     }
   ],
   "web.admin.backups.table.size": [
@@ -22585,7 +22585,7 @@
   "web.admin.backups.upload.description": [
     {
       "type": 0,
-      "value": "Izmantojiet atjaunošanas kopas failu. To var iegūt ar pogu „Lejupielādēt” jebkura Silo servera lapā „Dublējumi”."
+      "value": "Izmantojiet atjaunošanas kopas failu. To var iegūt ar pogu „Lejupielādēt” jebkura WeFlix servera lapā „Dublējumi”."
     }
   ],
   "web.admin.backups.upload.drop": [
@@ -22787,7 +22787,7 @@
   "web.admin.backups.upload.noAnswer": [
     {
       "type": 0,
-      "value": "Serveris neatbildēja. Pārbaudiet, vai Silo darbojas."
+      "value": "Serveris neatbildēja. Pārbaudiet, vai WeFlix darbojas."
     }
   ],
   "web.admin.backups.upload.noAnswerShort": [
@@ -22843,7 +22843,7 @@
     },
     {
       "type": 0,
-      "value": ", Silo "
+      "value": ", WeFlix "
     },
     {
       "type": 1,
@@ -22915,13 +22915,13 @@
   "web.admin.backups.upload.rejected.newerSiloTitle": [
     {
       "type": 0,
-      "value": "Šis dublējums ir no jaunākas Silo versijas"
+      "value": "Šis dublējums ir no jaunākas WeFlix versijas"
     }
   ],
   "web.admin.backups.upload.rejected.notRestoreSetBody": [
     {
       "type": 0,
-      "value": "Izmantojiet failu restore-set.tar, kas iegūts ar pogu „Lejupielādēt” Silo servera lapā „Dublējumi”."
+      "value": "Izmantojiet failu restore-set.tar, kas iegūts ar pogu „Lejupielādēt” WeFlix servera lapā „Dublējumi”."
     }
   ],
   "web.admin.backups.upload.rejected.notRestoreSetTitle": [
@@ -23107,7 +23107,7 @@
   "web.admin.backups.uploads.siloVersion": [
     {
       "type": 0,
-      "value": "Silo "
+      "value": "WeFlix "
     },
     {
       "type": 1,
@@ -24811,7 +24811,7 @@
   "web.admin.catalogMaintenance.import.exportJobHelp": [
     {
       "type": 0,
-      "value": "Silo ielādēs atlasītos sākumdatus tieši no konfigurētās operatīvās S3 krātuves."
+      "value": "WeFlix ielādēs atlasītos sākumdatus tieši no konfigurētās operatīvās S3 krātuves."
     }
   ],
   "web.admin.catalogMaintenance.import.filePathHelp": [
@@ -24901,7 +24901,7 @@
     },
     {
       "type": 0,
-      "value": " kataloga sākumdatu URL. Silo to lejupielādēs serverī pirms importēšanas."
+      "value": " kataloga sākumdatu URL. WeFlix to lejupielādēs serverī pirms importēšanas."
     }
   ],
   "web.admin.catalogMaintenance.import.remoteUrlLabel": [
@@ -26341,7 +26341,7 @@
             },
             {
               "type": 0,
-              "value": " pierakstīsies ar šo nodrošinātāja kontu. Kā ārkārtas piekļuves konts tas saglabā savu Silo paroli."
+              "value": " pierakstīsies ar šo nodrošinātāja kontu. Kā ārkārtas piekļuves konts tas saglabā savu WeFlix paroli."
             }
           ]
         },
@@ -26357,7 +26357,7 @@
             },
             {
               "type": 0,
-              "value": " pierakstīsies ar šo nodrošinātāja kontu. Tas saglabā arī savu Silo paroli."
+              "value": " pierakstīsies ar šo nodrošinātāja kontu. Tas saglabā arī savu WeFlix paroli."
             }
           ]
         },
@@ -26471,7 +26471,7 @@
   "web.admin.common.adminUserSignIn.link.subjectHint": [
     {
       "type": 0,
-      "value": "Nodrošinātāja precīzais personas ID, kā to glabā Silo. OpenID Connect: izdevējs un subjekts, savienoti ar | (Entra ID: nomnieka ID un objekta ID). LDAP: direktorija unikālais ID, piemēram, entryUUID vai objectGUID. Silo nekad nesalīdzina pēc vārda vai e-pasta."
+      "value": "Nodrošinātāja precīzais personas ID, kā to glabā WeFlix. OpenID Connect: izdevējs un subjekts, savienoti ar | (Entra ID: nomnieka ID un objekta ID). LDAP: direktorija unikālais ID, piemēram, entryUUID vai objectGUID. WeFlix nekad nesalīdzina pēc vārda vai e-pasta."
     }
   ],
   "web.admin.common.adminUserSignIn.link.subjectPlaceholder": [
@@ -26509,7 +26509,7 @@
     },
     {
       "type": 0,
-      "value": " nevar pierakstīties ar Silo paroli."
+      "value": " nevar pierakstīties ar WeFlix paroli."
     }
   ],
   "web.admin.common.adminUserSignIn.password.on": [
@@ -26523,7 +26523,7 @@
     },
     {
       "type": 0,
-      "value": " var pierakstīties ar Silo paroli."
+      "value": " var pierakstīties ar WeFlix paroli."
     }
   ],
   "web.admin.common.adminUserSignIn.password.set": [
@@ -26575,7 +26575,7 @@
     },
     {
       "type": 0,
-      "value": " nevar pierakstīties ar Silo paroli, līdz tā atkal tiks ieslēgta."
+      "value": " nevar pierakstīties ar WeFlix paroli, līdz tā atkal tiks ieslēgta."
     }
   ],
   "web.admin.common.adminUserSignIn.provider.notEnabled": [
@@ -26701,7 +26701,7 @@
             },
             {
               "type": 0,
-              "value": " Silo lietotnes atslēgas, kas piesaistītas šim nodrošinātāja kontam, tiks noņemtas, un šīs ierīces tiks izrakstītas."
+              "value": " WeFlix lietotnes atslēgas, kas piesaistītas šim nodrošinātāja kontam, tiks noņemtas, un šīs ierīces tiks izrakstītas."
             }
           ]
         },
@@ -26717,7 +26717,7 @@
             },
             {
               "type": 0,
-              "value": " Silo lietotnes atslēgas, kas piesaistītas šim nodrošinātāja kontam (ja tādas ir), tiks noņemtas, un šīs ierīces tiks izrakstītas."
+              "value": " WeFlix lietotnes atslēgas, kas piesaistītas šim nodrošinātāja kontam (ja tādas ir), tiks noņemtas, un šīs ierīces tiks izrakstītas."
             }
           ]
         },
@@ -27166,7 +27166,7 @@
     },
     {
       "type": 0,
-      "value": "; Silo glabā no 1 līdz "
+      "value": "; WeFlix glabā no 1 līdz "
     },
     {
       "type": 1,
@@ -27252,7 +27252,7 @@
     },
     {
       "type": 0,
-      "value": "; Silo glabā ne vairāk kā "
+      "value": "; WeFlix glabā ne vairāk kā "
     },
     {
       "type": 1,
@@ -27320,7 +27320,7 @@
   "web.admin.common.connectionCheck.result.speechNoTimestamps": [
     {
       "type": 0,
-      "value": "Runas pārveides tekstā modelis neatgriež segmentus ar laikspiedoliem, kas Silo nepieciešami subtitru izveidei. Izvēlieties modeli, kas atbalsta segmentu laikspiedolus, piemēram, whisper-1 no OpenAI."
+      "value": "Runas pārveides tekstā modelis neatgriež segmentus ar laikspiedoliem, kas WeFlix nepieciešami subtitru izveidei. Izvēlieties modeli, kas atbalsta segmentu laikspiedolus, piemēram, whisper-1 no OpenAI."
     }
   ],
   "web.admin.common.connectionCheck.result.speechNotFound": [
@@ -27448,13 +27448,13 @@
   "web.admin.common.connectionCheck.result.textAIUnreachable": [
     {
       "type": 0,
-      "value": "Silo neizdevās sasniegt teksta AI nodrošinātāju. Pārbaudiet nodrošinātāja bāzes URL un to, vai šis serveris var ar to izveidot savienojumu."
+      "value": "WeFlix neizdevās sasniegt teksta AI nodrošinātāju. Pārbaudiet nodrošinātāja bāzes URL un to, vai šis serveris var ar to izveidot savienojumu."
     }
   ],
   "web.admin.common.connectionCheck.result.textAIUnusableResponse": [
     {
       "type": 0,
-      "value": "Teksta modelis atgrieza atbildi, ko Silo nevar izmantot. Izvēlieties citu modeli."
+      "value": "Teksta modelis atgrieza atbildi, ko WeFlix nevar izmantot. Izvēlieties citu modeli."
     }
   ],
   "web.admin.common.deviceConnections.bufferingAction.accepted": [
@@ -29256,7 +29256,7 @@
   "web.admin.common.libraryEditor.boxSets.lookupNote": [
     {
       "type": 0,
-      "value": "Filmu sērijas parādās, kad Silo ir noskaidrojis jūsu filmu kolekcijas. Tas notiek fonā pēc saglabāšanas."
+      "value": "Filmu sērijas parādās, kad WeFlix ir noskaidrojis jūsu filmu kolekcijas. Tas notiek fonā pēc saglabāšanas."
     }
   ],
   "web.admin.common.libraryEditor.boxSets.minMovies": [
@@ -29684,7 +29684,7 @@
     },
     {
       "type": 0,
-      "value": " nav seriāla epizožu, Silo tā vietā izmanto nodrošinātāja "
+      "value": " nav seriāla epizožu, WeFlix tā vietā izmanto nodrošinātāja "
     },
     {
       "type": 1,
@@ -30202,7 +30202,7 @@
   "web.admin.common.libraryEditor.section.foldersDescription": [
     {
       "type": 0,
-      "value": "Silo skenē šīs mapes, meklējot multividi, un uzrauga, vai tajās nav izmaiņu."
+      "value": "WeFlix skenē šīs mapes, meklējot multividi, un uzrauga, vai tajās nav izmaiņu."
     }
   ],
   "web.admin.common.libraryEditor.section.general": [
@@ -31804,7 +31804,7 @@
   "web.admin.common.restartServer.confirmDescription": [
     {
       "type": 0,
-      "value": "Silo serveris tiks izslēgts. Tas atsāks darbu automātiski tikai tad, ja to restartē pakalpojumu pārvaldnieks, piemēram, Docker vai systemd; pretējā gadījumā startējiet to vēlreiz manuāli. Aktīvās straumes tiks pārtrauktas."
+      "value": "WeFlix serveris tiks izslēgts. Tas atsāks darbu automātiski tikai tad, ja to restartē pakalpojumu pārvaldnieks, piemēram, Docker vai systemd; pretējā gadījumā startējiet to vēlreiz manuāli. Aktīvās straumes tiks pārtrauktas."
     }
   ],
   "web.admin.common.restartServer.confirmTitle": [
@@ -31822,7 +31822,7 @@
   "web.admin.common.restartServer.shuttingDown": [
     {
       "type": 0,
-      "value": "Silo serveris tiek izslēgts, lai restartētos."
+      "value": "WeFlix serveris tiek izslēgts, lai restartētos."
     }
   ],
   "web.admin.common.scans.entireLibrary": [
@@ -38408,7 +38408,7 @@
   "web.admin.dashboard.widgets.serverResources.siloProcess": [
     {
       "type": 0,
-      "value": "Silo process"
+      "value": "WeFlix process"
     }
   ],
   "web.admin.dashboard.widgets.serverResources.title": [
@@ -42271,7 +42271,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo lietotne ierīcē "
+              "value": "WeFlix lietotne ierīcē "
             },
             {
               "type": 1,
@@ -42287,7 +42287,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo lietotne ierīcē "
+              "value": "WeFlix lietotne ierīcē "
             },
             {
               "type": 1,
@@ -42303,7 +42303,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo lietotne ierīcē "
+              "value": "WeFlix lietotne ierīcē "
             },
             {
               "type": 1,
@@ -42329,7 +42329,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo lietotne profila „"
+              "value": "WeFlix lietotne profila „"
             },
             {
               "type": 1,
@@ -42353,7 +42353,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo lietotne profila „"
+              "value": "WeFlix lietotne profila „"
             },
             {
               "type": 1,
@@ -42377,7 +42377,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo lietotne profila „"
+              "value": "WeFlix lietotne profila „"
             },
             {
               "type": 1,
@@ -43471,7 +43471,7 @@
     },
     {
       "type": 0,
-      "value": ". Ja budžets ir pārsniegts, Silo agrāk dzēš kešatmiņā esošos failus, sākot ar tiem, kas visilgāk nav izmantoti. Faili, kurus vēl gaida kāda ierīce, paliek."
+      "value": ". Ja budžets ir pārsniegts, WeFlix agrāk dzēš kešatmiņā esošos failus, sākot ar tiem, kas visilgāk nav izmantoti. Faili, kurus vēl gaida kāda ierīce, paliek."
     }
   ],
   "web.admin.downloads.location.budgetInput": [
@@ -47302,7 +47302,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Ierīces joprojām tos gaida. Ja tos izdzēsīsiet, Silo tos atkal sagatavos šīm ierīcēm. Lai atbrīvotu vietu neatgriezeniski, tā vietā atsauciet lejupielādes cilnē „Ierīču kopijas”."
+              "value": "Ierīces joprojām tos gaida. Ja tos izdzēsīsiet, WeFlix tos atkal sagatavos šīm ierīcēm. Lai atbrīvotu vietu neatgriezeniski, tā vietā atsauciet lejupielādes cilnē „Ierīču kopijas”."
             }
           ]
         },
@@ -47310,7 +47310,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Kāda ierīce joprojām to gaida. Ja to izdzēsīsiet, Silo to atkal sagatavos šīm ierīcēm. Lai atbrīvotu vietu neatgriezeniski, tā vietā atsauciet lejupielādes cilnē „Ierīču kopijas”."
+              "value": "Kāda ierīce joprojām to gaida. Ja to izdzēsīsiet, WeFlix to atkal sagatavos šīm ierīcēm. Lai atbrīvotu vietu neatgriezeniski, tā vietā atsauciet lejupielādes cilnē „Ierīču kopijas”."
             }
           ]
         },
@@ -47318,7 +47318,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Ierīces joprojām tos gaida. Ja tos izdzēsīsiet, Silo tos atkal sagatavos šīm ierīcēm. Lai atbrīvotu vietu neatgriezeniski, tā vietā atsauciet lejupielādes cilnē „Ierīču kopijas”."
+              "value": "Ierīces joprojām tos gaida. Ja tos izdzēsīsiet, WeFlix tos atkal sagatavos šīm ierīcēm. Lai atbrīvotu vietu neatgriezeniski, tā vietā atsauciet lejupielādes cilnē „Ierīču kopijas”."
             }
           ]
         }
@@ -48810,7 +48810,7 @@
   "web.admin.downloads.presentation.warning.untracked.body": [
     {
       "type": 0,
-      "value": "Silo nav ierakstu par šiem failiem, tāpēc tīrīšana tos nekad nenoņem."
+      "value": "WeFlix nav ierakstu par šiem failiem, tāpēc tīrīšana tos nekad nenoņem."
     }
   ],
   "web.admin.downloads.presentation.warning.untracked.title": [
@@ -49054,7 +49054,7 @@
   "web.admin.downloads.storage.card.recordsDrift": [
     {
       "type": 0,
-      "value": "Silo ierakstos: "
+      "value": "WeFlix ierakstos: "
     },
     {
       "type": 1,
@@ -49076,13 +49076,13 @@
   "web.admin.downloads.storage.card.recordsMatch": [
     {
       "type": 0,
-      "value": "Diskā esošais atbilst Silo ierakstiem"
+      "value": "Diskā esošais atbilst WeFlix ierakstiem"
     }
   ],
   "web.admin.downloads.storage.card.recordsMatchMeasured": [
     {
       "type": 0,
-      "value": "Diskā esošais atbilst Silo ierakstiem · mērīts "
+      "value": "Diskā esošais atbilst WeFlix ierakstiem · mērīts "
     },
     {
       "type": 1,
@@ -49092,7 +49092,7 @@
   "web.admin.downloads.storage.card.recordsUntracked": [
     {
       "type": 0,
-      "value": "Silo ierakstos: "
+      "value": "WeFlix ierakstos: "
     },
     {
       "type": 1,
@@ -49562,7 +49562,7 @@
   "web.admin.downloads.storage.stats.untrackedDetail": [
     {
       "type": 0,
-      "value": "nav Silo ierakstos"
+      "value": "nav WeFlix ierakstos"
     }
   ],
   "web.admin.downloads.storage.status.disabled": [
@@ -49614,7 +49614,7 @@
             },
             {
               "type": 0,
-              "value": " failos. Silo vispirms vēlreiz nolasa direktorija saturu un dzēš tikai tos failus, kuriem neatbilst neviens sagatavotā faila ieraksts un kuros stundas laikā nekas nav rakstīts."
+              "value": " failos. WeFlix vispirms vēlreiz nolasa direktorija saturu un dzēš tikai tos failus, kuriem neatbilst neviens sagatavotā faila ieraksts un kuros stundas laikā nekas nav rakstīts."
             }
           ]
         },
@@ -49638,7 +49638,7 @@
             },
             {
               "type": 0,
-              "value": " failā. Silo vispirms vēlreiz nolasa direktorija saturu un dzēš tikai tos failus, kuriem neatbilst neviens sagatavotā faila ieraksts un kuros stundas laikā nekas nav rakstīts."
+              "value": " failā. WeFlix vispirms vēlreiz nolasa direktorija saturu un dzēš tikai tos failus, kuriem neatbilst neviens sagatavotā faila ieraksts un kuros stundas laikā nekas nav rakstīts."
             }
           ]
         },
@@ -49662,7 +49662,7 @@
             },
             {
               "type": 0,
-              "value": " failos. Silo vispirms vēlreiz nolasa direktorija saturu un dzēš tikai tos failus, kuriem neatbilst neviens sagatavotā faila ieraksts un kuros stundas laikā nekas nav rakstīts."
+              "value": " failos. WeFlix vispirms vēlreiz nolasa direktorija saturu un dzēš tikai tos failus, kuriem neatbilst neviens sagatavotā faila ieraksts un kuros stundas laikā nekas nav rakstīts."
             }
           ]
         }
@@ -51526,7 +51526,7 @@
     },
     {
       "type": 0,
-      "value": " sasaiste ar Silo lietotāju un profilu:"
+      "value": " sasaiste ar WeFlix lietotāju un profilu:"
     }
   ],
   "web.admin.historyImport.discover.noMatches": [
@@ -51588,7 +51588,7 @@
   "web.admin.historyImport.discover.siloUser": [
     {
       "type": 0,
-      "value": "Silo lietotājs"
+      "value": "WeFlix lietotājs"
     }
   ],
   "web.admin.historyImport.discover.start": [
@@ -51788,7 +51788,7 @@
   "web.admin.historyImport.mappings.column.siloUser": [
     {
       "type": 0,
-      "value": "Silo lietotājs"
+      "value": "WeFlix lietotājs"
     }
   ],
   "web.admin.historyImport.mappings.column.sourceUser": [
@@ -51944,7 +51944,7 @@
   "web.admin.historyImport.page.subtitle": [
     {
       "type": 0,
-      "value": "Importējiet skatīšanās vēsturi no ārējiem serveriem Silo lietotāju profilos."
+      "value": "Importējiet skatīšanās vēsturi no ārējiem serveriem WeFlix lietotāju profilos."
     }
   ],
   "web.admin.historyImport.page.title": [
@@ -51962,7 +51962,7 @@
   "web.admin.historyImport.plexLimits.intro": [
     {
       "type": 0,
-      "value": "Silo nolasa šī servera atskaņošanas vēsturi, kurā reģistrēts katrs nosaukums, ko kāds atskaņoja līdz beigām, un laiks. Neko citu Silo neredz, tāpēc netiek importēts:"
+      "value": "WeFlix nolasa šī servera atskaņošanas vēsturi, kurā reģistrēts katrs nosaukums, ko kāds atskaņoja līdz beigām, un laiks. Neko citu WeFlix neredz, tāpēc netiek importēts:"
     }
   ],
   "web.admin.historyImport.plexLimits.markedWatched": [
@@ -52904,7 +52904,7 @@
   "web.admin.historyImport.tokenDialog.apiKeyIntro": [
     {
       "type": 0,
-      "value": "Šī atslēga tiek izmantota, lai atklātu servera lietotājus un importētu viņu skatīšanās vēsturi Silo."
+      "value": "Šī atslēga tiek izmantota, lai atklātu servera lietotājus un importētu viņu skatīšanās vēsturi WeFlix."
     }
   ],
   "web.admin.historyImport.tokenDialog.email": [
@@ -53146,7 +53146,7 @@
   "web.admin.homeRows.more.restoreHelp": [
     {
       "type": 0,
-      "value": "Atjaunot šajā lapā rindas, ar kurām Silo sāk darbu."
+      "value": "Atjaunot šajā lapā rindas, ar kurām WeFlix sāk darbu."
     }
   ],
   "web.admin.homeRows.more.select": [
@@ -53566,7 +53566,7 @@
     },
     {
       "type": 0,
-      "value": ": iespējams, lapa ir atjaunota, bet Silo to nevarēja apstiprināt. Ielādējiet to vēlreiz, lai pārbaudītu."
+      "value": ": iespējams, lapa ir atjaunota, bet WeFlix to nevarēja apstiprināt. Ielādējiet to vēlreiz, lai pārbaudītu."
     }
   ],
   "web.admin.homeRows.row.cantCopyToLibraries": [
@@ -55759,19 +55759,19 @@
   "web.admin.insights.devices.protocol.silo": [
     {
       "type": 0,
-      "value": "Silo lietotnes"
+      "value": "WeFlix lietotnes"
     }
   ],
   "web.admin.insights.devices.protocol.subtitle": [
     {
       "type": 0,
-      "value": "Sesijas no Silo pašu lietotnēm un no lietotnēm, kas savienojas, izmantojot Jellyfin saderību"
+      "value": "Sesijas no WeFlix pašu lietotnēm un no lietotnēm, kas savienojas, izmantojot Jellyfin saderību"
     }
   ],
   "web.admin.insights.devices.protocol.title": [
     {
       "type": 0,
-      "value": "Silo lietotnes pret Jellyfin lietotnēm"
+      "value": "WeFlix lietotnes pret Jellyfin lietotnēm"
     }
   ],
   "web.admin.insights.devices.protocol.total": [
@@ -57953,7 +57953,7 @@
   "web.admin.issues.settings.general.destinationDescription": [
     {
       "type": 0,
-      "value": "Silo vienmēr saglabā visas problēmas. Pievienots izsekotājs arī saņem kopiju un sinhronizē statusa izmaiņas."
+      "value": "WeFlix vienmēr saglabā visas problēmas. Pievienots izsekotājs arī saņem kopiju un sinhronizē statusa izmaiņas."
     }
   ],
   "web.admin.issues.settings.general.enabled": [
@@ -57977,7 +57977,7 @@
   "web.admin.issues.settings.general.siloOnly": [
     {
       "type": 0,
-      "value": "Tikai Silo"
+      "value": "Tikai WeFlix"
     }
   ],
   "web.admin.issues.settings.loadFailed": [
@@ -58830,7 +58830,7 @@
     },
     {
       "type": 0,
-      "value": "”, vairs netiks ar to sinhronizētas. Esošās problēmas paliks Silo serverī un izsekotājā."
+      "value": "”, vairs netiks ar to sinhronizētas. Esošās problēmas paliks WeFlix serverī un izsekotājā."
     }
   ],
   "web.admin.issues.trackers.deleteConfirm.title": [
@@ -59038,7 +59038,7 @@
   "web.admin.issues.trackers.empty": [
     {
       "type": 0,
-      "value": "Vēl nav izsekotāju. Problēmas paliek Silo serverī."
+      "value": "Vēl nav izsekotāju. Problēmas paliek WeFlix serverī."
     }
   ],
   "web.admin.issues.trackers.label": [
@@ -60925,7 +60925,7 @@
   "web.admin.libraries.toast.ignoredDescription": [
     {
       "type": 0,
-      "value": "Silo vairs nemēģinās to saskaņot. To var atjaunot skatā „Ignorēti”."
+      "value": "WeFlix vairs nemēģinās to saskaņot. To var atjaunot skatā „Ignorēti”."
     }
   ],
   "web.admin.libraries.toast.importFailed": [
@@ -61169,7 +61169,7 @@
   "web.admin.libraries.toast.restoredDescription": [
     {
       "type": 0,
-      "value": "Tas atkal ir nesaskaņoto vienumu sarakstā, un Silo mēģinās to saskaņot vēlreiz."
+      "value": "Tas atkal ir nesaskaņoto vienumu sarakstā, un WeFlix mēģinās to saskaņot vēlreiz."
     }
   ],
   "web.admin.libraries.toast.rootOverrideRemoveFailed": [
@@ -61279,7 +61279,7 @@
   "web.admin.libraries.unmatched.ignoreTitle": [
     {
       "type": 0,
-      "value": "Atzīmēt šo vienumu kā apzināti nesaskaņotu: Silo pārtrauc mēģināt to saskaņot un pārvieto to uz skatu „Ignorēti”"
+      "value": "Atzīmēt šo vienumu kā apzināti nesaskaņotu: WeFlix pārtrauc mēģināt to saskaņot un pārvieto to uz skatu „Ignorēti”"
     }
   ],
   "web.admin.libraries.unmatched.restore": [
@@ -61305,7 +61305,7 @@
   "web.admin.libraries.unmatched.restoreTitle": [
     {
       "type": 0,
-      "value": "Atgriezt šo vienumu nesaskaņoto vienumu sarakstā, lai Silo mēģinātu to saskaņot vēlreiz"
+      "value": "Atgriezt šo vienumu nesaskaņoto vienumu sarakstā, lai WeFlix mēģinātu to saskaņot vēlreiz"
     }
   ],
   "web.admin.libraries.unmatched.searchAwaiting": [
@@ -65030,13 +65030,13 @@
   "web.admin.nodes.process.residentLabel": [
     {
       "type": 0,
-      "value": "Silo procesa RAM"
+      "value": "WeFlix procesa RAM"
     }
   ],
   "web.admin.nodes.process.residentTitle": [
     {
       "type": 0,
-      "value": "Šī Silo procesa rezidentā atmiņa, ieskaitot vietējos piešķīrumus un koplietotos kartējumus. Pakārtoto procesu atmiņa tiek uzskaitīta atsevišķi; atņemot Go kaudzi, precīzu vietējo atmiņu neiegūst."
+      "value": "Šī WeFlix procesa rezidentā atmiņa, ieskaitot vietējos piešķīrumus un koplietotos kartējumus. Pakārtoto procesu atmiņa tiek uzskaitīta atsevišķi; atņemot Go kaudzi, precīzu vietējo atmiņu neiegūst."
     }
   ],
   "web.admin.nodes.process.unmeasured": [
@@ -65841,7 +65841,7 @@
   "web.admin.plugins.catalog.groupSilo": [
     {
       "type": 0,
-      "value": "Silo spraudņi"
+      "value": "WeFlix spraudņi"
     }
   ],
   "web.admin.plugins.catalog.noMatches": [
@@ -65859,7 +65859,7 @@
   "web.admin.plugins.communityCatalog.description": [
     {
       "type": 0,
-      "value": "Silo uzturētāji ir pārbaudījuši, ka šie spraudņi darbojas, kā aprakstīts, un ir droši dokumentētajam lietojumam. Tos joprojām uztur un atbalsta kopienas dalībnieki."
+      "value": "WeFlix uzturētāji ir pārbaudījuši, ka šie spraudņi darbojas, kā aprakstīts, un ir droši dokumentētajam lietojumam. Tos joprojām uztur un atbalsta kopienas dalībnieki."
     }
   ],
   "web.admin.plugins.communityCatalog.hideConfirm": [
@@ -66082,7 +66082,7 @@
   "web.admin.plugins.detail.catalogErrorDescription": [
     {
       "type": 0,
-      "value": "Šis spraudnis nav instalēts, un Silo neizdevās nolasīt katalogu, lai to atrastu."
+      "value": "Šis spraudnis nav instalēts, un WeFlix neizdevās nolasīt katalogu, lai to atrastu."
     }
   ],
   "web.admin.plugins.detail.catalogErrorTitle": [
@@ -66106,7 +66106,7 @@
   "web.admin.plugins.detail.installationsErrorDescription": [
     {
       "type": 0,
-      "value": "Silo neizdevās nolasīt instalētos spraudņus. Pēc brīža mēģiniet vēlreiz."
+      "value": "WeFlix neizdevās nolasīt instalētos spraudņus. Pēc brīža mēģiniet vēlreiz."
     }
   ],
   "web.admin.plugins.detail.installationsErrorTitle": [
@@ -66196,7 +66196,7 @@
   "web.admin.plugins.detail.notFoundDescription": [
     {
       "type": 0,
-      "value": "Šis spraudnis nav instalēts un nav nevienā katalogā, ko Silo redz."
+      "value": "Šis spraudnis nav instalēts un nav nevienā katalogā, ko WeFlix redz."
     }
   ],
   "web.admin.plugins.detail.notFoundTitle": [
@@ -66236,7 +66236,7 @@
     },
     {
       "type": 0,
-      "value": " Apstiprinātie kopienas spraudņi ir izslēgti, tāpēc Silo nemeklē jaunas spraudņa „"
+      "value": " Apstiprinātie kopienas spraudņi ir izslēgti, tāpēc WeFlix nemeklē jaunas spraudņa „"
     },
     {
       "type": 1,
@@ -66316,7 +66316,7 @@
     },
     {
       "type": 0,
-      "value": "” ir atspējots, tāpēc Silo nemeklē jaunas spraudņa „"
+      "value": "” ir atspējots, tāpēc WeFlix nemeklē jaunas spraudņa „"
     },
     {
       "type": 1,
@@ -66388,7 +66388,7 @@
     },
     {
       "type": 0,
-      "value": " Tā repozitorijs ir atspējots, tāpēc Silo nemeklē jaunas spraudņa „"
+      "value": " Tā repozitorijs ir atspējots, tāpēc WeFlix nemeklē jaunas spraudņa „"
     },
     {
       "type": 1,
@@ -66510,7 +66510,7 @@
             },
             {
               "type": 0,
-              "value": " Silo to restartēja jau "
+              "value": " WeFlix to restartēja jau "
             },
             {
               "type": 1,
@@ -66544,7 +66544,7 @@
             },
             {
               "type": 0,
-              "value": " Silo to restartēja jau "
+              "value": " WeFlix to restartēja jau "
             },
             {
               "type": 1,
@@ -66578,7 +66578,7 @@
             },
             {
               "type": 0,
-              "value": " Silo to restartēja jau "
+              "value": " WeFlix to restartēja jau "
             },
             {
               "type": 1,
@@ -66622,7 +66622,7 @@
             },
             {
               "type": 0,
-              "value": " Silo to restartēja jau "
+              "value": " WeFlix to restartēja jau "
             },
             {
               "type": 1,
@@ -66664,7 +66664,7 @@
             },
             {
               "type": 0,
-              "value": " Silo to restartēja jau "
+              "value": " WeFlix to restartēja jau "
             },
             {
               "type": 1,
@@ -66706,7 +66706,7 @@
             },
             {
               "type": 0,
-              "value": " Silo to restartēja jau "
+              "value": " WeFlix to restartēja jau "
             },
             {
               "type": 1,
@@ -66758,7 +66758,7 @@
             },
             {
               "type": 0,
-              "value": " Silo to restartēja "
+              "value": " WeFlix to restartēja "
             },
             {
               "type": 1,
@@ -66792,7 +66792,7 @@
             },
             {
               "type": 0,
-              "value": " Silo to restartēja "
+              "value": " WeFlix to restartēja "
             },
             {
               "type": 1,
@@ -66826,7 +66826,7 @@
             },
             {
               "type": 0,
-              "value": " Silo to restartēja "
+              "value": " WeFlix to restartēja "
             },
             {
               "type": 1,
@@ -66864,7 +66864,7 @@
     },
     {
       "type": 0,
-      "value": " Silo mēģinās vēlreiz, kad šis spraudnis nākamreiz būs vajadzīgs."
+      "value": " WeFlix mēģinās vēlreiz, kad šis spraudnis nākamreiz būs vajadzīgs."
     }
   ],
   "web.admin.plugins.detail.tierNotice": [
@@ -66900,7 +66900,7 @@
   "web.admin.plugins.detail.uninstallDescription": [
     {
       "type": 0,
-      "value": "Silo apturēs spraudni un pēc tam noņems tā instalāciju, konfigurāciju un instalētos failus. Šo darbību nevar atsaukt."
+      "value": "WeFlix apturēs spraudni un pēc tam noņems tā instalāciju, konfigurāciju un instalētos failus. Šo darbību nevar atsaukt."
     }
   ],
   "web.admin.plugins.detail.uninstallMenu": [
@@ -66936,7 +66936,7 @@
       "children": [
         {
           "type": 0,
-          "value": "Silo neizdevās atjaunināt spraudni „"
+          "value": "WeFlix neizdevās atjaunināt spraudni „"
         },
         {
           "type": 1,
@@ -67516,7 +67516,7 @@
   "web.admin.plugins.page.subtitle": [
     {
       "type": 0,
-      "value": "Pievienojiet Silo serverim metadatu avotus, atskaņošanas marķierus, pieprasījumu maršrutēšanu un skatīšanās sinhronizāciju."
+      "value": "Pievienojiet WeFlix serverim metadatu avotus, atskaņošanas marķierus, pieprasījumu maršrutēšanu un skatīšanās sinhronizāciju."
     }
   ],
   "web.admin.plugins.page.title": [
@@ -67830,13 +67830,13 @@
   "web.admin.plugins.repositories.description": [
     {
       "type": 0,
-      "value": "Vietas, kur Silo meklē spraudņus."
+      "value": "Vietas, kur WeFlix meklē spraudņus."
     }
   ],
   "web.admin.plugins.repositories.dialogDescription": [
     {
       "type": 0,
-      "value": "Pievienojiet Silo kataloga indeksa URL vai tiešu GitHub, GitLab, Forgejo vai Gitea spraudņa repozitoriju automātiskiem atjauninājumiem."
+      "value": "Pievienojiet WeFlix kataloga indeksa URL vai tiešu GitHub, GitLab, Forgejo vai Gitea spraudņa repozitoriju automātiskiem atjauninājumiem."
     }
   ],
   "web.admin.plugins.repositories.disable": [
@@ -67886,7 +67886,7 @@
   "web.admin.plugins.repositories.forgeHint": [
     {
       "type": 0,
-      "value": "Silo nolasa laidienus, kuros ir platformu binārie faili (piemēram, plugin-linux-amd64), checksums.txt un manifest.json (pievienots laidienam vai atrodams repozitorijā pie laidiena taga)."
+      "value": "WeFlix nolasa laidienus, kuros ir platformu binārie faili (piemēram, plugin-linux-amd64), checksums.txt un manifest.json (pievienots laidienam vai atrodams repozitorijā pie laidiena taga)."
     }
   ],
   "web.admin.plugins.repositories.heading": [
@@ -67904,7 +67904,7 @@
   "web.admin.plugins.repositories.managed": [
     {
       "type": 0,
-      "value": "Pārvalda Silo"
+      "value": "Pārvalda WeFlix"
     }
   ],
   "web.admin.plugins.repositories.name": [
@@ -68190,7 +68190,7 @@
   "web.admin.plugins.source.approvedCommunityNotice": [
     {
       "type": 0,
-      "value": "Silo uzturētāji ir pārbaudījuši, ka tas darbojas, kā aprakstīts, un ir drošs dokumentētajam lietojumam. To uztur un atbalsta tā autors, nevis Silo projekts."
+      "value": "WeFlix uzturētāji ir pārbaudījuši, ka tas darbojas, kā aprakstīts, un ir drošs dokumentētajam lietojumam. To uztur un atbalsta tā autors, nevis WeFlix projekts."
     }
   ],
   "web.admin.plugins.source.external": [
@@ -68202,13 +68202,13 @@
   "web.admin.plugins.source.externalNotice": [
     {
       "type": 0,
-      "value": "Silo nav pārbaudījis šo spraudni. Tas ir no jūsu pievienota repozitorija, tāpēc palaidiet to tikai tad, ja uzticaties tā avotam."
+      "value": "WeFlix nav pārbaudījis šo spraudni. Tas ir no jūsu pievienota repozitorija, tāpēc palaidiet to tikai tad, ja uzticaties tā avotam."
     }
   ],
   "web.admin.plugins.source.silo": [
     {
       "type": 0,
-      "value": "Uztur Silo"
+      "value": "Uztur WeFlix"
     }
   ],
   "web.admin.plugins.source.unverified": [
@@ -68220,7 +68220,7 @@
   "web.admin.plugins.source.unverifiedNotice": [
     {
       "type": 0,
-      "value": "Tas nav saistīts ne ar vienu no jūsu katalogiem, tāpēc Silo nevar to pārbaudīt vai meklēt tam atjauninājumus. Palaidiet to tikai tad, ja uzticaties tā avotam. Lai to atjauninātu, augšupielādējiet jauno versiju."
+      "value": "Tas nav saistīts ne ar vienu no jūsu katalogiem, tāpēc WeFlix nevar to pārbaudīt vai meklēt tam atjauninājumus. Palaidiet to tikai tad, ja uzticaties tā avotam. Lai to atjauninātu, augšupielādējiet jauno versiju."
     }
   ],
   "web.admin.plugins.status.missing": [
@@ -68722,7 +68722,7 @@
   "web.admin.recommendations.external.skipNoLock": [
     {
       "type": 0,
-      "value": "Vispirms palaidiet darbu „Iegulumi”, lai Silo būtu bibliotēkas vektori, ar kuriem salīdzināt."
+      "value": "Vispirms palaidiet darbu „Iegulumi”, lai WeFlix būtu bibliotēkas vektori, ar kuriem salīdzināt."
     }
   ],
   "web.admin.recommendations.external.skipNoProvider": [
@@ -69180,7 +69180,7 @@
   "web.admin.recommendations.lock.body": [
     {
       "type": 0,
-      "value": "Silo tiek piesaistīts pirmajam izmantotajam iegulumu modelim, lai visi saglabātie iegulumi paliktu saderīgi."
+      "value": "WeFlix tiek piesaistīts pirmajam izmantotajam iegulumu modelim, lai visi saglabātie iegulumi paliktu saderīgi."
     }
   ],
   "web.admin.recommendations.lock.model": [
@@ -71343,7 +71343,7 @@
   "web.admin.requests.discoverPage.notice.default": [
     {
       "type": 0,
-      "value": "Šis ir noklusējuma izkārtojums, kas atbilst Silo noklusējumiem, līdz jūs to maināt."
+      "value": "Šis ir noklusējuma izkārtojums, kas atbilst WeFlix noklusējumiem, līdz jūs to maināt."
     }
   ],
   "web.admin.requests.discoverPage.notice.full": [
@@ -71440,13 +71440,13 @@
   "web.admin.requests.discoverPage.restore.description": [
     {
       "type": 0,
-      "value": "Visiem lietotājiem lapā „Atklāt” tiek atjaunotas Silo sākotnējās rindas."
+      "value": "Visiem lietotājiem lapā „Atklāt” tiek atjaunotas WeFlix sākotnējās rindas."
     }
   ],
   "web.admin.requests.discoverPage.restore.followsDefaults": [
     {
       "type": 0,
-      "value": "Lapa atkal atbilst Silo noklusējumiem, līdz jūs to maināt."
+      "value": "Lapa atkal atbilst WeFlix noklusējumiem, līdz jūs to maināt."
     }
   ],
   "web.admin.requests.discoverPage.restore.title": [
@@ -72693,7 +72693,7 @@
   "web.admin.requests.rowDialog.tmdbListLinkHelp": [
     {
       "type": 0,
-      "value": "Ielīmējiet publisku sarakstu no themoviedb.org. Silo to nolasa vēlreiz aptuveni ik pēc 12 stundām."
+      "value": "Ielīmējiet publisku sarakstu no themoviedb.org. WeFlix to nolasa vēlreiz aptuveni ik pēc 12 stundām."
     }
   ],
   "web.admin.requests.target.failed": [
@@ -73583,7 +73583,7 @@
   "web.admin.sessions.playback.toast.pauseFallback": [
     {
       "type": 0,
-      "value": "Pauzes komandu neizdevās tieši nogādāt atskaņotājam. Tā vietā Silo drīz beigs sesiju."
+      "value": "Pauzes komandu neizdevās tieši nogādāt atskaņotājam. Tā vietā WeFlix drīz beigs sesiju."
     }
   ],
   "web.admin.sessions.playback.toast.pauseSent": [
@@ -73633,7 +73633,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Jūsu iepriekšējais pauzes pieprasījums jau tika pieņemts. Silo nevarēja sasniegt atskaņotāju un ieplānoja sesijas beigšanu. Lai nosūtītu jaunu komandu, vēlreiz izvēlieties „Pauzēt”."
+              "value": "Jūsu iepriekšējais pauzes pieprasījums jau tika pieņemts. WeFlix nevarēja sasniegt atskaņotāju un ieplānoja sesijas beigšanu. Lai nosūtītu jaunu komandu, vēlreiz izvēlieties „Pauzēt”."
             }
           ]
         },
@@ -73641,7 +73641,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Jūsu iepriekšējais turpināšanas pieprasījums jau tika pieņemts. Silo nevarēja sasniegt atskaņotāju un ieplānoja sesijas beigšanu. Lai nosūtītu jaunu komandu, vēlreiz izvēlieties „Turpināt”."
+              "value": "Jūsu iepriekšējais turpināšanas pieprasījums jau tika pieņemts. WeFlix nevarēja sasniegt atskaņotāju un ieplānoja sesijas beigšanu. Lai nosūtītu jaunu komandu, vēlreiz izvēlieties „Turpināt”."
             }
           ]
         },
@@ -73649,7 +73649,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Jūsu iepriekšējais apturēšanas pieprasījums jau tika pieņemts. Silo nevarēja sasniegt atskaņotāju un ieplānoja sesijas beigšanu. Lai nosūtītu jaunu komandu, vēlreiz izvēlieties „Apturēt”."
+              "value": "Jūsu iepriekšējais apturēšanas pieprasījums jau tika pieņemts. WeFlix nevarēja sasniegt atskaņotāju un ieplānoja sesijas beigšanu. Lai nosūtītu jaunu komandu, vēlreiz izvēlieties „Apturēt”."
             }
           ]
         }
@@ -73659,7 +73659,7 @@
   "web.admin.sessions.playback.toast.resumeFallback": [
     {
       "type": 0,
-      "value": "Turpināšanas komandu neizdevās tieši nogādāt atskaņotājam. Tā vietā Silo drīz beigs sesiju."
+      "value": "Turpināšanas komandu neizdevās tieši nogādāt atskaņotājam. Tā vietā WeFlix drīz beigs sesiju."
     }
   ],
   "web.admin.sessions.playback.toast.resumeSent": [
@@ -73671,7 +73671,7 @@
   "web.admin.sessions.playback.toast.stopFallback": [
     {
       "type": 0,
-      "value": "Apturēšanas komandu neizdevās tieši nogādāt atskaņotājam. Tā vietā Silo drīz beigs sesiju."
+      "value": "Apturēšanas komandu neizdevās tieši nogādāt atskaņotājam. Tā vietā WeFlix drīz beigs sesiju."
     }
   ],
   "web.admin.sessions.playback.toast.stopSent": [
@@ -73683,7 +73683,7 @@
   "web.admin.sessions.playback.toast.terminateFallback": [
     {
       "type": 0,
-      "value": "Pārtraukšanas komandu neizdevās tieši nogādāt atskaņotājam. Tā vietā Silo drīz beigs sesiju."
+      "value": "Pārtraukšanas komandu neizdevās tieši nogādāt atskaņotājam. Tā vietā WeFlix drīz beigs sesiju."
     }
   ],
   "web.admin.sessions.playback.toast.terminateReceipt": [
@@ -73925,7 +73925,7 @@
   "web.admin.settings.ai.chatgptConnection.deadline": [
     {
       "type": 0,
-      "value": "Pabeidziet desmit minūšu laikā. Silo droši glabā savienotā konta akreditācijas datus jūsu serverī."
+      "value": "Pabeidziet desmit minūšu laikā. WeFlix droši glabā savienotā konta akreditācijas datus jūsu serverī."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.dialogDescription": [
@@ -73981,7 +73981,7 @@
   "web.admin.settings.ai.chatgptConnection.disconnectedLocally": [
     {
       "type": 0,
-      "value": "Konts ir noņemts no Silo, taču ChatGPT nevarēja apstiprināt atvienošanu. Pārbaudiet ChatGPT lietojuma iestatījumus, lai tur atsauktu piekļuvi."
+      "value": "Konts ir noņemts no WeFlix, taču ChatGPT nevarēja apstiprināt atvienošanu. Pārbaudiet ChatGPT lietojuma iestatījumus, lai tur atsauktu piekļuvi."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.gotIt": [
@@ -74073,7 +74073,7 @@
   "web.admin.settings.ai.chatgptConnection.step1": [
     {
       "type": 0,
-      "value": "Atveriet ChatGPT un atļaujiet Silo izmantot jūsu plānu."
+      "value": "Atveriet ChatGPT un atļaujiet WeFlix izmantot jūsu plānu."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.step2": [
@@ -74113,7 +74113,7 @@
   "web.admin.settings.ai.chatgptConnection.welcomeDescription": [
     {
       "type": 0,
-      "value": "Atbilstošie Silo teksta AI pieprasījumi izmanto jūsu ChatGPT plānu. Silo piekļuvi un lietojuma limitus varat pārvaldīt ChatGPT iestatījumos."
+      "value": "Atbilstošie WeFlix teksta AI pieprasījumi izmanto jūsu ChatGPT plānu. WeFlix piekļuvi un lietojuma limitus varat pārvaldīt ChatGPT iestatījumos."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.welcomeTitle": [
@@ -74541,7 +74541,7 @@
   "web.admin.settings.ai.providers.baseUrlLocal": [
     {
       "type": 0,
-      "value": "Izmantojiet URL, ko Silo var sasniegt. Docker vidē localhost norāda uz pašu Silo konteineri."
+      "value": "Izmantojiet URL, ko WeFlix var sasniegt. Docker vidē localhost norāda uz pašu WeFlix konteineri."
     }
   ],
   "web.admin.settings.ai.providers.baseUrlProxy": [
@@ -75684,7 +75684,7 @@
   "web.admin.settings.appearance.restoreDialog.description": [
     {
       "type": 0,
-      "value": "Atiestata visa servera emblēmu noklusējumus uz Silo iebūvētajiem iestatījumiem. Jūsu galvenais emblēmu slēdzis paliek nemainīts, un nekas nestājas spēkā, kamēr nesaglabājat izmaiņas."
+      "value": "Atiestata visa servera emblēmu noklusējumus uz WeFlix iebūvētajiem iestatījumiem. Jūsu galvenais emblēmu slēdzis paliek nemainīts, un nekas nestājas spēkā, kamēr nesaglabājat izmaiņas."
     }
   ],
   "web.admin.settings.appearance.restoreDialog.title": [
@@ -75882,7 +75882,7 @@
   "web.admin.settings.compatibilityProxies.advanced.webDirDescription": [
     {
       "type": 0,
-      "value": "Pēc noklusējuma – Silo pārvaldītā mape."
+      "value": "Pēc noklusējuma – WeFlix pārvaldītā mape."
     }
   ],
   "web.admin.settings.compatibilityProxies.advanced.webVersion": [
@@ -76492,7 +76492,7 @@
   "web.admin.settings.email.mailServerDescription": [
     {
       "type": 0,
-      "value": "Caur to Silo sūta ielūgumus, paroles atiestatīšanas saites un paziņojumus e-pastā."
+      "value": "Caur to WeFlix sūta ielūgumus, paroles atiestatīšanas saites un paziņojumus e-pastā."
     }
   ],
   "web.admin.settings.email.password": [
@@ -76660,7 +76660,7 @@
   "web.admin.settings.general.network.lanDiscovery.description": [
     {
       "type": 0,
-      "value": "Ļauj Silo lietotnēm tajā pašā tīklā automātiski atrast šo serveri. Nepieciešams tīkls ar multiraides atbalstu (Docker vidē izmantojiet host režīmu, nevis noklusējuma bridge)."
+      "value": "Ļauj WeFlix lietotnēm tajā pašā tīklā automātiski atrast šo serveri. Nepieciešams tīkls ar multiraides atbalstu (Docker vidē izmantojiet host režīmu, nevis noklusējuma bridge)."
     }
   ],
   "web.admin.settings.general.network.lanDiscovery.label": [
@@ -76684,7 +76684,7 @@
   "web.admin.settings.general.network.publicUrl.description": [
     {
       "type": 0,
-      "value": "HTTPS adrese, ko izmanto piekļuvei Silo. Nepieciešama WebSocket savienojumiem, pierakstīšanās pāradresācijām un e-pasta saitēm."
+      "value": "HTTPS adrese, ko izmanto piekļuvei WeFlix. Nepieciešama WebSocket savienojumiem, pierakstīšanās pāradresācijām un e-pasta saitēm."
     }
   ],
   "web.admin.settings.general.network.publicUrl.label": [
@@ -77270,7 +77270,7 @@
   "web.admin.settings.invitations.create.emailOptionBody": [
     {
       "type": 0,
-      "value": "Silo nosūta saiti pa e-pastu. Varat to arī nokopēt."
+      "value": "WeFlix nosūta saiti pa e-pastu. Varat to arī nokopēt."
     }
   ],
   "web.admin.settings.invitations.create.emailOptionUnavailable": [
@@ -78238,7 +78238,7 @@
   "web.admin.settings.lib.externalSignIn.checkStatus.unavailable": [
     {
       "type": 0,
-      "value": "Neizdevās sazināties ar nodrošinātāju; Silo mēģinās vēlreiz nākamajā atsvaidzināšanas reizē"
+      "value": "Neizdevās sazināties ar nodrošinātāju; WeFlix mēģinās vēlreiz nākamajā atsvaidzināšanas reizē"
     }
   ],
   "web.admin.settings.lib.externalSignIn.checkStatus.unsupported": [
@@ -78286,7 +78286,7 @@
   "web.admin.settings.lib.externalSignIn.problem.identityLinkedElsewhere": [
     {
       "type": 0,
-      "value": "Šis nodrošinātāja konts jau ir savienots ar citu Silo kontu. Vispirms atsaistiet to tur."
+      "value": "Šis nodrošinātāja konts jau ir savienots ar citu WeFlix kontu. Vispirms atsaistiet to tur."
     }
   ],
   "web.admin.settings.lib.externalSignIn.problem.lastSignInMethod": [
@@ -78428,7 +78428,7 @@
   "web.admin.settings.libraryMetadata.scanning.imageWorkers.description": [
     {
       "type": 0,
-      "value": "Cik noformējuma attēlu Silo kodē vienlaikus. 0 izmanto vienu katram CPU kodolam."
+      "value": "Cik noformējuma attēlu WeFlix kodē vienlaikus. 0 izmanto vienu katram CPU kodolam."
     }
   ],
   "web.admin.settings.libraryMetadata.scanning.imageWorkers.label": [
@@ -78452,7 +78452,7 @@
   "web.admin.settings.libraryMetadata.scanning.matcherWorkers.description": [
     {
       "type": 0,
-      "value": "Cik vienumu Silo vienlaikus saskaņo ar metadatu nodrošinātājiem."
+      "value": "Cik vienumu WeFlix vienlaikus saskaņo ar metadatu nodrošinātājiem."
     }
   ],
   "web.admin.settings.libraryMetadata.scanning.matcherWorkers.label": [
@@ -78494,7 +78494,7 @@
   "web.admin.settings.libraryMetadata.scanning.scannerWorkers.description": [
     {
       "type": 0,
-      "value": "Cik failu Silo nolasa vienlaikus."
+      "value": "Cik failu WeFlix nolasa vienlaikus."
     }
   ],
   "web.admin.settings.libraryMetadata.scanning.scannerWorkers.label": [
@@ -78834,7 +78834,7 @@
   "web.admin.settings.markers.provider.priorityDescription": [
     {
       "type": 0,
-      "value": "Silo izmanto marķieri ar augstāko ticamību. Ja diviem nodrošinātājiem ticamība ir vienāda, priekšroka tiek dota mazākajam skaitlim."
+      "value": "WeFlix izmanto marķieri ar augstāko ticamību. Ja diviem nodrošinātājiem ticamība ir vienāda, priekšroka tiek dota mazākajam skaitlim."
     }
   ],
   "web.admin.settings.markers.provider.priorityInvalid": [
@@ -80072,7 +80072,7 @@
   "web.admin.settings.network.direct.stunServers.description": [
     {
       "type": 0,
-      "value": "Līdz 8 serveriem, kas paziņo Silo tā publisko adresi; ja to nav, Silo izmanto noklusējuma serverus."
+      "value": "Līdz 8 serveriem, kas paziņo WeFlix tā publisko adresi; ja to nav, WeFlix izmanto noklusējuma serverus."
     }
   ],
   "web.admin.settings.network.direct.stunServers.label": [
@@ -80300,7 +80300,7 @@
   "web.admin.settings.network.provider.description": [
     {
       "type": 0,
-      "value": "Piekļūstiet Silo, izmantojot savu "
+      "value": "Piekļūstiet WeFlix, izmantojot savu "
     },
     {
       "type": 1,
@@ -80524,7 +80524,7 @@
   "web.admin.settings.nodeRouting.presets.standard": [
     {
       "type": 0,
-      "value": "Silo noklusējumi"
+      "value": "WeFlix noklusējumi"
     }
   ],
   "web.admin.settings.nodeRouting.preview.apiOnly": [
@@ -80628,7 +80628,7 @@
   "web.admin.settings.notifications.deliveryDescription": [
     {
       "type": 0,
-      "value": "Izvēlieties, kur Silo sūta paziņojumus. Varat konfigurēt jebkuru kanālu, pirms to ieslēdzat."
+      "value": "Izvēlieties, kur WeFlix sūta paziņojumus. Varat konfigurēt jebkuru kanālu, pirms to ieslēdzat."
     }
   ],
   "web.admin.settings.notifications.digestHour": [
@@ -80834,7 +80834,7 @@
     },
     {
       "type": 0,
-      "value": " – Silo nekad neveido savienojumu ar vārteju; tas tikai sūta tiešās ziņas."
+      "value": " – WeFlix nekad neveido savienojumu ar vārteju; tas tikai sūta tiešās ziņas."
     }
   ],
   "web.admin.settings.notifications.discord.guideCreate": [
@@ -81174,7 +81174,7 @@
   "web.admin.settings.notifications.email.mailMissingStatus": [
     {
       "type": 0,
-      "value": "Pasta serveris vēl nav konfigurēts. Silo nevar sūtīt e-pasta ziņojumus, kamēr to neiestatīsiet sadaļā "
+      "value": "Pasta serveris vēl nav konfigurēts. WeFlix nevar sūtīt e-pasta ziņojumus, kamēr to neiestatīsiet sadaļā "
     },
     {
       "type": 8,
@@ -81374,19 +81374,19 @@
   "web.admin.settings.notifications.relay.description": [
     {
       "type": 0,
-      "value": "Push paziņojumi iOS un Android lietotnēm caur Silo retranslatoru (APNs un FCM)."
+      "value": "Push paziņojumi iOS un Android lietotnēm caur WeFlix retranslatoru (APNs un FCM)."
     }
   ],
   "web.admin.settings.notifications.relay.expirationUnknown": [
     {
       "type": 0,
-      "value": "Akreditācijas datu derīguma termiņš nav zināms. Silo tos atsvaidzina automātiski."
+      "value": "Akreditācijas datu derīguma termiņš nav zināms. WeFlix tos atsvaidzina automātiski."
     }
   ],
   "web.admin.settings.notifications.relay.expired": [
     {
       "type": 0,
-      "value": "Akreditācijas datu derīguma termiņš ir beidzies. Silo tos atjaunos pirms nākamā push paziņojuma."
+      "value": "Akreditācijas datu derīguma termiņš ir beidzies. WeFlix tos atjaunos pirms nākamā push paziņojuma."
     }
   ],
   "web.admin.settings.notifications.relay.expires": [
@@ -81400,7 +81400,7 @@
     },
     {
       "type": 0,
-      "value": ". Silo tos atjauno automātiski."
+      "value": ". WeFlix tos atjauno automātiski."
     }
   ],
   "web.admin.settings.notifications.relay.noCredential": [
@@ -81412,7 +81412,7 @@
   "web.admin.settings.notifications.relay.notRegistered": [
     {
       "type": 0,
-      "value": "Vēl nav reģistrēts. Silo reģistrējas automātiski, sūtot pirmo push paziņojumu."
+      "value": "Vēl nav reģistrēts. WeFlix reģistrējas automātiski, sūtot pirmo push paziņojumu."
     }
   ],
   "web.admin.settings.notifications.relay.ready": [
@@ -81626,7 +81626,7 @@
   "web.admin.settings.notifications.serverChannels.deleteDescription": [
     {
       "type": 0,
-      "value": "Silo vairs nepublicēs servera notikumus šajā kanālā. Šo darbību nevar atsaukt."
+      "value": "WeFlix vairs nepublicēs servera notikumus šajā kanālā. Šo darbību nevar atsaukt."
     }
   ],
   "web.admin.settings.notifications.serverChannels.deleteTitle": [
@@ -82366,7 +82366,7 @@
   "web.admin.settings.notifications.serverChannelsCard.mentionRequesterDescription": [
     {
       "type": 0,
-      "value": "Nesaistītiem kontiem tā vietā tiek rādīts Silo lietotājvārds."
+      "value": "Nesaistītiem kontiem tā vietā tiek rādīts WeFlix lietotājvārds."
     }
   ],
   "web.admin.settings.notifications.serverChannelsCard.title": [
@@ -82584,7 +82584,7 @@
   "web.admin.settings.playback.hwAccel.description": [
     {
       "type": 0,
-      "value": "Opcija „Auto” izvēlas labāko ierīci. Ja GPU pārkodēšanu neizdodas sākt, Silo izmēģina CPU dekodēšanu ar GPU kodēšanu, pirms pāriet uz programmatūras pārkodēšanu."
+      "value": "Opcija „Auto” izvēlas labāko ierīci. Ja GPU pārkodēšanu neizdodas sākt, WeFlix izmēģina CPU dekodēšanu ar GPU kodēšanu, pirms pāriet uz programmatūras pārkodēšanu."
     }
   ],
   "web.admin.settings.playback.hwAccel.detected": [
@@ -82674,7 +82674,7 @@
     },
     {
       "type": 0,
-      "value": ", Silo jādarbojas tieši macOS sistēmā, nevis Docker konteinerā"
+      "value": ", WeFlix jādarbojas tieši macOS sistēmā, nevis Docker konteinerā"
     }
   ],
   "web.admin.settings.playback.hwAccel.needsNativeMacNode": [
@@ -82854,7 +82854,7 @@
   "web.admin.settings.playback.markers.modeDescription": [
     {
       "type": 0,
-      "value": "Tiešsaistes atzīmēm ir prioritāte – Silo izlaiž lokālo noteikšanu, ja tiešsaistes ievada vai titru atzīme jau ir saglabāta. Lokālā noteikšana izmanto CPU."
+      "value": "Tiešsaistes atzīmēm ir prioritāte – WeFlix izlaiž lokālo noteikšanu, ja tiešsaistes ievada vai titru atzīme jau ir saglabāta. Lokālā noteikšana izmanto CPU."
     }
   ],
   "web.admin.settings.playback.markers.modeLocal": [
@@ -82890,7 +82890,7 @@
   "web.admin.settings.playback.markers.onlineStorageStored": [
     {
       "type": 0,
-      "value": "Silo saglabā atzīmes no iespējotajiem nodrošinātājiem, piemēram, TheIntroDB. Uzdevums „Sinhronizēt tiešsaistes atzīmes” pēc noklusējuma katru dienu plkst. 03:00 (servera laiks) ielādē trūkstošās atzīmes un atsvaidzina saglabātās."
+      "value": "WeFlix saglabā atzīmes no iespējotajiem nodrošinātājiem, piemēram, TheIntroDB. Uzdevums „Sinhronizēt tiešsaistes atzīmes” pēc noklusējuma katru dienu plkst. 03:00 (servera laiks) ielādē trūkstošās atzīmes un atsvaidzina saglabātās."
     }
   ],
   "web.admin.settings.playback.markers.providersLink": [
@@ -82926,7 +82926,7 @@
   "web.admin.settings.playback.pausedPlayback.timeoutDescription": [
     {
       "type": 0,
-      "value": "Beidz pauzētās video sesijas Silo lietotnēs, lai atbrīvotu straumes un pārkodēšanas procesus; atskaņošana turpinās no tās pašas vietas. Neietekmē funkciju „Skatīties kopā”, apraidi un audiogrāmatas. 0–1440 (0 to izslēdz)."
+      "value": "Beidz pauzētās video sesijas WeFlix lietotnēs, lai atbrīvotu straumes un pārkodēšanas procesus; atskaņošana turpinās no tās pašas vietas. Neietekmē funkciju „Skatīties kopā”, apraidi un audiogrāmatas. 0–1440 (0 to izslēdz)."
     }
   ],
   "web.admin.settings.playback.previews.chapterExecution": [
@@ -83362,7 +83362,7 @@
   "web.admin.settings.playback.transcoding.enabledDescription": [
     {
       "type": 0,
-      "value": "Ja izslēgts, Silo nekad nepārkodē video. Tas joprojām pārpako failus un pārveido audio, ja ierīcei tas ir nepieciešams."
+      "value": "Ja izslēgts, WeFlix nekad nepārkodē video. Tas joprojām pārpako failus un pārveido audio, ja ierīcei tas ir nepieciešams."
     }
   ],
   "web.admin.settings.playback.transcoding.ffmpegPath": [
@@ -83716,7 +83716,7 @@
     },
     {
       "type": 0,
-      "value": " un noņem tā saglabātos akreditācijas datus. Pēc saglabāšanas Silo parāda, vai šis serveris piemēroja izmaiņas; citi serveri joprojām var izmantot vecākus iestatījumus."
+      "value": " un noņem tā saglabātos akreditācijas datus. Pēc saglabāšanas WeFlix parāda, vai šis serveris piemēroja izmaiņas; citi serveri joprojām var izmantot vecākus iestatījumus."
     }
   ],
   "web.admin.settings.providers.subtitles.clearTitle": [
@@ -84084,7 +84084,7 @@
   "web.admin.settings.redis.db.description": [
     {
       "type": 0,
-      "value": "Aizstāj URL norādīto datubāzes numuru. Katram Silo serverim, kas koplieto Redis, nepieciešams savs numurs."
+      "value": "Aizstāj URL norādīto datubāzes numuru. Katram WeFlix serverim, kas koplieto Redis, nepieciešams savs numurs."
     }
   ],
   "web.admin.settings.redis.db.label": [
@@ -87095,7 +87095,7 @@
   "web.admin.settings.requests.routing.standardDescription": [
     {
       "type": 0,
-      "value": "Izvēlieties, kā Silo izvēlas serveri katram pieprasījumam. Izmaiņas tiek saglabātas uzreiz."
+      "value": "Izvēlieties, kā WeFlix izvēlas serveri katram pieprasījumam. Izmaiņas tiek saglabātas uzreiz."
     }
   ],
   "web.admin.settings.requests.routingMode.advanced": [
@@ -87231,7 +87231,7 @@
     },
     {
       "type": 0,
-      "value": " Silo izmanto jūsu režīma „Papildu” kārtulas, līdz pārslēgsieties uz režīmu „Papildu” vai noņemsiet kādu serveri."
+      "value": " WeFlix izmanto jūsu režīma „Papildu” kārtulas, līdz pārslēgsieties uz režīmu „Papildu” vai noņemsiet kādu serveri."
     }
   ],
   "web.admin.settings.requests.routingMode.standardDescription": [
@@ -87407,7 +87407,7 @@
   "web.admin.settings.requests.serverEditor.deleteDescription": [
     {
       "type": 0,
-      "value": "Silo pārtrauks sūtīt pieprasījumus uz šo serveri, un visi Autoscan savienojumi, kas to koplieto, zaudēs savienojuma informāciju."
+      "value": "WeFlix pārtrauks sūtīt pieprasījumus uz šo serveri, un visi Autoscan savienojumi, kas to koplieto, zaudēs savienojuma informāciju."
     }
   ],
   "web.admin.settings.requests.serverEditor.deleteDescriptionClearsFallback": [
@@ -87419,7 +87419,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo pārtrauks sūtīt pieprasījumus uz šo serveri, un koplietotie Autoscan savienojumi zaudēs savienojuma informāciju. Tādējādi tiks notīrīts arī maršruts „Viss pārējais” seriāliem, tāpēc pieprasījumi bez atbilstošas kārtulas netiks maršrutēti, līdz pievienosiet citu serveri."
+              "value": "WeFlix pārtrauks sūtīt pieprasījumus uz šo serveri, un koplietotie Autoscan savienojumi zaudēs savienojuma informāciju. Tādējādi tiks notīrīts arī maršruts „Viss pārējais” seriāliem, tāpēc pieprasījumi bez atbilstošas kārtulas netiks maršrutēti, līdz pievienosiet citu serveri."
             }
           ]
         },
@@ -87427,7 +87427,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo pārtrauks sūtīt pieprasījumus uz šo serveri, un koplietotie Autoscan savienojumi zaudēs savienojuma informāciju. Tādējādi tiks notīrīts arī maršruts „Viss pārējais” filmām, tāpēc pieprasījumi bez atbilstošas kārtulas netiks maršrutēti, līdz pievienosiet citu serveri."
+              "value": "WeFlix pārtrauks sūtīt pieprasījumus uz šo serveri, un koplietotie Autoscan savienojumi zaudēs savienojuma informāciju. Tādējādi tiks notīrīts arī maršruts „Viss pārējais” filmām, tāpēc pieprasījumi bez atbilstošas kārtulas netiks maršrutēti, līdz pievienosiet citu serveri."
             }
           ]
         }
@@ -87463,7 +87463,7 @@
   "web.admin.settings.requests.serverEditor.description": [
     {
       "type": 0,
-      "value": "Silo sūta apstiprinātos pieprasījumus uz šejieni atbilstoši jūsu maršrutēšanas iestatījumiem."
+      "value": "WeFlix sūta apstiprinātos pieprasījumus uz šejieni atbilstoši jūsu maršrutēšanas iestatījumiem."
     }
   ],
   "web.admin.settings.requests.serverEditor.detected": [
@@ -88877,7 +88877,7 @@
   "web.admin.settings.search.general.setting.siloPublicUrl": [
     {
       "type": 0,
-      "value": "Silo publiskais URL"
+      "value": "WeFlix publiskais URL"
     }
   ],
   "web.admin.settings.search.general.setting.trustedProxies": [
@@ -89111,7 +89111,7 @@
   "web.admin.settings.search.meili.index.description": [
     {
       "type": 0,
-      "value": "Nepieciešams tikai tad, ja Silo serveri koplieto vienu Meilisearch."
+      "value": "Nepieciešams tikai tad, ja WeFlix serveri koplieto vienu Meilisearch."
     }
   ],
   "web.admin.settings.search.meili.index.label": [
@@ -89159,7 +89159,7 @@
   "web.admin.settings.search.meili.semantic.enablingWarning": [
     {
       "type": 0,
-      "value": "Ieslēdzot šo opciju, mainās indeksa formāts. Pēc saglabāšanas un restartēšanas Silo automātiski pārveido indeksu. Kamēr indekss tiek pārveidots, meklēšana pēc atslēgvārdiem joprojām ir pieejama."
+      "value": "Ieslēdzot šo opciju, mainās indeksa formāts. Pēc saglabāšanas un restartēšanas WeFlix automātiski pārveido indeksu. Kamēr indekss tiek pārveidots, meklēšana pēc atslēgvārdiem joprojām ir pieejama."
     }
   ],
   "web.admin.settings.search.meili.semantic.label": [
@@ -89351,7 +89351,7 @@
   "web.admin.settings.search.notifications.setting.siloPushRelay": [
     {
       "type": 0,
-      "value": "Silo Push Relay"
+      "value": "WeFlix Push Relay"
     }
   ],
   "web.admin.settings.search.notifications.setting.webPush": [
@@ -90049,7 +90049,7 @@
   "web.admin.settings.search.signIn.description": [
     {
       "type": 0,
-      "value": "Silo paroles un reģistrēšanās, vienotā pierakstīšanās un tīkla pierakstīšanās."
+      "value": "WeFlix paroles un reģistrēšanās, vienotā pierakstīšanās un tīkla pierakstīšanās."
     }
   ],
   "web.admin.settings.search.signIn.label": [
@@ -90163,7 +90163,7 @@
   "web.admin.settings.search.signIn.setting.siloPasswords": [
     {
       "type": 0,
-      "value": "Silo paroles"
+      "value": "WeFlix paroles"
     }
   ],
   "web.admin.settings.search.signIn.setting.singleSignOn": [
@@ -91340,7 +91340,7 @@
   "web.admin.settings.signIn.groupMapping.fallbackDescription": [
     {
       "type": 0,
-      "value": "Lietotājiem, kas nav nevienā no tālāk norādītajām grupām, un ikvienam, kura grupas Silo nevarēja apstiprināt atsvaidzināšanas marķiera derīguma laikā."
+      "value": "Lietotājiem, kas nav nevienā no tālāk norādītajām grupām, un ikvienam, kura grupas WeFlix nevarēja apstiprināt atsvaidzināšanas marķiera derīguma laikā."
     }
   ],
   "web.admin.settings.signIn.groupMapping.fallbackLabel": [
@@ -91718,7 +91718,7 @@
     },
     {
       "type": 0,
-      "value": " lietotāji pirmajā pierakstīšanās reizē saņem Silo kontu."
+      "value": " lietotāji pirmajā pierakstīšanās reizē saņem WeFlix kontu."
     }
   ],
   "web.admin.settings.signIn.network.changeFailed": [
@@ -91802,7 +91802,7 @@
     },
     {
       "type": 0,
-      "value": " – Silo administratoram, "
+      "value": " – WeFlix administratoram, "
     },
     {
       "type": 8,
@@ -91816,7 +91816,7 @@
     },
     {
       "type": 0,
-      "value": " – parastam lietotājam. Ikviens, kas var rediģēt politiku, var padarīt sevi par Silo administratoru. Piešķīruma noņemšana lomas nemaina; lai pazeminātu administratoru, piešķiriet "
+      "value": " – parastam lietotājam. Ikviens, kas var rediģēt politiku, var padarīt sevi par WeFlix administratoru. Piešķīruma noņemšana lomas nemaina; lai pazeminātu administratoru, piešķiriet "
     },
     {
       "type": 8,
@@ -92014,7 +92014,7 @@
   "web.admin.settings.signIn.page.demoAccountDescription": [
     {
       "type": 0,
-      "value": "Konts, kurā pierakstās katrs publiskas demonstrācijas apmeklētājs. Kamēr demonstrācijas režīms ir ieslēgts, neizdevušies pierakstīšanās mēģinājumi ar šī konta pierakstīšanās vārdiem un tā Silo paroli netiek ieskaitīti katram vārdam noteiktajā limitā, kas citādi būtu kopīgs visiem apmeklētājiem. Pieprasījumu limiti katrai adresei nemainās. Atstājiet tukšu, lai nenorādītu nevienu kontu."
+      "value": "Konts, kurā pierakstās katrs publiskas demonstrācijas apmeklētājs. Kamēr demonstrācijas režīms ir ieslēgts, neizdevušies pierakstīšanās mēģinājumi ar šī konta pierakstīšanās vārdiem un tā WeFlix paroli netiek ieskaitīti katram vārdam noteiktajā limitā, kas citādi būtu kopīgs visiem apmeklētājiem. Pieprasījumu limiti katrai adresei nemainās. Atstājiet tukšu, lai nenorādītu nevienu kontu."
     }
   ],
   "web.admin.settings.signIn.page.demoAccountLabel": [
@@ -92046,7 +92046,7 @@
   "web.admin.settings.signIn.page.emailMatchDescription": [
     {
       "type": 0,
-      "value": "Pirmajā pierakstīšanās reizē savieno ar esošu Silo kontu, kuram ir tāda pati e-pasta adrese, ja nodrošinātājs to atzīmē kā verificētu. Administratoru, īpašnieka un ārkārtas piekļuves konti nekad netiek saskaņoti."
+      "value": "Pirmajā pierakstīšanās reizē savieno ar esošu WeFlix kontu, kuram ir tāda pati e-pasta adrese, ja nodrošinātājs to atzīmē kā verificētu. Administratoru, īpašnieka un ārkārtas piekļuves konti nekad netiek saskaņoti."
     }
   ],
   "web.admin.settings.signIn.page.emailMatchLabel": [
@@ -92058,13 +92058,13 @@
   "web.admin.settings.signIn.page.emailMatchWarning": [
     {
       "type": 0,
-      "value": "Ikviens, kas pie jūsu nodrošinātāja pārvalda kādu e-pasta adresi, var pārņemt Silo kontu, kurš pirmais to reģistrēja vai iestatīja (Silo neverificē e-pasta adreses). Saskaņošana izraksta šo kontu visur un dzēš tā API atslēgas. Ieslēdziet to tikai tad, ja nodrošinātājs verificē katru e-pasta adresi un lietotāji paši nevar to mainīt."
+      "value": "Ikviens, kas pie jūsu nodrošinātāja pārvalda kādu e-pasta adresi, var pārņemt WeFlix kontu, kurš pirmais to reģistrēja vai iestatīja (WeFlix neverificē e-pasta adreses). Saskaņošana izraksta šo kontu visur un dzēš tā API atslēgas. Ieslēdziet to tikai tad, ja nodrošinātājs verificē katru e-pasta adresi un lietotāji paši nevar to mainīt."
     }
   ],
   "web.admin.settings.signIn.page.externalUnavailable": [
     {
       "type": 0,
-      "value": "Ārējā pierakstīšanās šajā serverī nav pieejama. Lietotāji var pierakstīties tikai ar Silo parolēm."
+      "value": "Ārējā pierakstīšanās šajā serverī nav pieejama. Lietotāji var pierakstīties tikai ar WeFlix parolēm."
     }
   ],
   "web.admin.settings.signIn.page.loading": [
@@ -92210,7 +92210,7 @@
   "web.admin.settings.signIn.page.passwordsGroup": [
     {
       "type": 0,
-      "value": "Silo paroles"
+      "value": "WeFlix paroles"
     }
   ],
   "web.admin.settings.signIn.page.publicSignupsDescription": [
@@ -92369,7 +92369,7 @@
     },
     {
       "type": 0,
-      "value": " pierakstīšanās laikā apstiprina kādu no šīm e-pasta adresēm, Silo savieno šo lietotāju ar viņa kontu."
+      "value": " pierakstīšanās laikā apstiprina kādu no šīm e-pasta adresēm, WeFlix savieno šo lietotāju ar viņa kontu."
     }
   ],
   "web.admin.settings.signIn.passwordsOff.matchHeading": [
@@ -92541,7 +92541,7 @@
   "web.admin.settings.signIn.provider.autoProvision.description": [
     {
       "type": 0,
-      "value": "Automātiski izveido Silo kontu, kad kāds pirmo reizi pierakstās, izmantojot jūsu nodrošinātāju. Kad izslēgts, pierakstīties var tikai jau savienoti Silo konti."
+      "value": "Automātiski izveido WeFlix kontu, kad kāds pirmo reizi pierakstās, izmantojot jūsu nodrošinātāju. Kad izslēgts, pierakstīties var tikai jau savienoti WeFlix konti."
     }
   ],
   "web.admin.settings.signIn.provider.autoProvision.label": [
@@ -92603,7 +92603,7 @@
     },
     {
       "type": 0,
-      "value": "”, nevarēs pierakstīties, kamēr to atkal neieslēgsiet. Viņu Silo konti un savienojumi ar "
+      "value": "”, nevarēs pierakstīties, kamēr to atkal neieslēgsiet. Viņu WeFlix konti un savienojumi ar "
     },
     {
       "type": 1,
@@ -92625,7 +92625,7 @@
     },
     {
       "type": 0,
-      "value": "” netiks atkal ieslēgts, pierakstīties var tikai ārkārtas piekļuves administratori. Silo konti un to savienojumi ar "
+      "value": "” netiks atkal ieslēgts, pierakstīties var tikai ārkārtas piekļuves administratori. WeFlix konti un to savienojumi ar "
     },
     {
       "type": 1,
@@ -92661,7 +92661,7 @@
     },
     {
       "type": 0,
-      "value": "” ir izslēgts. Lietotāji var pierakstīties tikai ar Silo parolēm."
+      "value": "” ir izslēgts. Lietotāji var pierakstīties tikai ar WeFlix parolēm."
     }
   ],
   "web.admin.settings.signIn.provider.binding.turnedOffBreakGlass": [
@@ -92899,13 +92899,13 @@
     },
     {
       "type": 0,
-      "value": "” ir ieslēgts. Izslēdziet to, lai pierakstītos tikai ar Silo parolēm."
+      "value": "” ir ieslēgts. Izslēdziet to, lai pierakstītos tikai ar WeFlix parolēm."
     }
   ],
   "web.admin.settings.signIn.provider.none.description": [
     {
       "type": 0,
-      "value": "Neviens pierakstīšanās nodrošinātājs nav ieslēgts, tāpēc lietotāji pierakstās ar Silo parolēm. Lai iestatītu nodrošinātāju, izvēlieties to iepriekš."
+      "value": "Neviens pierakstīšanās nodrošinātājs nav ieslēgts, tāpēc lietotāji pierakstās ar WeFlix parolēm. Lai iestatītu nodrošinātāju, izvēlieties to iepriekš."
     }
   ],
   "web.admin.settings.signIn.provider.none.turnOffActive": [
@@ -92925,7 +92925,7 @@
   "web.admin.settings.signIn.provider.register.description": [
     {
       "type": 0,
-      "value": "Izveidojiet Silo konfidenciālu klientu un pievienojiet tam šo novirzīšanas URI."
+      "value": "Izveidojiet WeFlix konfidenciālu klientu un pievienojiet tam šo novirzīšanas URI."
     }
   ],
   "web.admin.settings.signIn.provider.register.postLogoutUri": [
@@ -92987,7 +92987,7 @@
   "web.admin.settings.signIn.provider.register.title": [
     {
       "type": 0,
-      "value": "Reģistrējiet Silo pie sava nodrošinātāja"
+      "value": "Reģistrējiet WeFlix pie sava nodrošinātāja"
     }
   ],
   "web.admin.settings.signIn.provider.slot.groupLabel": [
@@ -93047,7 +93047,7 @@
   "web.admin.settings.signIn.provider.slot.noneDetail": [
     {
       "type": 0,
-      "value": "Tikai Silo paroles."
+      "value": "Tikai WeFlix paroles."
     }
   ],
   "web.admin.settings.signIn.provider.slot.noneTitle": [
@@ -93169,7 +93169,7 @@
   "web.admin.settings.signIn.provider.test.lookUpNote": [
     {
       "type": 0,
-      "value": "Ievadiet lietotājvārdu, lai priekšskatītu šī lietotāja grupas un Silo lomu. Parole nav nepieciešama."
+      "value": "Ievadiet lietotājvārdu, lai priekšskatītu šī lietotāja grupas un WeFlix lomu. Parole nav nepieciešama."
     }
   ],
   "web.admin.settings.signIn.provider.test.run": [
@@ -93396,7 +93396,7 @@
   "web.admin.settings.storage.backendDescription": [
     {
       "type": 0,
-      "value": "Kur Silo glabā noformējuma attēlus, subtitrus un citus bibliotēkas failus."
+      "value": "Kur WeFlix glabā noformējuma attēlus, subtitrus un citus bibliotēkas failus."
     }
   ],
   "web.admin.settings.storage.backendLocal": [
@@ -93456,7 +93456,7 @@
   "web.admin.settings.storage.dialog.description": [
     {
       "type": 0,
-      "value": "Pirms pārslēgšanas Silo pārbauda un kopē atlasītos failus. Ja mainās publiskā krātuve, bibliotēkas noformējuma attēlu saites pēc restartēšanas tiek atjauninātas fonā. Vecā krātuve nekad netiek dzēsta automātiski."
+      "value": "Pirms pārslēgšanas WeFlix pārbauda un kopē atlasītos failus. Ja mainās publiskā krātuve, bibliotēkas noformējuma attēlu saites pēc restartēšanas tiek atjauninātas fonā. Vecā krātuve nekad netiek dzēsta automātiski."
     }
   ],
   "web.admin.settings.storage.dialog.localPath": [
@@ -93688,7 +93688,7 @@
   "web.admin.settings.storage.manualRestart.body": [
     {
       "type": 0,
-      "value": "Jaunie krātuves iestatījumi ir saglabāti, taču Silo nevarēja automātiski restartēties. Restartējiet serveri, lai izmantotu jauno krātuvi."
+      "value": "Jaunie krātuves iestatījumi ir saglabāti, taču WeFlix nevarēja automātiski restartēties. Restartējiet serveri, lai izmantotu jauno krātuvi."
     }
   ],
   "web.admin.settings.storage.manualRestart.title": [
@@ -94066,25 +94066,25 @@
   "web.admin.settings.storage.s3.locationChangePrivate": [
     {
       "type": 0,
-      "value": "Saglabājot tiks atvērta krātuves migrācija. Varat sākt no jauna vai kopēt profilu avatārus, diagnostikas pakotnes un kataloga darbu failus; pirms pārslēgšanas Silo pārbauda abas atrašanās vietas."
+      "value": "Saglabājot tiks atvērta krātuves migrācija. Varat sākt no jauna vai kopēt profilu avatārus, diagnostikas pakotnes un kataloga darbu failus; pirms pārslēgšanas WeFlix pārbauda abas atrašanās vietas."
     }
   ],
   "web.admin.settings.storage.s3.locationChangeS3": [
     {
       "type": 0,
-      "value": "Saglabājot tiks atvērta krātuves migrācija. Varat sākt no jauna vai kopēt failus no pašreizējās S3 atrašanās vietas; pirms pārslēgšanas Silo pārbauda abas atrašanās vietas."
+      "value": "Saglabājot tiks atvērta krātuves migrācija. Varat sākt no jauna vai kopēt failus no pašreizējās S3 atrašanās vietas; pirms pārslēgšanas WeFlix pārbauda abas atrašanās vietas."
     }
   ],
   "web.admin.settings.storage.s3.locationUnlockedPrivate": [
     {
       "type": 0,
-      "value": "Silo bloķē konfigurēto privāto spaini startēšanas laikā. Izvēlieties to, pirms saglabājat profilu avatārus, diagnostikas pakotnes vai kataloga darbu failus; lai to vēlāk mainītu, nepieciešama krātuves migrācija."
+      "value": "WeFlix bloķē konfigurēto privāto spaini startēšanas laikā. Izvēlieties to, pirms saglabājat profilu avatārus, diagnostikas pakotnes vai kataloga darbu failus; lai to vēlāk mainītu, nepieciešama krātuves migrācija."
     }
   ],
   "web.admin.settings.storage.s3.locationUnlockedPublic": [
     {
       "type": 0,
-      "value": "Šī atrašanās vieta tiek bloķēta, tiklīdz Silo saglabā pirmo noformējuma attēlu. Augšupielādētos plakātus, kolekciju noformējuma attēlus un zīmola attēlus nevar lejupielādēt vēlreiz, tāpēc izvēlieties spaini pirms skenēšanas."
+      "value": "Šī atrašanās vieta tiek bloķēta, tiklīdz WeFlix saglabā pirmo noformējuma attēlu. Augšupielādētos plakātus, kolekciju noformējuma attēlus un zīmola attēlus nevar lejupielādēt vēlreiz, tāpēc izvēlieties spaini pirms skenēšanas."
     }
   ],
   "web.admin.settings.storage.s3.pathStyle": [
@@ -96422,7 +96422,7 @@
   "web.admin.tasks.task.backfill_attachment_bitrate.description": [
     {
       "type": 0,
-      "value": "Atkārtoti nolasa galveni MKV failiem ar ASS subtitriem, kas skenēti, pirms Silo sāka neieskaitīt iegultos fontus bitu pārraides ātrumā, lai šie faili netiktu pārkodēti bitu pārraides ātruma dēļ, ko tie nemaz nestraumē."
+      "value": "Atkārtoti nolasa galveni MKV failiem ar ASS subtitriem, kas skenēti, pirms WeFlix sāka neieskaitīt iegultos fontus bitu pārraides ātrumā, lai šie faili netiktu pārkodēti bitu pārraides ātruma dēļ, ko tie nemaz nestraumē."
     }
   ],
   "web.admin.tasks.task.backfill_attachment_bitrate.name": [
@@ -96446,7 +96446,7 @@
   "web.admin.tasks.task.backfill_hdr10_plus.description": [
     {
       "type": 0,
-      "value": "Nolasa pirmo kadru HDR video, kas skenēts, pirms Silo atpazina HDR10+, vienreiz katram failam, lai HDR10+ faili tiktu apzīmēti kā HDR10+, nevis HDR10."
+      "value": "Nolasa pirmo kadru HDR video, kas skenēts, pirms WeFlix atpazina HDR10+, vienreiz katram failam, lai HDR10+ faili tiktu apzīmēti kā HDR10+, nevis HDR10."
     }
   ],
   "web.admin.tasks.task.backfill_hdr10_plus.name": [
@@ -96458,7 +96458,7 @@
   "web.admin.tasks.task.backfill_matroska_track_numbers.description": [
     {
       "type": 0,
-      "value": "Nolasa celiņu sarakstu MKV failiem ar teksta subtitriem, kas skenēti, pirms Silo saglabāja subtitru celiņu numurus, vienreiz katram failam, lai lietotnes varētu rādīt iegultos subtitrus bez izvilkšanas serverī."
+      "value": "Nolasa celiņu sarakstu MKV failiem ar teksta subtitriem, kas skenēti, pirms WeFlix saglabāja subtitru celiņu numurus, vienreiz katram failam, lai lietotnes varētu rādīt iegultos subtitrus bez izvilkšanas serverī."
     }
   ],
   "web.admin.tasks.task.backfill_matroska_track_numbers.name": [
@@ -96878,7 +96878,7 @@
   "web.admin.tasks.task.reconcile_requests.description": [
     {
       "type": 0,
-      "value": "Pārbauda apstiprinātos un aktīvos multivides pieprasījumus, salīdzinot ar Radarr, Sonarr un Silo katalogu"
+      "value": "Pārbauda apstiprinātos un aktīvos multivides pieprasījumus, salīdzinot ar Radarr, Sonarr un WeFlix katalogu"
     }
   ],
   "web.admin.tasks.task.reconcile_requests.name": [
@@ -100115,7 +100115,7 @@
     },
     {
       "type": 0,
-      "value": " kontā. Ja tā ir šī lietotāja ierīce, lietotājs to var vēlreiz pievienot Silo lietotnē."
+      "value": " kontā. Ja tā ir šī lietotāja ierīce, lietotājs to var vēlreiz pievienot WeFlix lietotnē."
     }
   ],
   "web.admin.users.detail.appKeys.confirm.personKey": [
@@ -100135,7 +100135,7 @@
     },
     {
       "type": 0,
-      "value": " Silo lietotne iestatīs jaunu atslēgu, kad lietotājs pierakstīšanās sesijas laikā nākamreiz pievienos ierīci."
+      "value": " WeFlix lietotne iestatīs jaunu atslēgu, kad lietotājs pierakstīšanās sesijas laikā nākamreiz pievienos ierīci."
     }
   ],
   "web.admin.users.detail.appKeys.confirm.personKeyTitle": [
@@ -100179,7 +100179,7 @@
     },
     {
       "type": 0,
-      "value": " tā vēlreiz jāpievieno Silo lietotnē."
+      "value": " tā vēlreiz jāpievieno WeFlix lietotnē."
     }
   ],
   "web.admin.users.detail.appKeys.confirm.withdrawDescription": [
@@ -100215,13 +100215,13 @@
     },
     {
       "type": 0,
-      "value": " kontā ar Silo lietotni bez paroles."
+      "value": " kontā ar WeFlix lietotni bez paroles."
     }
   ],
   "web.admin.users.detail.appKeys.empty": [
     {
       "type": 0,
-      "value": "Šajā kontā Silo lietotne netiek izmantota nevienā ierīcē."
+      "value": "Šajā kontā WeFlix lietotne netiek izmantota nevienā ierīcē."
     }
   ],
   "web.admin.users.detail.appKeys.loadFailed": [
@@ -100233,7 +100233,7 @@
   "web.admin.users.detail.appKeys.off": [
     {
       "type": 0,
-      "value": "Pierakstīšanās ar Silo lietotni šajā serverī ir izslēgta, tāpēc šīs ierīces nevar pierakstīties. Jūs joprojām varat tās noņemt."
+      "value": "Pierakstīšanās ar WeFlix lietotni šajā serverī ir izslēgta, tāpēc šīs ierīces nevar pierakstīties. Jūs joprojām varat tās noņemt."
     }
   ],
   "web.admin.users.detail.appKeys.ownerOnly": [
@@ -100245,7 +100245,7 @@
   "web.admin.users.detail.appKeys.personKey.description": [
     {
       "type": 0,
-      "value": "Silo lietotne izmanto šo atslēgu, lai pievienotu lietotāja "
+      "value": "WeFlix lietotne izmanto šo atslēgu, lai pievienotu lietotāja "
     },
     {
       "type": 1,
@@ -100275,7 +100275,7 @@
     },
     {
       "type": 0,
-      "value": " Silo lietotne to iestatīs, kad lietotājs pierakstīšanās sesijas laikā nākamreiz pievienos ierīci."
+      "value": " WeFlix lietotne to iestatīs, kad lietotājs pierakstīšanās sesijas laikā nākamreiz pievienos ierīci."
     }
   ],
   "web.admin.users.detail.appKeys.personKey.remove": [
@@ -105701,7 +105701,7 @@
   "web.admin.users.list.subtitle": [
     {
       "type": 0,
-      "value": "Pārvaldiet piekļuvi, noklusējumus un ielūgumu plūsmu cilvēkiem, kas izmanto Silo."
+      "value": "Pārvaldiet piekļuvi, noklusējumus un ielūgumu plūsmu cilvēkiem, kas izmanto WeFlix."
     }
   ],
   "web.admin.users.list.tab.invitations": [
@@ -106073,7 +106073,7 @@
   "web.admin.users.passwordResetDialog.linkHintNoUrl": [
     {
       "type": 0,
-      "value": "Lai izveidotu atiestatīšanas saites, iestatiet Silo publisko URL. "
+      "value": "Lai izveidotu atiestatīšanas saites, iestatiet WeFlix publisko URL. "
     },
     {
       "type": 8,
@@ -106231,7 +106231,7 @@
     },
     {
       "type": 0,
-      "value": " pašlaik nevar pierakstīties ar Silo paroli. Iestatot paroli, šim kontam atkal tiks ieslēgta pierakstīšanās ar paroli. Pievienotais pierakstīšanās nodrošinātājs turpinās darboties."
+      "value": " pašlaik nevar pierakstīties ar WeFlix paroli. Iestatot paroli, šim kontam atkal tiks ieslēgta pierakstīšanās ar paroli. Pievienotais pierakstīšanās nodrošinātājs turpinās darboties."
     }
   ],
   "web.admin.users.setPasswordDialog.descriptionServerOff": [
@@ -106245,7 +106245,7 @@
     },
     {
       "type": 0,
-      "value": " pašlaik nevar pierakstīties ar Silo paroli. Iestatot paroli, šim kontam atkal tiks ieslēgta pierakstīšanās ar paroli. Pievienotais pierakstīšanās nodrošinātājs turpinās darboties. Pierakstīšanās ar paroli serverim ir izslēgta, tāpēc parole darbosies tikai pēc tam, kad tā atkal tiks ieslēgta sadaļā „Iestatījumi → Pierakstīšanās”."
+      "value": " pašlaik nevar pierakstīties ar WeFlix paroli. Iestatot paroli, šim kontam atkal tiks ieslēgta pierakstīšanās ar paroli. Pievienotais pierakstīšanās nodrošinātājs turpinās darboties. Pierakstīšanās ar paroli serverim ir izslēgta, tāpēc parole darbosies tikai pēc tam, kad tā atkal tiks ieslēgta sadaļā „Iestatījumi → Pierakstīšanās”."
     }
   ],
   "web.admin.users.setPasswordDialog.done": [
@@ -106391,7 +106391,7 @@
     },
     {
       "type": 0,
-      "value": ", ja ir pazaudētas visas ierīces. Tā atver lapu, kurā var iegūt kodu Silo lietotnei vai izvēlēties paroli. Saite darbojas 24 stundas, un jauna saite aizstāj iepriekšējo."
+      "value": ", ja ir pazaudētas visas ierīces. Tā atver lapu, kurā var iegūt kodu WeFlix lietotnei vai izvēlēties paroli. Saite darbojas 24 stundas, un jauna saite aizstāj iepriekšējo."
     }
   ],
   "web.admin.users.signInLinkDialog.emailAction": [
@@ -106493,7 +106493,7 @@
     },
     {
       "type": 0,
-      "value": " pierakstīties ar nodrošinātāju šī servera vietnē un pēc tam konta iestatījumos izmantot opciju „Atvērt Silo”."
+      "value": " pierakstīties ar nodrošinātāju šī servera vietnē un pēc tam konta iestatījumos izmantot opciju „Atvērt WeFlix”."
     }
   ],
   "web.admin.users.signInLinkDialog.title": [
@@ -107666,7 +107666,7 @@
   "web.audiobooks.player.intervalsShared": [
     {
       "type": 0,
-      "value": "Saglabāts jūsu profilā visām Silo lietotnēm"
+      "value": "Saglabāts jūsu profilā visām WeFlix lietotnēm"
     }
   ],
   "web.audiobooks.player.narratedBy": [
@@ -108288,7 +108288,7 @@
   "web.auth.activate.remotePlaybackApproveInApp": [
     {
       "type": 0,
-      "value": "Šis pieprasījums nāk no Silo lietotnes, kas nosūtīja atskaņošanu uz šo televizoru. Apstipriniet to šajā lietotnē."
+      "value": "Šis pieprasījums nāk no WeFlix lietotnes, kas nosūtīja atskaņošanu uz šo televizoru. Apstipriniet to šajā lietotnē."
     }
   ],
   "web.auth.activate.remotePlaybackCantApprove": [
@@ -108430,13 +108430,13 @@
   "web.auth.activate.result.remoteApproved": [
     {
       "type": 0,
-      "value": "Šis pieprasījums tika apstiprināts Silo lietotnē."
+      "value": "Šis pieprasījums tika apstiprināts WeFlix lietotnē."
     }
   ],
   "web.auth.activate.result.remoteCanceled": [
     {
       "type": 0,
-      "value": "Televizors pārstāja gaidīt. Vēlreiz nosūtiet atskaņošanu no Silo lietotnes."
+      "value": "Televizors pārstāja gaidīt. Vēlreiz nosūtiet atskaņošanu no WeFlix lietotnes."
     }
   ],
   "web.auth.activate.result.remoteDeclined": [
@@ -108448,7 +108448,7 @@
   "web.auth.activate.result.remoteExpired": [
     {
       "type": 0,
-      "value": "Šim pieprasījumam beidzās derīguma termiņš. Vēlreiz nosūtiet atskaņošanu no Silo lietotnes."
+      "value": "Šim pieprasījumam beidzās derīguma termiņš. Vēlreiz nosūtiet atskaņošanu no WeFlix lietotnes."
     }
   ],
   "web.auth.activate.result.tvAlreadySignedIn": [
@@ -108592,25 +108592,25 @@
   "web.auth.appCode.failed": [
     {
       "type": 0,
-      "value": "Silo serverim neizdevās izveidot kodu. Mēģiniet vēlreiz."
+      "value": "WeFlix serverim neizdevās izveidot kodu. Mēģiniet vēlreiz."
     }
   ],
   "web.auth.appCode.instructions": [
     {
       "type": 0,
-      "value": "Nospiediet pogu „Atvērt Silo”, lai turpinātu Silo lietotnē šajā ierīcē. Ja lietotne nav instalēta, instalējiet to, atgriezieties šajā cilnē un vēlreiz nospiediet pogu „Atvērt Silo”."
+      "value": "Nospiediet pogu „Atvērt WeFlix”, lai turpinātu WeFlix lietotnē šajā ierīcē. Ja lietotne nav instalēta, instalējiet to, atgriezieties šajā cilnē un vēlreiz nospiediet pogu „Atvērt WeFlix”."
     }
   ],
   "web.auth.appCode.noScanCode": [
     {
       "type": 0,
-      "value": "Šī servera adrese ir pārāk gara skenēšanas kodam. Ievadiet servera adresi un kodu Silo lietotnē vai nokopējiet kodu un ielīmējiet to tur."
+      "value": "Šī servera adrese ir pārāk gara skenēšanas kodam. Ievadiet servera adresi un kodu WeFlix lietotnē vai nokopējiet kodu un ielīmējiet to tur."
     }
   ],
   "web.auth.appCode.open": [
     {
       "type": 0,
-      "value": "Atvērt Silo"
+      "value": "Atvērt WeFlix"
     }
   ],
   "web.auth.appCode.renew": [
@@ -108622,19 +108622,19 @@
   "web.auth.appCode.scanCodeLabel": [
     {
       "type": 0,
-      "value": "Skenēšanas kods Silo lietotnei"
+      "value": "Skenēšanas kods WeFlix lietotnei"
     }
   ],
   "web.auth.appCode.scanCodeUnavailable": [
     {
       "type": 0,
-      "value": "Šim serverim nevar parādīt skenēšanas kodu. Ievadiet servera adresi un kodu Silo lietotnē vai nokopējiet kodu un ielīmējiet to tur."
+      "value": "Šim serverim nevar parādīt skenēšanas kodu. Ievadiet servera adresi un kodu WeFlix lietotnē vai nokopējiet kodu un ielīmējiet to tur."
     }
   ],
   "web.auth.appCode.scanHint": [
     {
       "type": 0,
-      "value": "Noskenējiet šo ar Silo lietotnes skeneri vai tālāk ievadiet vai nokopējiet servera adresi un kodu."
+      "value": "Noskenējiet šo ar WeFlix lietotnes skeneri vai tālāk ievadiet vai nokopējiet servera adresi un kodu."
     }
   ],
   "web.auth.appCode.serverAddress": [
@@ -108652,13 +108652,13 @@
   "web.auth.appCode.title": [
     {
       "type": 0,
-      "value": "Atvērt Silo"
+      "value": "Atvērt WeFlix"
     }
   ],
   "web.auth.appCode.typeInstructions": [
     {
       "type": 0,
-      "value": "Silo lietotnē savā tālrunī vai planšetdatorā pievienojiet šo serveri pēc tā adreses un ievadiet šo kodu, lai izveidotu kontu. Ikviens, kam ir šis kods, var pievienoties jūsu vietā, tāpēc nekopīgojiet to."
+      "value": "WeFlix lietotnē savā tālrunī vai planšetdatorā pievienojiet šo serveri pēc tā adreses un ievadiet šo kodu, lai izveidotu kontu. Ikviens, kam ir šis kods, var pievienoties jūsu vietā, tāpēc nekopīgojiet to."
     }
   ],
   "web.auth.appCode.typeTitle": [
@@ -108918,7 +108918,7 @@
     },
     {
       "type": 0,
-      "value": " pievieno lietotājus, izmantojot savu pierakstīšanās nodrošinātāju. Pierakstieties ar to šajā vietnē un pēc tam atveriet Silo lietotni no sava konta iestatījumiem."
+      "value": " pievieno lietotājus, izmantojot savu pierakstīšanās nodrošinātāju. Pierakstieties ar to šajā vietnē un pēc tam atveriet WeFlix lietotni no sava konta iestatījumiem."
     }
   ],
   "web.auth.invite.created": [
@@ -108950,7 +108950,7 @@
   "web.auth.invite.descriptionWithApp": [
     {
       "type": 0,
-      "value": "Pievienojieties ar Silo lietotni savā tālrunī vai planšetdatorā vai izvēlieties paroli, lai pierakstītos."
+      "value": "Pievienojieties ar WeFlix lietotni savā tālrunī vai planšetdatorā vai izvēlieties paroli, lai pierakstītos."
     }
   ],
   "web.auth.invite.emailOptional": [
@@ -108984,13 +108984,13 @@
   "web.auth.invite.joinWithApp": [
     {
       "type": 0,
-      "value": "Pievienoties ar Silo lietotni"
+      "value": "Pievienoties ar WeFlix lietotni"
     }
   ],
   "web.auth.invite.joinWithAppInstead": [
     {
       "type": 0,
-      "value": "Tā vietā pievienoties ar Silo lietotni"
+      "value": "Tā vietā pievienoties ar WeFlix lietotni"
     }
   ],
   "web.auth.invite.loadFailed": [
@@ -109366,7 +109366,7 @@
   "web.auth.login.providerAutomaticHint": [
     {
       "type": 0,
-      "value": "Automātiski: konti ar Silo paroli pierakstās ar to, visi pārējie – ar direktoriju."
+      "value": "Automātiski: konti ar WeFlix paroli pierakstās ar to, visi pārējie – ar direktoriju."
     }
   ],
   "web.auth.login.providerLabel": [
@@ -109736,7 +109736,7 @@
   "web.auth.openInApp": [
     {
       "type": 0,
-      "value": "Atvērt Silo lietotnē"
+      "value": "Atvērt WeFlix lietotnē"
     }
   ],
   "web.auth.password": [
@@ -110156,19 +110156,19 @@
   "web.auth.signInLink.failed": [
     {
       "type": 0,
-      "value": "Silo neizdevās atvērt šo saiti. Mēģiniet vēlreiz."
+      "value": "WeFlix neizdevās atvērt šo saiti. Mēģiniet vēlreiz."
     }
   ],
   "web.auth.signInLink.installFirst": [
     {
       "type": 0,
-      "value": "Saite darbojas vienu reizi, un kods ir derīgs dažas minūtes. Vispirms instalējiet Silo lietotni savā tālrunī vai planšetdatorā un pēc tam nospiediet pogu „Turpināt”."
+      "value": "Saite darbojas vienu reizi, un kods ir derīgs dažas minūtes. Vispirms instalējiet WeFlix lietotni savā tālrunī vai planšetdatorā un pēc tam nospiediet pogu „Turpināt”."
     }
   ],
   "web.auth.signInLink.intro": [
     {
       "type": 0,
-      "value": "Administrators jums nosūtīja šo saiti, lai jūs varētu atkal pierakstīties. Turpiniet, lai iegūtu kodu Silo lietotnei vai izvēlētos paroli."
+      "value": "Administrators jums nosūtīja šo saiti, lai jūs varētu atkal pierakstīties. Turpiniet, lai iegūtu kodu WeFlix lietotnei vai izvēlētos paroli."
     }
   ],
   "web.auth.signInLink.keepOpen": [
@@ -110186,7 +110186,7 @@
   "web.auth.signInLink.leaveDescription": [
     {
       "type": 0,
-      "value": "Saite ir izmantota. Ja aiziesiet, kods Silo lietotnei un iespēja iestatīt paroli zudīs, un jums būs vajadzīga jauna saite."
+      "value": "Saite ir izmantota. Ja aiziesiet, kods WeFlix lietotnei un iespēja iestatīt paroli zudīs, un jums būs vajadzīga jauna saite."
     }
   ],
   "web.auth.signInLink.leaveTitle": [
@@ -110198,19 +110198,19 @@
   "web.auth.signInLink.noCodeAdministrator": [
     {
       "type": 0,
-      "value": "Šis ir administratora konts, tāpēc ar šo saiti var tikai iestatīt paroli. Iestatiet to, pierakstieties šī servera vietnē un pēc tam atveriet Silo lietotni no sava konta iestatījumiem tajā vietnē."
+      "value": "Šis ir administratora konts, tāpēc ar šo saiti var tikai iestatīt paroli. Iestatiet to, pierakstieties šī servera vietnē un pēc tam atveriet WeFlix lietotni no sava konta iestatījumiem tajā vietnē."
     }
   ],
   "web.auth.signInLink.noCodeAppKeysOff": [
     {
       "type": 0,
-      "value": "Silo lietotne pašlaik nevar pierakstīties šajā serverī, tāpēc ar šo saiti var tikai iestatīt paroli."
+      "value": "WeFlix lietotne pašlaik nevar pierakstīties šajā serverī, tāpēc ar šo saiti var tikai iestatīt paroli."
     }
   ],
   "web.auth.signInLink.passwordDescription": [
     {
       "type": 0,
-      "value": "Pēc saglabāšanas šis konts tiks izrakstīts visās ierīcēs. Ierīces, kurās pierakstījāties ar Silo lietotni, atkal pierakstīsies automātiski."
+      "value": "Pēc saglabāšanas šis konts tiks izrakstīts visās ierīcēs. Ierīces, kurās pierakstījāties ar WeFlix lietotni, atkal pierakstīsies automātiski."
     }
   ],
   "web.auth.signInLink.passwordSet": [
@@ -110222,7 +110222,7 @@
   "web.auth.signInLink.passwordSetLostDevices": [
     {
       "type": 0,
-      "value": "Pazaudētās ierīces, kurās tika izmantota Silo lietotne, joprojām var pierakstīties, līdz tās noņemsiet. Pēc pierakstīšanās noņemiet tās no ierīču saraksta sava konta iestatījumos."
+      "value": "Pazaudētās ierīces, kurās tika izmantota WeFlix lietotne, joprojām var pierakstīties, līdz tās noņemsiet. Pēc pierakstīšanās noņemiet tās no ierīču saraksta sava konta iestatījumos."
     }
   ],
   "web.auth.signInLink.passwordTitle": [
@@ -125641,7 +125641,7 @@
   "web.common.markers.sharingDisclosure": [
     {
       "type": 0,
-      "value": "Palīdziet citiem Silo serveriem izlaist ievadus, beigu titrus, atkārtojumus un priekšskatījumus. Silo kopīgo filmu, seriālu un epizožu ID, katra faila jaucējkodu, izmēru un garumu, kā arī atrastos vai jūsu rediģētos marķieru laikus, tostarp sadaļas, ko atzīmējat kā trūkstošas, norādot, kā katrs laiks atrasts un cik tas ir ticams. Silo nekad nekopīgo failu nosaukumus, ceļus vai jūsu bibliotēku sarakstu."
+      "value": "Palīdziet citiem WeFlix serveriem izlaist ievadus, beigu titrus, atkārtojumus un priekšskatījumus. WeFlix kopīgo filmu, seriālu un epizožu ID, katra faila jaucējkodu, izmēru un garumu, kā arī atrastos vai jūsu rediģētos marķieru laikus, tostarp sadaļas, ko atzīmējat kā trūkstošas, norādot, kā katrs laiks atrasts un cik tas ir ticams. WeFlix nekad nekopīgo failu nosaukumus, ceļus vai jūsu bibliotēku sarakstu."
     }
   ],
   "web.common.overlays.episodesLeft": [
@@ -126155,7 +126155,7 @@
   "web.common.signingSecret.description": [
     {
       "type": 0,
-      "value": "Silo paraksta webhook pieprasījumus ar šo noslēpumu, lai jūsu pakalpojums varētu tos pārbaudīt. Saglabājiet to tūlīt – tas tiek parādīts tikai vienreiz, taču, ja to pazaudēsiet, varat to nomainīt."
+      "value": "WeFlix paraksta webhook pieprasījumus ar šo noslēpumu, lai jūsu pakalpojums varētu tos pārbaudīt. Saglabājiet to tūlīt – tas tiek parādīts tikai vienreiz, taču, ja to pazaudēsiet, varat to nomainīt."
     }
   ],
   "web.common.signingSecret.saved": [
@@ -134059,7 +134059,7 @@
   "web.home.addRow.seasonal.sourceRecommendations": [
     {
       "type": 0,
-      "value": "Silo ieteikumi"
+      "value": "WeFlix ieteikumi"
     }
   ],
   "web.home.addRow.seasonal.sourceRecommendationsHint": [
@@ -134525,7 +134525,7 @@
   "web.home.layout.description": [
     {
       "type": 0,
-      "value": "Ielādējiet izkārtojumu, kas eksportēts no cita profila vai cita Silo servera. Pirms saglabāšanas redzēsiet, kas mainīsies."
+      "value": "Ielādējiet izkārtojumu, kas eksportēts no cita profila vai cita WeFlix servera. Pirms saglabāšanas redzēsiet, kas mainīsies."
     }
   ],
   "web.home.layout.fileLabel": [
@@ -134838,7 +134838,7 @@
   "web.home.layout.transfer.newerVersion": [
     {
       "type": 0,
-      "value": "Šis eksports ir no jaunākas Silo versijas."
+      "value": "Šis eksports ir no jaunākas WeFlix versijas."
     }
   ],
   "web.home.layout.transfer.noProfile": [
@@ -134850,7 +134850,7 @@
   "web.home.layout.transfer.notExport": [
     {
       "type": 0,
-      "value": "Šis nav Silo sākuma ekrāna izkārtojuma eksports."
+      "value": "Šis nav WeFlix sākuma ekrāna izkārtojuma eksports."
     }
   ],
   "web.home.layout.transfer.pageTooLarge": [
@@ -135217,7 +135217,7 @@
     },
     {
       "type": 0,
-      "value": "” visiem. Ja Silo izveidoja kolekciju tikai šai rindai, tiks noņemta arī šī kolekcija, ja to neizmanto nekas cits."
+      "value": "” visiem. Ja WeFlix izveidoja kolekciju tikai šai rindai, tiks noņemta arī šī kolekcija, ja to neizmanto nekas cits."
     }
   ],
   "web.home.rows.delete.reloadRow": [
@@ -135301,7 +135301,7 @@
             },
             {
               "type": 0,
-              "value": "” visiem. Ja Silo izveidoja kolekciju tikai kādai no tām, tiks noņemta arī šī kolekcija, ja to neizmanto nekas cits."
+              "value": "” visiem. Ja WeFlix izveidoja kolekciju tikai kādai no tām, tiks noņemta arī šī kolekcija, ja to neizmanto nekas cits."
             }
           ]
         },
@@ -135320,7 +135320,7 @@
             },
             {
               "type": 0,
-              "value": "” visiem. Ja Silo izveidoja kolekciju tikai kādai no tām, tiks noņemta arī šī kolekcija, ja to neizmanto nekas cits."
+              "value": "” visiem. Ja WeFlix izveidoja kolekciju tikai kādai no tām, tiks noņemta arī šī kolekcija, ja to neizmanto nekas cits."
             }
           ]
         },
@@ -135339,7 +135339,7 @@
             },
             {
               "type": 0,
-              "value": "” visiem. Ja Silo izveidoja kolekciju tikai kādai no tām, tiks noņemta arī šī kolekcija, ja to neizmanto nekas cits."
+              "value": "” visiem. Ja WeFlix izveidoja kolekciju tikai kādai no tām, tiks noņemta arī šī kolekcija, ja to neizmanto nekas cits."
             }
           ]
         }
@@ -138827,7 +138827,7 @@
     },
     {
       "type": 0,
-      "value": ") tiek atjaunotas Silo noklusējuma rindas, un to kolekciju rindas tiek noņemtas."
+      "value": ") tiek atjaunotas WeFlix noklusējuma rindas, un to kolekciju rindas tiek noņemtas."
     }
   ],
   "web.home.rows.restore.allFromLibrary": [
@@ -138841,7 +138841,7 @@
     },
     {
       "type": 0,
-      "value": ") tiek atjaunotas Silo noklusējuma rindas, un to kolekciju rindas tiek noņemtas. Lapa „Sākums” netiek mainīta."
+      "value": ") tiek atjaunotas WeFlix noklusējuma rindas, un to kolekciju rindas tiek noņemtas. Lapa „Sākums” netiek mainīta."
     }
   ],
   "web.home.rows.restore.alsoEveryLibrary": [
@@ -138853,7 +138853,7 @@
   "web.home.rows.restore.alsoHelp": [
     {
       "type": 0,
-      "value": "Silo noklusējuma rindas tiek atjaunotas arī šajās bibliotēkās: "
+      "value": "WeFlix noklusējuma rindas tiek atjaunotas arī šajās bibliotēkās: "
     },
     {
       "type": 1,
@@ -138919,7 +138919,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Lapā „Sākums” atkal būs rindas, ar kurām Silo sāk darbu."
+              "value": "Lapā „Sākums” atkal būs rindas, ar kurām WeFlix sāk darbu."
             }
           ]
         },
@@ -138935,7 +138935,7 @@
             },
             {
               "type": 0,
-              "value": "” atkal būs rindas, ar kurām Silo sāk darbu."
+              "value": "” atkal būs rindas, ar kurām WeFlix sāk darbu."
             }
           ]
         },
@@ -138943,7 +138943,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Lapā „Sākums” un visās bibliotēku lapās atkal būs rindas, ar kurām Silo sāk darbu."
+              "value": "Lapā „Sākums” un visās bibliotēku lapās atkal būs rindas, ar kurām WeFlix sāk darbu."
             }
           ]
         },
@@ -138951,7 +138951,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Visās bibliotēku lapās atkal būs rindas, ar kurām Silo sāk darbu."
+              "value": "Visās bibliotēku lapās atkal būs rindas, ar kurām WeFlix sāk darbu."
             }
           ]
         }
@@ -139213,7 +139213,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " rindas tiek aizstātas ar Silo noklusējuma rindām."
+                      "value": " rindas tiek aizstātas ar WeFlix noklusējuma rindām."
                     }
                   ]
                 },
@@ -139228,7 +139228,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " rinda tiek aizstāta ar Silo noklusējuma rindām."
+                      "value": " rinda tiek aizstāta ar WeFlix noklusējuma rindām."
                     }
                   ]
                 },
@@ -139243,7 +139243,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " rindas tiek aizstātas ar Silo noklusējuma rindām."
+                      "value": " rindas tiek aizstātas ar WeFlix noklusējuma rindām."
                     }
                   ]
                 }
@@ -139278,7 +139278,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " rindas tiek aizstātas ar Silo noklusējuma rindām."
+                      "value": " rindas tiek aizstātas ar WeFlix noklusējuma rindām."
                     }
                   ]
                 },
@@ -139301,7 +139301,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " rinda tiek aizstāta ar Silo noklusējuma rindām."
+                      "value": " rinda tiek aizstāta ar WeFlix noklusējuma rindām."
                     }
                   ]
                 },
@@ -139324,7 +139324,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " rindas tiek aizstātas ar Silo noklusējuma rindām."
+                      "value": " rindas tiek aizstātas ar WeFlix noklusējuma rindām."
                     }
                   ]
                 }
@@ -139346,7 +139346,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Lapa „Sākums” saņem Silo noklusējuma rindas."
+              "value": "Lapa „Sākums” saņem WeFlix noklusējuma rindas."
             }
           ]
         },
@@ -139362,7 +139362,7 @@
             },
             {
               "type": 0,
-              "value": "” saņem Silo noklusējuma rindas."
+              "value": "” saņem WeFlix noklusējuma rindas."
             }
           ]
         }
@@ -141199,19 +141199,19 @@
   "web.issues.report.descriptionChannels": [
     {
       "type": 0,
-      "value": "Pastāstiet administratoriem, kas nav kārtībā. Citi šī servera lietotāji to neredz Silo lietotnē, taču ziņojums kopā ar jūsu vārdu tiek nosūtīts arī uz paziņojumu kanāliem, ko izmanto administratori."
+      "value": "Pastāstiet administratoriem, kas nav kārtībā. Citi šī servera lietotāji to neredz WeFlix lietotnē, taču ziņojums kopā ar jūsu vārdu tiek nosūtīts arī uz paziņojumu kanāliem, ko izmanto administratori."
     }
   ],
   "web.issues.report.descriptionTracker": [
     {
       "type": 0,
-      "value": "Jūsu ziņojumu Silo lietotnē var redzēt tikai jūs un administratori. Tas kopā ar jūsu vārdu tiek nosūtīts arī problēmu izsekošanas sistēmai, ko izmanto administratori."
+      "value": "Jūsu ziņojumu WeFlix lietotnē var redzēt tikai jūs un administratori. Tas kopā ar jūsu vārdu tiek nosūtīts arī problēmu izsekošanas sistēmai, ko izmanto administratori."
     }
   ],
   "web.issues.report.descriptionTrackerAndChannels": [
     {
       "type": 0,
-      "value": "Pastāstiet administratoriem, kas nav kārtībā. Citi šī servera lietotāji to neredz Silo lietotnē, taču ziņojums kopā ar jūsu vārdu tiek nosūtīts arī problēmu izsekošanas sistēmai un uz paziņojumu kanāliem, ko izmanto administratori."
+      "value": "Pastāstiet administratoriem, kas nav kārtībā. Citi šī servera lietotāji to neredz WeFlix lietotnē, taču ziņojums kopā ar jūsu vārdu tiek nosūtīts arī problēmu izsekošanas sistēmai un uz paziņojumu kanāliem, ko izmanto administratori."
     }
   ],
   "web.issues.report.error.disabled": [
@@ -142888,7 +142888,7 @@
   "web.item.episodeOrder.appliedBody": [
     {
       "type": 0,
-      "value": "Silo pārnumurē epizodes. Skatīšanās vēsture saglabājas pie katras epizodes."
+      "value": "WeFlix pārnumurē epizodes. Skatīšanās vēsture saglabājas pie katras epizodes."
     }
   ],
   "web.item.episodeOrder.appliedDone": [
@@ -142968,7 +142968,7 @@
   "web.item.episodeOrder.description": [
     {
       "type": 0,
-      "value": "Izvēlieties, kuru nodrošinātāja secību Silo izmanto šim seriālam un kā tiek izkārtotas tā sezonas."
+      "value": "Izvēlieties, kuru nodrošinātāja secību WeFlix izmanto šim seriālam un kā tiek izkārtotas tā sezonas."
     }
   ],
   "web.item.episodeOrder.discardBody": [
@@ -143014,7 +143014,7 @@
   "web.item.episodeOrder.files.help": [
     {
       "type": 0,
-      "value": "Kā Silo nolasa failu nosaukumus: S02E05 ir šīs secības 2. sezonas 5. epizode. Pēc tam katra epizode tiek novietota tur, kur to paredz augstāk norādītā secība."
+      "value": "Kā WeFlix nolasa failu nosaukumus: S02E05 ir šīs secības 2. sezonas 5. epizode. Pēc tam katra epizode tiek novietota tur, kur to paredz augstāk norādītā secība."
     }
   ],
   "web.item.episodeOrder.files.label": [
@@ -147150,7 +147150,7 @@
   "web.notifications.pushPrivacy.relay": [
     {
       "type": 0,
-      "value": "Kad push paziņojumi ir iespējoti, jūsu serveris nosūta Silo push retranslatoram pieprasījumu bez satura, lai to piegādātu ar Apple Push Notification service vai Firebase Cloud Messaging starpniecību. Retranslatoram ir "
+      "value": "Kad push paziņojumi ir iespējoti, jūsu serveris nosūta WeFlix push retranslatoram pieprasījumu bez satura, lai to piegādātu ar Apple Push Notification service vai Firebase Cloud Messaging starpniecību. Retranslatoram ir "
     },
     {
       "type": 8,
@@ -148732,7 +148732,7 @@
   "web.player.connection.lostDetail": [
     {
       "type": 0,
-      "value": "Silo neizdevās atkārtoti izveidot savienojumu ar serveri."
+      "value": "WeFlix neizdevās atkārtoti izveidot savienojumu ar serveri."
     }
   ],
   "web.player.connection.lostTitle": [
@@ -149092,7 +149092,7 @@
   "web.player.error.connectionLost.message": [
     {
       "type": 0,
-      "value": "Silo zaudēja savienojumu ar serveri un nevarēja to atjaunot. Pārbaudiet savienojumu un pēc tam mēģiniet vēlreiz, lai turpinātu no vietas, kur pārtraucāt."
+      "value": "WeFlix zaudēja savienojumu ar serveri un nevarēja to atjaunot. Pārbaudiet savienojumu un pēc tam mēģiniet vēlreiz, lai turpinātu no vietas, kur pārtraucāt."
     }
   ],
   "web.player.error.conversionUnavailable.message": [
@@ -149104,7 +149104,7 @@
   "web.player.error.conversionUnsupported.message": [
     {
       "type": 0,
-      "value": "Silo nevar konvertēt šo failu formātā, ko šī ierīce var atskaņot."
+      "value": "WeFlix nevar konvertēt šo failu formātā, ko šī ierīce var atskaņot."
     }
   ],
   "web.player.error.conversionUnsupported.title": [
@@ -149200,7 +149200,7 @@
   "web.player.error.noPlayableVersion.message": [
     {
       "type": 0,
-      "value": "Silo neizdevās atrast veidu, kā atskaņot šo failu šajā ierīcē. Izmēģiniet citu versiju, ja tāda ir pieejama."
+      "value": "WeFlix neizdevās atrast veidu, kā atskaņot šo failu šajā ierīcē. Izmēģiniet citu versiju, ja tāda ir pieejama."
     }
   ],
   "web.player.error.noPlayableVersion.title": [
@@ -149288,19 +149288,19 @@
   "web.player.error.serverError.start": [
     {
       "type": 0,
-      "value": "Silo pašlaik nevarēja sākt atskaņošanu. Lūdzu, mēģiniet vēlreiz."
+      "value": "WeFlix pašlaik nevarēja sākt atskaņošanu. Lūdzu, mēģiniet vēlreiz."
     }
   ],
   "web.player.error.serverError.update": [
     {
       "type": 0,
-      "value": "Silo pašlaik nevarēja atjaunināt atskaņošanu. Lūdzu, mēģiniet vēlreiz."
+      "value": "WeFlix pašlaik nevarēja atjaunināt atskaņošanu. Lūdzu, mēģiniet vēlreiz."
     }
   ],
   "web.player.error.serverUnreachable": [
     {
       "type": 0,
-      "value": "Silo nevarēja sasniegt serveri. Pārbaudiet savienojumu un pēc tam mēģiniet vēlreiz."
+      "value": "WeFlix nevarēja sasniegt serveri. Pārbaudiet savienojumu un pēc tam mēģiniet vēlreiz."
     }
   ],
   "web.player.error.sessionExpired.message": [
@@ -149318,7 +149318,7 @@
   "web.player.error.sourceMetadataIncomplete.message": [
     {
       "type": 0,
-      "value": "Silo vēl nav pietiekami daudz informācijas par šo failu, lai plānotu atskaņošanu. Mēģiniet vēlreiz, kad skenēšana būs pabeigta."
+      "value": "WeFlix vēl nav pietiekami daudz informācijas par šo failu, lai plānotu atskaņošanu. Mēģiniet vēlreiz, kad skenēšana būs pabeigta."
     }
   ],
   "web.player.error.sourceMetadataIncomplete.title": [
@@ -149342,7 +149342,7 @@
   "web.player.error.sourceUnreadable.message": [
     {
       "type": 0,
-      "value": "Silo neizdevās nolasīt šo failu. Šķiet, ka tas ir tukšs vai bojāts. Aizstājiet failu un pēc tam atkārtoti skenējiet bibliotēku."
+      "value": "WeFlix neizdevās nolasīt šo failu. Šķiet, ka tas ir tukšs vai bojāts. Aizstājiet failu un pēc tam atkārtoti skenējiet bibliotēku."
     }
   ],
   "web.player.error.sourceUnreadable.title": [
@@ -149366,7 +149366,7 @@
   "web.player.error.subtitleUnusable.message": [
     {
       "type": 0,
-      "value": "Silo neizdevās sagatavot atlasītos subtitrus šai ierīcei. Izmēģiniet citu celiņu."
+      "value": "WeFlix neizdevās sagatavot atlasītos subtitrus šai ierīcei. Izmēģiniet citu celiņu."
     }
   ],
   "web.player.error.transcodeLimitReached.title": [
@@ -150871,7 +150871,7 @@
   "web.player.unreadableFile.title": [
     {
       "type": 0,
-      "value": "Silo neizdevās nolasīt šo failu. Šķiet, ka tas ir tukšs vai bojāts."
+      "value": "WeFlix neizdevās nolasīt šo failu. Šķiet, ka tas ir tukšs vai bojāts."
     }
   ],
   "web.player.upNext.autoplay": [
@@ -151205,7 +151205,7 @@
   "web.player.watch.startFailed": [
     {
       "type": 0,
-      "value": "Silo neizdevās sākt atskaņošanu."
+      "value": "WeFlix neizdevās sākt atskaņošanu."
     }
   ],
   "web.player.watch.subtitleTrackUnusable": [
@@ -154869,7 +154869,7 @@
   "web.requests.hub.statusFailed": [
     {
       "type": 0,
-      "value": "Silo vai lejupielādes automatizācijā radās kļūda. Ja nekas netika piegādāts, varat to noņemt."
+      "value": "WeFlix vai lejupielādes automatizācijā radās kļūda. Ja nekas netika piegādāts, varat to noņemt."
     }
   ],
   "web.requests.hub.statusHelp": [
@@ -156644,7 +156644,7 @@
     },
     {
       "type": 0,
-      "value": ". Pēc tam pierakstieties ar savu Silo paroli. Serveris to atļauj tikai tad, ja jūsu kontā joprojām var pierakstīties citā veidā."
+      "value": ". Pēc tam pierakstieties ar savu WeFlix paroli. Serveris to atļauj tikai tad, ja jūsu kontā joprojām var pierakstīties citā veidā."
     }
   ],
   "web.settings.accountSignIn.disconnectTitle": [
@@ -156726,7 +156726,7 @@
     },
     {
       "type": 0,
-      "value": " ir vienīgais veids, kā pierakstīties jūsu kontā, tāpēc to nevar atvienot. Vispirms lūdziet administratoram iestatīt jums Silo paroli."
+      "value": " ir vienīgais veids, kā pierakstīties jūsu kontā, tāpēc to nevar atvienot. Vispirms lūdziet administratoram iestatīt jums WeFlix paroli."
     }
   ],
   "web.settings.accountSignIn.error.networkIdentityRequired": [
@@ -156754,7 +156754,7 @@
   "web.settings.accountSignIn.error.noLocalPassword": [
     {
       "type": 0,
-      "value": "Jūsu kontam nav Silo paroles, ar ko to apstiprināt. Lūdziet administratoram savienot nodrošinātāju jūsu vietā."
+      "value": "Jūsu kontam nav WeFlix paroles, ar ko to apstiprināt. Lūdziet administratoram savienot nodrošinātāju jūsu vietā."
     }
   ],
   "web.settings.accountSignIn.error.passwordExpired": [
@@ -156818,7 +156818,7 @@
   "web.settings.accountSignIn.error.wrongPassword": [
     {
       "type": 0,
-      "value": "Tā nav jūsu pašreizējā Silo parole."
+      "value": "Tā nav jūsu pašreizējā WeFlix parole."
     }
   ],
   "web.settings.accountSignIn.history.connected": [
@@ -156866,7 +156866,7 @@
   "web.settings.accountSignIn.intro.credentials": [
     {
       "type": 0,
-      "value": "Apstipriniet savu Silo paroli un pēc tam ievadiet savu "
+      "value": "Apstipriniet savu WeFlix paroli un pēc tam ievadiet savu "
     },
     {
       "type": 1,
@@ -156882,13 +156882,13 @@
     },
     {
       "type": 0,
-      "value": ", nevis Silo paroli."
+      "value": ", nevis WeFlix paroli."
     }
   ],
   "web.settings.accountSignIn.intro.network": [
     {
       "type": 0,
-      "value": "Apstipriniet savu Silo paroli, lai šajā ierīcē savienotu "
+      "value": "Apstipriniet savu WeFlix paroli, lai šajā ierīcē savienotu "
     },
     {
       "type": 1,
@@ -156904,13 +156904,13 @@
     },
     {
       "type": 0,
-      "value": ", nevis Silo paroli."
+      "value": ", nevis WeFlix paroli."
     }
   ],
   "web.settings.accountSignIn.intro.networkOwner": [
     {
       "type": 0,
-      "value": "Apstipriniet savu Silo paroli, lai šajā ierīcē savienotu lietotāja "
+      "value": "Apstipriniet savu WeFlix paroli, lai šajā ierīcē savienotu lietotāja "
     },
     {
       "type": 1,
@@ -156934,13 +156934,13 @@
     },
     {
       "type": 0,
-      "value": ", nevis Silo paroli."
+      "value": ", nevis WeFlix paroli."
     }
   ],
   "web.settings.accountSignIn.intro.oauth": [
     {
       "type": 0,
-      "value": "Apstipriniet savu Silo paroli un pēc tam pierakstieties pakalpojumā "
+      "value": "Apstipriniet savu WeFlix paroli un pēc tam pierakstieties pakalpojumā "
     },
     {
       "type": 1,
@@ -156956,7 +156956,7 @@
     },
     {
       "type": 0,
-      "value": ", nevis Silo paroli."
+      "value": ", nevis WeFlix paroli."
     }
   ],
   "web.settings.accountSignIn.linked": [
@@ -157012,7 +157012,7 @@
   "web.settings.accountSignIn.siloPassword": [
     {
       "type": 0,
-      "value": "Silo parole"
+      "value": "WeFlix parole"
     }
   ],
   "web.settings.accountSignIn.title": [
@@ -157366,7 +157366,7 @@
   "web.settings.apiKeys.subtitle": [
     {
       "type": 0,
-      "value": "Atslēgas ļauj skriptiem un lietotnēm lasīt un atjaunināt jūsu Silo datus bez jūsu paroles."
+      "value": "Atslēgas ļauj skriptiem un lietotnēm lasīt un atjaunināt jūsu WeFlix datus bez jūsu paroles."
     }
   ],
   "web.settings.apiKeys.title": [
@@ -157472,7 +157472,7 @@
     },
     {
       "type": 0,
-      "value": "” varēs pierakstīties jūsu kontā ar Silo lietotni, līdz to noņemsiet. Apstipriniet to tikai tad, ja tikko to iestatījāt."
+      "value": "” varēs pierakstīties jūsu kontā ar WeFlix lietotni, līdz to noņemsiet. Apstipriniet to tikai tad, ja tikko to iestatījāt."
     }
   ],
   "web.settings.appKeys.confirm.approveTitle": [
@@ -157506,7 +157506,7 @@
     },
     {
       "type": 0,
-      "value": "” nevarēs pierakstīties jūsu kontā. Ja tā bija jūsu ierīce, pievienojiet to vēlreiz Silo lietotnē."
+      "value": "” nevarēs pierakstīties jūsu kontā. Ja tā bija jūsu ierīce, pievienojiet to vēlreiz WeFlix lietotnē."
     }
   ],
   "web.settings.appKeys.confirm.denyTitle": [
@@ -157540,7 +157540,7 @@
     },
     {
       "type": 0,
-      "value": "”, tā tiek nekavējoties izrakstīta un tās atslēga pārstāj darboties: ierīce ar to vairs nevarēs pierakstīties. Lai to atkal izmantotu, pievienojiet to vēlreiz Silo lietotnē."
+      "value": "”, tā tiek nekavējoties izrakstīta un tās atslēga pārstāj darboties: ierīce ar to vairs nevarēs pierakstīties. Lai to atkal izmantotu, pievienojiet to vēlreiz WeFlix lietotnē."
     }
   ],
   "web.settings.appKeys.confirm.removeTitle": [
@@ -157614,7 +157614,7 @@
   "web.settings.appKeys.description": [
     {
       "type": 0,
-      "value": "Ierīces un lietotnes, kas pierakstās jūsu kontā ar Silo lietotni bez paroles."
+      "value": "Ierīces un lietotnes, kas pierakstās jūsu kontā ar WeFlix lietotni bez paroles."
     }
   ],
   "web.settings.appKeys.devices.title": [
@@ -157626,7 +157626,7 @@
   "web.settings.appKeys.empty": [
     {
       "type": 0,
-      "value": "Jūsu kontā neviena ierīce neizmanto Silo lietotni."
+      "value": "Jūsu kontā neviena ierīce neizmanto WeFlix lietotni."
     }
   ],
   "web.settings.appKeys.footnote": [
@@ -157650,13 +157650,13 @@
   "web.settings.appKeys.off": [
     {
       "type": 0,
-      "value": "Šajā serverī pierakstīšanās ar Silo lietotni ir izslēgta, tāpēc šīs ierīces nevar pierakstīties un gaidošās ierīces nevar apstiprināt. Jūs joprojām varat tās noņemt."
+      "value": "Šajā serverī pierakstīšanās ar WeFlix lietotni ir izslēgta, tāpēc šīs ierīces nevar pierakstīties un gaidošās ierīces nevar apstiprināt. Jūs joprojām varat tās noņemt."
     }
   ],
   "web.settings.appKeys.personKey.description": [
     {
       "type": 0,
-      "value": "Jūsu Silo lietotne izmanto šo atslēgu, lai pievienotu jūsu jaunās ierīces. Iestatīta: "
+      "value": "Jūsu WeFlix lietotne izmanto šo atslēgu, lai pievienotu jūsu jaunās ierīces. Iestatīta: "
     },
     {
       "type": 1,
@@ -157670,7 +157670,7 @@
   "web.settings.appKeys.personKey.none": [
     {
       "type": 0,
-      "value": "Nav konta atslēgas. Jūsu Silo lietotne to iestatīs nākamreiz, kad pievienosiet ierīci pierakstītā sesijā."
+      "value": "Nav konta atslēgas. Jūsu WeFlix lietotne to iestatīs nākamreiz, kad pievienosiet ierīci pierakstītā sesijā."
     }
   ],
   "web.settings.appKeys.personKey.title": [
@@ -157706,7 +157706,7 @@
   "web.settings.appKeys.refreshLabel": [
     {
       "type": 0,
-      "value": "Atsvaidzināt Silo lietotnes ierīces"
+      "value": "Atsvaidzināt WeFlix lietotnes ierīces"
     }
   ],
   "web.settings.appKeys.removed": [
@@ -157798,7 +157798,7 @@
   "web.settings.appKeys.row.kindDevice": [
     {
       "type": 0,
-      "value": "Silo lietotne"
+      "value": "WeFlix lietotne"
     }
   ],
   "web.settings.appKeys.row.lastUsed": [
@@ -157862,7 +157862,7 @@
   "web.settings.appKeys.row.viaPersonKey": [
     {
       "type": 0,
-      "value": "Pievienota ar Silo lietotni citā ierīcē"
+      "value": "Pievienota ar WeFlix lietotni citā ierīcē"
     }
   ],
   "web.settings.appKeys.row.viaSession": [
@@ -157904,7 +157904,7 @@
   "web.settings.appKeys.signsBackIn": [
     {
       "type": 0,
-      "value": "Ierīces, kas pierakstītas ar Silo lietotni, atkal pierakstās pašas. "
+      "value": "Ierīces, kas pierakstītas ar WeFlix lietotni, atkal pierakstās pašas. "
     },
     {
       "type": 8,
@@ -157924,19 +157924,19 @@
   "web.settings.appKeys.title": [
     {
       "type": 0,
-      "value": "Silo lietotnes ierīces"
+      "value": "WeFlix lietotnes ierīces"
     }
   ],
   "web.settings.appKeys.unavailable": [
     {
       "type": 0,
-      "value": "Šajā serverī pierakstīšanās ar Silo lietotni nav pieejama, tāpēc šīs ierīces nevar pierakstīties. Jūs joprojām varat tās noņemt."
+      "value": "Šajā serverī pierakstīšanās ar WeFlix lietotni nav pieejama, tāpēc šīs ierīces nevar pierakstīties. Jūs joprojām varat tās noņemt."
     }
   ],
   "web.settings.appKeys.waiting.description": [
     {
       "type": 0,
-      "value": "Jauna ierīce lūdza atļauju pierakstīties jūsu kontā ar Silo lietotni. Apstipriniet to tikai tad, ja tikko to iestatījāt."
+      "value": "Jauna ierīce lūdza atļauju pierakstīties jūsu kontā ar WeFlix lietotni. Apstipriniet to tikai tad, ja tikko to iestatījāt."
     }
   ],
   "web.settings.appKeys.waiting.title": [
@@ -158156,7 +158156,7 @@
   "web.settings.connectApps.appType.silo": [
     {
       "type": 0,
-      "value": "Silo lietotne vai vietne"
+      "value": "WeFlix lietotne vai vietne"
     }
   ],
   "web.settings.connectApps.appTypeLabel": [
@@ -158254,7 +158254,7 @@
   "web.settings.connectApps.jellyfinFormatNote": [
     {
       "type": 0,
-      "value": "Jellyfin lietotnes piedāvā tikai divus laukus un nekad neprasa profilu, tāpēc profila nosaukums un PIN šeit ir pievienoti beigās. Silo pierakstīšanās ekrānā šis formāts tiek noraidīts."
+      "value": "Jellyfin lietotnes piedāvā tikai divus laukus un nekad neprasa profilu, tāpēc profila nosaukums un PIN šeit ir pievienoti beigās. WeFlix pierakstīšanās ekrānā šis formāts tiek noraidīts."
     }
   ],
   "web.settings.connectApps.loadFailed.body": [
@@ -158288,19 +158288,19 @@
     },
     {
       "type": 0,
-      "value": ", un pierakstīšanās ekrānā izvēlieties „Turpināt kā”. Silo parole nav jāievada."
+      "value": ", un pierakstīšanās ekrānā izvēlieties „Turpināt kā”. WeFlix parole nav jāievada."
     }
   ],
   "web.settings.connectApps.noJellyfinSignIn.externalProvider": [
     {
       "type": 0,
-      "value": "Šis konts pierakstās, izmantojot ārēju nodrošinātāju, nevis Silo paroli, bet saderības API pieņem tikai Silo paroles. Izmantojiet Silo lietotni vai jautājiet administratoram par kontu ar pierakstīšanos ar paroli."
+      "value": "Šis konts pierakstās, izmantojot ārēju nodrošinātāju, nevis WeFlix paroli, bet saderības API pieņem tikai WeFlix paroles. Izmantojiet WeFlix lietotni vai jautājiet administratoram par kontu ar pierakstīšanos ar paroli."
     }
   ],
   "web.settings.connectApps.noJellyfinSignIn.passwordSignInOff": [
     {
       "type": 0,
-      "value": "Administrators šajā serverī izslēdza pierakstīšanos ar paroli, bet saderības API pieņem tikai Silo paroles. Tā vietā izmantojiet Silo lietotni."
+      "value": "Administrators šajā serverī izslēdza pierakstīšanos ar paroli, bet saderības API pieņem tikai WeFlix paroles. Tā vietā izmantojiet WeFlix lietotni."
     }
   ],
   "web.settings.connectApps.noJellyfinSignIn.title": [
@@ -158312,13 +158312,13 @@
   "web.settings.connectApps.noSiloSignIn.body": [
     {
       "type": 0,
-      "value": "Silo pierakstīšanās ekrānos nav pieejama pierakstīšanās ar paroli, ko šis konts var izmantot, un tas nav savienots ar pierakstīšanās nodrošinātāju. Savienojiet to sadaļā „Iestatījumi → Konts” vai jautājiet administratoram."
+      "value": "WeFlix pierakstīšanās ekrānos nav pieejama pierakstīšanās ar paroli, ko šis konts var izmantot, un tas nav savienots ar pierakstīšanās nodrošinātāju. Savienojiet to sadaļā „Iestatījumi → Konts” vai jautājiet administratoram."
     }
   ],
   "web.settings.connectApps.noSiloSignIn.recoveryBody": [
     {
       "type": 0,
-      "value": "Šajā serverī pierakstīšanās ar paroli ir izslēgta, tāpēc Silo lietotnēs un televizoros paroles veidlapa ir paslēpta. Tā kā šis ir atkopšanas konts, tas joprojām var izmantot savu paroli šajā vietnē: "
+      "value": "Šajā serverī pierakstīšanās ar paroli ir izslēgta, tāpēc WeFlix lietotnēs un televizoros paroles veidlapa ir paslēpta. Tā kā šis ir atkopšanas konts, tas joprojām var izmantot savu paroli šajā vietnē: "
     },
     {
       "type": 8,
@@ -158352,7 +158352,7 @@
   "web.settings.connectApps.noSiloSignIn.recoveryTitle": [
     {
       "type": 0,
-      "value": "Silo tālruņa lietotnes nepiedāvā šim kontam iespēju pierakstīties"
+      "value": "WeFlix tālruņa lietotnes nepiedāvā šim kontam iespēju pierakstīties"
     }
   ],
   "web.settings.connectApps.noSiloSignIn.title": [
@@ -158372,7 +158372,7 @@
     },
     {
       "type": 0,
-      "value": ", nevis Silo parole. Profila PIN tiek prasīts atsevišķi, lietotnē."
+      "value": ", nevis WeFlix parole. Profila PIN tiek prasīts atsevišķi, lietotnē."
     }
   ],
   "web.settings.connectApps.password.pin": [
@@ -158450,7 +158450,7 @@
     },
     {
       "type": 0,
-      "value": " un pierakstieties tur. Silo parole nav jāievada."
+      "value": " un pierakstieties tur. WeFlix parole nav jāievada."
     }
   ],
   "web.settings.connectApps.provider.noPublicAddress": [
@@ -158490,7 +158490,7 @@
   "web.settings.connectApps.scope.jellyfinBody": [
     {
       "type": 0,
-      "value": "Infuse, Swiftfin, JellyCon, Findroid, Jellyfin Media Player. Šie pierakstīšanās dati Silo pierakstīšanās ekrānā nedarbosies."
+      "value": "Infuse, Swiftfin, JellyCon, Findroid, Jellyfin Media Player. Šie pierakstīšanās dati WeFlix pierakstīšanās ekrānā nedarbosies."
     }
   ],
   "web.settings.connectApps.scope.jellyfinTitle": [
@@ -158502,19 +158502,19 @@
   "web.settings.connectApps.scope.siloBody": [
     {
       "type": 0,
-      "value": "Silo iPhone, Apple TV, Android un Android TV ierīcēm, kā arī šī vietne."
+      "value": "WeFlix iPhone, Apple TV, Android un Android TV ierīcēm, kā arī šī vietne."
     }
   ],
   "web.settings.connectApps.scope.siloBodyTyped": [
     {
       "type": 0,
-      "value": "Silo iPhone, Apple TV, Android un Android TV ierīcēm, kā arī šī vietne. Nevienā no šiem laukiem nepievienojiet #."
+      "value": "WeFlix iPhone, Apple TV, Android un Android TV ierīcēm, kā arī šī vietne. Nevienā no šiem laukiem nepievienojiet #."
     }
   ],
   "web.settings.connectApps.scope.siloTitle": [
     {
       "type": 0,
-      "value": "Silo lietotnēm"
+      "value": "WeFlix lietotnēm"
     }
   ],
   "web.settings.connectApps.server.compatHint": [
@@ -158562,7 +158562,7 @@
   "web.settings.connectApps.troubleshooting.hashPasswordAnswer": [
     {
       "type": 0,
-      "value": "Ievadiet to pilnībā un tomēr pievienojiet #PIN. Silo sadala tikai pie pēdējās zīmes #."
+      "value": "Ievadiet to pilnībā un tomēr pievienojiet #PIN. WeFlix sadala tikai pie pēdējās zīmes #."
     }
   ],
   "web.settings.connectApps.troubleshooting.hashPasswordQuestion": [
@@ -158624,7 +158624,7 @@
   "web.settings.connectApps.troubleshooting.siloAddressQuestion": [
     {
       "type": 0,
-      "value": "Tika izmantota Silo lietotnes adrese"
+      "value": "Tika izmantota WeFlix lietotnes adrese"
     }
   ],
   "web.settings.connectApps.troubleshooting.title": [
@@ -158736,7 +158736,7 @@
   "web.settings.device.capabilitiesFailed.body": [
     {
       "type": 0,
-      "value": "Ierīces vadīklas nebūs pieejamas, līdz Silo apstiprinās, kurus iestatījumus šis serveris atbalsta."
+      "value": "Ierīces vadīklas nebūs pieejamas, līdz WeFlix apstiprinās, kurus iestatījumus šis serveris atbalsta."
     }
   ],
   "web.settings.device.capabilitiesFailed.checking": [
@@ -158942,7 +158942,7 @@
     },
     {
       "type": 0,
-      "value": " Šajā lapā redzams, kā Silo ir iestatīts katrā ierīcē – nevis tas, ko kāds skatījās. Skatīšanās vēsture paliek privāta katram profilam."
+      "value": " Šajā lapā redzams, kā WeFlix ir iestatīts katrā ierīcē – nevis tas, ko kāds skatījās. Skatīšanās vēsture paliek privāta katram profilam."
     }
   ],
   "web.settings.device.rename": [
@@ -160666,7 +160666,7 @@
   "web.settings.historyImport.subtitle": [
     {
       "type": 0,
-      "value": "Importējiet skatīšanās vēsturi no ārēja multivides servera Silo profilā."
+      "value": "Importējiet skatīšanās vēsturi no ārēja multivides servera WeFlix profilā."
     }
   ],
   "web.settings.historyImport.summary.empty": [
@@ -160996,7 +160996,7 @@
   "web.settings.interface.menuDescription": [
     {
       "type": 0,
-      "value": "Saites Silo augšdaļā jūsu tīmekļa pārlūkprogrammās. Meklēšana un jūsu profils tur ir vienmēr."
+      "value": "Saites WeFlix augšdaļā jūsu tīmekļa pārlūkprogrammās. Meklēšana un jūsu profils tur ir vienmēr."
     }
   ],
   "web.settings.interface.menuDeviceOverride": [
@@ -161226,7 +161226,7 @@
   "web.settings.interface.unsupportedDescription": [
     {
       "type": 0,
-      "value": "Plakātu izmēru un izvēlni varēs mainīt, kad jūsu serverī darbosies jaunāka Silo versija."
+      "value": "Plakātu izmēru un izvēlni varēs mainīt, kad jūsu serverī darbosies jaunāka WeFlix versija."
     }
   ],
   "web.settings.interface.unsupportedTitle": [
@@ -161280,7 +161280,7 @@
   "web.settings.layout.subtitle": [
     {
       "type": 0,
-      "value": "Pielāgojiet Silo savām vajadzībām."
+      "value": "Pielāgojiet WeFlix savām vajadzībām."
     }
   ],
   "web.settings.layout.title": [
@@ -161708,7 +161708,7 @@
   "web.settings.nav.connectApps.description": [
     {
       "type": 0,
-      "value": "Pierakstīšanās dati Silo un ar Jellyfin saderīgām lietotnēm."
+      "value": "Pierakstīšanās dati WeFlix un ar Jellyfin saderīgām lietotnēm."
     }
   ],
   "web.settings.nav.devices.description": [
@@ -162352,7 +162352,7 @@
   "web.settings.notifications.discord.description": [
     {
       "type": 0,
-      "value": "Visam kontam: Silo robots sūta tiešās ziņas par visiem šī konta profiliem. Jums ar robotu jābūt kopīgam Discord serverim."
+      "value": "Visam kontam: WeFlix robots sūta tiešās ziņas par visiem šī konta profiliem. Jums ar robotu jābūt kopīgam Discord serverim."
     }
   ],
   "web.settings.notifications.discord.enableHint": [
@@ -162696,7 +162696,7 @@
   "web.settings.notifications.push.description": [
     {
       "type": 0,
-      "value": "Saņemiet paziņojumus arī tad, kad Silo lietotne ir aizvērta. Paziņojumi ir pilnībā šifrēti – pārlūkprogrammas izstrādātāja push pakalpojums nekad neredz to saturu."
+      "value": "Saņemiet paziņojumus arī tad, kad WeFlix lietotne ir aizvērta. Paziņojumi ir pilnībā šifrēti – pārlūkprogrammas izstrādātāja push pakalpojums nekad neredz to saturu."
     }
   ],
   "web.settings.notifications.push.disable": [
@@ -163318,49 +163318,49 @@
   "web.settings.openInSilo.action": [
     {
       "type": 0,
-      "value": "Saņemt kodu Silo lietotnei"
+      "value": "Saņemt kodu WeFlix lietotnei"
     }
   ],
   "web.settings.openInSilo.codeInstructions": [
     {
       "type": 0,
-      "value": "Silo lietotnē savā tālrunī vai planšetdatorā pievienojiet šo serveri pēc tā adreses un ievadiet šo kodu. Ikviens, kam ir šis kods, var pierakstīties šajā kontā, tāpēc nekopīgojiet to."
+      "value": "WeFlix lietotnē savā tālrunī vai planšetdatorā pievienojiet šo serveri pēc tā adreses un ievadiet šo kodu. Ikviens, kam ir šis kods, var pierakstīties šajā kontā, tāpēc nekopīgojiet to."
     }
   ],
   "web.settings.openInSilo.codeTitle": [
     {
       "type": 0,
-      "value": "Kods Silo lietotnei"
+      "value": "Kods WeFlix lietotnei"
     }
   ],
   "web.settings.openInSilo.description": [
     {
       "type": 0,
-      "value": "Pierakstieties šajā kontā Silo lietotnē savā tālrunī vai planšetdatorā bez paroles."
+      "value": "Pierakstieties šajā kontā WeFlix lietotnē savā tālrunī vai planšetdatorā bez paroles."
     }
   ],
   "web.settings.openInSilo.loadFailed": [
     {
       "type": 0,
-      "value": "Neizdevās pārbaudīt, vai šī pārlūkprogramma var saņemt kodu Silo lietotnei."
+      "value": "Neizdevās pārbaudīt, vai šī pārlūkprogramma var saņemt kodu WeFlix lietotnei."
     }
   ],
   "web.settings.openInSilo.mainProfileOnly": [
     {
       "type": 0,
-      "value": "Kodu Silo lietotnei var saņemt tikai mājsaimniecības galvenais profils. Pārslēdzieties uz to un mēģiniet vēlreiz."
+      "value": "Kodu WeFlix lietotnei var saņemt tikai mājsaimniecības galvenais profils. Pārslēdzieties uz to un mēģiniet vēlreiz."
     }
   ],
   "web.settings.openInSilo.pinDescription": [
     {
       "type": 0,
-      "value": "Ievadiet galvenā profila PIN, lai saņemtu kodu Silo lietotnei."
+      "value": "Ievadiet galvenā profila PIN, lai saņemtu kodu WeFlix lietotnei."
     }
   ],
   "web.settings.openInSilo.title": [
     {
       "type": 0,
-      "value": "Silo lietotne"
+      "value": "WeFlix lietotne"
     }
   ],
   "web.settings.overlays.accent.amber": [
@@ -164772,7 +164772,7 @@
   "web.settings.playback.maxBitrate.description": [
     {
       "type": 0,
-      "value": "Ierobežo, cik daudz joslas platuma drīkst izmantot atskaņošana. Ja izvēlēts „Bez ierobežojuma”, Silo izvēlas atbilstoši atlasītajai izšķirtspējai."
+      "value": "Ierobežo, cik daudz joslas platuma drīkst izmantot atskaņošana. Ja izvēlēts „Bez ierobežojuma”, WeFlix izvēlas atbilstoši atlasītajai izšķirtspējai."
     }
   ],
   "web.settings.playback.maxBitrate.saveFailed": [
@@ -164886,7 +164886,7 @@
   "web.settings.playback.seek.description": [
     {
       "type": 0,
-      "value": "Cik tālu pārlec attīšana un pārtīšana uz priekšu. Šie iestatījumi pieder aktīvajam profilam un seko tam atbalstītajās Silo lietotnēs."
+      "value": "Cik tālu pārlec attīšana un pārtīšana uz priekšu. Šie iestatījumi pieder aktīvajam profilam un seko tam atbalstītajās WeFlix lietotnēs."
     }
   ],
   "web.settings.playback.seek.discoveryFailed": [
@@ -165028,13 +165028,13 @@
   "web.settings.playback.skipping.introModeUnknown": [
     {
       "type": 0,
-      "value": "Būs pieejams pēc tam, kad Silo pārbaudīs, ko atbalsta šis serveris."
+      "value": "Būs pieejams pēc tam, kad WeFlix pārbaudīs, ko atbalsta šis serveris."
     }
   ],
   "web.settings.playback.skipping.recapDescription": [
     {
       "type": 0,
-      "value": "Automātiski izlaist kopsavilkumus „iepriekšējās epizodēs…”, ja Silo tos spēj noteikt."
+      "value": "Automātiski izlaist kopsavilkumus „iepriekšējās epizodēs…”, ja WeFlix tos spēj noteikt."
     }
   ],
   "web.settings.playback.skipping.title": [
@@ -166627,7 +166627,7 @@
   "web.settings.signInAgain.useApp": [
     {
       "type": 0,
-      "value": "Pārvaldiet savas ierīces Silo lietotnē."
+      "value": "Pārvaldiet savas ierīces WeFlix lietotnē."
     }
   ],
   "web.settings.signedInSessions.loadFailed": [
@@ -166873,7 +166873,7 @@
   "web.settings.subtitleAppearance.subtitles.description": [
     {
       "type": 0,
-      "value": "Kurus subtitrus Silo izvēlas šim profilam."
+      "value": "Kurus subtitrus WeFlix izvēlas šim profilam."
     }
   ],
   "web.settings.subtitleAppearance.subtitles.forcedDescription": [
@@ -168463,7 +168463,7 @@
   "web.settings.watchProviders.toggle.watchlistOrder.description": [
     {
       "type": 0,
-      "value": "Sakārto jūsu Silo skatīšanās sarakstu atbilstoši "
+      "value": "Sakārto jūsu WeFlix skatīšanās sarakstu atbilstoši "
     },
     {
       "type": 1,
@@ -168525,7 +168525,7 @@
   "web.settings.webhooks.add.description": [
     {
       "type": 0,
-      "value": "Izveidojiet nodrošinātājam specifisku webhook galapunktu un atlasiet noklusējuma Silo profilu."
+      "value": "Izveidojiet nodrošinātājam specifisku webhook galapunktu un atlasiet noklusējuma WeFlix profilu."
     }
   ],
   "web.settings.webhooks.add.embyNamePlaceholder": [
@@ -169025,7 +169025,7 @@
   "web.settings.webhooks.mapping.description": [
     {
       "type": 0,
-      "value": "Piesaistiet katru ārējo lietotāju Silo profilam. Nepiesaistītie lietotāji tiek ignorēti."
+      "value": "Piesaistiet katru ārējo lietotāju WeFlix profilam. Nepiesaistītie lietotāji tiek ignorēti."
     }
   ],
   "web.settings.webhooks.mapping.empty": [
@@ -169305,7 +169305,7 @@
   "web.settings.webhooks.setup.emby.noteFavorites": [
     {
       "type": 0,
-      "value": "Sinhronizē izlasi ar piesaistīto Silo profilu."
+      "value": "Sinhronizē izlasi ar piesaistīto WeFlix profilu."
     }
   ],
   "web.settings.webhooks.setup.emby.noteMarkPlayed": [
@@ -169317,7 +169317,7 @@
   "web.settings.webhooks.setup.emby.notePlaybackOther": [
     {
       "type": 0,
-      "value": "Silo reģistrē tikai pabeigšanu, nevis norises stāvokli."
+      "value": "WeFlix reģistrē tikai pabeigšanu, nevis norises stāvokli."
     }
   ],
   "web.settings.webhooks.setup.emby.notePlaybackStop": [
@@ -169591,7 +169591,7 @@
     },
     {
       "type": 0,
-      "value": " vienumiem, kas atzīmēti kā atskaņoti vai neatskaņoti. User Data Saved tiek aktivizēts arī atskaņošanas laikā; Silo šīs piegādes ignorē. Atstājiet "
+      "value": " vienumiem, kas atzīmēti kā atskaņoti vai neatskaņoti. User Data Saved tiek aktivizēts arī atskaņošanas laikā; WeFlix šīs piegādes ignorē. Atstājiet "
     },
     {
       "type": 8,
@@ -169605,7 +169605,7 @@
     },
     {
       "type": 0,
-      "value": " izslēgtu – Silo to ignorē, un tas rada lielu datplūsmu."
+      "value": " izslēgtu – WeFlix to ignorē, un tas rada lielu datplūsmu."
     }
   ],
   "web.settings.webhooks.setup.jellyfin.step5": [
@@ -169683,7 +169683,7 @@
   "web.settings.webhooks.setup.plex.step4": [
     {
       "type": 0,
-      "value": "Plex nesūta webhook pieprasījumu, kad kāds manuāli atzīmē vienumu kā noskatītu vai nenoskatītu, tāpēc Silo sasniedz tikai atskaņošanas notikumi."
+      "value": "Plex nesūta webhook pieprasījumu, kad kāds manuāli atzīmē vienumu kā noskatītu vai nenoskatītu, tāpēc WeFlix sasniedz tikai atskaņošanas notikumi."
     }
   ],
   "web.settings.webhooks.setup.title": [
@@ -169779,7 +169779,7 @@
   "web.settings.yourData.import.notAnExport": [
     {
       "type": 0,
-      "value": "Šis fails nav Silo profila eksports, vai arī tas ir no jaunākas Silo versijas."
+      "value": "Šis fails nav WeFlix profila eksports, vai arī tas ir no jaunākas WeFlix versijas."
     }
   ],
   "web.settings.yourData.import.title": [
@@ -169999,13 +169999,13 @@
   "web.setup.connect.lede": [
     {
       "type": 0,
-      "value": "Silo lietotnes iOS, Android un TV ierīcēm darbojas uzreiz. Silo var atbildēt arī lietotnēm, kas veidotas Jellyfin."
+      "value": "WeFlix lietotnes iOS, Android un TV ierīcēm darbojas uzreiz. WeFlix var atbildēt arī lietotnēm, kas veidotas Jellyfin."
     }
   ],
   "web.setup.connect.sectionCaption": [
     {
       "type": 0,
-      "value": "Infuse, Findroid, VidHub, Swiftfin un citas lietotnes pierakstās un atskaņo saturu, izmantojot Silo saderības API."
+      "value": "Infuse, Findroid, VidHub, Swiftfin un citas lietotnes pierakstās un atskaņo saturu, izmantojot WeFlix saderības API."
     }
   ],
   "web.setup.connect.sectionTitle": [
@@ -170023,7 +170023,7 @@
   "web.setup.connect.summarySiloOnly": [
     {
       "type": 0,
-      "value": "Tikai Silo lietotnes"
+      "value": "Tikai WeFlix lietotnes"
     }
   ],
   "web.setup.connect.title": [
@@ -170041,7 +170041,7 @@
   "web.setup.done.ledeEmpty": [
     {
       "type": 0,
-      "value": "Kad vēlaties, pievienojiet bibliotēku administrēšanas sadaļā, un Silo sāks skenēšanu."
+      "value": "Kad vēlaties, pievienojiet bibliotēku administrēšanas sadaļā, un WeFlix sāks skenēšanu."
     }
   ],
   "web.setup.done.ledeLibraries": [
@@ -170077,7 +170077,7 @@
   "web.setup.done.start": [
     {
       "type": 0,
-      "value": "Sākt lietot Silo"
+      "value": "Sākt lietot WeFlix"
     }
   ],
   "web.setup.done.starting": [
@@ -170089,7 +170089,7 @@
   "web.setup.done.title": [
     {
       "type": 0,
-      "value": "Silo ir gatavs"
+      "value": "WeFlix ir gatavs"
     }
   ],
   "web.setup.features.downloads": [
@@ -170155,13 +170155,13 @@
   "web.setup.features.onlineMarkersDescription": [
     {
       "type": 0,
-      "value": "TheIntroDB un Silo atzīmju pakalpojums atrod ievadus, titrus, kopsavilkumus un citus fragmentus, kurus varat izlaist. TheIntroDB ir instalēts pēc noklusējuma. Tiešsaistes atzīmēm tiek dota priekšroka pār vietējo noteikšanu."
+      "value": "TheIntroDB un WeFlix atzīmju pakalpojums atrod ievadus, titrus, kopsavilkumus un citus fragmentus, kurus varat izlaist. TheIntroDB ir instalēts pēc noklusējuma. Tiešsaistes atzīmēm tiek dota priekšroka pār vietējo noteikšanu."
     }
   ],
   "web.setup.features.onlineMarkersLabel": [
     {
       "type": 0,
-      "value": "Izlaišanas atzīmes no TheIntroDB un Silo"
+      "value": "Izlaišanas atzīmes no TheIntroDB un WeFlix"
     }
   ],
   "web.setup.features.providerTitle": [
@@ -170173,7 +170173,7 @@
   "web.setup.features.pushDescription": [
     {
       "type": 0,
-      "value": "Piegādā paziņojumus iOS un Android lietotnēm, izmantojot Silo atvērtā koda retranslatoru. Pēc noklusējuma ieslēgts."
+      "value": "Piegādā paziņojumus iOS un Android lietotnēm, izmantojot WeFlix atvērtā koda retranslatoru. Pēc noklusējuma ieslēgts."
     }
   ],
   "web.setup.features.pushDisclosureHide": [
@@ -170227,7 +170227,7 @@
   "web.setup.features.shareMarkersLabel": [
     {
       "type": 0,
-      "value": "Kopīgot atzīmes ar Silo"
+      "value": "Kopīgot atzīmes ar WeFlix"
     }
   ],
   "web.setup.features.storageLabel": [
@@ -170257,7 +170257,7 @@
   "web.setup.features.storageStoredDescription": [
     {
       "type": 0,
-      "value": "Silo saglabā atzīmes no ieslēgtajiem nodrošinātājiem, piemēram, TheIntroDB. Uzdevums „Sinhronizēt tiešsaistes atzīmes” pēc noklusējuma katru dienu plkst. 03:00 (servera laiks) iegūst trūkstošās atzīmes un atsvaidzina saglabātās."
+      "value": "WeFlix saglabā atzīmes no ieslēgtajiem nodrošinātājiem, piemēram, TheIntroDB. Uzdevums „Sinhronizēt tiešsaistes atzīmes” pēc noklusējuma katru dienu plkst. 03:00 (servera laiks) iegūst trūkstošās atzīmes un atsvaidzina saglabātās."
     }
   ],
   "web.setup.features.summaryNone": [
@@ -170323,7 +170323,7 @@
   "web.setup.library.deleteDescription": [
     {
       "type": 0,
-      "value": "Tiek noņemta bibliotēka un viss, ko Silo par to uzzināja. Jūsu faili diskā netiek skarti."
+      "value": "Tiek noņemta bibliotēka un viss, ko WeFlix par to uzzināja. Jūsu faili diskā netiek skarti."
     }
   ],
   "web.setup.library.deleteLabel": [
@@ -170395,7 +170395,7 @@
   "web.setup.library.lede": [
     {
       "type": 0,
-      "value": "Norādiet Silo mapes, kurās atrodas jūsu faili. Katrā bibliotēkā ir viena veida multivide, un tā tiek skenēta pēc sava grafika."
+      "value": "Norādiet WeFlix mapes, kurās atrodas jūsu faili. Katrā bibliotēkā ir viena veida multivide, un tā tiek skenēta pēc sava grafika."
     }
   ],
   "web.setup.library.listTitle": [
@@ -170589,7 +170589,7 @@
   "web.setup.playback.lede": [
     {
       "type": 0,
-      "value": "Ja ierīce nevar atskaņot failu tādu, kāds tas ir, Silo to pārveido reāllaikā. Ar GPU tas prasa maz resursu; bez tā pārveide notiek centrālajā procesorā (CPU)."
+      "value": "Ja ierīce nevar atskaņot failu tādu, kāds tas ir, WeFlix to pārveido reāllaikā. Ar GPU tas prasa maz resursu; bez tā pārveide notiek centrālajā procesorā (CPU)."
     }
   ],
   "web.setup.playback.pathsTitle": [
@@ -170625,7 +170625,7 @@
   "web.setup.playback.toneMapCaption": [
     {
       "type": 0,
-      "value": "Pārveido HDR video par SDR ekrāniem, kas nevar rādīt HDR. Katrs veids ir jāatļauj, pirms Silo to izmantos."
+      "value": "Pārveido HDR video par SDR ekrāniem, kas nevar rādīt HDR. Katrs veids ir jāatļauj, pirms WeFlix to izmantos."
     }
   ],
   "web.setup.playback.toneMapTitle": [
@@ -170657,7 +170657,7 @@
   "web.setup.playback.transcodingDescription": [
     {
       "type": 0,
-      "value": "Ja izslēgts, video nekad netiek pārkodēts. Silo joprojām pārpako failus un pārveido audio ierīcēm, kurām tas nepieciešams."
+      "value": "Ja izslēgts, video nekad netiek pārkodēts. WeFlix joprojām pārpako failus un pārveido audio ierīcēm, kurām tas nepieciešams."
     }
   ],
   "web.setup.playback.transcodingLabel": [
@@ -170783,7 +170783,7 @@
   "web.setup.server.trustedProxiesDescription": [
     {
       "type": 0,
-      "value": "Silo nolasa klienta īsto adresi no šiem starpniekserveru diapazoniem. Atstājiet tukšu, lai uzticētos tikai privātajiem tīkliem."
+      "value": "WeFlix nolasa klienta īsto adresi no šiem starpniekserveru diapazoniem. Atstājiet tukšu, lai uzticētos tikai privātajiem tīkliem."
     }
   ],
   "web.setup.server.trustedProxiesLabel": [
@@ -170801,7 +170801,7 @@
   "web.setup.storage.applyingBody": [
     {
       "type": 0,
-      "value": "Silo serveris tiek restartēts, lai izmantotu jauno krātuvi. Iestatīšana turpināsies, kad serveris atkal darbosies."
+      "value": "WeFlix serveris tiek restartēts, lai izmantotu jauno krātuvi. Iestatīšana turpināsies, kad serveris atkal darbosies."
     }
   ],
   "web.setup.storage.applyingTitle": [
@@ -170837,7 +170837,7 @@
   "web.setup.storage.backendDescription": [
     {
       "type": 0,
-      "value": "Vieta, kur Silo glabā noformējumu, subtitrus un citus bibliotēkas resursus."
+      "value": "Vieta, kur WeFlix glabā noformējumu, subtitrus un citus bibliotēkas resursus."
     }
   ],
   "web.setup.storage.backendLabel": [
@@ -170993,7 +170993,7 @@
   "web.setup.storage.privateLocked": [
     {
       "type": 0,
-      "value": "Bloķēts: Silo startēšanas laikā reģistrē konfigurētu privāto grozu, pat ja tas ir tukšs. Šo atrašanās vietu bloķē arī saglabātie bibliotēkas resursi. Mainiet to sadaļā „Administrēšana › Serveris › Krātuve”."
+      "value": "Bloķēts: WeFlix startēšanas laikā reģistrē konfigurētu privāto grozu, pat ja tas ir tukšs. Šo atrašanās vietu bloķē arī saglabātie bibliotēkas resursi. Mainiet to sadaļā „Administrēšana › Serveris › Krātuve”."
     }
   ],
   "web.setup.storage.privateTitle": [
@@ -171089,13 +171089,13 @@
   "web.setup.storage.restartSlowBody": [
     {
       "type": 0,
-      "value": "Silo serveris pats atsāk darbu tikai tad, ja tā restartēšana ir iestatīta pakalpojumā Docker, Kubernetes vai systemd. Pretējā gadījumā palaidiet Silo serveri vēlreiz manuāli. Iestatīšana turpināsies, kad serveris atkal darbosies."
+      "value": "WeFlix serveris pats atsāk darbu tikai tad, ja tā restartēšana ir iestatīta pakalpojumā Docker, Kubernetes vai systemd. Pretējā gadījumā palaidiet WeFlix serveri vēlreiz manuāli. Iestatīšana turpināsies, kad serveris atkal darbosies."
     }
   ],
   "web.setup.storage.restartSlowTitle": [
     {
       "type": 0,
-      "value": "Silo serveris vēl nav restartējies"
+      "value": "WeFlix serveris vēl nav restartējies"
     }
   ],
   "web.setup.storage.saveFailed": [
@@ -171219,7 +171219,7 @@
   "web.setup.subtitles.lede": [
     {
       "type": 0,
-      "value": "Ja failam nav subtitru valodā, ko kāds vēlas, Silo var tos ielādēt. Katram avotam nepieciešams savs bezmaksas konts vai API atslēga."
+      "value": "Ja failam nav subtitru valodā, ko kāds vēlas, WeFlix var tos ielādēt. Katram avotam nepieciešams savs bezmaksas konts vai API atslēga."
     }
   ],
   "web.setup.subtitles.listLoadFailed": [
@@ -172228,7 +172228,7 @@
   "web.subtitles.sync.failure.noAudio": [
     {
       "type": 0,
-      "value": "Šim video nav audio, ko Silo varētu nolasīt."
+      "value": "Šim video nav audio, ko WeFlix varētu nolasīt."
     }
   ],
   "web.subtitles.sync.failure.subtitleChanged": [
@@ -174756,7 +174756,7 @@
   "web.watchTogether.invite.body": [
     {
       "type": 0,
-      "value": "Atveriet šo uzaicinājumu Silo lietotnē vai turpiniet pārlūkprogrammā."
+      "value": "Atveriet šo uzaicinājumu WeFlix lietotnē vai turpiniet pārlūkprogrammā."
     }
   ],
   "web.watchTogether.invite.continueBrowser": [
@@ -174780,7 +174780,7 @@
   "web.watchTogether.invite.openApp": [
     {
       "type": 0,
-      "value": "Atvērt Silo lietotnē"
+      "value": "Atvērt WeFlix lietotnē"
     }
   ],
   "web.watchTogether.invite.title": [

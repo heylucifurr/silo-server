@@ -137,7 +137,7 @@ describe("ChatGPTConnection", () => {
     loginExpiresAt = new Date(Date.now() + 600_000).toISOString();
   });
 
-  it("clears a prepared dialog when AuthProvider replaces the Silo session", async () => {
+  it("clears a prepared dialog when AuthProvider replaces the WeFlix session", async () => {
     setRefreshToken(null);
     vi.stubGlobal(
       "fetch",
@@ -644,7 +644,7 @@ describe("ChatGPTConnection", () => {
     await userEvent.click(screen.getByRole("button", { name: "Disconnect" }));
     expect(mocks.disconnect).toHaveBeenCalledWith("app");
     expect(mocks.error).toHaveBeenCalledWith(
-      expect.stringContaining("Removed from Silo, but ChatGPT couldn’t confirm disconnect"),
+      expect.stringContaining("Removed from WeFlix, but ChatGPT couldn’t confirm disconnect"),
     );
     expect(mocks.success).not.toHaveBeenCalled();
   });

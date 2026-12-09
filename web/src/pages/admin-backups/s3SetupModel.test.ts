@@ -25,7 +25,7 @@ const passed = (fields: S3Fields, ok = true): S3TestOutcome => ({
   body: s3TestBody(fields),
   result: {
     ok,
-    message: ok ? "Connected. Silo wrote and deleted a test file." : "No such bucket.",
+    message: ok ? "Connected. WeFlix wrote and deleted a test file." : "No such bucket.",
   },
 });
 

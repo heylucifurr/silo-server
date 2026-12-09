@@ -49,7 +49,7 @@ vi.mock("@/hooks/useServerBranding", () => ({
 vi.mock("@/hooks/useDocumentTitle", () => ({ useDocumentTitle: vi.fn() }));
 vi.mock("@/components/auth/AuthBackground", () => ({ AuthBackground: () => null }));
 
-const LOCAL = { id: "local", mode: "credentials", display_name: "Silo account", default: true };
+const LOCAL = { id: "local", mode: "credentials", display_name: "WeFlix account", default: true };
 const LDAP = {
   id: "plugin:6:ldap",
   installation_id: "6",
@@ -178,7 +178,7 @@ it.each([
     [LDAP, OIDC],
     "Your account at the sign-in provider isn't allowed to use this server.",
   ],
-  // A disabled Silo account (v1's user_disabled).
+  // A disabled WeFlix account (v1's user_disabled).
   ["permission_denied", 403, [LOCAL], "This account is disabled."],
 ])("explains the %s password sign-in refusal", async (type, status, providers, text) => {
   auth.providers = providers;

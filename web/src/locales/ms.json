@@ -2217,7 +2217,7 @@
   "settingsManifest.catalog.metadata_language.description": [
     {
       "type": 0,
-      "value": "Bahasa sandaran yang diutamakan Silo untuk tajuk, penerangan dan karya seni."
+      "value": "Bahasa sandaran yang diutamakan WeFlix untuk tajuk, penerangan dan karya seni."
     }
   ],
   "settingsManifest.catalog.metadata_language.label": [
@@ -2379,7 +2379,7 @@
   "settingsManifest.playback.audio_language.description": [
     {
       "type": 0,
-      "value": "Pilih bahasa pertuturan yang patut diutamakan dahulu oleh Silo."
+      "value": "Pilih bahasa pertuturan yang patut diutamakan dahulu oleh WeFlix."
     }
   ],
   "settingsManifest.playback.audio_language.label": [
@@ -2433,7 +2433,7 @@
   "settingsManifest.playback.auto_skip_intro.description": [
     {
       "type": 0,
-      "value": "Langkau intro secara automatik apabila Silo dapat mengesannya."
+      "value": "Langkau intro secara automatik apabila WeFlix dapat mengesannya."
     }
   ],
   "settingsManifest.playback.auto_skip_intro.label": [
@@ -2445,7 +2445,7 @@
   "settingsManifest.playback.auto_skip_recap.description": [
     {
       "type": 0,
-      "value": "Langkau imbasan “sebelum ini” secara automatik apabila Silo dapat mengesannya."
+      "value": "Langkau imbasan “sebelum ini” secara automatik apabila WeFlix dapat mengesannya."
     }
   ],
   "settingsManifest.playback.auto_skip_recap.label": [
@@ -2457,7 +2457,7 @@
   "settingsManifest.playback.buffering_quality_mode.description": [
     {
       "type": 0,
-      "value": "Tindakan Silo pada Auto apabila main balik terus menimbal. Silo sentiasa bertanya sebelum menurunkan kualiti yang anda pilih."
+      "value": "Tindakan WeFlix pada Auto apabila main balik terus menimbal. WeFlix sentiasa bertanya sebelum menurunkan kualiti yang anda pilih."
     }
   ],
   "settingsManifest.playback.buffering_quality_mode.label": [
@@ -2565,7 +2565,7 @@
   "settingsManifest.playback.intro_skip_mode.description": [
     {
       "type": 0,
-      "value": "Tindakan Silo apabila intro bermula: biarkan sahaja, tawarkan butang Langkau intro, atau langkau intro dan tawarkan pilihan buat asal."
+      "value": "Tindakan WeFlix apabila intro bermula: biarkan sahaja, tawarkan butang Langkau intro, atau langkau intro dan tawarkan pilihan buat asal."
     }
   ],
   "settingsManifest.playback.intro_skip_mode.label": [
@@ -2595,7 +2595,7 @@
   "settingsManifest.playback.max_bitrate_kbps.description": [
     {
       "type": 0,
-      "value": "Hadkan jumlah lebar jalur yang boleh digunakan oleh main balik. Tanpa had, Silo memilih mengikut resolusi yang dipilih."
+      "value": "Hadkan jumlah lebar jalur yang boleh digunakan oleh main balik. Tanpa had, WeFlix memilih mengikut resolusi yang dipilih."
     }
   ],
   "settingsManifest.playback.max_bitrate_kbps.label": [
@@ -2619,7 +2619,7 @@
   "settingsManifest.playback.preferred_quality.description": [
     {
       "type": 0,
-      "value": "Pilih kualiti yang patut diutamakan oleh Silo."
+      "value": "Pilih kualiti yang patut diutamakan oleh WeFlix."
     }
   ],
   "settingsManifest.playback.preferred_quality.label": [
@@ -2691,7 +2691,7 @@
   "settingsManifest.playback.show_marker_source.description": [
     {
       "type": 0,
-      "value": "Tunjukkan asal langkauan di atas butang Langkau intro: pengesanan Silo sendiri, seseorang, atau pembekal yang menyediakan penanda itu."
+      "value": "Tunjukkan asal langkauan di atas butang Langkau intro: pengesanan WeFlix sendiri, seseorang, atau pembekal yang menyediakan penanda itu."
     }
   ],
   "settingsManifest.playback.show_marker_source.label": [
@@ -2727,7 +2727,7 @@
   "settingsManifest.playback.subtitle_language.description": [
     {
       "type": 0,
-      "value": "Pilih bahasa sari kata yang patut diutamakan dahulu oleh Silo."
+      "value": "Pilih bahasa sari kata yang patut diutamakan dahulu oleh WeFlix."
     }
   ],
   "settingsManifest.playback.subtitle_language.label": [
@@ -2745,7 +2745,7 @@
   "settingsManifest.playback.subtitle_mode.description": [
     {
       "type": 0,
-      "value": "Bila Silo patut menghidupkan sari kata."
+      "value": "Bila WeFlix patut menghidupkan sari kata."
     }
   ],
   "settingsManifest.playback.subtitle_mode.label": [
@@ -2967,7 +2967,7 @@
   "settingsManifest.player.passout_threshold.description": [
     {
       "type": 0,
-      "value": "Bilangan episod yang dimainkan secara automatik sebelum Silo bertanya sama ada anda masih menonton. 0 tidak pernah bertanya."
+      "value": "Bilangan episod yang dimainkan secara automatik sebelum WeFlix bertanya sama ada anda masih menonton. 0 tidak pernah bertanya."
     }
   ],
   "settingsManifest.player.passout_threshold.label": [
@@ -3231,7 +3231,7 @@
   "settingsManifest.subtitle.matches_device.description": [
     {
       "type": 0,
-      "value": "Gunakan gaya kapsyen sistem pengendalian dan bukannya gaya Silo."
+      "value": "Gunakan gaya kapsyen sistem pengendalian dan bukannya gaya WeFlix."
     }
   ],
   "settingsManifest.subtitle.matches_device.label": [
@@ -3543,7 +3543,7 @@
   "settingsManifest.ui.theme.description": [
     {
       "type": 0,
-      "value": "Tema warna untuk antara muka Silo."
+      "value": "Tema warna untuk antara muka WeFlix."
     }
   ],
   "settingsManifest.ui.theme.label": [
@@ -5183,7 +5183,7 @@
   "web.admin.access.policy.baseline.intro": [
     {
       "type": 0,
-      "value": "Peraturan ini disertakan dengan setiap keluaran Silo dan sentiasa terpakai — menaik taraf Silo mengemas kini peraturan ini tanpa menyentuh penggantian anda. Ringkasan di bawah; sumber Rego di bawah setiap kad ialah versi yang sah."
+      "value": "Peraturan ini disertakan dengan setiap keluaran WeFlix dan sentiasa terpakai — menaik taraf WeFlix mengemas kini peraturan ini tanpa menyentuh penggantian anda. Ringkasan di bawah; sumber Rego di bawah setiap kad ialah versi yang sah."
     }
   ],
   "web.admin.access.policy.baseline.loadFailed": [
@@ -5723,7 +5723,7 @@
   "web.admin.access.policy.editor.disabledNote": [
     {
       "type": 0,
-      "value": "Pengatasan ini dilumpuhkan: garis asas Silo terpakai tanpa perubahan sehingga ia didayakan semula daripada senarai pengatasan."
+      "value": "Pengatasan ini dilumpuhkan: garis asas WeFlix terpakai tanpa perubahan sehingga ia didayakan semula daripada senarai pengatasan."
     }
   ],
   "web.admin.access.policy.editor.editsNotSaved": [
@@ -6317,7 +6317,7 @@
   "web.admin.access.policy.pipeline.baseline.title": [
     {
       "type": 0,
-      "value": "Silo menentukan garis dasar"
+      "value": "WeFlix menentukan garis dasar"
     }
   ],
   "web.admin.access.policy.pipeline.log.detail": [
@@ -6589,7 +6589,7 @@
   "web.admin.access.policy.subtitle": [
     {
       "type": 0,
-      "value": "Peraturan akses isi rumah: perkara yang dibenarkan oleh Silo secara lalai, dan tempat anda mengetatkannya."
+      "value": "Peraturan akses isi rumah: perkara yang dibenarkan oleh WeFlix secara lalai, dan tempat anda mengetatkannya."
     }
   ],
   "web.admin.access.policy.tab.baseline": [
@@ -9185,7 +9185,7 @@
   "web.admin.autoscan.activity.reason.noLibraryMatch": [
     {
       "type": 0,
-      "value": "Tiada folder pustaka Silo yang mengandungi laluan ini. Tambah pemetaan laluan untuk sumber ini atau semak folder pustaka."
+      "value": "Tiada folder pustaka WeFlix yang mengandungi laluan ini. Tambah pemetaan laluan untuk sumber ini atau semak folder pustaka."
     }
   ],
   "web.admin.autoscan.activity.reason.pathAmbiguous": [
@@ -9209,7 +9209,7 @@
   "web.admin.autoscan.activity.reason.pathNotInspectable": [
     {
       "type": 0,
-      "value": "Silo tidak dapat memeriksa laluan ini."
+      "value": "WeFlix tidak dapat memeriksa laluan ini."
     }
   ],
   "web.admin.autoscan.activity.reason.pathOutsideLibrary": [
@@ -9221,7 +9221,7 @@
   "web.admin.autoscan.activity.reason.pathPermissionDenied": [
     {
       "type": 0,
-      "value": "Silo tidak dibenarkan membaca laluan ini."
+      "value": "WeFlix tidak dibenarkan membaca laluan ini."
     }
   ],
   "web.admin.autoscan.activity.reason.pathRequired": [
@@ -9939,7 +9939,7 @@
   "web.admin.autoscan.connections.picker.reuseHelp": [
     {
       "type": 0,
-      "value": "Silo sudah mempunyai kelayakan ini — tidak perlu memasukkannya lagi."
+      "value": "WeFlix sudah mempunyai kelayakan ini — tidak perlu memasukkannya lagi."
     }
   ],
   "web.admin.autoscan.connections.picker.reuseOption": [
@@ -9991,7 +9991,7 @@
   "web.admin.autoscan.page.subtitle": [
     {
       "type": 0,
-      "value": "Silo mengimbas semula pustaka sebaik sahaja sesuatu berubah, tanpa menunggu imbasan berjadual seterusnya. Tambah sumber bagi setiap perkara yang anda mahu dipantau."
+      "value": "WeFlix mengimbas semula pustaka sebaik sahaja sesuatu berubah, tanpa menunggu imbasan berjadual seterusnya. Tambah sumber bagi setiap perkara yang anda mahu dipantau."
     }
   ],
   "web.admin.autoscan.page.switchLabel": [
@@ -10027,7 +10027,7 @@
   "web.admin.autoscan.pathMapping.poll.description": [
     {
       "type": 0,
-      "value": "Hanya diperlukan apabila sumber ini melaporkan laluan yang berbeza daripada laluan yang dilihat oleh Silo, contohnya apabila Sonarr berjalan dalam bekas lain. Biarkan kosong jika kedua-dua belah sepadan."
+      "value": "Hanya diperlukan apabila sumber ini melaporkan laluan yang berbeza daripada laluan yang dilihat oleh WeFlix, contohnya apabila Sonarr berjalan dalam bekas lain. Biarkan kosong jika kedua-dua belah sepadan."
     }
   ],
   "web.admin.autoscan.pathMapping.poll.empty": [
@@ -10086,7 +10086,7 @@
   "web.admin.autoscan.pathMapping.toLabel": [
     {
       "type": 0,
-      "value": "Laluan yang digunakan Silo"
+      "value": "Laluan yang digunakan WeFlix"
     }
   ],
   "web.admin.autoscan.pathMapping.webhook.description": [
@@ -10106,7 +10106,7 @@
     },
     {
       "type": 0,
-      "value": " — folder akar mereka, bukan direktori kerja klien muat turun. Jika folder akar itu berbeza daripada laluan yang dilihat Silo, petakan di sini. Laluan yang sama di kedua-dua belah? Masukkan laluan itu dua kali."
+      "value": " — folder akar mereka, bukan direktori kerja klien muat turun. Jika folder akar itu berbeza daripada laluan yang dilihat WeFlix, petakan di sini. Laluan yang sama di kedua-dua belah? Masukkan laluan itu dua kali."
     }
   ],
   "web.admin.autoscan.pathMapping.webhook.empty": [
@@ -10233,7 +10233,7 @@
   "web.admin.autoscan.rewrites.unmatched": [
     {
       "type": 0,
-      "value": "Tiada padanan Silo ("
+      "value": "Tiada padanan WeFlix ("
     },
     {
       "type": 1,
@@ -10253,7 +10253,7 @@
   "web.admin.autoscan.sourceDialog.addDescription": [
     {
       "type": 0,
-      "value": "Pilih perkara yang anda mahu Silo pantau. Setiap sumber hanya meminta apa yang benar-benar diperlukan."
+      "value": "Pilih perkara yang anda mahu WeFlix pantau. Setiap sumber hanya meminta apa yang benar-benar diperlukan."
     }
   ],
   "web.admin.autoscan.sourceDialog.addSource": [
@@ -10301,13 +10301,13 @@
   "web.admin.autoscan.sourceDialog.delivery.pollDescription": [
     {
       "type": 0,
-      "value": "Silo bertanya mengikut jadual. Berfungsi tanpa mengubah apa-apa di hulu."
+      "value": "WeFlix bertanya mengikut jadual. Berfungsi tanpa mengubah apa-apa di hulu."
     }
   ],
   "web.admin.autoscan.sourceDialog.delivery.pollTitle": [
     {
       "type": 0,
-      "value": "Silo menyemak perkhidmatan"
+      "value": "WeFlix menyemak perkhidmatan"
     }
   ],
   "web.admin.autoscan.sourceDialog.delivery.webhookDescription": [
@@ -10319,13 +10319,13 @@
   "web.admin.autoscan.sourceDialog.delivery.webhookTitle": [
     {
       "type": 0,
-      "value": "Perkhidmatan memberitahu Silo"
+      "value": "Perkhidmatan memberitahu WeFlix"
     }
   ],
   "web.admin.autoscan.sourceDialog.deliveryLabel": [
     {
       "type": 0,
-      "value": "Bagaimanakah Silo patut mengetahui tentang perubahan?"
+      "value": "Bagaimanakah WeFlix patut mengetahui tentang perubahan?"
     }
   ],
   "web.admin.autoscan.sourceDialog.editTitle": [
@@ -10497,7 +10497,7 @@
   "web.admin.autoscan.sourceDialog.pluginLabel": [
     {
       "type": 0,
-      "value": "Apakah yang patut dipantau oleh Silo?"
+      "value": "Apakah yang patut dipantau oleh WeFlix?"
     }
   ],
   "web.admin.autoscan.sourceDialog.problem.chooseServer": [
@@ -11283,7 +11283,7 @@
   "web.admin.autoscan.webhook.instructions.otherTriggers": [
     {
       "type": 0,
-      "value": "Biarkan semua pencetus lain tidak ditandakan — Silo mengabaikannya."
+      "value": "Biarkan semua pencetus lain tidak ditandakan — WeFlix mengabaikannya."
     }
   ],
   "web.admin.autoscan.webhook.instructions.pasteURL": [
@@ -11343,7 +11343,7 @@
     },
     {
       "type": 0,
-      "value": " di situ — Silo menerima muatan ujian dan akan memaparkan penghantaran pada sumber ini."
+      "value": " di situ — WeFlix menerima muatan ujian dan akan memaparkan penghantaran pada sumber ini."
     }
   ],
   "web.admin.autoscan.webhook.instructions.triggersStep": [
@@ -11405,19 +11405,19 @@
   "web.admin.autoscan.webhook.trigger.anyFileDelete": [
     {
       "type": 0,
-      "value": "Mana-mana yang ditawarkan oleh perkhidmatan anda — membolehkan Silo menggugurkan fail yang anda alih keluar."
+      "value": "Mana-mana yang ditawarkan oleh perkhidmatan anda — membolehkan WeFlix menggugurkan fail yang anda alih keluar."
     }
   ],
   "web.admin.autoscan.webhook.trigger.anyTitleDelete": [
     {
       "type": 0,
-      "value": "Mana-mana yang ditawarkan oleh perkhidmatan anda — membolehkan Silo menggugurkan judul yang anda padam bersama failnya."
+      "value": "Mana-mana yang ditawarkan oleh perkhidmatan anda — membolehkan WeFlix menggugurkan judul yang anda padam bersama failnya."
     }
   ],
   "web.admin.autoscan.webhook.trigger.episodeFileDelete": [
     {
       "type": 0,
-      "value": "Membolehkan Silo menggugurkan episod yang anda alih keluar, dan bukannya meninggalkan entri mati."
+      "value": "Membolehkan WeFlix menggugurkan episod yang anda alih keluar, dan bukannya meninggalkan entri mati."
     }
   ],
   "web.admin.autoscan.webhook.trigger.fileImport": [
@@ -11435,25 +11435,25 @@
   "web.admin.autoscan.webhook.trigger.movieDelete": [
     {
       "type": 0,
-      "value": "Membolehkan Silo menggugurkan filem yang anda padam bersama failnya."
+      "value": "Membolehkan WeFlix menggugurkan filem yang anda padam bersama failnya."
     }
   ],
   "web.admin.autoscan.webhook.trigger.movieFileDelete": [
     {
       "type": 0,
-      "value": "Membolehkan Silo menggugurkan filem yang anda alih keluar, dan bukannya meninggalkan entri mati."
+      "value": "Membolehkan WeFlix menggugurkan filem yang anda alih keluar, dan bukannya meninggalkan entri mati."
     }
   ],
   "web.admin.autoscan.webhook.trigger.rename": [
     {
       "type": 0,
-      "value": "Dicetuskan apabila fail dinamakan semula, supaya Silo tidak kehilangan jejak fail itu."
+      "value": "Dicetuskan apabila fail dinamakan semula, supaya WeFlix tidak kehilangan jejak fail itu."
     }
   ],
   "web.admin.autoscan.webhook.trigger.seriesDelete": [
     {
       "type": 0,
-      "value": "Membolehkan Silo menggugurkan siri yang anda padam bersama failnya."
+      "value": "Membolehkan WeFlix menggugurkan siri yang anda padam bersama failnya."
     }
   ],
   "web.admin.autoscan.webhook.triggerHint.listAnd": [
@@ -11603,7 +11603,7 @@
   "web.admin.backups.command.groupDescription": [
     {
       "type": 0,
-      "value": "Menggantikan seluruh pangkalan data, jadi hentikan Silo sebelum menjalankan arahan ini."
+      "value": "Menggantikan seluruh pangkalan data, jadi hentikan WeFlix sebelum menjalankan arahan ini."
     }
   ],
   "web.admin.backups.command.hintBucket": [
@@ -11681,7 +11681,7 @@
   "web.admin.backups.content.introDescription": [
     {
       "type": 0,
-      "value": "Menjadikan setiap salinan lebih besar. Tanpanya, Silo menganalisis semula musim apabila episod seterusnya bagi musim itu tiba."
+      "value": "Menjadikan setiap salinan lebih besar. Tanpanya, WeFlix menganalisis semula musim apabila episod seterusnya bagi musim itu tiba."
     }
   ],
   "web.admin.backups.content.subtitles": [
@@ -12097,7 +12097,7 @@
   "web.admin.backups.error.noAnswer": [
     {
       "type": 0,
-      "value": "Pelayan tidak menjawab. Pastikan Silo sedang berjalan, kemudian cuba lagi."
+      "value": "Pelayan tidak menjawab. Pastikan WeFlix sedang berjalan, kemudian cuba lagi."
     }
   ],
   "web.admin.backups.error.notFound": [
@@ -12109,7 +12109,7 @@
   "web.admin.backups.header.subtitle": [
     {
       "type": 0,
-      "value": "Setiap malam Silo menyimpan pangkalan data dan fail yang dimuat naik oleh pengguna."
+      "value": "Setiap malam WeFlix menyimpan pangkalan data dan fail yang dimuat naik oleh pengguna."
     }
   ],
   "web.admin.backups.header.title": [
@@ -12189,7 +12189,7 @@
   "web.admin.backups.key.explanation": [
     {
       "type": 0,
-      "value": "Memulihkan sandaran memerlukan SECRET_KEY pelayan ini. Silo tidak pernah menunjukkan kunci itu dan tidak menyimpan salinannya di tempat lain. Jika kunci itu hanya wujud dalam fail .env pelayan ini dan cakera rosak, sandaran ini tidak dapat dipulihkan dan tiada sesiapa dapat mendapatkannya semula."
+      "value": "Memulihkan sandaran memerlukan SECRET_KEY pelayan ini. WeFlix tidak pernah menunjukkan kunci itu dan tidak menyimpan salinannya di tempat lain. Jika kunci itu hanya wujud dalam fail .env pelayan ini dan cakera rosak, sandaran ini tidak dapat dipulihkan dan tiada sesiapa dapat mendapatkannya semula."
     }
   ],
   "web.admin.backups.key.heading": [
@@ -12631,7 +12631,7 @@
   "web.admin.backups.location.bucketDescription": [
     {
       "type": 0,
-      "value": "Menggunakan bucket S3 peribadi Silo (dikongsi dengan avatar dan berkas diagnostik), disulitkan dengan SECRET_KEY anda."
+      "value": "Menggunakan bucket S3 peribadi WeFlix (dikongsi dengan avatar dan berkas diagnostik), disulitkan dengan SECRET_KEY anda."
     }
   ],
   "web.admin.backups.location.change": [
@@ -12649,7 +12649,7 @@
   "web.admin.backups.location.localDescription": [
     {
       "type": 0,
-      "value": "Dalam folder data Silo, pada cakera yang sama dengan pangkalan data. Melindungi daripada naik taraf yang bermasalah dan kesilapan, bukan daripada cakera yang rosak."
+      "value": "Dalam folder data WeFlix, pada cakera yang sama dengan pangkalan data. Melindungi daripada naik taraf yang bermasalah dan kesilapan, bukan daripada cakera yang rosak."
     }
   ],
   "web.admin.backups.location.noneDescription": [
@@ -13953,7 +13953,7 @@
   "web.admin.backups.restore.choose.recoveryPoint": [
     {
       "type": 0,
-      "value": "Sebelum mengubah apa-apa, Silo menyimpan sandaran pelayan ini seperti keadaannya sekarang. Salinan itu menjadi titik pemulihan untuk pemulihan penuh."
+      "value": "Sebelum mengubah apa-apa, WeFlix menyimpan sandaran pelayan ini seperti keadaannya sekarang. Salinan itu menjadi titik pemulihan untuk pemulihan penuh."
     }
   ],
   "web.admin.backups.restore.choose.review": [
@@ -14025,7 +14025,7 @@
   "web.admin.backups.restore.choose.summaryHeading": [
     {
       "type": 0,
-      "value": "Silo akan"
+      "value": "WeFlix akan"
     }
   ],
   "web.admin.backups.restore.counts.blockedLong": [
@@ -14355,7 +14355,7 @@
   "web.admin.backups.restore.heading.withVersion": [
     {
       "type": 0,
-      "value": "dengan Silo "
+      "value": "dengan WeFlix "
     },
     {
       "type": 1,
@@ -15803,19 +15803,19 @@
   "web.admin.backups.restore.reason.ambiguousAccount": [
     {
       "type": 0,
-      "value": "Lebih daripada satu akaun di sini sepadan dengan nama pengguna atau e-mel akaun ini, jadi Silo tidak dapat menentukan akaun yang mana satu."
+      "value": "Lebih daripada satu akaun di sini sepadan dengan nama pengguna atau e-mel akaun ini, jadi WeFlix tidak dapat menentukan akaun yang mana satu."
     }
   ],
   "web.admin.backups.restore.reason.ambiguousName": [
     {
       "type": 0,
-      "value": "Lebih daripada satu koleksi di sini mempunyai nama ini, jadi Silo tidak dapat menentukan koleksi yang mana satu untuk ditambah."
+      "value": "Lebih daripada satu koleksi di sini mempunyai nama ini, jadi WeFlix tidak dapat menentukan koleksi yang mana satu untuk ditambah."
     }
   ],
   "web.admin.backups.restore.reason.ambiguousProfile": [
     {
       "type": 0,
-      "value": "Lebih daripada satu profil pada akaun di sini mempunyai nama ini, jadi Silo tidak dapat menentukan profil yang mana satu."
+      "value": "Lebih daripada satu profil pada akaun di sini mempunyai nama ini, jadi WeFlix tidak dapat menentukan profil yang mana satu."
     }
   ],
   "web.admin.backups.restore.reason.changedSincePreview": [
@@ -16093,7 +16093,7 @@
   "web.admin.backups.restore.reportError.beforeRestoreBackupFailed": [
     {
       "type": 0,
-      "value": "Silo tidak dapat menyimpan sandaran pelayan ini terlebih dahulu, jadi tiada yang dipulihkan."
+      "value": "WeFlix tidak dapat menyimpan sandaran pelayan ini terlebih dahulu, jadi tiada yang dipulihkan."
     }
   ],
   "web.admin.backups.restore.reportError.busy": [
@@ -16153,7 +16153,7 @@
   "web.admin.backups.restore.review.duration": [
     {
       "type": 0,
-      "value": "Mengambil masa kira-kira seminit. Silo membuat sandaran pelayan ini terlebih dahulu."
+      "value": "Mengambil masa kira-kira seminit. WeFlix membuat sandaran pelayan ini terlebih dahulu."
     }
   ],
   "web.admin.backups.restore.review.leftOut": [
@@ -16177,7 +16177,7 @@
   "web.admin.backups.restore.review.refused": [
     {
       "type": 0,
-      "value": "Silo tidak memulakan pemulihan. "
+      "value": "WeFlix tidak memulakan pemulihan. "
     },
     {
       "type": 1,
@@ -16205,7 +16205,7 @@
   "web.admin.backups.restore.review.unauthenticated": [
     {
       "type": 0,
-      "value": "Silo tidak dapat mengesahkan bahawa sandaran ini tidak berubah: ia ditulis dengan SECRET_KEY yang berbeza, jadi sesiapa yang boleh menulis ke storannya mungkin telah mengubahnya."
+      "value": "WeFlix tidak dapat mengesahkan bahawa sandaran ini tidak berubah: ia ditulis dengan SECRET_KEY yang berbeza, jadi sesiapa yang boleh menulis ke storannya mungkin telah mengubahnya."
     }
   ],
   "web.admin.backups.restore.row.collectionAdds": [
@@ -16553,7 +16553,7 @@
   "web.admin.backups.restore.run.backsUpFirst": [
     {
       "type": 0,
-      "value": "Silo membuat sandaran pelayan ini terlebih dahulu."
+      "value": "WeFlix membuat sandaran pelayan ini terlebih dahulu."
     }
   ],
   "web.admin.backups.restore.run.canceled": [
@@ -16821,7 +16821,7 @@
   "web.admin.backups.restore.run.stopDescription": [
     {
       "type": 0,
-      "value": "Silo berhenti selepas item yang sedang diproses. Item yang sudah dipulihkan kekal dipulihkan, dan laporan menyenaraikannya. Menjalankan pemulihan yang sama sekali lagi kemudian adalah selamat."
+      "value": "WeFlix berhenti selepas item yang sedang diproses. Item yang sudah dipulihkan kekal dipulihkan, dan laporan menyenaraikannya. Menjalankan pemulihan yang sama sekali lagi kemudian adalah selamat."
     }
   ],
   "web.admin.backups.restore.run.stopTitle": [
@@ -17091,7 +17091,7 @@
   "web.admin.backups.restore.unverifiedBody": [
     {
       "type": 0,
-      "value": "Sandaran ini dimuat naik, atau ditulis dengan SECRET_KEY yang berbeza, atau oleh versi Silo yang tidak merekodkan semakan yang diperlukannya. Sesiapa yang boleh mengubah fail itu mungkin telah mengubah perkara yang dipulihkannya. Buka sandaran ini hanya jika anda mempercayai sumbernya. Tetapan yang menyambung ke perkhidmatan luar dan tetapan pemalam tidak pernah dipulihkan daripadanya."
+      "value": "Sandaran ini dimuat naik, atau ditulis dengan SECRET_KEY yang berbeza, atau oleh versi WeFlix yang tidak merekodkan semakan yang diperlukannya. Sesiapa yang boleh mengubah fail itu mungkin telah mengubah perkara yang dipulihkannya. Buka sandaran ini hanya jika anda mempercayai sumbernya. Tetapan yang menyambung ke perkhidmatan luar dan tetapan pemalam tidak pernah dipulihkan daripadanya."
     }
   ],
   "web.admin.backups.restore.unverifiedTitle": [
@@ -17327,7 +17327,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo menyimpan "
+              "value": "WeFlix menyimpan "
             },
             {
               "type": 1,
@@ -17973,7 +17973,7 @@
   "web.admin.backups.settings.loadFailed": [
     {
       "type": 0,
-      "value": "Tidak dapat membaca tetapan sandaran. Pastikan Silo sedang berjalan, kemudian cuba lagi."
+      "value": "Tidak dapat membaca tetapan sandaran. Pastikan WeFlix sedang berjalan, kemudian cuba lagi."
     }
   ],
   "web.admin.backups.settings.loading": [
@@ -18183,7 +18183,7 @@
   "web.admin.backups.table.siloVersion": [
     {
       "type": 0,
-      "value": "Versi Silo"
+      "value": "Versi WeFlix"
     }
   ],
   "web.admin.backups.table.size": [
@@ -18315,7 +18315,7 @@
   "web.admin.backups.upload.description": [
     {
       "type": 0,
-      "value": "Gunakan fail set pemulihan. Dapatkannya melalui Muat turun pada halaman Sandaran mana-mana pelayan Silo."
+      "value": "Gunakan fail set pemulihan. Dapatkannya melalui Muat turun pada halaman Sandaran mana-mana pelayan WeFlix."
     }
   ],
   "web.admin.backups.upload.drop": [
@@ -18469,7 +18469,7 @@
   "web.admin.backups.upload.noAnswer": [
     {
       "type": 0,
-      "value": "Pelayan tidak menjawab. Pastikan Silo sedang berjalan."
+      "value": "Pelayan tidak menjawab. Pastikan WeFlix sedang berjalan."
     }
   ],
   "web.admin.backups.upload.noAnswerShort": [
@@ -18525,7 +18525,7 @@
     },
     {
       "type": 0,
-      "value": ", Silo "
+      "value": ", WeFlix "
     },
     {
       "type": 1,
@@ -18597,13 +18597,13 @@
   "web.admin.backups.upload.rejected.newerSiloTitle": [
     {
       "type": 0,
-      "value": "Sandaran ini daripada versi Silo yang lebih baharu"
+      "value": "Sandaran ini daripada versi WeFlix yang lebih baharu"
     }
   ],
   "web.admin.backups.upload.rejected.notRestoreSetBody": [
     {
       "type": 0,
-      "value": "Gunakan fail restore-set.tar daripada Muat turun pada halaman Sandaran pelayan Silo."
+      "value": "Gunakan fail restore-set.tar daripada Muat turun pada halaman Sandaran pelayan WeFlix."
     }
   ],
   "web.admin.backups.upload.rejected.notRestoreSetTitle": [
@@ -18773,7 +18773,7 @@
   "web.admin.backups.uploads.siloVersion": [
     {
       "type": 0,
-      "value": "Silo "
+      "value": "WeFlix "
     },
     {
       "type": 1,
@@ -19865,7 +19865,7 @@
   "web.admin.catalogMaintenance.import.exportJobHelp": [
     {
       "type": 0,
-      "value": "Silo akan memuatkan seed yang dipilih terus daripada bucket S3 operasi yang dikonfigurasikan."
+      "value": "WeFlix akan memuatkan seed yang dipilih terus daripada bucket S3 operasi yang dikonfigurasikan."
     }
   ],
   "web.admin.catalogMaintenance.import.filePathHelp": [
@@ -19955,7 +19955,7 @@
     },
     {
       "type": 0,
-      "value": " awam. Silo akan memuat turunnya di sisi pelayan sebelum mengimport."
+      "value": " awam. WeFlix akan memuat turunnya di sisi pelayan sebelum mengimport."
     }
   ],
   "web.admin.catalogMaintenance.import.remoteUrlLabel": [
@@ -21115,7 +21115,7 @@
             },
             {
               "type": 0,
-              "value": " akan log masuk dengan akaun pembekal ini. Sebagai akaun kecemasan, akaun ini mengekalkan kata laluan Silo."
+              "value": " akan log masuk dengan akaun pembekal ini. Sebagai akaun kecemasan, akaun ini mengekalkan kata laluan WeFlix."
             }
           ]
         },
@@ -21127,7 +21127,7 @@
             },
             {
               "type": 0,
-              "value": " akan log masuk dengan akaun pembekal ini. Kata laluan Silo akaun ini juga dikekalkan."
+              "value": " akan log masuk dengan akaun pembekal ini. Kata laluan WeFlix akaun ini juga dikekalkan."
             }
           ]
         },
@@ -21233,7 +21233,7 @@
   "web.admin.common.adminUserSignIn.link.subjectHint": [
     {
       "type": 0,
-      "value": "ID tepat pembekal untuk orang itu, seperti yang disimpan oleh Silo. OpenID Connect: pengeluar dan subjek yang digabungkan dengan | (Entra ID: ID penyewa dan ID objek). LDAP: ID unik direktori, seperti entryUUID atau objectGUID. Silo tidak pernah memadankan berdasarkan nama atau e-mel."
+      "value": "ID tepat pembekal untuk orang itu, seperti yang disimpan oleh WeFlix. OpenID Connect: pengeluar dan subjek yang digabungkan dengan | (Entra ID: ID penyewa dan ID objek). LDAP: ID unik direktori, seperti entryUUID atau objectGUID. WeFlix tidak pernah memadankan berdasarkan nama atau e-mel."
     }
   ],
   "web.admin.common.adminUserSignIn.link.subjectPlaceholder": [
@@ -21271,7 +21271,7 @@
     },
     {
       "type": 0,
-      "value": " tidak boleh log masuk dengan kata laluan Silo."
+      "value": " tidak boleh log masuk dengan kata laluan WeFlix."
     }
   ],
   "web.admin.common.adminUserSignIn.password.on": [
@@ -21285,7 +21285,7 @@
     },
     {
       "type": 0,
-      "value": " boleh log masuk dengan kata laluan Silo."
+      "value": " boleh log masuk dengan kata laluan WeFlix."
     }
   ],
   "web.admin.common.adminUserSignIn.password.set": [
@@ -21337,7 +21337,7 @@
     },
     {
       "type": 0,
-      "value": " tidak boleh log masuk dengan kata laluan Silo sehingga ia dihidupkan semula."
+      "value": " tidak boleh log masuk dengan kata laluan WeFlix sehingga ia dihidupkan semula."
     }
   ],
   "web.admin.common.adminUserSignIn.provider.notEnabled": [
@@ -21439,7 +21439,7 @@
           "value": [
             {
               "type": 0,
-              "value": " Kunci apl Silo milik "
+              "value": " Kunci apl WeFlix milik "
             },
             {
               "type": 1,
@@ -21455,7 +21455,7 @@
           "value": [
             {
               "type": 0,
-              "value": " Sebarang kunci apl Silo milik "
+              "value": " Sebarang kunci apl WeFlix milik "
             },
             {
               "type": 1,
@@ -21908,7 +21908,7 @@
     },
     {
       "type": 0,
-      "value": " dimensi; Silo menyimpan 1 hingga "
+      "value": " dimensi; WeFlix menyimpan 1 hingga "
     },
     {
       "type": 1,
@@ -21994,7 +21994,7 @@
     },
     {
       "type": 0,
-      "value": " dimensi; Silo menyimpan paling banyak "
+      "value": " dimensi; WeFlix menyimpan paling banyak "
     },
     {
       "type": 1,
@@ -22062,7 +22062,7 @@
   "web.admin.common.connectionCheck.result.speechNoTimestamps": [
     {
       "type": 0,
-      "value": "Model pertuturan ke teks tidak mengembalikan segmen bercap masa, yang diperlukan oleh Silo untuk membuat sari kata. Pilih model yang menyokong cap masa segmen, seperti whisper-1 di OpenAI."
+      "value": "Model pertuturan ke teks tidak mengembalikan segmen bercap masa, yang diperlukan oleh WeFlix untuk membuat sari kata. Pilih model yang menyokong cap masa segmen, seperti whisper-1 di OpenAI."
     }
   ],
   "web.admin.common.connectionCheck.result.speechNotFound": [
@@ -22190,13 +22190,13 @@
   "web.admin.common.connectionCheck.result.textAIUnreachable": [
     {
       "type": 0,
-      "value": "Silo tidak dapat mencapai pembekal AI teks. Semak URL asas pembekal dan pastikan pelayan ini boleh menyambung kepadanya."
+      "value": "WeFlix tidak dapat mencapai pembekal AI teks. Semak URL asas pembekal dan pastikan pelayan ini boleh menyambung kepadanya."
     }
   ],
   "web.admin.common.connectionCheck.result.textAIUnusableResponse": [
     {
       "type": 0,
-      "value": "Model teks mengembalikan respons yang tidak boleh digunakan oleh Silo. Pilih model lain."
+      "value": "Model teks mengembalikan respons yang tidak boleh digunakan oleh WeFlix. Pilih model lain."
     }
   ],
   "web.admin.common.deviceConnections.bufferingAction.accepted": [
@@ -23610,7 +23610,7 @@
   "web.admin.common.libraryEditor.boxSets.lookupNote": [
     {
       "type": 0,
-      "value": "Siri filem muncul setelah Silo mencari koleksi filem anda, yang berjalan di latar belakang selepas anda menyimpan."
+      "value": "Siri filem muncul setelah WeFlix mencari koleksi filem anda, yang berjalan di latar belakang selepas anda menyimpan."
     }
   ],
   "web.admin.common.libraryEditor.boxSets.minMovies": [
@@ -24038,7 +24038,7 @@
     },
     {
       "type": 0,
-      "value": " tiada episod untuk sesuatu siri, Silo menggunakan susunan "
+      "value": " tiada episod untuk sesuatu siri, WeFlix menggunakan susunan "
     },
     {
       "type": 1,
@@ -24468,7 +24468,7 @@
   "web.admin.common.libraryEditor.section.foldersDescription": [
     {
       "type": 0,
-      "value": "Silo mengimbas folder ini untuk mencari media dan memantaunya untuk sebarang perubahan."
+      "value": "WeFlix mengimbas folder ini untuk mencari media dan memantaunya untuk sebarang perubahan."
     }
   ],
   "web.admin.common.libraryEditor.section.general": [
@@ -25686,7 +25686,7 @@
   "web.admin.common.restartServer.confirmDescription": [
     {
       "type": 0,
-      "value": "Silo akan ditutup. Silo hanya akan hidup semula dengan sendirinya jika pengurus perkhidmatan seperti Docker atau systemd memulakannya semula; jika tidak, mulakan semula sendiri. Strim aktif akan terganggu."
+      "value": "WeFlix akan ditutup. WeFlix hanya akan hidup semula dengan sendirinya jika pengurus perkhidmatan seperti Docker atau systemd memulakannya semula; jika tidak, mulakan semula sendiri. Strim aktif akan terganggu."
     }
   ],
   "web.admin.common.restartServer.confirmTitle": [
@@ -25704,7 +25704,7 @@
   "web.admin.common.restartServer.shuttingDown": [
     {
       "type": 0,
-      "value": "Silo sedang ditutup untuk dimulakan semula."
+      "value": "WeFlix sedang ditutup untuk dimulakan semula."
     }
   ],
   "web.admin.common.scans.entireLibrary": [
@@ -30882,7 +30882,7 @@
   "web.admin.dashboard.widgets.serverResources.siloProcess": [
     {
       "type": 0,
-      "value": "Proses Silo"
+      "value": "Proses WeFlix"
     }
   ],
   "web.admin.dashboard.widgets.serverResources.title": [
@@ -33707,7 +33707,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Apl Silo di "
+              "value": "Apl WeFlix di "
             },
             {
               "type": 1,
@@ -33733,7 +33733,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Apl Silo di "
+              "value": "Apl WeFlix di "
             },
             {
               "type": 1,
@@ -34475,7 +34475,7 @@
     },
     {
       "type": 0,
-      "value": " disimpan sekarang. Apabila melebihi bajet, Silo memadam fail cache lebih awal, bermula dengan fail yang paling lama tidak digunakan. Fail yang masih ditunggu oleh peranti dikekalkan."
+      "value": " disimpan sekarang. Apabila melebihi bajet, WeFlix memadam fail cache lebih awal, bermula dengan fail yang paling lama tidak digunakan. Fail yang masih ditunggu oleh peranti dikekalkan."
     }
   ],
   "web.admin.downloads.location.budgetInput": [
@@ -37040,7 +37040,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Masih ada peranti yang menunggu fail ini. Jika anda memadamnya, Silo akan menyediakannya semula untuk peranti tersebut. Untuk mengosongkan ruang secara kekal, tarik balik muat turun di tab Salinan peranti."
+              "value": "Masih ada peranti yang menunggu fail ini. Jika anda memadamnya, WeFlix akan menyediakannya semula untuk peranti tersebut. Untuk mengosongkan ruang secara kekal, tarik balik muat turun di tab Salinan peranti."
             }
           ]
         }
@@ -37976,7 +37976,7 @@
   "web.admin.downloads.presentation.warning.untracked.body": [
     {
       "type": 0,
-      "value": "Silo tidak mempunyai rekod fail ini, jadi pembersihan tidak akan mengalih keluar fail itu."
+      "value": "WeFlix tidak mempunyai rekod fail ini, jadi pembersihan tidak akan mengalih keluar fail itu."
     }
   ],
   "web.admin.downloads.presentation.warning.untracked.title": [
@@ -38184,7 +38184,7 @@
   "web.admin.downloads.storage.card.recordsDrift": [
     {
       "type": 0,
-      "value": "Rekod Silo menunjukkan "
+      "value": "Rekod WeFlix menunjukkan "
     },
     {
       "type": 1,
@@ -38206,13 +38206,13 @@
   "web.admin.downloads.storage.card.recordsMatch": [
     {
       "type": 0,
-      "value": "Kandungan cakera sepadan dengan rekod Silo"
+      "value": "Kandungan cakera sepadan dengan rekod WeFlix"
     }
   ],
   "web.admin.downloads.storage.card.recordsMatchMeasured": [
     {
       "type": 0,
-      "value": "Kandungan cakera sepadan dengan rekod Silo · diukur "
+      "value": "Kandungan cakera sepadan dengan rekod WeFlix · diukur "
     },
     {
       "type": 1,
@@ -38222,7 +38222,7 @@
   "web.admin.downloads.storage.card.recordsUntracked": [
     {
       "type": 0,
-      "value": "Rekod Silo menunjukkan "
+      "value": "Rekod WeFlix menunjukkan "
     },
     {
       "type": 1,
@@ -38556,7 +38556,7 @@
   "web.admin.downloads.storage.stats.untrackedDetail": [
     {
       "type": 0,
-      "value": "tiada dalam rekod Silo"
+      "value": "tiada dalam rekod WeFlix"
     }
   ],
   "web.admin.downloads.storage.status.disabled": [
@@ -38604,7 +38604,7 @@
             },
             {
               "type": 0,
-              "value": " fail semasa semakan terakhir. Silo menyenaraikan direktori itu semula dahulu dan hanya memadam fail yang tidak diambil kira oleh mana-mana rekod fail disediakan dan tidak ditulis oleh apa-apa selama sejam."
+              "value": " fail semasa semakan terakhir. WeFlix menyenaraikan direktori itu semula dahulu dan hanya memadam fail yang tidak diambil kira oleh mana-mana rekod fail disediakan dan tidak ditulis oleh apa-apa selama sejam."
             }
           ]
         }
@@ -40204,7 +40204,7 @@
     },
     {
       "type": 0,
-      "value": " kepada pengguna dan profil Silo:"
+      "value": " kepada pengguna dan profil WeFlix:"
     }
   ],
   "web.admin.historyImport.discover.noMatches": [
@@ -40266,7 +40266,7 @@
   "web.admin.historyImport.discover.siloUser": [
     {
       "type": 0,
-      "value": "Pengguna Silo"
+      "value": "Pengguna WeFlix"
     }
   ],
   "web.admin.historyImport.discover.start": [
@@ -40422,7 +40422,7 @@
   "web.admin.historyImport.mappings.column.siloUser": [
     {
       "type": 0,
-      "value": "Pengguna Silo"
+      "value": "Pengguna WeFlix"
     }
   ],
   "web.admin.historyImport.mappings.column.sourceUser": [
@@ -40578,7 +40578,7 @@
   "web.admin.historyImport.page.subtitle": [
     {
       "type": 0,
-      "value": "Import sejarah tontonan daripada pelayan luaran ke dalam profil pengguna Silo."
+      "value": "Import sejarah tontonan daripada pelayan luaran ke dalam profil pengguna WeFlix."
     }
   ],
   "web.admin.historyImport.page.title": [
@@ -40596,7 +40596,7 @@
   "web.admin.historyImport.plexLimits.intro": [
     {
       "type": 0,
-      "value": "Silo membaca sejarah tayangan pelayan ini, yang merekodkan setiap tajuk yang dimainkan hingga selesai oleh seseorang, dan bilakah. Silo tidak dapat melihat apa-apa lagi, jadi perkara berikut tidak diimport:"
+      "value": "WeFlix membaca sejarah tayangan pelayan ini, yang merekodkan setiap tajuk yang dimainkan hingga selesai oleh seseorang, dan bilakah. WeFlix tidak dapat melihat apa-apa lagi, jadi perkara berikut tidak diimport:"
     }
   ],
   "web.admin.historyImport.plexLimits.markedWatched": [
@@ -41402,7 +41402,7 @@
   "web.admin.historyImport.tokenDialog.apiKeyIntro": [
     {
       "type": 0,
-      "value": "Kunci ini digunakan untuk menemui pengguna di pelayan dan mengimport sejarah tontonan mereka ke Silo."
+      "value": "Kunci ini digunakan untuk menemui pengguna di pelayan dan mengimport sejarah tontonan mereka ke WeFlix."
     }
   ],
   "web.admin.historyImport.tokenDialog.email": [
@@ -41600,7 +41600,7 @@
   "web.admin.homeRows.more.restoreHelp": [
     {
       "type": 0,
-      "value": "Pulihkan baris asal Silo di halaman ini."
+      "value": "Pulihkan baris asal WeFlix di halaman ini."
     }
   ],
   "web.admin.homeRows.more.select": [
@@ -41840,7 +41840,7 @@
     },
     {
       "type": 0,
-      "value": ": mungkin telah dipulihkan, tetapi Silo tidak dapat mengesahkannya. Muat semula untuk menyemak."
+      "value": ": mungkin telah dipulihkan, tetapi WeFlix tidak dapat mengesahkannya. Muat semula untuk menyemak."
     }
   ],
   "web.admin.homeRows.row.cantCopyToLibraries": [
@@ -43463,19 +43463,19 @@
   "web.admin.insights.devices.protocol.silo": [
     {
       "type": 0,
-      "value": "Aplikasi Silo"
+      "value": "Aplikasi WeFlix"
     }
   ],
   "web.admin.insights.devices.protocol.subtitle": [
     {
       "type": 0,
-      "value": "Sesi daripada aplikasi Silo sendiri dan daripada aplikasi yang menyambung melalui keserasian Jellyfin"
+      "value": "Sesi daripada aplikasi WeFlix sendiri dan daripada aplikasi yang menyambung melalui keserasian Jellyfin"
     }
   ],
   "web.admin.insights.devices.protocol.title": [
     {
       "type": 0,
-      "value": "Aplikasi Silo berbanding aplikasi Jellyfin"
+      "value": "Aplikasi WeFlix berbanding aplikasi Jellyfin"
     }
   ],
   "web.admin.insights.devices.protocol.total": [
@@ -45241,7 +45241,7 @@
   "web.admin.issues.settings.general.destinationDescription": [
     {
       "type": 0,
-      "value": "Silo sentiasa menyimpan setiap isu. Penjejak yang disambungkan turut menerima salinan dan menyegerakkan perubahan status."
+      "value": "WeFlix sentiasa menyimpan setiap isu. Penjejak yang disambungkan turut menerima salinan dan menyegerakkan perubahan status."
     }
   ],
   "web.admin.issues.settings.general.enabled": [
@@ -45265,7 +45265,7 @@
   "web.admin.issues.settings.general.siloOnly": [
     {
       "type": 0,
-      "value": "Silo sahaja"
+      "value": "WeFlix sahaja"
     }
   ],
   "web.admin.issues.settings.loadFailed": [
@@ -46024,7 +46024,7 @@
     },
     {
       "type": 0,
-      "value": " tidak lagi akan disegerakkan dengannya. Isu sedia ada kekal dalam Silo dan dalam penjejak."
+      "value": " tidak lagi akan disegerakkan dengannya. Isu sedia ada kekal dalam WeFlix dan dalam penjejak."
     }
   ],
   "web.admin.issues.trackers.deleteConfirm.title": [
@@ -46232,7 +46232,7 @@
   "web.admin.issues.trackers.empty": [
     {
       "type": 0,
-      "value": "Belum ada penjejak. Isu kekal dalam Silo."
+      "value": "Belum ada penjejak. Isu kekal dalam WeFlix."
     }
   ],
   "web.admin.issues.trackers.label": [
@@ -47693,7 +47693,7 @@
   "web.admin.libraries.toast.ignoredDescription": [
     {
       "type": 0,
-      "value": "Silo tidak akan cuba memadankannya lagi. Anda boleh memulihkannya daripada paparan Diabaikan."
+      "value": "WeFlix tidak akan cuba memadankannya lagi. Anda boleh memulihkannya daripada paparan Diabaikan."
     }
   ],
   "web.admin.libraries.toast.importFailed": [
@@ -47885,7 +47885,7 @@
   "web.admin.libraries.toast.restoredDescription": [
     {
       "type": 0,
-      "value": "Item ini kembali dalam senarai tidak dipadankan, dan Silo akan cuba memadankannya lagi."
+      "value": "Item ini kembali dalam senarai tidak dipadankan, dan WeFlix akan cuba memadankannya lagi."
     }
   ],
   "web.admin.libraries.toast.rootOverrideRemoveFailed": [
@@ -47991,7 +47991,7 @@
   "web.admin.libraries.unmatched.ignoreTitle": [
     {
       "type": 0,
-      "value": "Tandakan item ini sebagai sengaja tidak dipadankan: Silo berhenti cuba memadankannya dan memindahkannya ke paparan Diabaikan"
+      "value": "Tandakan item ini sebagai sengaja tidak dipadankan: WeFlix berhenti cuba memadankannya dan memindahkannya ke paparan Diabaikan"
     }
   ],
   "web.admin.libraries.unmatched.restore": [
@@ -48013,7 +48013,7 @@
   "web.admin.libraries.unmatched.restoreTitle": [
     {
       "type": 0,
-      "value": "Kembalikan item ini ke senarai tidak dipadankan supaya Silo cuba memadankannya lagi"
+      "value": "Kembalikan item ini ke senarai tidak dipadankan supaya WeFlix cuba memadankannya lagi"
     }
   ],
   "web.admin.libraries.unmatched.searchAwaiting": [
@@ -51336,13 +51336,13 @@
   "web.admin.nodes.process.residentLabel": [
     {
       "type": 0,
-      "value": "RAM proses Silo"
+      "value": "RAM proses WeFlix"
     }
   ],
   "web.admin.nodes.process.residentTitle": [
     {
       "type": 0,
-      "value": "Memori residen proses Silo ini, termasuk peruntukan natif dan pemetaan kongsi. Memori proses anak adalah berasingan; menolak heap Go tidak memberikan memori natif yang tepat."
+      "value": "Memori residen proses WeFlix ini, termasuk peruntukan natif dan pemetaan kongsi. Memori proses anak adalah berasingan; menolak heap Go tidak memberikan memori natif yang tepat."
     }
   ],
   "web.admin.nodes.process.unmeasured": [
@@ -52113,7 +52113,7 @@
   "web.admin.plugins.catalog.groupSilo": [
     {
       "type": 0,
-      "value": "Dibuat oleh Silo"
+      "value": "Dibuat oleh WeFlix"
     }
   ],
   "web.admin.plugins.catalog.noMatches": [
@@ -52131,7 +52131,7 @@
   "web.admin.plugins.communityCatalog.description": [
     {
       "type": 0,
-      "value": "Disemak oleh penyelenggara Silo agar berfungsi seperti yang diterangkan dan selamat untuk penggunaan yang didokumenkan. Pemalam ini kekal diselenggara dan disokong oleh penyumbang komuniti."
+      "value": "Disemak oleh penyelenggara WeFlix agar berfungsi seperti yang diterangkan dan selamat untuk penggunaan yang didokumenkan. Pemalam ini kekal diselenggara dan disokong oleh penyumbang komuniti."
     }
   ],
   "web.admin.plugins.communityCatalog.hideConfirm": [
@@ -52306,7 +52306,7 @@
   "web.admin.plugins.detail.catalogErrorDescription": [
     {
       "type": 0,
-      "value": "Pemalam ini tidak dipasang dan Silo tidak dapat membaca katalog untuk mencarinya."
+      "value": "Pemalam ini tidak dipasang dan WeFlix tidak dapat membaca katalog untuk mencarinya."
     }
   ],
   "web.admin.plugins.detail.catalogErrorTitle": [
@@ -52330,7 +52330,7 @@
   "web.admin.plugins.detail.installationsErrorDescription": [
     {
       "type": 0,
-      "value": "Silo tidak dapat membaca pemalam yang dipasang. Cuba lagi sebentar nanti."
+      "value": "WeFlix tidak dapat membaca pemalam yang dipasang. Cuba lagi sebentar nanti."
     }
   ],
   "web.admin.plugins.detail.installationsErrorTitle": [
@@ -52420,7 +52420,7 @@
   "web.admin.plugins.detail.notFoundDescription": [
     {
       "type": 0,
-      "value": "Pemalam ini tidak dipasang dan tiada dalam mana-mana katalog yang boleh dilihat oleh Silo."
+      "value": "Pemalam ini tidak dipasang dan tiada dalam mana-mana katalog yang boleh dilihat oleh WeFlix."
     }
   ],
   "web.admin.plugins.detail.notFoundTitle": [
@@ -52460,7 +52460,7 @@
     },
     {
       "type": 0,
-      "value": " Pemalam komuniti yang diluluskan dimatikan, jadi Silo tidak mencari versi baharu "
+      "value": " Pemalam komuniti yang diluluskan dimatikan, jadi WeFlix tidak mencari versi baharu "
     },
     {
       "type": 1,
@@ -52540,7 +52540,7 @@
     },
     {
       "type": 0,
-      "value": ", dilumpuhkan, jadi Silo tidak mencari versi baharu "
+      "value": ", dilumpuhkan, jadi WeFlix tidak mencari versi baharu "
     },
     {
       "type": 1,
@@ -52612,7 +52612,7 @@
     },
     {
       "type": 0,
-      "value": " Repositori pemalam ini dilumpuhkan, jadi Silo tidak mencari versi baharu "
+      "value": " Repositori pemalam ini dilumpuhkan, jadi WeFlix tidak mencari versi baharu "
     },
     {
       "type": 1,
@@ -52730,7 +52730,7 @@
             },
             {
               "type": 0,
-              "value": " Silo telah memulakannya semula "
+              "value": " WeFlix telah memulakannya semula "
             },
             {
               "type": 1,
@@ -52770,7 +52770,7 @@
             },
             {
               "type": 0,
-              "value": " Silo telah memulakannya semula "
+              "value": " WeFlix telah memulakannya semula "
             },
             {
               "type": 1,
@@ -52818,7 +52818,7 @@
             },
             {
               "type": 0,
-              "value": " Silo telah memulakannya semula "
+              "value": " WeFlix telah memulakannya semula "
             },
             {
               "type": 1,
@@ -52852,7 +52852,7 @@
     },
     {
       "type": 0,
-      "value": " Silo akan mencuba lagi pada kali seterusnya pemalam ini diperlukan."
+      "value": " WeFlix akan mencuba lagi pada kali seterusnya pemalam ini diperlukan."
     }
   ],
   "web.admin.plugins.detail.tierNotice": [
@@ -52888,7 +52888,7 @@
   "web.admin.plugins.detail.uninstallDescription": [
     {
       "type": 0,
-      "value": "Silo akan menghentikan pemalam, kemudian mengalih keluar pemasangan, konfigurasi dan fail terpasangnya. Tindakan ini tidak boleh dibuat asal."
+      "value": "WeFlix akan menghentikan pemalam, kemudian mengalih keluar pemasangan, konfigurasi dan fail terpasangnya. Tindakan ini tidak boleh dibuat asal."
     }
   ],
   "web.admin.plugins.detail.uninstallMenu": [
@@ -52924,7 +52924,7 @@
       "children": [
         {
           "type": 0,
-          "value": "Silo tidak dapat mengemas kini "
+          "value": "WeFlix tidak dapat mengemas kini "
         },
         {
           "type": 1,
@@ -53440,7 +53440,7 @@
   "web.admin.plugins.page.subtitle": [
     {
       "type": 0,
-      "value": "Tambah sumber metadata, penanda main balik, penghalaan permintaan dan penyegerakan tontonan pada Silo."
+      "value": "Tambah sumber metadata, penanda main balik, penghalaan permintaan dan penyegerakan tontonan pada WeFlix."
     }
   ],
   "web.admin.plugins.page.title": [
@@ -53754,13 +53754,13 @@
   "web.admin.plugins.repositories.description": [
     {
       "type": 0,
-      "value": "Tempat Silo mencari pemalam."
+      "value": "Tempat WeFlix mencari pemalam."
     }
   ],
   "web.admin.plugins.repositories.dialogDescription": [
     {
       "type": 0,
-      "value": "Tambah URL indeks katalog Silo atau repositori pemalam GitHub, GitLab, Forgejo atau Gitea secara terus untuk kemas kini automatik."
+      "value": "Tambah URL indeks katalog WeFlix atau repositori pemalam GitHub, GitLab, Forgejo atau Gitea secara terus untuk kemas kini automatik."
     }
   ],
   "web.admin.plugins.repositories.disable": [
@@ -53806,7 +53806,7 @@
   "web.admin.plugins.repositories.forgeHint": [
     {
       "type": 0,
-      "value": "Silo membaca keluaran yang mengandungi binari platform (contohnya, plugin-linux-amd64), checksums.txt dan manifest.json (dilampirkan pada keluaran atau dalam repositori pada tag keluaran)."
+      "value": "WeFlix membaca keluaran yang mengandungi binari platform (contohnya, plugin-linux-amd64), checksums.txt dan manifest.json (dilampirkan pada keluaran atau dalam repositori pada tag keluaran)."
     }
   ],
   "web.admin.plugins.repositories.heading": [
@@ -53824,7 +53824,7 @@
   "web.admin.plugins.repositories.managed": [
     {
       "type": 0,
-      "value": "Diurus oleh Silo"
+      "value": "Diurus oleh WeFlix"
     }
   ],
   "web.admin.plugins.repositories.name": [
@@ -54102,7 +54102,7 @@
   "web.admin.plugins.source.approvedCommunityNotice": [
     {
       "type": 0,
-      "value": "Disemak oleh penyelenggara Silo supaya berfungsi seperti yang diterangkan dan selamat untuk kegunaan yang didokumenkan. Pengarangnya yang menyelenggara dan menyokong pemalam ini, bukan projek Silo."
+      "value": "Disemak oleh penyelenggara WeFlix supaya berfungsi seperti yang diterangkan dan selamat untuk kegunaan yang didokumenkan. Pengarangnya yang menyelenggara dan menyokong pemalam ini, bukan projek WeFlix."
     }
   ],
   "web.admin.plugins.source.external": [
@@ -54114,13 +54114,13 @@
   "web.admin.plugins.source.externalNotice": [
     {
       "type": 0,
-      "value": "Silo belum menyemak pemalam ini. Pemalam ini datang daripada repositori yang anda tambah, jadi jalankan hanya jika anda mempercayai sumbernya."
+      "value": "WeFlix belum menyemak pemalam ini. Pemalam ini datang daripada repositori yang anda tambah, jadi jalankan hanya jika anda mempercayai sumbernya."
     }
   ],
   "web.admin.plugins.source.silo": [
     {
       "type": 0,
-      "value": "Diselenggara Silo"
+      "value": "Diselenggara WeFlix"
     }
   ],
   "web.admin.plugins.source.unverified": [
@@ -54132,7 +54132,7 @@
   "web.admin.plugins.source.unverifiedNotice": [
     {
       "type": 0,
-      "value": "Pemalam ini tidak dipautkan ke mana-mana katalog anda, jadi Silo tidak dapat mengesahkannya atau menyemak kemas kini untuknya. Jalankan hanya jika anda mempercayai sumbernya. Untuk mengemas kininya, muat naik versi baharu."
+      "value": "Pemalam ini tidak dipautkan ke mana-mana katalog anda, jadi WeFlix tidak dapat mengesahkannya atau menyemak kemas kini untuknya. Jalankan hanya jika anda mempercayai sumbernya. Untuk mengemas kininya, muat naik versi baharu."
     }
   ],
   "web.admin.plugins.status.missing": [
@@ -54562,7 +54562,7 @@
   "web.admin.recommendations.external.skipNoLock": [
     {
       "type": 0,
-      "value": "Jalankan kerja Pembenaman dahulu supaya Silo mempunyai vektor pustaka untuk dibandingkan."
+      "value": "Jalankan kerja Pembenaman dahulu supaya WeFlix mempunyai vektor pustaka untuk dibandingkan."
     }
   ],
   "web.admin.recommendations.external.skipNoProvider": [
@@ -54908,7 +54908,7 @@
   "web.admin.recommendations.lock.body": [
     {
       "type": 0,
-      "value": "Silo dikunci pada model pembenaman pertama yang digunakan supaya semua pembenaman tersimpan kekal serasi."
+      "value": "WeFlix dikunci pada model pembenaman pertama yang digunakan supaya semua pembenaman tersimpan kekal serasi."
     }
   ],
   "web.admin.recommendations.lock.model": [
@@ -56325,7 +56325,7 @@
   "web.admin.requests.discoverPage.notice.default": [
     {
       "type": 0,
-      "value": "Ini susun atur lalai, yang mengikut lalai Silo sehingga anda mengubahnya."
+      "value": "Ini susun atur lalai, yang mengikut lalai WeFlix sehingga anda mengubahnya."
     }
   ],
   "web.admin.requests.discoverPage.notice.full": [
@@ -56392,13 +56392,13 @@
   "web.admin.requests.discoverPage.restore.description": [
     {
       "type": 0,
-      "value": "Halaman Teroka untuk semua orang kembali kepada baris yang disediakan oleh Silo pada mulanya."
+      "value": "Halaman Teroka untuk semua orang kembali kepada baris yang disediakan oleh WeFlix pada mulanya."
     }
   ],
   "web.admin.requests.discoverPage.restore.followsDefaults": [
     {
       "type": 0,
-      "value": "Halaman ini mengikut lalai Silo semula sehingga anda mengubahnya."
+      "value": "Halaman ini mengikut lalai WeFlix semula sehingga anda mengubahnya."
     }
   ],
   "web.admin.requests.discoverPage.restore.title": [
@@ -57531,7 +57531,7 @@
   "web.admin.requests.rowDialog.tmdbListLinkHelp": [
     {
       "type": 0,
-      "value": "Tampal senarai awam daripada themoviedb.org. Silo membacanya semula lebih kurang setiap 12 jam."
+      "value": "Tampal senarai awam daripada themoviedb.org. WeFlix membacanya semula lebih kurang setiap 12 jam."
     }
   ],
   "web.admin.requests.target.failed": [
@@ -58205,7 +58205,7 @@
   "web.admin.sessions.playback.toast.pauseFallback": [
     {
       "type": 0,
-      "value": "Arahan jeda tidak dapat sampai ke pemain secara terus. Silo akan menamatkan sesi sebentar lagi sebagai gantinya."
+      "value": "Arahan jeda tidak dapat sampai ke pemain secara terus. WeFlix akan menamatkan sesi sebentar lagi sebagai gantinya."
     }
   ],
   "web.admin.sessions.playback.toast.pauseSent": [
@@ -58255,7 +58255,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Permintaan jeda anda sebelum ini sudah pun diterima. Silo tidak dapat menghubungi pemain dan telah menjadualkan sesi untuk ditamatkan. Pilih Jeda sekali lagi untuk menghantar arahan baharu."
+              "value": "Permintaan jeda anda sebelum ini sudah pun diterima. WeFlix tidak dapat menghubungi pemain dan telah menjadualkan sesi untuk ditamatkan. Pilih Jeda sekali lagi untuk menghantar arahan baharu."
             }
           ]
         },
@@ -58263,7 +58263,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Permintaan sambung semula anda sebelum ini sudah pun diterima. Silo tidak dapat menghubungi pemain dan telah menjadualkan sesi untuk ditamatkan. Pilih Sambung semula sekali lagi untuk menghantar arahan baharu."
+              "value": "Permintaan sambung semula anda sebelum ini sudah pun diterima. WeFlix tidak dapat menghubungi pemain dan telah menjadualkan sesi untuk ditamatkan. Pilih Sambung semula sekali lagi untuk menghantar arahan baharu."
             }
           ]
         },
@@ -58271,7 +58271,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Permintaan henti anda sebelum ini sudah pun diterima. Silo tidak dapat menghubungi pemain dan telah menjadualkan sesi untuk ditamatkan. Pilih Henti sekali lagi untuk menghantar arahan baharu."
+              "value": "Permintaan henti anda sebelum ini sudah pun diterima. WeFlix tidak dapat menghubungi pemain dan telah menjadualkan sesi untuk ditamatkan. Pilih Henti sekali lagi untuk menghantar arahan baharu."
             }
           ]
         }
@@ -58281,7 +58281,7 @@
   "web.admin.sessions.playback.toast.resumeFallback": [
     {
       "type": 0,
-      "value": "Arahan sambung semula tidak dapat sampai ke pemain secara terus. Silo akan menamatkan sesi sebentar lagi sebagai gantinya."
+      "value": "Arahan sambung semula tidak dapat sampai ke pemain secara terus. WeFlix akan menamatkan sesi sebentar lagi sebagai gantinya."
     }
   ],
   "web.admin.sessions.playback.toast.resumeSent": [
@@ -58293,7 +58293,7 @@
   "web.admin.sessions.playback.toast.stopFallback": [
     {
       "type": 0,
-      "value": "Arahan henti tidak dapat sampai ke pemain secara terus. Silo akan menamatkan sesi sebentar lagi sebagai gantinya."
+      "value": "Arahan henti tidak dapat sampai ke pemain secara terus. WeFlix akan menamatkan sesi sebentar lagi sebagai gantinya."
     }
   ],
   "web.admin.sessions.playback.toast.stopSent": [
@@ -58305,7 +58305,7 @@
   "web.admin.sessions.playback.toast.terminateFallback": [
     {
       "type": 0,
-      "value": "Arahan tamatkan tidak dapat sampai ke pemain secara terus. Silo akan menamatkan sesi sebentar lagi sebagai gantinya."
+      "value": "Arahan tamatkan tidak dapat sampai ke pemain secara terus. WeFlix akan menamatkan sesi sebentar lagi sebagai gantinya."
     }
   ],
   "web.admin.sessions.playback.toast.terminateReceipt": [
@@ -58547,7 +58547,7 @@
   "web.admin.settings.ai.chatgptConnection.deadline": [
     {
       "type": 0,
-      "value": "Selesaikan dalam masa sepuluh minit. Silo menyimpan bukti kelayakan akaun yang disambungkan dengan selamat di pelayan anda."
+      "value": "Selesaikan dalam masa sepuluh minit. WeFlix menyimpan bukti kelayakan akaun yang disambungkan dengan selamat di pelayan anda."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.dialogDescription": [
@@ -58603,7 +58603,7 @@
   "web.admin.settings.ai.chatgptConnection.disconnectedLocally": [
     {
       "type": 0,
-      "value": "Dialih keluar daripada Silo, tetapi ChatGPT tidak dapat mengesahkan pemutusan sambungan. Semak tetapan penggunaan ChatGPT untuk membatalkan akses di sana."
+      "value": "Dialih keluar daripada WeFlix, tetapi ChatGPT tidak dapat mengesahkan pemutusan sambungan. Semak tetapan penggunaan ChatGPT untuk membatalkan akses di sana."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.gotIt": [
@@ -58695,7 +58695,7 @@
   "web.admin.settings.ai.chatgptConnection.step1": [
     {
       "type": 0,
-      "value": "Buka ChatGPT dan benarkan Silo menggunakan pelan anda."
+      "value": "Buka ChatGPT dan benarkan WeFlix menggunakan pelan anda."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.step2": [
@@ -58735,7 +58735,7 @@
   "web.admin.settings.ai.chatgptConnection.welcomeDescription": [
     {
       "type": 0,
-      "value": "Permintaan AI teks yang layak dalam Silo menggunakan pelan ChatGPT anda. Anda boleh mengurus akses dan had penggunaan Silo dalam tetapan ChatGPT."
+      "value": "Permintaan AI teks yang layak dalam WeFlix menggunakan pelan ChatGPT anda. Anda boleh mengurus akses dan had penggunaan WeFlix dalam tetapan ChatGPT."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.welcomeTitle": [
@@ -59139,7 +59139,7 @@
   "web.admin.settings.ai.providers.baseUrlLocal": [
     {
       "type": 0,
-      "value": "Gunakan URL yang boleh dicapai oleh Silo. Dalam Docker, localhost merujuk bekas Silo itu sendiri."
+      "value": "Gunakan URL yang boleh dicapai oleh WeFlix. Dalam Docker, localhost merujuk bekas WeFlix itu sendiri."
     }
   ],
   "web.admin.settings.ai.providers.baseUrlProxy": [
@@ -60144,7 +60144,7 @@
   "web.admin.settings.appearance.restoreDialog.description": [
     {
       "type": 0,
-      "value": "Menetapkan semula lalai lencana seluruh pelayan kepada tetapan terbina dalam Silo. Suis lencana utama anda kekal tidak berubah, dan tiada apa-apa berkuat kuasa sehingga anda menyimpan."
+      "value": "Menetapkan semula lalai lencana seluruh pelayan kepada tetapan terbina dalam WeFlix. Suis lencana utama anda kekal tidak berubah, dan tiada apa-apa berkuat kuasa sehingga anda menyimpan."
     }
   ],
   "web.admin.settings.appearance.restoreDialog.title": [
@@ -60342,7 +60342,7 @@
   "web.admin.settings.compatibilityProxies.advanced.webDirDescription": [
     {
       "type": 0,
-      "value": "Lalainya ialah folder yang diurus oleh Silo."
+      "value": "Lalainya ialah folder yang diurus oleh WeFlix."
     }
   ],
   "web.admin.settings.compatibilityProxies.advanced.webVersion": [
@@ -60956,7 +60956,7 @@
   "web.admin.settings.email.mailServerDescription": [
     {
       "type": 0,
-      "value": "Silo menghantar jemputan, tetapan semula kata laluan dan e-mel pemberitahuan melaluinya."
+      "value": "WeFlix menghantar jemputan, tetapan semula kata laluan dan e-mel pemberitahuan melaluinya."
     }
   ],
   "web.admin.settings.email.password": [
@@ -61124,7 +61124,7 @@
   "web.admin.settings.general.network.lanDiscovery.description": [
     {
       "type": 0,
-      "value": "Membolehkan apl Silo pada rangkaian yang sama menemui pelayan ini secara automatik. Memerlukan rangkaian multicast (gunakan mod hos dalam Docker, bukan bridge lalai)."
+      "value": "Membolehkan apl WeFlix pada rangkaian yang sama menemui pelayan ini secara automatik. Memerlukan rangkaian multicast (gunakan mod hos dalam Docker, bukan bridge lalai)."
     }
   ],
   "web.admin.settings.general.network.lanDiscovery.label": [
@@ -61148,7 +61148,7 @@
   "web.admin.settings.general.network.publicUrl.description": [
     {
       "type": 0,
-      "value": "Alamat HTTPS yang digunakan untuk mencapai Silo. Diperlukan untuk sambungan WebSocket, ubah hala log masuk dan pautan e-mel."
+      "value": "Alamat HTTPS yang digunakan untuk mencapai WeFlix. Diperlukan untuk sambungan WebSocket, ubah hala log masuk dan pautan e-mel."
     }
   ],
   "web.admin.settings.general.network.publicUrl.label": [
@@ -61702,7 +61702,7 @@
   "web.admin.settings.invitations.create.emailOptionBody": [
     {
       "type": 0,
-      "value": "Silo menghantar pautan melalui e-mel. Anda juga boleh menyalinnya."
+      "value": "WeFlix menghantar pautan melalui e-mel. Anda juga boleh menyalinnya."
     }
   ],
   "web.admin.settings.invitations.create.emailOptionUnavailable": [
@@ -62666,7 +62666,7 @@
   "web.admin.settings.lib.externalSignIn.checkStatus.unavailable": [
     {
       "type": 0,
-      "value": "Tidak dapat mencapai pembekal; Silo akan mencuba lagi pada muat semula seterusnya"
+      "value": "Tidak dapat mencapai pembekal; WeFlix akan mencuba lagi pada muat semula seterusnya"
     }
   ],
   "web.admin.settings.lib.externalSignIn.checkStatus.unsupported": [
@@ -62714,7 +62714,7 @@
   "web.admin.settings.lib.externalSignIn.problem.identityLinkedElsewhere": [
     {
       "type": 0,
-      "value": "Akaun pembekal itu sudah disambungkan ke akaun Silo lain. Nyahpautkannya di sana dahulu."
+      "value": "Akaun pembekal itu sudah disambungkan ke akaun WeFlix lain. Nyahpautkannya di sana dahulu."
     }
   ],
   "web.admin.settings.lib.externalSignIn.problem.lastSignInMethod": [
@@ -62856,7 +62856,7 @@
   "web.admin.settings.libraryMetadata.scanning.imageWorkers.description": [
     {
       "type": 0,
-      "value": "Bilangan imej karya seni yang dikodkan oleh Silo serentak. 0 menggunakan satu bagi setiap teras CPU."
+      "value": "Bilangan imej karya seni yang dikodkan oleh WeFlix serentak. 0 menggunakan satu bagi setiap teras CPU."
     }
   ],
   "web.admin.settings.libraryMetadata.scanning.imageWorkers.label": [
@@ -62880,7 +62880,7 @@
   "web.admin.settings.libraryMetadata.scanning.matcherWorkers.description": [
     {
       "type": 0,
-      "value": "Bilangan item yang dipadankan oleh Silo dengan pembekal metadata secara serentak."
+      "value": "Bilangan item yang dipadankan oleh WeFlix dengan pembekal metadata secara serentak."
     }
   ],
   "web.admin.settings.libraryMetadata.scanning.matcherWorkers.label": [
@@ -62922,7 +62922,7 @@
   "web.admin.settings.libraryMetadata.scanning.scannerWorkers.description": [
     {
       "type": 0,
-      "value": "Bilangan fail yang dibaca oleh Silo serentak."
+      "value": "Bilangan fail yang dibaca oleh WeFlix serentak."
     }
   ],
   "web.admin.settings.libraryMetadata.scanning.scannerWorkers.label": [
@@ -63262,7 +63262,7 @@
   "web.admin.settings.markers.provider.priorityDescription": [
     {
       "type": 0,
-      "value": "Silo menggunakan penanda dengan keyakinan tertinggi. Apabila dua pembekal sama yakin, Silo mengutamakan nombor yang lebih rendah."
+      "value": "WeFlix menggunakan penanda dengan keyakinan tertinggi. Apabila dua pembekal sama yakin, WeFlix mengutamakan nombor yang lebih rendah."
     }
   ],
   "web.admin.settings.markers.provider.priorityInvalid": [
@@ -64356,7 +64356,7 @@
   "web.admin.settings.network.direct.stunServers.description": [
     {
       "type": 0,
-      "value": "Sehingga 8 pelayan yang memberitahu Silo alamat awamnya; jika tiada, Silo menggunakan pelayan lalainya."
+      "value": "Sehingga 8 pelayan yang memberitahu WeFlix alamat awamnya; jika tiada, WeFlix menggunakan pelayan lalainya."
     }
   ],
   "web.admin.settings.network.direct.stunServers.label": [
@@ -64560,7 +64560,7 @@
   "web.admin.settings.network.provider.description": [
     {
       "type": 0,
-      "value": "Akses Silo melalui rangkaian "
+      "value": "Akses WeFlix melalui rangkaian "
     },
     {
       "type": 1,
@@ -64784,7 +64784,7 @@
   "web.admin.settings.nodeRouting.presets.standard": [
     {
       "type": 0,
-      "value": "Lalai Silo"
+      "value": "Lalai WeFlix"
     }
   ],
   "web.admin.settings.nodeRouting.preview.apiOnly": [
@@ -64888,7 +64888,7 @@
   "web.admin.settings.notifications.deliveryDescription": [
     {
       "type": 0,
-      "value": "Pilih tempat Silo menghantar pemberitahuan. Anda boleh mengkonfigurasi mana-mana saluran sebelum menghidupkannya."
+      "value": "Pilih tempat WeFlix menghantar pemberitahuan. Anda boleh mengkonfigurasi mana-mana saluran sebelum menghidupkannya."
     }
   ],
   "web.admin.settings.notifications.digestHour": [
@@ -65094,7 +65094,7 @@
     },
     {
       "type": 0,
-      "value": " — Silo tidak pernah menyambung ke gateway; ia hanya menghantar DM."
+      "value": " — WeFlix tidak pernah menyambung ke gateway; ia hanya menghantar DM."
     }
   ],
   "web.admin.settings.notifications.discord.guideCreate": [
@@ -65434,7 +65434,7 @@
   "web.admin.settings.notifications.email.mailMissingStatus": [
     {
       "type": 0,
-      "value": "Belum ada pelayan mel dikonfigurasikan. Silo tidak dapat menghantar e-mel sehingga anda menyediakannya dalam "
+      "value": "Belum ada pelayan mel dikonfigurasikan. WeFlix tidak dapat menghantar e-mel sehingga anda menyediakannya dalam "
     },
     {
       "type": 8,
@@ -65630,19 +65630,19 @@
   "web.admin.settings.notifications.relay.description": [
     {
       "type": 0,
-      "value": "Pemberitahuan push ke apl iOS dan Android melalui geganti Silo (APNs dan FCM)."
+      "value": "Pemberitahuan push ke apl iOS dan Android melalui geganti WeFlix (APNs dan FCM)."
     }
   ],
   "web.admin.settings.notifications.relay.expirationUnknown": [
     {
       "type": 0,
-      "value": "Tamat tempoh bukti kelayakan tidak diketahui. Silo menyegarkannya secara automatik."
+      "value": "Tamat tempoh bukti kelayakan tidak diketahui. WeFlix menyegarkannya secara automatik."
     }
   ],
   "web.admin.settings.notifications.relay.expired": [
     {
       "type": 0,
-      "value": "Bukti kelayakan telah tamat tempoh. Silo memperbaharuinya sebelum push seterusnya."
+      "value": "Bukti kelayakan telah tamat tempoh. WeFlix memperbaharuinya sebelum push seterusnya."
     }
   ],
   "web.admin.settings.notifications.relay.expires": [
@@ -65656,7 +65656,7 @@
     },
     {
       "type": 0,
-      "value": ". Silo memperbaharuinya secara automatik."
+      "value": ". WeFlix memperbaharuinya secara automatik."
     }
   ],
   "web.admin.settings.notifications.relay.noCredential": [
@@ -65668,7 +65668,7 @@
   "web.admin.settings.notifications.relay.notRegistered": [
     {
       "type": 0,
-      "value": "Belum didaftarkan. Silo mendaftar secara automatik pada push pertama."
+      "value": "Belum didaftarkan. WeFlix mendaftar secara automatik pada push pertama."
     }
   ],
   "web.admin.settings.notifications.relay.ready": [
@@ -65882,7 +65882,7 @@
   "web.admin.settings.notifications.serverChannels.deleteDescription": [
     {
       "type": 0,
-      "value": "Silo akan berhenti menyiarkan peristiwa pelayan ke saluran ini. Tindakan ini tidak boleh dibuat asal."
+      "value": "WeFlix akan berhenti menyiarkan peristiwa pelayan ke saluran ini. Tindakan ini tidak boleh dibuat asal."
     }
   ],
   "web.admin.settings.notifications.serverChannels.deleteTitle": [
@@ -66574,7 +66574,7 @@
   "web.admin.settings.notifications.serverChannelsCard.mentionRequesterDescription": [
     {
       "type": 0,
-      "value": "Akaun yang tidak dipautkan menunjukkan nama pengguna Silo sebaliknya."
+      "value": "Akaun yang tidak dipautkan menunjukkan nama pengguna WeFlix sebaliknya."
     }
   ],
   "web.admin.settings.notifications.serverChannelsCard.title": [
@@ -66792,7 +66792,7 @@
   "web.admin.settings.playback.hwAccel.description": [
     {
       "type": 0,
-      "value": "Auto memilih peranti terbaik. Jika transkod GPU gagal dimulakan, Silo mencuba penyahkodan CPU dengan pengekodan GPU sebelum beralih kepada perisian."
+      "value": "Auto memilih peranti terbaik. Jika transkod GPU gagal dimulakan, WeFlix mencuba penyahkodan CPU dengan pengekodan GPU sebelum beralih kepada perisian."
     }
   ],
   "web.admin.settings.playback.hwAccel.detected": [
@@ -66866,7 +66866,7 @@
     },
     {
       "type": 0,
-      "value": " memerlukan Silo berjalan secara asli pada macOS, bukan dalam Docker"
+      "value": " memerlukan WeFlix berjalan secara asli pada macOS, bukan dalam Docker"
     }
   ],
   "web.admin.settings.playback.hwAccel.needsNativeMacNode": [
@@ -67046,7 +67046,7 @@
   "web.admin.settings.playback.markers.modeDescription": [
     {
       "type": 0,
-      "value": "Penanda dalam talian diutamakan — Silo melangkau pengesanan setempat apabila penanda intro atau kredit dalam talian sudah disimpan. Pengesanan setempat menggunakan CPU."
+      "value": "Penanda dalam talian diutamakan — WeFlix melangkau pengesanan setempat apabila penanda intro atau kredit dalam talian sudah disimpan. Pengesanan setempat menggunakan CPU."
     }
   ],
   "web.admin.settings.playback.markers.modeLocal": [
@@ -67082,7 +67082,7 @@
   "web.admin.settings.playback.markers.onlineStorageStored": [
     {
       "type": 0,
-      "value": "Silo menyimpan penanda daripada pembekal yang didayakan seperti TheIntroDB. Tugas “Segerakkan penanda dalam talian” mengambil penanda yang tiada dan menyegarkan penanda yang disimpan setiap hari pada 03:00 (masa pelayan) secara lalai."
+      "value": "WeFlix menyimpan penanda daripada pembekal yang didayakan seperti TheIntroDB. Tugas “Segerakkan penanda dalam talian” mengambil penanda yang tiada dan menyegarkan penanda yang disimpan setiap hari pada 03:00 (masa pelayan) secara lalai."
     }
   ],
   "web.admin.settings.playback.markers.providersLink": [
@@ -67118,7 +67118,7 @@
   "web.admin.settings.playback.pausedPlayback.timeoutDescription": [
     {
       "type": 0,
-      "value": "Menamatkan sesi video yang dijeda dalam apl Silo untuk membebaskan strim dan transkod; main balik disambung semula dari kedudukan yang sama. Tidak menjejaskan Tonton bersama, penghantaran ke peranti lain atau buku audio. 0–1440 (0 mematikan pilihan ini)."
+      "value": "Menamatkan sesi video yang dijeda dalam apl WeFlix untuk membebaskan strim dan transkod; main balik disambung semula dari kedudukan yang sama. Tidak menjejaskan Tonton bersama, penghantaran ke peranti lain atau buku audio. 0–1440 (0 mematikan pilihan ini)."
     }
   ],
   "web.admin.settings.playback.previews.chapterExecution": [
@@ -67490,7 +67490,7 @@
   "web.admin.settings.playback.transcoding.enabledDescription": [
     {
       "type": 0,
-      "value": "Apabila dimatikan, Silo tidak akan mengekod semula video. Silo masih membungkus semula fail dan menukar audio apabila peranti memerlukannya."
+      "value": "Apabila dimatikan, WeFlix tidak akan mengekod semula video. WeFlix masih membungkus semula fail dan menukar audio apabila peranti memerlukannya."
     }
   ],
   "web.admin.settings.playback.transcoding.ffmpegPath": [
@@ -67844,7 +67844,7 @@
     },
     {
       "type": 0,
-      "value": " dan mengalih keluar bukti kelayakan yang disimpan. Selepas menyimpan, Silo menunjukkan sama ada pelayan ini telah menerapkan perubahan tersebut; pelayan lain mungkin masih menggunakan tetapan yang lebih lama."
+      "value": " dan mengalih keluar bukti kelayakan yang disimpan. Selepas menyimpan, WeFlix menunjukkan sama ada pelayan ini telah menerapkan perubahan tersebut; pelayan lain mungkin masih menggunakan tetapan yang lebih lama."
     }
   ],
   "web.admin.settings.providers.subtitles.clearTitle": [
@@ -68212,7 +68212,7 @@
   "web.admin.settings.redis.db.description": [
     {
       "type": 0,
-      "value": "Menggantikan nombor pangkalan data URL. Setiap pelayan Silo yang berkongsi Redis memerlukan nombornya sendiri."
+      "value": "Menggantikan nombor pangkalan data URL. Setiap pelayan WeFlix yang berkongsi Redis memerlukan nombornya sendiri."
     }
   ],
   "web.admin.settings.redis.db.label": [
@@ -71169,7 +71169,7 @@
   "web.admin.settings.requests.routing.standardDescription": [
     {
       "type": 0,
-      "value": "Pilih cara Silo memilih pelayan untuk setiap permintaan. Perubahan disimpan serta-merta."
+      "value": "Pilih cara WeFlix memilih pelayan untuk setiap permintaan. Perubahan disimpan serta-merta."
     }
   ],
   "web.admin.settings.requests.routingMode.advanced": [
@@ -71281,7 +71281,7 @@
     },
     {
       "type": 0,
-      "value": " Silo menggunakan peraturan Lanjutan anda sehingga anda bertukar kepada Lanjutan atau mengalih keluar pelayan."
+      "value": " WeFlix menggunakan peraturan Lanjutan anda sehingga anda bertukar kepada Lanjutan atau mengalih keluar pelayan."
     }
   ],
   "web.admin.settings.requests.routingMode.standardDescription": [
@@ -71453,7 +71453,7 @@
   "web.admin.settings.requests.serverEditor.deleteDescription": [
     {
       "type": 0,
-      "value": "Silo akan berhenti menghantar permintaan ke pelayan ini, dan mana-mana sambungan Autoscan yang berkongsi pelayan ini akan kehilangan butiran sambungannya."
+      "value": "WeFlix akan berhenti menghantar permintaan ke pelayan ini, dan mana-mana sambungan Autoscan yang berkongsi pelayan ini akan kehilangan butiran sambungannya."
     }
   ],
   "web.admin.settings.requests.serverEditor.deleteDescriptionClearsFallback": [
@@ -71465,7 +71465,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo akan berhenti menghantar permintaan ke pelayan ini, dan sambungan Autoscan yang dikongsi akan kehilangan butiran sambungannya. Ini turut mengosongkan “Semua yang lain” bagi siri, jadi permintaan yang tidak sepadan tidak akan dihalakan sehingga anda menambah pelayan lain."
+              "value": "WeFlix akan berhenti menghantar permintaan ke pelayan ini, dan sambungan Autoscan yang dikongsi akan kehilangan butiran sambungannya. Ini turut mengosongkan “Semua yang lain” bagi siri, jadi permintaan yang tidak sepadan tidak akan dihalakan sehingga anda menambah pelayan lain."
             }
           ]
         },
@@ -71473,7 +71473,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo akan berhenti menghantar permintaan ke pelayan ini, dan sambungan Autoscan yang dikongsi akan kehilangan butiran sambungannya. Ini turut mengosongkan “Semua yang lain” bagi filem, jadi permintaan yang tidak sepadan tidak akan dihalakan sehingga anda menambah pelayan lain."
+              "value": "WeFlix akan berhenti menghantar permintaan ke pelayan ini, dan sambungan Autoscan yang dikongsi akan kehilangan butiran sambungannya. Ini turut mengosongkan “Semua yang lain” bagi filem, jadi permintaan yang tidak sepadan tidak akan dihalakan sehingga anda menambah pelayan lain."
             }
           ]
         }
@@ -71509,7 +71509,7 @@
   "web.admin.settings.requests.serverEditor.description": [
     {
       "type": 0,
-      "value": "Silo menghantar permintaan yang diluluskan ke sini berdasarkan tetapan penghalaan anda."
+      "value": "WeFlix menghantar permintaan yang diluluskan ke sini berdasarkan tetapan penghalaan anda."
     }
   ],
   "web.admin.settings.requests.serverEditor.detected": [
@@ -72851,7 +72851,7 @@
   "web.admin.settings.search.general.setting.siloPublicUrl": [
     {
       "type": 0,
-      "value": "URL awam Silo"
+      "value": "URL awam WeFlix"
     }
   ],
   "web.admin.settings.search.general.setting.trustedProxies": [
@@ -73085,7 +73085,7 @@
   "web.admin.settings.search.meili.index.description": [
     {
       "type": 0,
-      "value": "Hanya diperlukan apabila pelayan Silo berkongsi satu Meilisearch."
+      "value": "Hanya diperlukan apabila pelayan WeFlix berkongsi satu Meilisearch."
     }
   ],
   "web.admin.settings.search.meili.index.label": [
@@ -73133,7 +73133,7 @@
   "web.admin.settings.search.meili.semantic.enablingWarning": [
     {
       "type": 0,
-      "value": "Mendayakan pilihan ini mengubah format indeks. Selepas anda menyimpan dan memulakan semula, Silo membina semula indeks secara automatik. Carian kata kunci kekal tersedia semasa indeks dibina semula."
+      "value": "Mendayakan pilihan ini mengubah format indeks. Selepas anda menyimpan dan memulakan semula, WeFlix membina semula indeks secara automatik. Carian kata kunci kekal tersedia semasa indeks dibina semula."
     }
   ],
   "web.admin.settings.search.meili.semantic.label": [
@@ -73325,7 +73325,7 @@
   "web.admin.settings.search.notifications.setting.siloPushRelay": [
     {
       "type": 0,
-      "value": "Geganti Tolakan Silo"
+      "value": "Geganti Tolakan WeFlix"
     }
   ],
   "web.admin.settings.search.notifications.setting.webPush": [
@@ -74023,7 +74023,7 @@
   "web.admin.settings.search.signIn.description": [
     {
       "type": 0,
-      "value": "Kata laluan dan pendaftaran Silo, log masuk tunggal, dan log masuk rangkaian."
+      "value": "Kata laluan dan pendaftaran WeFlix, log masuk tunggal, dan log masuk rangkaian."
     }
   ],
   "web.admin.settings.search.signIn.label": [
@@ -74137,7 +74137,7 @@
   "web.admin.settings.search.signIn.setting.siloPasswords": [
     {
       "type": 0,
-      "value": "Kata laluan Silo"
+      "value": "Kata laluan WeFlix"
     }
   ],
   "web.admin.settings.search.signIn.setting.singleSignOn": [
@@ -75192,7 +75192,7 @@
   "web.admin.settings.signIn.groupMapping.fallbackDescription": [
     {
       "type": 0,
-      "value": "Untuk pengguna yang tiada dalam mana-mana kumpulan di bawah, dan untuk sesiapa yang kumpulannya tidak dapat disahkan oleh Silo dalam tempoh hayat token muat semula."
+      "value": "Untuk pengguna yang tiada dalam mana-mana kumpulan di bawah, dan untuk sesiapa yang kumpulannya tidak dapat disahkan oleh WeFlix dalam tempoh hayat token muat semula."
     }
   ],
   "web.admin.settings.signIn.groupMapping.fallbackLabel": [
@@ -75498,7 +75498,7 @@
     },
     {
       "type": 0,
-      "value": " baharu mendapat akaun Silo semasa log masuk pertama."
+      "value": " baharu mendapat akaun WeFlix semasa log masuk pertama."
     }
   ],
   "web.admin.settings.signIn.network.changeFailed": [
@@ -75582,7 +75582,7 @@
     },
     {
       "type": 0,
-      "value": " untuk pentadbir Silo, "
+      "value": " untuk pentadbir WeFlix, "
     },
     {
       "type": 8,
@@ -75596,7 +75596,7 @@
     },
     {
       "type": 0,
-      "value": " untuk pengguna biasa. Sesiapa sahaja yang boleh mengedit dasar itu boleh menjadikan dirinya pentadbir Silo. Mengalih keluar pemberian tidak mengubah peranan; berikan "
+      "value": " untuk pengguna biasa. Sesiapa sahaja yang boleh mengedit dasar itu boleh menjadikan dirinya pentadbir WeFlix. Mengalih keluar pemberian tidak mengubah peranan; berikan "
     },
     {
       "type": 8,
@@ -75778,7 +75778,7 @@
   "web.admin.settings.signIn.page.demoAccountDescription": [
     {
       "type": 0,
-      "value": "Akaun yang digunakan oleh setiap pengunjung demo awam untuk log masuk. Semasa mod demo dihidupkan, log masuk gagal dengan nama akaun ini dan kata laluan Silo akaun ini tidak dikira dalam had setiap nama, yang sebaliknya akan dikongsi oleh setiap pengunjung. Had permintaan mengikut alamat tidak berubah. Biarkan kosong untuk tidak menamakan sebarang akaun."
+      "value": "Akaun yang digunakan oleh setiap pengunjung demo awam untuk log masuk. Semasa mod demo dihidupkan, log masuk gagal dengan nama akaun ini dan kata laluan WeFlix akaun ini tidak dikira dalam had setiap nama, yang sebaliknya akan dikongsi oleh setiap pengunjung. Had permintaan mengikut alamat tidak berubah. Biarkan kosong untuk tidak menamakan sebarang akaun."
     }
   ],
   "web.admin.settings.signIn.page.demoAccountLabel": [
@@ -75810,7 +75810,7 @@
   "web.admin.settings.signIn.page.emailMatchDescription": [
     {
       "type": 0,
-      "value": "Pada log masuk pertama, menyambung ke akaun Silo sedia ada dengan e-mel yang sama apabila pembekal menandakannya sebagai disahkan. Akaun pentadbir, pemilik dan kecemasan tidak sekali-kali dipadankan."
+      "value": "Pada log masuk pertama, menyambung ke akaun WeFlix sedia ada dengan e-mel yang sama apabila pembekal menandakannya sebagai disahkan. Akaun pentadbir, pemilik dan kecemasan tidak sekali-kali dipadankan."
     }
   ],
   "web.admin.settings.signIn.page.emailMatchLabel": [
@@ -75822,13 +75822,13 @@
   "web.admin.settings.signIn.page.emailMatchWarning": [
     {
       "type": 0,
-      "value": "Sesiapa sahaja yang mengawal e-mel di pembekal anda boleh mengambil alih akaun Silo yang mula-mula mendaftar atau menetapkannya (Silo tidak mengesahkan e-mel). Pemadanan akan melog keluar akaun itu di semua tempat dan memadam kunci API akaun itu. Hidupkan pilihan ini hanya jika pembekal anda mengesahkan setiap e-mel dan pengguna tidak boleh mengubah e-mel sendiri."
+      "value": "Sesiapa sahaja yang mengawal e-mel di pembekal anda boleh mengambil alih akaun WeFlix yang mula-mula mendaftar atau menetapkannya (WeFlix tidak mengesahkan e-mel). Pemadanan akan melog keluar akaun itu di semua tempat dan memadam kunci API akaun itu. Hidupkan pilihan ini hanya jika pembekal anda mengesahkan setiap e-mel dan pengguna tidak boleh mengubah e-mel sendiri."
     }
   ],
   "web.admin.settings.signIn.page.externalUnavailable": [
     {
       "type": 0,
-      "value": "Log masuk luaran tidak tersedia di pelayan ini. Pengguna hanya boleh log masuk dengan kata laluan Silo."
+      "value": "Log masuk luaran tidak tersedia di pelayan ini. Pengguna hanya boleh log masuk dengan kata laluan WeFlix."
     }
   ],
   "web.admin.settings.signIn.page.loading": [
@@ -75974,7 +75974,7 @@
   "web.admin.settings.signIn.page.passwordsGroup": [
     {
       "type": 0,
-      "value": "Kata laluan Silo"
+      "value": "Kata laluan WeFlix"
     }
   ],
   "web.admin.settings.signIn.page.publicSignupsDescription": [
@@ -76115,7 +76115,7 @@
     },
     {
       "type": 0,
-      "value": " mengesahkan salah satu e-mel ini semasa log masuk, Silo menyambungkan orang itu ke akaunnya."
+      "value": " mengesahkan salah satu e-mel ini semasa log masuk, WeFlix menyambungkan orang itu ke akaunnya."
     }
   ],
   "web.admin.settings.signIn.passwordsOff.matchHeading": [
@@ -76247,7 +76247,7 @@
   "web.admin.settings.signIn.provider.autoProvision.description": [
     {
       "type": 0,
-      "value": "Mencipta akaun Silo secara automatik kali pertama seseorang log masuk melalui pembekal anda. Apabila dimatikan, hanya akaun Silo yang sudah disambungkan boleh log masuk."
+      "value": "Mencipta akaun WeFlix secara automatik kali pertama seseorang log masuk melalui pembekal anda. Apabila dimatikan, hanya akaun WeFlix yang sudah disambungkan boleh log masuk."
     }
   ],
   "web.admin.settings.signIn.provider.autoProvision.label": [
@@ -76309,7 +76309,7 @@
     },
     {
       "type": 0,
-      "value": " tidak akan dapat log masuk sehingga anda menghidupkannya semula. Akaun Silo mereka dan sambungan "
+      "value": " tidak akan dapat log masuk sehingga anda menghidupkannya semula. Akaun WeFlix mereka dan sambungan "
     },
     {
       "type": 1,
@@ -76331,7 +76331,7 @@
     },
     {
       "type": 0,
-      "value": " dihidupkan semula. Akaun Silo dan sambungan "
+      "value": " dihidupkan semula. Akaun WeFlix dan sambungan "
     },
     {
       "type": 1,
@@ -76363,7 +76363,7 @@
     },
     {
       "type": 0,
-      "value": " dimatikan. Pengguna hanya boleh log masuk dengan kata laluan Silo."
+      "value": " dimatikan. Pengguna hanya boleh log masuk dengan kata laluan WeFlix."
     }
   ],
   "web.admin.settings.signIn.provider.binding.turnedOffBreakGlass": [
@@ -76585,13 +76585,13 @@
     },
     {
       "type": 0,
-      "value": " dihidupkan. Matikannya untuk log masuk dengan kata laluan Silo sahaja."
+      "value": " dihidupkan. Matikannya untuk log masuk dengan kata laluan WeFlix sahaja."
     }
   ],
   "web.admin.settings.signIn.provider.none.description": [
     {
       "type": 0,
-      "value": "Tiada pembekal log masuk dihidupkan, jadi pengguna log masuk dengan kata laluan Silo. Pilih pembekal di atas untuk menyediakannya."
+      "value": "Tiada pembekal log masuk dihidupkan, jadi pengguna log masuk dengan kata laluan WeFlix. Pilih pembekal di atas untuk menyediakannya."
     }
   ],
   "web.admin.settings.signIn.provider.none.turnOffActive": [
@@ -76607,7 +76607,7 @@
   "web.admin.settings.signIn.provider.register.description": [
     {
       "type": 0,
-      "value": "Cipta klien sulit untuk Silo dan tambah URI ubah hala ini padanya."
+      "value": "Cipta klien sulit untuk WeFlix dan tambah URI ubah hala ini padanya."
     }
   ],
   "web.admin.settings.signIn.provider.register.postLogoutUri": [
@@ -76669,7 +76669,7 @@
   "web.admin.settings.signIn.provider.register.title": [
     {
       "type": 0,
-      "value": "Daftarkan Silo di pembekal anda"
+      "value": "Daftarkan WeFlix di pembekal anda"
     }
   ],
   "web.admin.settings.signIn.provider.slot.groupLabel": [
@@ -76729,7 +76729,7 @@
   "web.admin.settings.signIn.provider.slot.noneDetail": [
     {
       "type": 0,
-      "value": "Kata laluan Silo sahaja."
+      "value": "Kata laluan WeFlix sahaja."
     }
   ],
   "web.admin.settings.signIn.provider.slot.noneTitle": [
@@ -76851,7 +76851,7 @@
   "web.admin.settings.signIn.provider.test.lookUpNote": [
     {
       "type": 0,
-      "value": "Masukkan nama pengguna untuk mempratonton kumpulan dan peranan Silo pengguna itu. Tiada kata laluan diperlukan."
+      "value": "Masukkan nama pengguna untuk mempratonton kumpulan dan peranan WeFlix pengguna itu. Tiada kata laluan diperlukan."
     }
   ],
   "web.admin.settings.signIn.provider.test.run": [
@@ -77028,7 +77028,7 @@
   "web.admin.settings.storage.backendDescription": [
     {
       "type": 0,
-      "value": "Tempat Silo menyimpan karya seni, sari kata dan fail pustaka lain."
+      "value": "Tempat WeFlix menyimpan karya seni, sari kata dan fail pustaka lain."
     }
   ],
   "web.admin.settings.storage.backendLocal": [
@@ -77088,7 +77088,7 @@
   "web.admin.settings.storage.dialog.description": [
     {
       "type": 0,
-      "value": "Silo mengesahkan dan menyalin fail yang anda pilih sebelum bertukar. Jika storan awam berubah, pautan karya seni pustaka dikemas kini di latar belakang selepas dimulakan semula. Storan lama anda tidak akan dipadam secara automatik."
+      "value": "WeFlix mengesahkan dan menyalin fail yang anda pilih sebelum bertukar. Jika storan awam berubah, pautan karya seni pustaka dikemas kini di latar belakang selepas dimulakan semula. Storan lama anda tidak akan dipadam secara automatik."
     }
   ],
   "web.admin.settings.storage.dialog.localPath": [
@@ -77320,7 +77320,7 @@
   "web.admin.settings.storage.manualRestart.body": [
     {
       "type": 0,
-      "value": "Tetapan storan baharu anda telah disimpan, tetapi Silo tidak dapat dimulakan semula secara automatik. Mulakan semula pelayan untuk menggunakan storan baharu."
+      "value": "Tetapan storan baharu anda telah disimpan, tetapi WeFlix tidak dapat dimulakan semula secara automatik. Mulakan semula pelayan untuk menggunakan storan baharu."
     }
   ],
   "web.admin.settings.storage.manualRestart.title": [
@@ -77698,25 +77698,25 @@
   "web.admin.settings.storage.s3.locationChangePrivate": [
     {
       "type": 0,
-      "value": "Menyimpan akan membuka pemindahan storan. Anda boleh mula semula atau menyalin avatar profil, berkas diagnostik dan fail kerja katalog; Silo mengesahkan kedua-dua lokasi sebelum bertukar."
+      "value": "Menyimpan akan membuka pemindahan storan. Anda boleh mula semula atau menyalin avatar profil, berkas diagnostik dan fail kerja katalog; WeFlix mengesahkan kedua-dua lokasi sebelum bertukar."
     }
   ],
   "web.admin.settings.storage.s3.locationChangeS3": [
     {
       "type": 0,
-      "value": "Menyimpan akan membuka pemindahan storan. Anda boleh mula semula atau menyalin fail dari lokasi S3 semasa anda; Silo mengesahkan kedua-dua lokasi sebelum bertukar."
+      "value": "Menyimpan akan membuka pemindahan storan. Anda boleh mula semula atau menyalin fail dari lokasi S3 semasa anda; WeFlix mengesahkan kedua-dua lokasi sebelum bertukar."
     }
   ],
   "web.admin.settings.storage.s3.locationUnlockedPrivate": [
     {
       "type": 0,
-      "value": "Silo mengunci baldi peribadi yang dikonfigurasikan semasa permulaan. Pilih baldi tersebut sebelum menyimpan avatar profil, berkas diagnostik atau fail kerja katalog; mengubahnya kemudian memerlukan pemindahan storan."
+      "value": "WeFlix mengunci baldi peribadi yang dikonfigurasikan semasa permulaan. Pilih baldi tersebut sebelum menyimpan avatar profil, berkas diagnostik atau fail kerja katalog; mengubahnya kemudian memerlukan pemindahan storan."
     }
   ],
   "web.admin.settings.storage.s3.locationUnlockedPublic": [
     {
       "type": 0,
-      "value": "Lokasi ini akan dikunci sebaik sahaja Silo menyimpan karya seni pertamanya. Poster yang dimuat naik, karya seni koleksi dan penjenamaan tidak boleh dimuat turun semula, jadi pilih baldi anda sebelum mengimbas."
+      "value": "Lokasi ini akan dikunci sebaik sahaja WeFlix menyimpan karya seni pertamanya. Poster yang dimuat naik, karya seni koleksi dan penjenamaan tidak boleh dimuat turun semula, jadi pilih baldi anda sebelum mengimbas."
     }
   ],
   "web.admin.settings.storage.s3.pathStyle": [
@@ -79870,7 +79870,7 @@
   "web.admin.tasks.task.backfill_attachment_bitrate.description": [
     {
       "type": 0,
-      "value": "Membaca semula pengepala fail MKV yang mempunyai sari kata ASS dan diimbas sebelum Silo mengecualikan fon terbenam daripada kadar bit, supaya fail itu tidak ditranskod untuk kadar bit yang sebenarnya tidak distrim."
+      "value": "Membaca semula pengepala fail MKV yang mempunyai sari kata ASS dan diimbas sebelum WeFlix mengecualikan fon terbenam daripada kadar bit, supaya fail itu tidak ditranskod untuk kadar bit yang sebenarnya tidak distrim."
     }
   ],
   "web.admin.tasks.task.backfill_attachment_bitrate.name": [
@@ -79894,7 +79894,7 @@
   "web.admin.tasks.task.backfill_hdr10_plus.description": [
     {
       "type": 0,
-      "value": "Membaca bingkai pertama video HDR yang diimbas sebelum Silo mengesan HDR10+, sekali bagi setiap fail, supaya fail HDR10+ dilabel HDR10+ dan bukan HDR10."
+      "value": "Membaca bingkai pertama video HDR yang diimbas sebelum WeFlix mengesan HDR10+, sekali bagi setiap fail, supaya fail HDR10+ dilabel HDR10+ dan bukan HDR10."
     }
   ],
   "web.admin.tasks.task.backfill_hdr10_plus.name": [
@@ -79906,7 +79906,7 @@
   "web.admin.tasks.task.backfill_matroska_track_numbers.description": [
     {
       "type": 0,
-      "value": "Membaca senarai trek fail MKV yang mempunyai sari kata teks dan diimbas sebelum Silo merekodkan nombor trek sari kata, sekali bagi setiap fail, supaya apl boleh memaparkan sari kata terbenam tanpa pengekstrakan oleh pelayan."
+      "value": "Membaca senarai trek fail MKV yang mempunyai sari kata teks dan diimbas sebelum WeFlix merekodkan nombor trek sari kata, sekali bagi setiap fail, supaya apl boleh memaparkan sari kata terbenam tanpa pengekstrakan oleh pelayan."
     }
   ],
   "web.admin.tasks.task.backfill_matroska_track_numbers.name": [
@@ -80326,7 +80326,7 @@
   "web.admin.tasks.task.reconcile_requests.description": [
     {
       "type": 0,
-      "value": "Menyemak permintaan media yang diluluskan dan aktif dengan Radarr, Sonarr dan katalog Silo"
+      "value": "Menyemak permintaan media yang diluluskan dan aktif dengan Radarr, Sonarr dan katalog WeFlix"
     }
   ],
   "web.admin.tasks.task.reconcile_requests.name": [
@@ -82845,7 +82845,7 @@
     },
     {
       "type": 0,
-      "value": ". Jika peranti itu miliknya, dia perlu menambahkannya semula dalam apl Silo."
+      "value": ". Jika peranti itu miliknya, dia perlu menambahkannya semula dalam apl WeFlix."
     }
   ],
   "web.admin.users.detail.appKeys.confirm.personKey": [
@@ -82857,7 +82857,7 @@
   "web.admin.users.detail.appKeys.confirm.personKeyDescription": [
     {
       "type": 0,
-      "value": "Peranti yang sudah log masuk terus berfungsi sehingga anda mengalih keluarnya. Tiada peranti baharu boleh ditambah dengan kunci ini, dan peranti yang ditambah oleh kunci ini yang masih menunggu akan ditolak. Apl Silo milik "
+      "value": "Peranti yang sudah log masuk terus berfungsi sehingga anda mengalih keluarnya. Tiada peranti baharu boleh ditambah dengan kunci ini, dan peranti yang ditambah oleh kunci ini yang masih menunggu akan ditolak. Apl WeFlix milik "
     },
     {
       "type": 1,
@@ -82909,7 +82909,7 @@
     },
     {
       "type": 0,
-      "value": " perlu menambahkannya semula dalam apl Silo."
+      "value": " perlu menambahkannya semula dalam apl WeFlix."
     }
   ],
   "web.admin.users.detail.appKeys.confirm.withdrawDescription": [
@@ -82941,13 +82941,13 @@
     },
     {
       "type": 0,
-      "value": " dengan apl Silo, tanpa kata laluan."
+      "value": " dengan apl WeFlix, tanpa kata laluan."
     }
   ],
   "web.admin.users.detail.appKeys.empty": [
     {
       "type": 0,
-      "value": "Tiada peranti menggunakan apl Silo pada akaun ini."
+      "value": "Tiada peranti menggunakan apl WeFlix pada akaun ini."
     }
   ],
   "web.admin.users.detail.appKeys.loadFailed": [
@@ -82959,7 +82959,7 @@
   "web.admin.users.detail.appKeys.off": [
     {
       "type": 0,
-      "value": "Log masuk dengan apl Silo dimatikan pada pelayan ini, jadi peranti ini tidak boleh log masuk. Anda masih boleh mengalih keluarnya."
+      "value": "Log masuk dengan apl WeFlix dimatikan pada pelayan ini, jadi peranti ini tidak boleh log masuk. Anda masih boleh mengalih keluarnya."
     }
   ],
   "web.admin.users.detail.appKeys.ownerOnly": [
@@ -82971,7 +82971,7 @@
   "web.admin.users.detail.appKeys.personKey.description": [
     {
       "type": 0,
-      "value": "Apl Silo menggunakan kunci ini untuk menambah peranti baharu "
+      "value": "Apl WeFlix menggunakan kunci ini untuk menambah peranti baharu "
     },
     {
       "type": 1,
@@ -82993,7 +82993,7 @@
   "web.admin.users.detail.appKeys.personKey.none": [
     {
       "type": 0,
-      "value": "Tiada kunci akaun. Apl Silo milik "
+      "value": "Tiada kunci akaun. Apl WeFlix milik "
     },
     {
       "type": 1,
@@ -87687,7 +87687,7 @@
   "web.admin.users.list.subtitle": [
     {
       "type": 0,
-      "value": "Urus akses, lalai dan aliran jemputan untuk orang yang menggunakan Silo."
+      "value": "Urus akses, lalai dan aliran jemputan untuk orang yang menggunakan WeFlix."
     }
   ],
   "web.admin.users.list.tab.invitations": [
@@ -88043,7 +88043,7 @@
   "web.admin.users.passwordResetDialog.linkHintNoUrl": [
     {
       "type": 0,
-      "value": "Tetapkan URL awam Silo untuk mencipta pautan tetapan semula. "
+      "value": "Tetapkan URL awam WeFlix untuk mencipta pautan tetapan semula. "
     },
     {
       "type": 8,
@@ -88193,7 +88193,7 @@
     },
     {
       "type": 0,
-      "value": " tidak boleh log masuk dengan kata laluan Silo sekarang. Menetapkan kata laluan akan menghidupkan semula log masuk kata laluan untuk akaun ini. Pembekal log masuk yang disambungkan terus berfungsi."
+      "value": " tidak boleh log masuk dengan kata laluan WeFlix sekarang. Menetapkan kata laluan akan menghidupkan semula log masuk kata laluan untuk akaun ini. Pembekal log masuk yang disambungkan terus berfungsi."
     }
   ],
   "web.admin.users.setPasswordDialog.descriptionServerOff": [
@@ -88203,7 +88203,7 @@
     },
     {
       "type": 0,
-      "value": " tidak boleh log masuk dengan kata laluan Silo sekarang. Menetapkan kata laluan akan menghidupkan semula log masuk kata laluan untuk akaun ini. Pembekal log masuk yang disambungkan terus berfungsi. Log masuk kata laluan dimatikan untuk pelayan ini, jadi kata laluan ini hanya berfungsi setelah ia dihidupkan semula dalam Tetapan → Log masuk."
+      "value": " tidak boleh log masuk dengan kata laluan WeFlix sekarang. Menetapkan kata laluan akan menghidupkan semula log masuk kata laluan untuk akaun ini. Pembekal log masuk yang disambungkan terus berfungsi. Log masuk kata laluan dimatikan untuk pelayan ini, jadi kata laluan ini hanya berfungsi setelah ia dihidupkan semula dalam Tetapan → Log masuk."
     }
   ],
   "web.admin.users.setPasswordDialog.done": [
@@ -88341,7 +88341,7 @@
     },
     {
       "type": 0,
-      "value": " jika dia kehilangan semua peranti. Pautan ini membuka halaman yang memberikan kod untuk apl Silo, atau membolehkan dia memilih kata laluan. Pautan ini berfungsi selama 24 jam, dan pautan baharu menggantikan pautan sebelumnya."
+      "value": " jika dia kehilangan semua peranti. Pautan ini membuka halaman yang memberikan kod untuk apl WeFlix, atau membolehkan dia memilih kata laluan. Pautan ini berfungsi selama 24 jam, dan pautan baharu menggantikan pautan sebelumnya."
     }
   ],
   "web.admin.users.signInLinkDialog.emailAction": [
@@ -88443,7 +88443,7 @@
     },
     {
       "type": 0,
-      "value": " log masuk dengan pembekal di laman pelayan ini, kemudian gunakan Buka dalam Silo dalam tetapan akaunnya."
+      "value": " log masuk dengan pembekal di laman pelayan ini, kemudian gunakan Buka dalam WeFlix dalam tetapan akaunnya."
     }
   ],
   "web.admin.users.signInLinkDialog.title": [
@@ -89258,7 +89258,7 @@
   "web.audiobooks.player.intervalsShared": [
     {
       "type": 0,
-      "value": "Disimpan ke profil anda untuk setiap apl Silo"
+      "value": "Disimpan ke profil anda untuk setiap apl WeFlix"
     }
   ],
   "web.audiobooks.player.narratedBy": [
@@ -89760,7 +89760,7 @@
   "web.auth.activate.remotePlaybackApproveInApp": [
     {
       "type": 0,
-      "value": "Permintaan ini datang daripada apl Silo yang menghantar main balik ke TV ini. Luluskannya dalam apl itu."
+      "value": "Permintaan ini datang daripada apl WeFlix yang menghantar main balik ke TV ini. Luluskannya dalam apl itu."
     }
   ],
   "web.auth.activate.remotePlaybackCantApprove": [
@@ -89898,13 +89898,13 @@
   "web.auth.activate.result.remoteApproved": [
     {
       "type": 0,
-      "value": "Permintaan ini telah diluluskan dalam apl Silo."
+      "value": "Permintaan ini telah diluluskan dalam apl WeFlix."
     }
   ],
   "web.auth.activate.result.remoteCanceled": [
     {
       "type": 0,
-      "value": "TV berhenti menunggu. Hantar main balik daripada apl Silo sekali lagi."
+      "value": "TV berhenti menunggu. Hantar main balik daripada apl WeFlix sekali lagi."
     }
   ],
   "web.auth.activate.result.remoteDeclined": [
@@ -89916,7 +89916,7 @@
   "web.auth.activate.result.remoteExpired": [
     {
       "type": 0,
-      "value": "Permintaan ini telah tamat tempoh. Hantar main balik daripada apl Silo sekali lagi."
+      "value": "Permintaan ini telah tamat tempoh. Hantar main balik daripada apl WeFlix sekali lagi."
     }
   ],
   "web.auth.activate.result.tvAlreadySignedIn": [
@@ -90060,25 +90060,25 @@
   "web.auth.appCode.failed": [
     {
       "type": 0,
-      "value": "Silo tidak dapat menjana kod. Sila cuba lagi."
+      "value": "WeFlix tidak dapat menjana kod. Sila cuba lagi."
     }
   ],
   "web.auth.appCode.instructions": [
     {
       "type": 0,
-      "value": "Tekan Buka Silo untuk meneruskan dalam apl Silo pada peranti ini. Jika apl belum dipasang, pasangkannya, kembali ke tab ini dan tekan Buka Silo sekali lagi."
+      "value": "Tekan Buka WeFlix untuk meneruskan dalam apl WeFlix pada peranti ini. Jika apl belum dipasang, pasangkannya, kembali ke tab ini dan tekan Buka WeFlix sekali lagi."
     }
   ],
   "web.auth.appCode.noScanCode": [
     {
       "type": 0,
-      "value": "Alamat pelayan ini terlalu panjang untuk kod imbasan. Taip alamat pelayan dan kod dalam apl Silo, atau salin kod dan tampalkannya di sana."
+      "value": "Alamat pelayan ini terlalu panjang untuk kod imbasan. Taip alamat pelayan dan kod dalam apl WeFlix, atau salin kod dan tampalkannya di sana."
     }
   ],
   "web.auth.appCode.open": [
     {
       "type": 0,
-      "value": "Buka Silo"
+      "value": "Buka WeFlix"
     }
   ],
   "web.auth.appCode.renew": [
@@ -90090,19 +90090,19 @@
   "web.auth.appCode.scanCodeLabel": [
     {
       "type": 0,
-      "value": "Kod imbasan untuk apl Silo"
+      "value": "Kod imbasan untuk apl WeFlix"
     }
   ],
   "web.auth.appCode.scanCodeUnavailable": [
     {
       "type": 0,
-      "value": "Kod imbasan tidak dapat dipaparkan untuk pelayan ini. Taip alamat pelayan dan kod dalam apl Silo, atau salin kod dan tampalkannya di sana."
+      "value": "Kod imbasan tidak dapat dipaparkan untuk pelayan ini. Taip alamat pelayan dan kod dalam apl WeFlix, atau salin kod dan tampalkannya di sana."
     }
   ],
   "web.auth.appCode.scanHint": [
     {
       "type": 0,
-      "value": "Imbas kod ini dengan pengimbas dalam apl Silo, atau taip atau salin alamat pelayan dan kod di bawah."
+      "value": "Imbas kod ini dengan pengimbas dalam apl WeFlix, atau taip atau salin alamat pelayan dan kod di bawah."
     }
   ],
   "web.auth.appCode.serverAddress": [
@@ -90120,13 +90120,13 @@
   "web.auth.appCode.title": [
     {
       "type": 0,
-      "value": "Buka Silo"
+      "value": "Buka WeFlix"
     }
   ],
   "web.auth.appCode.typeInstructions": [
     {
       "type": 0,
-      "value": "Dalam apl Silo pada telefon atau tablet anda, tambah pelayan ini menggunakan alamatnya dan taip kod ini untuk mencipta akaun anda. Sesiapa yang mempunyai kod ini boleh menyertai menggantikan anda, jadi jangan kongsikannya."
+      "value": "Dalam apl WeFlix pada telefon atau tablet anda, tambah pelayan ini menggunakan alamatnya dan taip kod ini untuk mencipta akaun anda. Sesiapa yang mempunyai kod ini boleh menyertai menggantikan anda, jadi jangan kongsikannya."
     }
   ],
   "web.auth.appCode.typeTitle": [
@@ -90382,7 +90382,7 @@
     },
     {
       "type": 0,
-      "value": " menambah pengguna melalui pembekal log masuknya. Log masuk dengan pembekal itu di laman ini, kemudian buka Silo daripada tetapan akaun anda."
+      "value": " menambah pengguna melalui pembekal log masuknya. Log masuk dengan pembekal itu di laman ini, kemudian buka WeFlix daripada tetapan akaun anda."
     }
   ],
   "web.auth.invite.created": [
@@ -90414,7 +90414,7 @@
   "web.auth.invite.descriptionWithApp": [
     {
       "type": 0,
-      "value": "Sertai dengan apl Silo pada telefon atau tablet anda, atau pilih kata laluan untuk log masuk."
+      "value": "Sertai dengan apl WeFlix pada telefon atau tablet anda, atau pilih kata laluan untuk log masuk."
     }
   ],
   "web.auth.invite.emailOptional": [
@@ -90448,13 +90448,13 @@
   "web.auth.invite.joinWithApp": [
     {
       "type": 0,
-      "value": "Sertai dengan apl Silo"
+      "value": "Sertai dengan apl WeFlix"
     }
   ],
   "web.auth.invite.joinWithAppInstead": [
     {
       "type": 0,
-      "value": "Sertai dengan apl Silo sebagai ganti"
+      "value": "Sertai dengan apl WeFlix sebagai ganti"
     }
   ],
   "web.auth.invite.loadFailed": [
@@ -90826,7 +90826,7 @@
   "web.auth.login.providerAutomaticHint": [
     {
       "type": 0,
-      "value": "Automatik: akaun yang mempunyai kata laluan Silo log masuk dengannya, yang lain dengan direktori."
+      "value": "Automatik: akaun yang mempunyai kata laluan WeFlix log masuk dengannya, yang lain dengan direktori."
     }
   ],
   "web.auth.login.providerLabel": [
@@ -91128,7 +91128,7 @@
   "web.auth.openInApp": [
     {
       "type": 0,
-      "value": "Buka dalam apl Silo"
+      "value": "Buka dalam apl WeFlix"
     }
   ],
   "web.auth.password": [
@@ -91484,19 +91484,19 @@
   "web.auth.signInLink.failed": [
     {
       "type": 0,
-      "value": "Silo tidak dapat membuka pautan ini. Sila cuba lagi."
+      "value": "WeFlix tidak dapat membuka pautan ini. Sila cuba lagi."
     }
   ],
   "web.auth.signInLink.installFirst": [
     {
       "type": 0,
-      "value": "Pautan ini berfungsi sekali sahaja dan kod bertahan beberapa minit. Pasang apl Silo pada telefon atau tablet anda dahulu, kemudian tekan Teruskan."
+      "value": "Pautan ini berfungsi sekali sahaja dan kod bertahan beberapa minit. Pasang apl WeFlix pada telefon atau tablet anda dahulu, kemudian tekan Teruskan."
     }
   ],
   "web.auth.signInLink.intro": [
     {
       "type": 0,
-      "value": "Pentadbir menghantar pautan ini kepada anda supaya anda boleh log masuk semula. Teruskan untuk mendapatkan kod bagi apl Silo atau untuk memilih kata laluan."
+      "value": "Pentadbir menghantar pautan ini kepada anda supaya anda boleh log masuk semula. Teruskan untuk mendapatkan kod bagi apl WeFlix atau untuk memilih kata laluan."
     }
   ],
   "web.auth.signInLink.keepOpen": [
@@ -91514,7 +91514,7 @@
   "web.auth.signInLink.leaveDescription": [
     {
       "type": 0,
-      "value": "Pautan ini sudah digunakan. Jika anda meninggalkan halaman ini, kod untuk apl Silo dan peluang untuk menetapkan kata laluan akan hilang, dan anda memerlukan pautan baharu."
+      "value": "Pautan ini sudah digunakan. Jika anda meninggalkan halaman ini, kod untuk apl WeFlix dan peluang untuk menetapkan kata laluan akan hilang, dan anda memerlukan pautan baharu."
     }
   ],
   "web.auth.signInLink.leaveTitle": [
@@ -91526,19 +91526,19 @@
   "web.auth.signInLink.noCodeAdministrator": [
     {
       "type": 0,
-      "value": "Ini akaun pentadbir, jadi pautan ini hanya menetapkan kata laluan. Tetapkan kata laluan, log masuk di laman pelayan ini, kemudian buka apl Silo daripada tetapan akaun anda di sana."
+      "value": "Ini akaun pentadbir, jadi pautan ini hanya menetapkan kata laluan. Tetapkan kata laluan, log masuk di laman pelayan ini, kemudian buka apl WeFlix daripada tetapan akaun anda di sana."
     }
   ],
   "web.auth.signInLink.noCodeAppKeysOff": [
     {
       "type": 0,
-      "value": "Apl Silo tidak boleh log masuk pada pelayan ini buat masa ini, jadi pautan ini hanya menetapkan kata laluan."
+      "value": "Apl WeFlix tidak boleh log masuk pada pelayan ini buat masa ini, jadi pautan ini hanya menetapkan kata laluan."
     }
   ],
   "web.auth.signInLink.passwordDescription": [
     {
       "type": 0,
-      "value": "Menyimpan akan melog keluar akaun ini pada setiap peranti. Peranti yang log masuk dengan apl Silo akan log masuk semula dengan sendirinya."
+      "value": "Menyimpan akan melog keluar akaun ini pada setiap peranti. Peranti yang log masuk dengan apl WeFlix akan log masuk semula dengan sendirinya."
     }
   ],
   "web.auth.signInLink.passwordSet": [
@@ -91550,7 +91550,7 @@
   "web.auth.signInLink.passwordSetLostDevices": [
     {
       "type": 0,
-      "value": "Peranti hilang yang menggunakan apl Silo masih boleh log masuk sehingga anda mengalih keluarnya. Selepas log masuk, alih keluar peranti itu daripada senarai peranti dalam tetapan akaun anda."
+      "value": "Peranti hilang yang menggunakan apl WeFlix masih boleh log masuk sehingga anda mengalih keluarnya. Selepas log masuk, alih keluar peranti itu daripada senarai peranti dalam tetapan akaun anda."
     }
   ],
   "web.auth.signInLink.passwordTitle": [
@@ -103553,7 +103553,7 @@
   "web.common.markers.sharingDisclosure": [
     {
       "type": 0,
-      "value": "Bantu pelayan Silo lain melangkau intro, kredit, imbas kembali dan pratonton. Silo berkongsi ID filem, siri dan episod, hash, saiz dan panjang setiap fail, serta masa penanda yang ditemui atau yang anda edit, termasuk bahagian yang anda tandakan sebagai tiada, beserta cara setiap satu ditemui dan tahap kepastiannya. Silo tidak sekali-kali berkongsi nama fail, laluan atau senarai pustaka anda."
+      "value": "Bantu pelayan WeFlix lain melangkau intro, kredit, imbas kembali dan pratonton. WeFlix berkongsi ID filem, siri dan episod, hash, saiz dan panjang setiap fail, serta masa penanda yang ditemui atau yang anda edit, termasuk bahagian yang anda tandakan sebagai tiada, beserta cara setiap satu ditemui dan tahap kepastiannya. WeFlix tidak sekali-kali berkongsi nama fail, laluan atau senarai pustaka anda."
     }
   ],
   "web.common.overlays.episodesLeft": [
@@ -103951,7 +103951,7 @@
   "web.common.signingSecret.description": [
     {
       "type": 0,
-      "value": "Silo menandatangani webhook dengan rahsia ini supaya perkhidmatan anda boleh mengesahkannya. Simpan sekarang — rahsia ini ditunjukkan sekali sahaja, tetapi anda boleh menukarnya jika hilang."
+      "value": "WeFlix menandatangani webhook dengan rahsia ini supaya perkhidmatan anda boleh mengesahkannya. Simpan sekarang — rahsia ini ditunjukkan sekali sahaja, tetapi anda boleh menukarnya jika hilang."
     }
   ],
   "web.common.signingSecret.saved": [
@@ -110613,7 +110613,7 @@
   "web.home.addRow.seasonal.sourceRecommendations": [
     {
       "type": 0,
-      "value": "Cadangan Silo"
+      "value": "Cadangan WeFlix"
     }
   ],
   "web.home.addRow.seasonal.sourceRecommendationsHint": [
@@ -111055,7 +111055,7 @@
   "web.home.layout.description": [
     {
       "type": 0,
-      "value": "Muatkan susun atur yang dieksport daripada profil lain atau pelayan Silo lain. Anda akan melihat perubahannya sebelum apa-apa disimpan."
+      "value": "Muatkan susun atur yang dieksport daripada profil lain atau pelayan WeFlix lain. Anda akan melihat perubahannya sebelum apa-apa disimpan."
     }
   ],
   "web.home.layout.fileLabel": [
@@ -111346,7 +111346,7 @@
   "web.home.layout.transfer.newerVersion": [
     {
       "type": 0,
-      "value": "Eksport ini datang daripada versi Silo yang lebih baharu."
+      "value": "Eksport ini datang daripada versi WeFlix yang lebih baharu."
     }
   ],
   "web.home.layout.transfer.noProfile": [
@@ -111358,7 +111358,7 @@
   "web.home.layout.transfer.notExport": [
     {
       "type": 0,
-      "value": "Ini bukan eksport susun atur Laman Utama Silo."
+      "value": "Ini bukan eksport susun atur Laman Utama WeFlix."
     }
   ],
   "web.home.layout.transfer.pageTooLarge": [
@@ -111691,7 +111691,7 @@
     },
     {
       "type": 0,
-      "value": " untuk semua orang. Jika Silo membuat koleksi khusus untuk baris ini, Silo turut mengalih keluar koleksi itu apabila tiada apa-apa lagi yang menggunakannya."
+      "value": " untuk semua orang. Jika WeFlix membuat koleksi khusus untuk baris ini, WeFlix turut mengalih keluar koleksi itu apabila tiada apa-apa lagi yang menggunakannya."
     }
   ],
   "web.home.rows.delete.reloadRow": [
@@ -111742,7 +111742,7 @@
             },
             {
               "type": 0,
-              "value": " untuk semua orang. Jika Silo membuat koleksi khusus untuk salah satu baris itu, Silo turut mengalih keluar koleksi itu apabila tiada apa-apa lagi yang menggunakannya."
+              "value": " untuk semua orang. Jika WeFlix membuat koleksi khusus untuk salah satu baris itu, WeFlix turut mengalih keluar koleksi itu apabila tiada apa-apa lagi yang menggunakannya."
             }
           ]
         }
@@ -114772,7 +114772,7 @@
     },
     {
       "type": 0,
-      "value": ") juga kembali kepada baris lalai Silo, dan baris koleksinya dialih keluar."
+      "value": ") juga kembali kepada baris lalai WeFlix, dan baris koleksinya dialih keluar."
     }
   ],
   "web.home.rows.restore.allFromLibrary": [
@@ -114786,7 +114786,7 @@
     },
     {
       "type": 0,
-      "value": ") juga kembali kepada baris lalai Silo, dan baris koleksinya dialih keluar. Laman Utama tidak berubah."
+      "value": ") juga kembali kepada baris lalai WeFlix, dan baris koleksinya dialih keluar. Laman Utama tidak berubah."
     }
   ],
   "web.home.rows.restore.alsoEveryLibrary": [
@@ -114802,7 +114802,7 @@
     },
     {
       "type": 0,
-      "value": " juga kembali kepada baris lalai Silo."
+      "value": " juga kembali kepada baris lalai WeFlix."
     }
   ],
   "web.home.rows.restore.alsoOtherLibraries": [
@@ -114856,7 +114856,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Laman Utama kembali kepada baris permulaan Silo."
+              "value": "Laman Utama kembali kepada baris permulaan WeFlix."
             }
           ]
         },
@@ -114872,7 +114872,7 @@
             },
             {
               "type": 0,
-              "value": " kembali kepada baris permulaan Silo."
+              "value": " kembali kepada baris permulaan WeFlix."
             }
           ]
         },
@@ -114880,7 +114880,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Laman Utama dan setiap halaman pustaka kembali kepada baris permulaan Silo."
+              "value": "Laman Utama dan setiap halaman pustaka kembali kepada baris permulaan WeFlix."
             }
           ]
         },
@@ -114888,7 +114888,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Setiap halaman pustaka kembali kepada baris permulaan Silo."
+              "value": "Setiap halaman pustaka kembali kepada baris permulaan WeFlix."
             }
           ]
         }
@@ -115136,7 +115136,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " baris di Laman Utama digantikan dengan baris lalai Silo."
+                      "value": " baris di Laman Utama digantikan dengan baris lalai WeFlix."
                     }
                   ]
                 }
@@ -115167,7 +115167,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " digantikan dengan baris lalai Silo."
+                      "value": " digantikan dengan baris lalai WeFlix."
                     }
                   ]
                 }
@@ -115189,7 +115189,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Laman Utama menerima baris lalai Silo."
+              "value": "Laman Utama menerima baris lalai WeFlix."
             }
           ]
         },
@@ -115205,7 +115205,7 @@
             },
             {
               "type": 0,
-              "value": " menerima baris lalai Silo."
+              "value": " menerima baris lalai WeFlix."
             }
           ]
         }
@@ -116792,19 +116792,19 @@
   "web.issues.report.descriptionChannels": [
     {
       "type": 0,
-      "value": "Beritahu pentadbir apa yang tidak kena. Pengguna lain di pelayan ini tidak dapat melihatnya dalam Silo, tetapi isu ini juga dihantar, bersama nama anda, ke saluran pemberitahuan yang digunakan oleh pentadbir."
+      "value": "Beritahu pentadbir apa yang tidak kena. Pengguna lain di pelayan ini tidak dapat melihatnya dalam WeFlix, tetapi isu ini juga dihantar, bersama nama anda, ke saluran pemberitahuan yang digunakan oleh pentadbir."
     }
   ],
   "web.issues.report.descriptionTracker": [
     {
       "type": 0,
-      "value": "Hanya anda dan pentadbir yang boleh melihat laporan anda dalam Silo. Laporan ini juga dihantar, bersama nama anda, ke penjejak isu yang digunakan oleh pentadbir."
+      "value": "Hanya anda dan pentadbir yang boleh melihat laporan anda dalam WeFlix. Laporan ini juga dihantar, bersama nama anda, ke penjejak isu yang digunakan oleh pentadbir."
     }
   ],
   "web.issues.report.descriptionTrackerAndChannels": [
     {
       "type": 0,
-      "value": "Beritahu pentadbir apa yang tidak kena. Pengguna lain di pelayan ini tidak dapat melihatnya dalam Silo, tetapi isu ini juga dihantar, bersama nama anda, ke penjejak isu dan saluran pemberitahuan yang digunakan oleh pentadbir."
+      "value": "Beritahu pentadbir apa yang tidak kena. Pengguna lain di pelayan ini tidak dapat melihatnya dalam WeFlix, tetapi isu ini juga dihantar, bersama nama anda, ke penjejak isu dan saluran pemberitahuan yang digunakan oleh pentadbir."
     }
   ],
   "web.issues.report.error.disabled": [
@@ -118259,7 +118259,7 @@
   "web.item.episodeOrder.appliedBody": [
     {
       "type": 0,
-      "value": "Silo sedang menomborkan semula episod. Sejarah tontonan kekal pada setiap episod."
+      "value": "WeFlix sedang menomborkan semula episod. Sejarah tontonan kekal pada setiap episod."
     }
   ],
   "web.item.episodeOrder.appliedDone": [
@@ -118335,7 +118335,7 @@
   "web.item.episodeOrder.description": [
     {
       "type": 0,
-      "value": "Pilih susunan pembekal yang digunakan Silo untuk siri ini dan cara musimnya disusun."
+      "value": "Pilih susunan pembekal yang digunakan WeFlix untuk siri ini dan cara musimnya disusun."
     }
   ],
   "web.item.episodeOrder.discardBody": [
@@ -118381,7 +118381,7 @@
   "web.item.episodeOrder.files.help": [
     {
       "type": 0,
-      "value": "Cara Silo membaca nama fail: S02E05 ialah musim 2, episod 5 dalam susunan ini. Setiap episod kemudian diletakkan di tempat yang ditetapkan oleh susunan di atas."
+      "value": "Cara WeFlix membaca nama fail: S02E05 ialah musim 2, episod 5 dalam susunan ini. Setiap episod kemudian diletakkan di tempat yang ditetapkan oleh susunan di atas."
     }
   ],
   "web.item.episodeOrder.files.label": [
@@ -121905,7 +121905,7 @@
   "web.notifications.pushPrivacy.relay": [
     {
       "type": 0,
-      "value": "Apabila pemberitahuan tolak didayakan, pelayan anda menghantar permintaan tanpa kandungan ke geganti tolak Silo untuk penghantaran melalui Apple Push Notification service atau Firebase Cloud Messaging. Geganti ini "
+      "value": "Apabila pemberitahuan tolak didayakan, pelayan anda menghantar permintaan tanpa kandungan ke geganti tolak WeFlix untuk penghantaran melalui Apple Push Notification service atau Firebase Cloud Messaging. Geganti ini "
     },
     {
       "type": 8,
@@ -123207,7 +123207,7 @@
   "web.player.connection.lostDetail": [
     {
       "type": 0,
-      "value": "Silo tidak dapat menyambung semula ke pelayan."
+      "value": "WeFlix tidak dapat menyambung semula ke pelayan."
     }
   ],
   "web.player.connection.lostTitle": [
@@ -123507,7 +123507,7 @@
   "web.player.error.connectionLost.message": [
     {
       "type": 0,
-      "value": "Silo terputus sambungan ke pelayan dan tidak dapat menyambung semula. Semak sambungan anda, kemudian cuba lagi untuk menyambung semula dari tempat anda berhenti."
+      "value": "WeFlix terputus sambungan ke pelayan dan tidak dapat menyambung semula. Semak sambungan anda, kemudian cuba lagi untuk menyambung semula dari tempat anda berhenti."
     }
   ],
   "web.player.error.conversionUnavailable.message": [
@@ -123519,7 +123519,7 @@
   "web.player.error.conversionUnsupported.message": [
     {
       "type": 0,
-      "value": "Silo tidak dapat menukar fail ini kepada format yang boleh dimainkan oleh peranti ini."
+      "value": "WeFlix tidak dapat menukar fail ini kepada format yang boleh dimainkan oleh peranti ini."
     }
   ],
   "web.player.error.conversionUnsupported.title": [
@@ -123615,7 +123615,7 @@
   "web.player.error.noPlayableVersion.message": [
     {
       "type": 0,
-      "value": "Silo tidak menemui cara untuk memainkan fail ini pada peranti ini. Cuba versi lain jika ada."
+      "value": "WeFlix tidak menemui cara untuk memainkan fail ini pada peranti ini. Cuba versi lain jika ada."
     }
   ],
   "web.player.error.noPlayableVersion.title": [
@@ -123703,19 +123703,19 @@
   "web.player.error.serverError.start": [
     {
       "type": 0,
-      "value": "Silo tidak dapat memulakan main balik sekarang. Sila cuba lagi."
+      "value": "WeFlix tidak dapat memulakan main balik sekarang. Sila cuba lagi."
     }
   ],
   "web.player.error.serverError.update": [
     {
       "type": 0,
-      "value": "Silo tidak dapat mengemas kini main balik sekarang. Sila cuba lagi."
+      "value": "WeFlix tidak dapat mengemas kini main balik sekarang. Sila cuba lagi."
     }
   ],
   "web.player.error.serverUnreachable": [
     {
       "type": 0,
-      "value": "Silo tidak dapat mencapai pelayan. Semak sambungan anda, kemudian cuba lagi."
+      "value": "WeFlix tidak dapat mencapai pelayan. Semak sambungan anda, kemudian cuba lagi."
     }
   ],
   "web.player.error.sessionExpired.message": [
@@ -123733,7 +123733,7 @@
   "web.player.error.sourceMetadataIncomplete.message": [
     {
       "type": 0,
-      "value": "Silo belum cukup maklumat tentang fail ini untuk merancang main balik. Cuba lagi selepas imbasan selesai."
+      "value": "WeFlix belum cukup maklumat tentang fail ini untuk merancang main balik. Cuba lagi selepas imbasan selesai."
     }
   ],
   "web.player.error.sourceMetadataIncomplete.title": [
@@ -123757,7 +123757,7 @@
   "web.player.error.sourceUnreadable.message": [
     {
       "type": 0,
-      "value": "Silo tidak dapat membaca fail ini. Fail ini kelihatan kosong atau rosak. Gantikan fail, kemudian imbas semula pustaka."
+      "value": "WeFlix tidak dapat membaca fail ini. Fail ini kelihatan kosong atau rosak. Gantikan fail, kemudian imbas semula pustaka."
     }
   ],
   "web.player.error.sourceUnreadable.title": [
@@ -123781,7 +123781,7 @@
   "web.player.error.subtitleUnusable.message": [
     {
       "type": 0,
-      "value": "Silo tidak dapat menyediakan sari kata yang dipilih untuk peranti ini. Cuba trek lain."
+      "value": "WeFlix tidak dapat menyediakan sari kata yang dipilih untuk peranti ini. Cuba trek lain."
     }
   ],
   "web.player.error.transcodeLimitReached.title": [
@@ -125168,7 +125168,7 @@
   "web.player.unreadableFile.title": [
     {
       "type": 0,
-      "value": "Silo tidak dapat membaca fail ini. Fail ini nampaknya kosong atau rosak."
+      "value": "WeFlix tidak dapat membaca fail ini. Fail ini nampaknya kosong atau rosak."
     }
   ],
   "web.player.upNext.autoplay": [
@@ -125410,7 +125410,7 @@
   "web.player.watch.startFailed": [
     {
       "type": 0,
-      "value": "Silo tidak dapat memulakan main balik."
+      "value": "WeFlix tidak dapat memulakan main balik."
     }
   ],
   "web.player.watch.subtitleTrackUnusable": [
@@ -128622,7 +128622,7 @@
   "web.requests.hub.statusFailed": [
     {
       "type": 0,
-      "value": "Silo atau automasi muat turun mengalami ralat. Anda boleh mengalih keluarnya jika tiada apa-apa yang dihantar."
+      "value": "WeFlix atau automasi muat turun mengalami ralat. Anda boleh mengalih keluarnya jika tiada apa-apa yang dihantar."
     }
   ],
   "web.requests.hub.statusHelp": [
@@ -130045,7 +130045,7 @@
     },
     {
       "type": 0,
-      "value": " lagi. Selepas itu, log masuk dengan kata laluan Silo anda. Pelayan hanya membenarkan ini selagi akaun anda masih boleh log masuk dengan cara lain."
+      "value": " lagi. Selepas itu, log masuk dengan kata laluan WeFlix anda. Pelayan hanya membenarkan ini selagi akaun anda masih boleh log masuk dengan cara lain."
     }
   ],
   "web.settings.accountSignIn.disconnectTitle": [
@@ -130119,7 +130119,7 @@
     },
     {
       "type": 0,
-      "value": " ialah satu-satunya cara untuk log masuk ke akaun anda, jadi sambungannya tidak boleh diputuskan. Minta pentadbir menetapkan kata laluan Silo untuk anda dahulu."
+      "value": " ialah satu-satunya cara untuk log masuk ke akaun anda, jadi sambungannya tidak boleh diputuskan. Minta pentadbir menetapkan kata laluan WeFlix untuk anda dahulu."
     }
   ],
   "web.settings.accountSignIn.error.networkIdentityRequired": [
@@ -130147,7 +130147,7 @@
   "web.settings.accountSignIn.error.noLocalPassword": [
     {
       "type": 0,
-      "value": "Akaun anda tiada kata laluan Silo untuk mengesahkan perkara ini. Minta pentadbir menyambungkan pembekal itu untuk anda."
+      "value": "Akaun anda tiada kata laluan WeFlix untuk mengesahkan perkara ini. Minta pentadbir menyambungkan pembekal itu untuk anda."
     }
   ],
   "web.settings.accountSignIn.error.passwordExpired": [
@@ -130207,7 +130207,7 @@
   "web.settings.accountSignIn.error.wrongPassword": [
     {
       "type": 0,
-      "value": "Itu bukan kata laluan Silo semasa anda."
+      "value": "Itu bukan kata laluan WeFlix semasa anda."
     }
   ],
   "web.settings.accountSignIn.history.connected": [
@@ -130255,7 +130255,7 @@
   "web.settings.accountSignIn.intro.credentials": [
     {
       "type": 0,
-      "value": "Sahkan kata laluan Silo anda, kemudian masukkan nama pengguna dan kata laluan "
+      "value": "Sahkan kata laluan WeFlix anda, kemudian masukkan nama pengguna dan kata laluan "
     },
     {
       "type": 1,
@@ -130271,13 +130271,13 @@
     },
     {
       "type": 0,
-      "value": " dan bukan dengan kata laluan Silo anda."
+      "value": " dan bukan dengan kata laluan WeFlix anda."
     }
   ],
   "web.settings.accountSignIn.intro.network": [
     {
       "type": 0,
-      "value": "Sahkan kata laluan Silo anda untuk menyambungkan akaun "
+      "value": "Sahkan kata laluan WeFlix anda untuk menyambungkan akaun "
     },
     {
       "type": 1,
@@ -130293,13 +130293,13 @@
     },
     {
       "type": 0,
-      "value": " dan bukan dengan kata laluan Silo anda."
+      "value": " dan bukan dengan kata laluan WeFlix anda."
     }
   ],
   "web.settings.accountSignIn.intro.networkOwner": [
     {
       "type": 0,
-      "value": "Sahkan kata laluan Silo anda untuk menyambungkan akaun "
+      "value": "Sahkan kata laluan WeFlix anda untuk menyambungkan akaun "
     },
     {
       "type": 1,
@@ -130323,13 +130323,13 @@
     },
     {
       "type": 0,
-      "value": " dan bukan dengan kata laluan Silo anda."
+      "value": " dan bukan dengan kata laluan WeFlix anda."
     }
   ],
   "web.settings.accountSignIn.intro.oauth": [
     {
       "type": 0,
-      "value": "Sahkan kata laluan Silo anda, kemudian log masuk di "
+      "value": "Sahkan kata laluan WeFlix anda, kemudian log masuk di "
     },
     {
       "type": 1,
@@ -130345,7 +130345,7 @@
     },
     {
       "type": 0,
-      "value": " dan bukan dengan kata laluan Silo anda."
+      "value": " dan bukan dengan kata laluan WeFlix anda."
     }
   ],
   "web.settings.accountSignIn.linked": [
@@ -130401,7 +130401,7 @@
   "web.settings.accountSignIn.siloPassword": [
     {
       "type": 0,
-      "value": "Kata laluan Silo"
+      "value": "Kata laluan WeFlix"
     }
   ],
   "web.settings.accountSignIn.title": [
@@ -130723,7 +130723,7 @@
   "web.settings.apiKeys.subtitle": [
     {
       "type": 0,
-      "value": "Kunci membolehkan skrip dan apl membaca serta mengemas kini data Silo anda tanpa kata laluan anda."
+      "value": "Kunci membolehkan skrip dan apl membaca serta mengemas kini data WeFlix anda tanpa kata laluan anda."
     }
   ],
   "web.settings.apiKeys.title": [
@@ -130821,7 +130821,7 @@
     },
     {
       "type": 0,
-      "value": " akan boleh log masuk ke akaun anda dengan apl Silo sehingga anda mengalih keluarnya. Luluskan hanya jika anda baru sahaja menyediakannya."
+      "value": " akan boleh log masuk ke akaun anda dengan apl WeFlix sehingga anda mengalih keluarnya. Luluskan hanya jika anda baru sahaja menyediakannya."
     }
   ],
   "web.settings.appKeys.confirm.approveTitle": [
@@ -130851,7 +130851,7 @@
     },
     {
       "type": 0,
-      "value": " tidak akan dapat log masuk ke akaun anda. Jika peranti itu milik anda, tambah semula dalam apl Silo."
+      "value": " tidak akan dapat log masuk ke akaun anda. Jika peranti itu milik anda, tambah semula dalam apl WeFlix."
     }
   ],
   "web.settings.appKeys.confirm.denyTitle": [
@@ -130885,7 +130885,7 @@
     },
     {
       "type": 0,
-      "value": " akan melog keluar peranti itu sekarang dan menghentikan kuncinya: peranti itu tidak boleh log masuk dengan kunci itu lagi. Untuk menggunakannya semula, tambah semula dalam apl Silo."
+      "value": " akan melog keluar peranti itu sekarang dan menghentikan kuncinya: peranti itu tidak boleh log masuk dengan kunci itu lagi. Untuk menggunakannya semula, tambah semula dalam apl WeFlix."
     }
   ],
   "web.settings.appKeys.confirm.removeTitle": [
@@ -130951,7 +130951,7 @@
   "web.settings.appKeys.description": [
     {
       "type": 0,
-      "value": "Peranti dan apl yang log masuk ke akaun anda dengan apl Silo, tanpa kata laluan."
+      "value": "Peranti dan apl yang log masuk ke akaun anda dengan apl WeFlix, tanpa kata laluan."
     }
   ],
   "web.settings.appKeys.devices.title": [
@@ -130963,7 +130963,7 @@
   "web.settings.appKeys.empty": [
     {
       "type": 0,
-      "value": "Tiada peranti menggunakan apl Silo pada akaun anda."
+      "value": "Tiada peranti menggunakan apl WeFlix pada akaun anda."
     }
   ],
   "web.settings.appKeys.footnote": [
@@ -130987,13 +130987,13 @@
   "web.settings.appKeys.off": [
     {
       "type": 0,
-      "value": "Log masuk apl Silo dimatikan pada pelayan ini, jadi peranti ini tidak boleh log masuk dan peranti yang menunggu tidak boleh diluluskan. Anda masih boleh mengalih keluarnya."
+      "value": "Log masuk apl WeFlix dimatikan pada pelayan ini, jadi peranti ini tidak boleh log masuk dan peranti yang menunggu tidak boleh diluluskan. Anda masih boleh mengalih keluarnya."
     }
   ],
   "web.settings.appKeys.personKey.description": [
     {
       "type": 0,
-      "value": "Apl Silo anda menggunakan kunci ini untuk menambah peranti baharu anda. Disediakan "
+      "value": "Apl WeFlix anda menggunakan kunci ini untuk menambah peranti baharu anda. Disediakan "
     },
     {
       "type": 1,
@@ -131007,7 +131007,7 @@
   "web.settings.appKeys.personKey.none": [
     {
       "type": 0,
-      "value": "Tiada kunci akaun. Apl Silo anda akan menyediakannya pada kali seterusnya anda menambah peranti semasa log masuk."
+      "value": "Tiada kunci akaun. Apl WeFlix anda akan menyediakannya pada kali seterusnya anda menambah peranti semasa log masuk."
     }
   ],
   "web.settings.appKeys.personKey.title": [
@@ -131043,7 +131043,7 @@
   "web.settings.appKeys.refreshLabel": [
     {
       "type": 0,
-      "value": "Muat semula peranti apl Silo"
+      "value": "Muat semula peranti apl WeFlix"
     }
   ],
   "web.settings.appKeys.removed": [
@@ -131123,7 +131123,7 @@
   "web.settings.appKeys.row.kindDevice": [
     {
       "type": 0,
-      "value": "Apl Silo"
+      "value": "Apl WeFlix"
     }
   ],
   "web.settings.appKeys.row.lastUsed": [
@@ -131183,7 +131183,7 @@
   "web.settings.appKeys.row.viaPersonKey": [
     {
       "type": 0,
-      "value": "Ditambah oleh apl Silo pada peranti lain"
+      "value": "Ditambah oleh apl WeFlix pada peranti lain"
     }
   ],
   "web.settings.appKeys.row.viaSession": [
@@ -131221,7 +131221,7 @@
   "web.settings.appKeys.signsBackIn": [
     {
       "type": 0,
-      "value": "Peranti yang log masuk dengan apl Silo akan log masuk semula dengan sendirinya. "
+      "value": "Peranti yang log masuk dengan apl WeFlix akan log masuk semula dengan sendirinya. "
     },
     {
       "type": 8,
@@ -131241,19 +131241,19 @@
   "web.settings.appKeys.title": [
     {
       "type": 0,
-      "value": "Peranti apl Silo"
+      "value": "Peranti apl WeFlix"
     }
   ],
   "web.settings.appKeys.unavailable": [
     {
       "type": 0,
-      "value": "Log masuk apl Silo tidak tersedia pada pelayan ini, jadi peranti ini tidak boleh log masuk. Anda masih boleh mengalih keluarnya."
+      "value": "Log masuk apl WeFlix tidak tersedia pada pelayan ini, jadi peranti ini tidak boleh log masuk. Anda masih boleh mengalih keluarnya."
     }
   ],
   "web.settings.appKeys.waiting.description": [
     {
       "type": 0,
-      "value": "Peranti baharu meminta untuk log masuk ke akaun anda dengan apl Silo. Luluskan hanya jika anda baru sahaja menyediakannya."
+      "value": "Peranti baharu meminta untuk log masuk ke akaun anda dengan apl WeFlix. Luluskan hanya jika anda baru sahaja menyediakannya."
     }
   ],
   "web.settings.appKeys.waiting.title": [
@@ -131469,7 +131469,7 @@
   "web.settings.connectApps.appType.silo": [
     {
       "type": 0,
-      "value": "Apl atau laman web Silo"
+      "value": "Apl atau laman web WeFlix"
     }
   ],
   "web.settings.connectApps.appTypeLabel": [
@@ -131563,7 +131563,7 @@
   "web.settings.connectApps.jellyfinFormatNote": [
     {
       "type": 0,
-      "value": "Apl Jellyfin hanya menyediakan dua kotak dan tidak pernah meminta profil, jadi nama profil dan PIN ditambahkan di sini. Format ini ditolak pada skrin log masuk Silo."
+      "value": "Apl Jellyfin hanya menyediakan dua kotak dan tidak pernah meminta profil, jadi nama profil dan PIN ditambahkan di sini. Format ini ditolak pada skrin log masuk WeFlix."
     }
   ],
   "web.settings.connectApps.loadFailed.body": [
@@ -131597,19 +131597,19 @@
     },
     {
       "type": 0,
-      "value": " dan pilih Teruskan sebagai pada skrin log masuk. Tiada kata laluan Silo untuk ditaip."
+      "value": " dan pilih Teruskan sebagai pada skrin log masuk. Tiada kata laluan WeFlix untuk ditaip."
     }
   ],
   "web.settings.connectApps.noJellyfinSignIn.externalProvider": [
     {
       "type": 0,
-      "value": "Akaun ini log masuk melalui pembekal luaran, bukan kata laluan Silo, dan API keserasian hanya menerima kata laluan Silo. Gunakan apl Silo, atau tanya pentadbir tentang akaun dengan log masuk kata laluan."
+      "value": "Akaun ini log masuk melalui pembekal luaran, bukan kata laluan WeFlix, dan API keserasian hanya menerima kata laluan WeFlix. Gunakan apl WeFlix, atau tanya pentadbir tentang akaun dengan log masuk kata laluan."
     }
   ],
   "web.settings.connectApps.noJellyfinSignIn.passwordSignInOff": [
     {
       "type": 0,
-      "value": "Pentadbir telah mematikan log masuk kata laluan pada pelayan ini, dan API keserasian hanya menerima kata laluan Silo. Gunakan apl Silo sebaliknya."
+      "value": "Pentadbir telah mematikan log masuk kata laluan pada pelayan ini, dan API keserasian hanya menerima kata laluan WeFlix. Gunakan apl WeFlix sebaliknya."
     }
   ],
   "web.settings.connectApps.noJellyfinSignIn.title": [
@@ -131621,13 +131621,13 @@
   "web.settings.connectApps.noSiloSignIn.body": [
     {
       "type": 0,
-      "value": "Skrin log masuk Silo tidak menawarkan log masuk kata laluan yang boleh digunakan oleh akaun ini, dan akaun ini tidak disambungkan ke pembekal log masuk. Sambungkan satu dalam Tetapan → Akaun, atau tanya pentadbir."
+      "value": "Skrin log masuk WeFlix tidak menawarkan log masuk kata laluan yang boleh digunakan oleh akaun ini, dan akaun ini tidak disambungkan ke pembekal log masuk. Sambungkan satu dalam Tetapan → Akaun, atau tanya pentadbir."
     }
   ],
   "web.settings.connectApps.noSiloSignIn.recoveryBody": [
     {
       "type": 0,
-      "value": "Log masuk kata laluan dimatikan pada pelayan ini, jadi apl dan TV Silo menyembunyikan borang kata laluan. Sebagai akaun pemulihan, akaun ini masih boleh menggunakan kata laluannya di laman web ini di "
+      "value": "Log masuk kata laluan dimatikan pada pelayan ini, jadi apl dan TV WeFlix menyembunyikan borang kata laluan. Sebagai akaun pemulihan, akaun ini masih boleh menggunakan kata laluannya di laman web ini di "
     },
     {
       "type": 8,
@@ -131661,7 +131661,7 @@
   "web.settings.connectApps.noSiloSignIn.recoveryTitle": [
     {
       "type": 0,
-      "value": "Apl telefon Silo tidak menawarkan cara untuk akaun ini log masuk"
+      "value": "Apl telefon WeFlix tidak menawarkan cara untuk akaun ini log masuk"
     }
   ],
   "web.settings.connectApps.noSiloSignIn.title": [
@@ -131681,7 +131681,7 @@
     },
     {
       "type": 0,
-      "value": " anda, bukan kata laluan Silo. PIN profil diminta secara berasingan, dalam apl."
+      "value": " anda, bukan kata laluan WeFlix. PIN profil diminta secara berasingan, dalam apl."
     }
   ],
   "web.settings.connectApps.password.pin": [
@@ -131751,7 +131751,7 @@
     },
     {
       "type": 0,
-      "value": " pada skrin log masuk dan log masuk di situ. Tiada kata laluan Silo untuk ditaip."
+      "value": " pada skrin log masuk dan log masuk di situ. Tiada kata laluan WeFlix untuk ditaip."
     }
   ],
   "web.settings.connectApps.provider.noPublicAddress": [
@@ -131791,7 +131791,7 @@
   "web.settings.connectApps.scope.jellyfinBody": [
     {
       "type": 0,
-      "value": "Infuse, Swiftfin, JellyCon, Findroid, Jellyfin Media Player. Bukti kelayakan ini tidak akan berfungsi pada skrin log masuk Silo."
+      "value": "Infuse, Swiftfin, JellyCon, Findroid, Jellyfin Media Player. Bukti kelayakan ini tidak akan berfungsi pada skrin log masuk WeFlix."
     }
   ],
   "web.settings.connectApps.scope.jellyfinTitle": [
@@ -131803,19 +131803,19 @@
   "web.settings.connectApps.scope.siloBody": [
     {
       "type": 0,
-      "value": "Silo untuk iPhone, Apple TV, Android, Android TV dan laman web ini."
+      "value": "WeFlix untuk iPhone, Apple TV, Android, Android TV dan laman web ini."
     }
   ],
   "web.settings.connectApps.scope.siloBodyTyped": [
     {
       "type": 0,
-      "value": "Silo untuk iPhone, Apple TV, Android, Android TV dan laman web ini. Jangan tambah # pada mana-mana medan di sini."
+      "value": "WeFlix untuk iPhone, Apple TV, Android, Android TV dan laman web ini. Jangan tambah # pada mana-mana medan di sini."
     }
   ],
   "web.settings.connectApps.scope.siloTitle": [
     {
       "type": 0,
-      "value": "Untuk apl Silo sendiri"
+      "value": "Untuk apl WeFlix sendiri"
     }
   ],
   "web.settings.connectApps.server.compatHint": [
@@ -131863,7 +131863,7 @@
   "web.settings.connectApps.troubleshooting.hashPasswordAnswer": [
     {
       "type": 0,
-      "value": "Taip kata laluan itu sepenuhnya dan tetap tambahkan #PIN. Silo hanya memisahkan pada # yang terakhir."
+      "value": "Taip kata laluan itu sepenuhnya dan tetap tambahkan #PIN. WeFlix hanya memisahkan pada # yang terakhir."
     }
   ],
   "web.settings.connectApps.troubleshooting.hashPasswordQuestion": [
@@ -131925,7 +131925,7 @@
   "web.settings.connectApps.troubleshooting.siloAddressQuestion": [
     {
       "type": 0,
-      "value": "Anda menggunakan alamat apl Silo"
+      "value": "Anda menggunakan alamat apl WeFlix"
     }
   ],
   "web.settings.connectApps.troubleshooting.title": [
@@ -132033,7 +132033,7 @@
   "web.settings.device.capabilitiesFailed.body": [
     {
       "type": 0,
-      "value": "Kawalan peranti kekal tidak tersedia sehingga Silo mengesahkan tetapan yang disokong oleh pelayan ini."
+      "value": "Kawalan peranti kekal tidak tersedia sehingga WeFlix mengesahkan tetapan yang disokong oleh pelayan ini."
     }
   ],
   "web.settings.device.capabilitiesFailed.checking": [
@@ -132215,7 +132215,7 @@
     },
     {
       "type": 0,
-      "value": " Halaman ini menunjukkan cara Silo disediakan pada setiap peranti — bukan apa yang ditonton oleh sesiapa. Sejarah tontonan kekal peribadi bagi setiap profil."
+      "value": " Halaman ini menunjukkan cara WeFlix disediakan pada setiap peranti — bukan apa yang ditonton oleh sesiapa. Sejarah tontonan kekal peribadi bagi setiap profil."
     }
   ],
   "web.settings.device.rename": [
@@ -133555,7 +133555,7 @@
   "web.settings.historyImport.subtitle": [
     {
       "type": 0,
-      "value": "Import sejarah tontonan daripada pelayan media luaran ke dalam profil Silo."
+      "value": "Import sejarah tontonan daripada pelayan media luaran ke dalam profil WeFlix."
     }
   ],
   "web.settings.historyImport.summary.empty": [
@@ -133889,7 +133889,7 @@
   "web.settings.interface.menuDescription": [
     {
       "type": 0,
-      "value": "Pautan di bahagian atas Silo dalam pelayar web anda. Carian dan profil anda sentiasa ada."
+      "value": "Pautan di bahagian atas WeFlix dalam pelayar web anda. Carian dan profil anda sentiasa ada."
     }
   ],
   "web.settings.interface.menuDeviceOverride": [
@@ -134115,7 +134115,7 @@
   "web.settings.interface.unsupportedDescription": [
     {
       "type": 0,
-      "value": "Saiz poster dan menu boleh diubah setelah pelayan anda menjalankan versi Silo yang lebih baharu."
+      "value": "Saiz poster dan menu boleh diubah setelah pelayan anda menjalankan versi WeFlix yang lebih baharu."
     }
   ],
   "web.settings.interface.unsupportedTitle": [
@@ -134169,7 +134169,7 @@
   "web.settings.layout.subtitle": [
     {
       "type": 0,
-      "value": "Jadikan Silo berfungsi mengikut cara anda."
+      "value": "Jadikan WeFlix berfungsi mengikut cara anda."
     }
   ],
   "web.settings.layout.title": [
@@ -134533,7 +134533,7 @@
   "web.settings.nav.connectApps.description": [
     {
       "type": 0,
-      "value": "Butiran log masuk untuk Silo dan apl yang serasi dengan Jellyfin."
+      "value": "Butiran log masuk untuk WeFlix dan apl yang serasi dengan Jellyfin."
     }
   ],
   "web.settings.nav.devices.description": [
@@ -135145,7 +135145,7 @@
   "web.settings.notifications.discord.description": [
     {
       "type": 0,
-      "value": "Seluruh akaun: bot Silo menghantar mesej terus yang merangkumi setiap profil pada akaun ini. Anda mesti berkongsi pelayan Discord dengan bot itu."
+      "value": "Seluruh akaun: bot WeFlix menghantar mesej terus yang merangkumi setiap profil pada akaun ini. Anda mesti berkongsi pelayan Discord dengan bot itu."
     }
   ],
   "web.settings.notifications.discord.enableHint": [
@@ -135489,7 +135489,7 @@
   "web.settings.notifications.push.description": [
     {
       "type": 0,
-      "value": "Terima pemberitahuan walaupun Silo ditutup. Pemberitahuan disulitkan hujung ke hujung — perkhidmatan push vendor pelayar tidak pernah melihat kandungannya."
+      "value": "Terima pemberitahuan walaupun WeFlix ditutup. Pemberitahuan disulitkan hujung ke hujung — perkhidmatan push vendor pelayar tidak pernah melihat kandungannya."
     }
   ],
   "web.settings.notifications.push.disable": [
@@ -136091,49 +136091,49 @@
   "web.settings.openInSilo.action": [
     {
       "type": 0,
-      "value": "Dapatkan kod untuk apl Silo"
+      "value": "Dapatkan kod untuk apl WeFlix"
     }
   ],
   "web.settings.openInSilo.codeInstructions": [
     {
       "type": 0,
-      "value": "Dalam apl Silo pada telefon atau tablet anda, tambah pelayan ini menggunakan alamatnya dan taipkan kod ini. Sesiapa yang mempunyai kod ini boleh log masuk ke akaun ini, jadi jangan kongsikannya."
+      "value": "Dalam apl WeFlix pada telefon atau tablet anda, tambah pelayan ini menggunakan alamatnya dan taipkan kod ini. Sesiapa yang mempunyai kod ini boleh log masuk ke akaun ini, jadi jangan kongsikannya."
     }
   ],
   "web.settings.openInSilo.codeTitle": [
     {
       "type": 0,
-      "value": "Kod untuk apl Silo"
+      "value": "Kod untuk apl WeFlix"
     }
   ],
   "web.settings.openInSilo.description": [
     {
       "type": 0,
-      "value": "Log masuk apl Silo pada telefon atau tablet anda ke akaun ini, tanpa kata laluan."
+      "value": "Log masuk apl WeFlix pada telefon atau tablet anda ke akaun ini, tanpa kata laluan."
     }
   ],
   "web.settings.openInSilo.loadFailed": [
     {
       "type": 0,
-      "value": "Tidak dapat menyemak sama ada pelayar ini boleh mendapatkan kod untuk apl Silo."
+      "value": "Tidak dapat menyemak sama ada pelayar ini boleh mendapatkan kod untuk apl WeFlix."
     }
   ],
   "web.settings.openInSilo.mainProfileOnly": [
     {
       "type": 0,
-      "value": "Hanya profil utama isi rumah boleh mendapatkan kod untuk apl Silo. Tukar ke profil itu dan cuba lagi."
+      "value": "Hanya profil utama isi rumah boleh mendapatkan kod untuk apl WeFlix. Tukar ke profil itu dan cuba lagi."
     }
   ],
   "web.settings.openInSilo.pinDescription": [
     {
       "type": 0,
-      "value": "Masukkan PIN profil utama untuk mendapatkan kod untuk apl Silo."
+      "value": "Masukkan PIN profil utama untuk mendapatkan kod untuk apl WeFlix."
     }
   ],
   "web.settings.openInSilo.title": [
     {
       "type": 0,
-      "value": "Apl Silo"
+      "value": "Apl WeFlix"
     }
   ],
   "web.settings.overlays.accent.amber": [
@@ -137509,7 +137509,7 @@
   "web.settings.playback.maxBitrate.description": [
     {
       "type": 0,
-      "value": "Hadkan jumlah lebar jalur yang boleh digunakan oleh main balik. Tiada had bermaksud Silo memilih mengikut resolusi yang dipilih."
+      "value": "Hadkan jumlah lebar jalur yang boleh digunakan oleh main balik. Tiada had bermaksud WeFlix memilih mengikut resolusi yang dipilih."
     }
   ],
   "web.settings.playback.maxBitrate.saveFailed": [
@@ -137623,7 +137623,7 @@
   "web.settings.playback.seek.description": [
     {
       "type": 0,
-      "value": "Jarak lompatan undur dan mara laju. Tetapan ini milik profil aktif dan mengikutinya merentas apl Silo yang disokong."
+      "value": "Jarak lompatan undur dan mara laju. Tetapan ini milik profil aktif dan mengikutinya merentas apl WeFlix yang disokong."
     }
   ],
   "web.settings.playback.seek.discoveryFailed": [
@@ -137741,13 +137741,13 @@
   "web.settings.playback.skipping.introModeUnknown": [
     {
       "type": 0,
-      "value": "Tersedia sebaik sahaja Silo menyemak perkara yang disokong oleh pelayan ini."
+      "value": "Tersedia sebaik sahaja WeFlix menyemak perkara yang disokong oleh pelayan ini."
     }
   ],
   "web.settings.playback.skipping.recapDescription": [
     {
       "type": 0,
-      "value": "Langkau imbasan “sebelum ini…” secara automatik apabila Silo dapat mengesannya."
+      "value": "Langkau imbasan “sebelum ini…” secara automatik apabila WeFlix dapat mengesannya."
     }
   ],
   "web.settings.playback.skipping.title": [
@@ -139034,7 +139034,7 @@
   "web.settings.signInAgain.useApp": [
     {
       "type": 0,
-      "value": "Urus peranti anda dalam apl Silo."
+      "value": "Urus peranti anda dalam apl WeFlix."
     }
   ],
   "web.settings.signedInSessions.loadFailed": [
@@ -139280,7 +139280,7 @@
   "web.settings.subtitleAppearance.subtitles.description": [
     {
       "type": 0,
-      "value": "Sari kata yang dipilih oleh Silo untuk profil ini."
+      "value": "Sari kata yang dipilih oleh WeFlix untuk profil ini."
     }
   ],
   "web.settings.subtitleAppearance.subtitles.forcedDescription": [
@@ -140770,7 +140770,7 @@
   "web.settings.watchProviders.toggle.watchlistOrder.description": [
     {
       "type": 0,
-      "value": "Susun senarai tontonan Silo anda mengikut susunan di "
+      "value": "Susun senarai tontonan WeFlix anda mengikut susunan di "
     },
     {
       "type": 1,
@@ -140832,7 +140832,7 @@
   "web.settings.webhooks.add.description": [
     {
       "type": 0,
-      "value": "Cipta titik akhir webhook khusus pembekal dan pilih profil Silo lalai."
+      "value": "Cipta titik akhir webhook khusus pembekal dan pilih profil WeFlix lalai."
     }
   ],
   "web.settings.webhooks.add.embyNamePlaceholder": [
@@ -141300,7 +141300,7 @@
   "web.settings.webhooks.mapping.description": [
     {
       "type": 0,
-      "value": "Petakan setiap pengguna luaran kepada profil Silo. Pengguna yang tidak dipetakan diabaikan."
+      "value": "Petakan setiap pengguna luaran kepada profil WeFlix. Pengguna yang tidak dipetakan diabaikan."
     }
   ],
   "web.settings.webhooks.mapping.empty": [
@@ -141520,7 +141520,7 @@
   "web.settings.webhooks.setup.emby.noteFavorites": [
     {
       "type": 0,
-      "value": "Menyegerakkan kegemaran ke profil Silo yang dipetakan."
+      "value": "Menyegerakkan kegemaran ke profil WeFlix yang dipetakan."
     }
   ],
   "web.settings.webhooks.setup.emby.noteMarkPlayed": [
@@ -141532,7 +141532,7 @@
   "web.settings.webhooks.setup.emby.notePlaybackOther": [
     {
       "type": 0,
-      "value": "Silo hanya merekodkan penyelesaian, bukan keadaan yang sedang berjalan."
+      "value": "WeFlix hanya merekodkan penyelesaian, bukan keadaan yang sedang berjalan."
     }
   ],
   "web.settings.webhooks.setup.emby.notePlaybackStop": [
@@ -141806,7 +141806,7 @@
     },
     {
       "type": 0,
-      "value": " untuk item yang ditanda sebagai sudah dimainkan atau belum dimainkan. User Data Saved juga dicetuskan semasa main balik; Silo mengabaikan penghantaran tersebut. Biarkan "
+      "value": " untuk item yang ditanda sebagai sudah dimainkan atau belum dimainkan. User Data Saved juga dicetuskan semasa main balik; WeFlix mengabaikan penghantaran tersebut. Biarkan "
     },
     {
       "type": 8,
@@ -141820,7 +141820,7 @@
     },
     {
       "type": 0,
-      "value": " dimatikan — Silo mengabaikannya dan ia menjana trafik yang tinggi."
+      "value": " dimatikan — WeFlix mengabaikannya dan ia menjana trafik yang tinggi."
     }
   ],
   "web.settings.webhooks.setup.jellyfin.step5": [
@@ -141898,7 +141898,7 @@
   "web.settings.webhooks.setup.plex.step4": [
     {
       "type": 0,
-      "value": "Plex tidak menghantar webhook apabila seseorang menandakan item sebagai ditonton atau belum ditonton secara manual, jadi hanya main balik yang sampai ke Silo."
+      "value": "Plex tidak menghantar webhook apabila seseorang menandakan item sebagai ditonton atau belum ditonton secara manual, jadi hanya main balik yang sampai ke WeFlix."
     }
   ],
   "web.settings.webhooks.setup.title": [
@@ -141994,7 +141994,7 @@
   "web.settings.yourData.import.notAnExport": [
     {
       "type": 0,
-      "value": "Fail ini bukan eksport profil daripada Silo, atau fail ini daripada versi Silo yang lebih baharu."
+      "value": "Fail ini bukan eksport profil daripada WeFlix, atau fail ini daripada versi WeFlix yang lebih baharu."
     }
   ],
   "web.settings.yourData.import.title": [
@@ -142214,13 +142214,13 @@
   "web.setup.connect.lede": [
     {
       "type": 0,
-      "value": "Apl Silo sendiri untuk iOS, Android dan TV berfungsi terus tanpa persediaan. Silo juga boleh menjawab apl yang dibina untuk Jellyfin."
+      "value": "Apl WeFlix sendiri untuk iOS, Android dan TV berfungsi terus tanpa persediaan. WeFlix juga boleh menjawab apl yang dibina untuk Jellyfin."
     }
   ],
   "web.setup.connect.sectionCaption": [
     {
       "type": 0,
-      "value": "Infuse, Findroid, VidHub, Swiftfin dan lain-lain log masuk dan memainkan media melalui API keserasian Silo."
+      "value": "Infuse, Findroid, VidHub, Swiftfin dan lain-lain log masuk dan memainkan media melalui API keserasian WeFlix."
     }
   ],
   "web.setup.connect.sectionTitle": [
@@ -142238,7 +142238,7 @@
   "web.setup.connect.summarySiloOnly": [
     {
       "type": 0,
-      "value": "Apl Silo sahaja"
+      "value": "Apl WeFlix sahaja"
     }
   ],
   "web.setup.connect.title": [
@@ -142256,7 +142256,7 @@
   "web.setup.done.ledeEmpty": [
     {
       "type": 0,
-      "value": "Tambah pustaka dari kawasan pentadbir apabila anda sudah sedia dan Silo akan mula mengimbas."
+      "value": "Tambah pustaka dari kawasan pentadbir apabila anda sudah sedia dan WeFlix akan mula mengimbas."
     }
   ],
   "web.setup.done.ledeLibraries": [
@@ -142292,7 +142292,7 @@
   "web.setup.done.start": [
     {
       "type": 0,
-      "value": "Mula menggunakan Silo"
+      "value": "Mula menggunakan WeFlix"
     }
   ],
   "web.setup.done.starting": [
@@ -142304,7 +142304,7 @@
   "web.setup.done.title": [
     {
       "type": 0,
-      "value": "Silo sudah sedia"
+      "value": "WeFlix sudah sedia"
     }
   ],
   "web.setup.features.downloads": [
@@ -142370,13 +142370,13 @@
   "web.setup.features.onlineMarkersDescription": [
     {
       "type": 0,
-      "value": "TheIntroDB dan perkhidmatan penanda Silo mencari intro, kredit, imbasan semula dan segmen lain yang boleh anda langkau. TheIntroDB dipasang secara lalai. Penanda dalam talian diutamakan berbanding pengesanan setempat."
+      "value": "TheIntroDB dan perkhidmatan penanda WeFlix mencari intro, kredit, imbasan semula dan segmen lain yang boleh anda langkau. TheIntroDB dipasang secara lalai. Penanda dalam talian diutamakan berbanding pengesanan setempat."
     }
   ],
   "web.setup.features.onlineMarkersLabel": [
     {
       "type": 0,
-      "value": "Penanda langkau daripada TheIntroDB dan Silo"
+      "value": "Penanda langkau daripada TheIntroDB dan WeFlix"
     }
   ],
   "web.setup.features.providerTitle": [
@@ -142388,7 +142388,7 @@
   "web.setup.features.pushDescription": [
     {
       "type": 0,
-      "value": "Dihantar ke apl iOS dan Android melalui geganti sumber terbuka Silo. Hidup secara lalai."
+      "value": "Dihantar ke apl iOS dan Android melalui geganti sumber terbuka WeFlix. Hidup secara lalai."
     }
   ],
   "web.setup.features.pushDisclosureHide": [
@@ -142442,7 +142442,7 @@
   "web.setup.features.shareMarkersLabel": [
     {
       "type": 0,
-      "value": "Perkongsian penanda dengan Silo"
+      "value": "Perkongsian penanda dengan WeFlix"
     }
   ],
   "web.setup.features.storageLabel": [
@@ -142472,7 +142472,7 @@
   "web.setup.features.storageStoredDescription": [
     {
       "type": 0,
-      "value": "Silo menyimpan penanda daripada pembekal yang didayakan seperti TheIntroDB. Tugas “Segerakkan penanda dalam talian” mengambil penanda yang tiada dan menyegarkan penanda yang disimpan setiap hari pada 03:00 (masa pelayan) secara lalai."
+      "value": "WeFlix menyimpan penanda daripada pembekal yang didayakan seperti TheIntroDB. Tugas “Segerakkan penanda dalam talian” mengambil penanda yang tiada dan menyegarkan penanda yang disimpan setiap hari pada 03:00 (masa pelayan) secara lalai."
     }
   ],
   "web.setup.features.summaryNone": [
@@ -142538,7 +142538,7 @@
   "web.setup.library.deleteDescription": [
     {
       "type": 0,
-      "value": "Mengalih keluar pustaka dan semua yang Silo pelajari tentangnya. Fail anda pada cakera tidak disentuh."
+      "value": "Mengalih keluar pustaka dan semua yang WeFlix pelajari tentangnya. Fail anda pada cakera tidak disentuh."
     }
   ],
   "web.setup.library.deleteLabel": [
@@ -142602,7 +142602,7 @@
   "web.setup.library.lede": [
     {
       "type": 0,
-      "value": "Halakan Silo ke folder tempat fail anda disimpan. Setiap pustaka memuatkan satu jenis media dan diimbas mengikut jadualnya sendiri."
+      "value": "Halakan WeFlix ke folder tempat fail anda disimpan. Setiap pustaka memuatkan satu jenis media dan diimbas mengikut jadualnya sendiri."
     }
   ],
   "web.setup.library.listTitle": [
@@ -142772,7 +142772,7 @@
   "web.setup.playback.lede": [
     {
       "type": 0,
-      "value": "Apabila peranti tidak dapat memainkan fail seadanya, Silo menukarnya secara serta-merta. GPU menjadikannya murah; tanpa GPU, proses ini dijalankan pada CPU."
+      "value": "Apabila peranti tidak dapat memainkan fail seadanya, WeFlix menukarnya secara serta-merta. GPU menjadikannya murah; tanpa GPU, proses ini dijalankan pada CPU."
     }
   ],
   "web.setup.playback.pathsTitle": [
@@ -142808,7 +142808,7 @@
   "web.setup.playback.toneMapCaption": [
     {
       "type": 0,
-      "value": "Menukar video HDR kepada SDR untuk skrin yang tidak dapat memaparkan HDR. Setiap laluan perlu dibenarkan sebelum Silo menggunakannya."
+      "value": "Menukar video HDR kepada SDR untuk skrin yang tidak dapat memaparkan HDR. Setiap laluan perlu dibenarkan sebelum WeFlix menggunakannya."
     }
   ],
   "web.setup.playback.toneMapTitle": [
@@ -142840,7 +142840,7 @@
   "web.setup.playback.transcodingDescription": [
     {
       "type": 0,
-      "value": "Mati bermaksud video tidak sekali-kali dikod semula. Silo tetap membungkus semula fail dan menukar audio untuk peranti yang memerlukannya."
+      "value": "Mati bermaksud video tidak sekali-kali dikod semula. WeFlix tetap membungkus semula fail dan menukar audio untuk peranti yang memerlukannya."
     }
   ],
   "web.setup.playback.transcodingLabel": [
@@ -142966,7 +142966,7 @@
   "web.setup.server.trustedProxiesDescription": [
     {
       "type": 0,
-      "value": "Silo membaca alamat sebenar klien daripada julat proksi ini. Biarkan kosong untuk mempercayai rangkaian peribadi sahaja."
+      "value": "WeFlix membaca alamat sebenar klien daripada julat proksi ini. Biarkan kosong untuk mempercayai rangkaian peribadi sahaja."
     }
   ],
   "web.setup.server.trustedProxiesLabel": [
@@ -142984,7 +142984,7 @@
   "web.setup.storage.applyingBody": [
     {
       "type": 0,
-      "value": "Silo sedang dimulakan semula untuk menggunakan storan baharu. Persediaan diteruskan apabila Silo kembali."
+      "value": "WeFlix sedang dimulakan semula untuk menggunakan storan baharu. Persediaan diteruskan apabila WeFlix kembali."
     }
   ],
   "web.setup.storage.applyingTitle": [
@@ -143020,7 +143020,7 @@
   "web.setup.storage.backendDescription": [
     {
       "type": 0,
-      "value": "Tempat Silo menyimpan karya seni, sari kata dan aset pustaka yang lain."
+      "value": "Tempat WeFlix menyimpan karya seni, sari kata dan aset pustaka yang lain."
     }
   ],
   "web.setup.storage.backendLabel": [
@@ -143176,7 +143176,7 @@
   "web.setup.storage.privateLocked": [
     {
       "type": 0,
-      "value": "Dikunci: Silo merekodkan bucket peribadi yang dikonfigurasikan semasa permulaan, walaupun kosong. Aset pustaka yang tersimpan juga mengunci lokasi ini. Tukar dari Pentadbir › Pelayan › Storan."
+      "value": "Dikunci: WeFlix merekodkan bucket peribadi yang dikonfigurasikan semasa permulaan, walaupun kosong. Aset pustaka yang tersimpan juga mengunci lokasi ini. Tukar dari Pentadbir › Pelayan › Storan."
     }
   ],
   "web.setup.storage.privateTitle": [
@@ -143272,13 +143272,13 @@
   "web.setup.storage.restartSlowBody": [
     {
       "type": 0,
-      "value": "Silo kembali dengan sendirinya hanya jika Docker, Kubernetes atau systemd ditetapkan untuk memulakannya semula. Jika tidak, mulakan Silo semula sendiri. Persediaan diteruskan apabila Silo kembali."
+      "value": "WeFlix kembali dengan sendirinya hanya jika Docker, Kubernetes atau systemd ditetapkan untuk memulakannya semula. Jika tidak, mulakan WeFlix semula sendiri. Persediaan diteruskan apabila WeFlix kembali."
     }
   ],
   "web.setup.storage.restartSlowTitle": [
     {
       "type": 0,
-      "value": "Silo belum dimulakan semula"
+      "value": "WeFlix belum dimulakan semula"
     }
   ],
   "web.setup.storage.saveFailed": [
@@ -143402,7 +143402,7 @@
   "web.setup.subtitles.lede": [
     {
       "type": 0,
-      "value": "Apabila fail tiada sari kata dalam bahasa yang dikehendaki seseorang, Silo boleh mendapatkannya. Setiap sumber memerlukan akaun percuma atau kunci API tersendiri."
+      "value": "Apabila fail tiada sari kata dalam bahasa yang dikehendaki seseorang, WeFlix boleh mendapatkannya. Setiap sumber memerlukan akaun percuma atau kunci API tersendiri."
     }
   ],
   "web.setup.subtitles.listLoadFailed": [
@@ -144297,7 +144297,7 @@
   "web.subtitles.sync.failure.noAudio": [
     {
       "type": 0,
-      "value": "Video ini tiada audio yang boleh dibaca oleh Silo."
+      "value": "Video ini tiada audio yang boleh dibaca oleh WeFlix."
     }
   ],
   "web.subtitles.sync.failure.subtitleChanged": [
@@ -146545,7 +146545,7 @@
   "web.watchTogether.invite.body": [
     {
       "type": 0,
-      "value": "Buka jemputan ini dalam apl Silo, atau teruskan dalam pelayar."
+      "value": "Buka jemputan ini dalam apl WeFlix, atau teruskan dalam pelayar."
     }
   ],
   "web.watchTogether.invite.continueBrowser": [
@@ -146569,7 +146569,7 @@
   "web.watchTogether.invite.openApp": [
     {
       "type": 0,
-      "value": "Buka dalam apl Silo"
+      "value": "Buka dalam apl WeFlix"
     }
   ],
   "web.watchTogether.invite.title": [

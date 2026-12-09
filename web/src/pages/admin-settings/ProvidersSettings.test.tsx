@@ -282,7 +282,7 @@ describe("ProvidersSettings", () => {
     await user.click(panel.getByRole("button", { name: /Manage|Connect/ }));
     await waitFor(() => expect(panel.getByLabelText("Username")).toBeEnabled());
 
-    // A browser must not fill the admin's Silo login into the provider account.
+    // A browser must not fill the admin's WeFlix login into the provider account.
     expect(panel.getByLabelText("Username")).toHaveAttribute("autocomplete", "off");
     expect(panel.getByLabelText("Password")).toHaveAttribute("autocomplete", "new-password");
 
@@ -462,7 +462,7 @@ describe("ProvidersSettings", () => {
     const panel = screen.getByRole("group", { name: "SubSource" });
     await user.click(within(panel).getByRole("button", { name: "Disconnect" }));
     expect(
-      screen.getByText(/Silo shows whether this server applied the change/),
+      screen.getByText(/WeFlix shows whether this server applied the change/),
     ).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Clear and turn off" }));
     expect(mocks.updateProvider).toHaveBeenCalledWith(

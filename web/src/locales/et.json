@@ -2250,7 +2250,7 @@
   "settingsManifest.catalog.metadata_language.description": [
     {
       "type": 0,
-      "value": "Varukeel, mida Silo eelistab pealkirjade, kirjelduste ja piltide jaoks."
+      "value": "Varukeel, mida WeFlix eelistab pealkirjade, kirjelduste ja piltide jaoks."
     }
   ],
   "settingsManifest.catalog.metadata_language.label": [
@@ -2412,7 +2412,7 @@
   "settingsManifest.playback.audio_language.description": [
     {
       "type": 0,
-      "value": "Valige, millist kõnekeelt Silo peaks esmajärjekorras eelistama."
+      "value": "Valige, millist kõnekeelt WeFlix peaks esmajärjekorras eelistama."
     }
   ],
   "settingsManifest.playback.audio_language.label": [
@@ -2466,7 +2466,7 @@
   "settingsManifest.playback.auto_skip_intro.description": [
     {
       "type": 0,
-      "value": "Hüppab introdest automaatselt üle, kui Silo suudab need tuvastada."
+      "value": "Hüppab introdest automaatselt üle, kui WeFlix suudab need tuvastada."
     }
   ],
   "settingsManifest.playback.auto_skip_intro.label": [
@@ -2478,7 +2478,7 @@
   "settingsManifest.playback.auto_skip_recap.description": [
     {
       "type": 0,
-      "value": "Jätab „Eelmises osas“ kokkuvõtted automaatselt vahele, kui Silo suudab need tuvastada."
+      "value": "Jätab „Eelmises osas“ kokkuvõtted automaatselt vahele, kui WeFlix suudab need tuvastada."
     }
   ],
   "settingsManifest.playback.auto_skip_recap.label": [
@@ -2490,7 +2490,7 @@
   "settingsManifest.playback.buffering_quality_mode.description": [
     {
       "type": 0,
-      "value": "Mida Silo teeb kvaliteedi „Auto“ korral, kui esitus pidevalt puhverdab. Enne teie valitud kvaliteedi langetamist küsib Silo alati luba."
+      "value": "Mida WeFlix teeb kvaliteedi „Auto“ korral, kui esitus pidevalt puhverdab. Enne teie valitud kvaliteedi langetamist küsib WeFlix alati luba."
     }
   ],
   "settingsManifest.playback.buffering_quality_mode.label": [
@@ -2598,7 +2598,7 @@
   "settingsManifest.playback.intro_skip_mode.description": [
     {
       "type": 0,
-      "value": "Mida Silo teeb, kui intro algab: ei tee midagi, pakub nuppu „Jäta intro vahele“ või jätab intro vahele ja pakub võimalust see tagasi võtta."
+      "value": "Mida WeFlix teeb, kui intro algab: ei tee midagi, pakub nuppu „Jäta intro vahele“ või jätab intro vahele ja pakub võimalust see tagasi võtta."
     }
   ],
   "settingsManifest.playback.intro_skip_mode.label": [
@@ -2628,7 +2628,7 @@
   "settingsManifest.playback.max_bitrate_kbps.description": [
     {
       "type": 0,
-      "value": "Piirab, kui palju ribalaiust esitus kasutada tohib. Kui piirangut pole, valib Silo bitikiiruse valitud eraldusvõime järgi."
+      "value": "Piirab, kui palju ribalaiust esitus kasutada tohib. Kui piirangut pole, valib WeFlix bitikiiruse valitud eraldusvõime järgi."
     }
   ],
   "settingsManifest.playback.max_bitrate_kbps.label": [
@@ -2652,7 +2652,7 @@
   "settingsManifest.playback.preferred_quality.description": [
     {
       "type": 0,
-      "value": "Valige kvaliteet, mida Silo peaks eelistama."
+      "value": "Valige kvaliteet, mida WeFlix peaks eelistama."
     }
   ],
   "settingsManifest.playback.preferred_quality.label": [
@@ -2724,7 +2724,7 @@
   "settingsManifest.playback.show_marker_source.description": [
     {
       "type": 0,
-      "value": "Näitab nupu „Jäta intro vahele“ kohal, kust vahelejätmine pärineb: Silo enda tuvastus, inimene või märgendi esitanud teenusepakkuja."
+      "value": "Näitab nupu „Jäta intro vahele“ kohal, kust vahelejätmine pärineb: WeFlix enda tuvastus, inimene või märgendi esitanud teenusepakkuja."
     }
   ],
   "settingsManifest.playback.show_marker_source.label": [
@@ -2760,7 +2760,7 @@
   "settingsManifest.playback.subtitle_language.description": [
     {
       "type": 0,
-      "value": "Valige, millist subtiitrite keelt Silo peaks esmajärjekorras eelistama."
+      "value": "Valige, millist subtiitrite keelt WeFlix peaks esmajärjekorras eelistama."
     }
   ],
   "settingsManifest.playback.subtitle_language.label": [
@@ -2778,7 +2778,7 @@
   "settingsManifest.playback.subtitle_mode.description": [
     {
       "type": 0,
-      "value": "Millal Silo peaks subtiitrid sisse lülitama."
+      "value": "Millal WeFlix peaks subtiitrid sisse lülitama."
     }
   ],
   "settingsManifest.playback.subtitle_mode.label": [
@@ -3000,7 +3000,7 @@
   "settingsManifest.player.passout_threshold.description": [
     {
       "type": 0,
-      "value": "Mitu osa esitatakse automaatselt, enne kui Silo küsib, kas te veel vaatate. Väärtusega 0 ei küsita kunagi."
+      "value": "Mitu osa esitatakse automaatselt, enne kui WeFlix küsib, kas te veel vaatate. Väärtusega 0 ei küsita kunagi."
     }
   ],
   "settingsManifest.player.passout_threshold.label": [
@@ -3264,7 +3264,7 @@
   "settingsManifest.subtitle.matches_device.description": [
     {
       "type": 0,
-      "value": "Kasutab Silo subtiitrite stiili asemel operatsioonisüsteemi oma."
+      "value": "Kasutab WeFlix subtiitrite stiili asemel operatsioonisüsteemi oma."
     }
   ],
   "settingsManifest.subtitle.matches_device.label": [
@@ -3576,7 +3576,7 @@
   "settingsManifest.ui.theme.description": [
     {
       "type": 0,
-      "value": "Silo liidese värviteema."
+      "value": "WeFlix liidese värviteema."
     }
   ],
   "settingsManifest.ui.theme.label": [
@@ -5364,7 +5364,7 @@
   "web.admin.access.policy.baseline.intro": [
     {
       "type": 0,
-      "value": "Need reeglid tulevad iga Silo väljalaskega ja kehtivad alati – Silo uuendamine värskendab neid teie alistusi muutmata. Allpool on kokkuvõtted; iga kaardi all olev Rego lähtekood on autoriteetne versioon."
+      "value": "Need reeglid tulevad iga WeFlix väljalaskega ja kehtivad alati – WeFlix uuendamine värskendab neid teie alistusi muutmata. Allpool on kokkuvõtted; iga kaardi all olev Rego lähtekood on autoriteetne versioon."
     }
   ],
   "web.admin.access.policy.baseline.loadFailed": [
@@ -5904,7 +5904,7 @@
   "web.admin.access.policy.editor.disabledNote": [
     {
       "type": 0,
-      "value": "See erand on välja lülitatud: Silo baasreeglid kehtivad muutmata kujul, kuni see erandite loendist uuesti sisse lülitatakse."
+      "value": "See erand on välja lülitatud: WeFlix baasreeglid kehtivad muutmata kujul, kuni see erandite loendist uuesti sisse lülitatakse."
     }
   ],
   "web.admin.access.policy.editor.editsNotSaved": [
@@ -6506,7 +6506,7 @@
   "web.admin.access.policy.pipeline.baseline.title": [
     {
       "type": 0,
-      "value": "Silo määrab baastaseme"
+      "value": "WeFlix määrab baastaseme"
     }
   ],
   "web.admin.access.policy.pipeline.log.detail": [
@@ -6778,7 +6778,7 @@
   "web.admin.access.policy.subtitle": [
     {
       "type": 0,
-      "value": "Leibkonna juurdepääsureeglid: mida Silo vaikimisi lubab ja kus te seda karmistate."
+      "value": "Leibkonna juurdepääsureeglid: mida WeFlix vaikimisi lubab ja kus te seda karmistate."
     }
   ],
   "web.admin.access.policy.tab.baseline": [
@@ -9570,7 +9570,7 @@
   "web.admin.autoscan.activity.reason.noLibraryMatch": [
     {
       "type": 0,
-      "value": "Ükski Silo meediakogu kaust ei sisalda seda teed. Lisage selle allika jaoks teekaardistus või kontrollige meediakogu kaustu."
+      "value": "Ükski WeFlix meediakogu kaust ei sisalda seda teed. Lisage selle allika jaoks teekaardistus või kontrollige meediakogu kaustu."
     }
   ],
   "web.admin.autoscan.activity.reason.pathAmbiguous": [
@@ -9594,7 +9594,7 @@
   "web.admin.autoscan.activity.reason.pathNotInspectable": [
     {
       "type": 0,
-      "value": "Silo ei saanud seda teed kontrollida."
+      "value": "WeFlix ei saanud seda teed kontrollida."
     }
   ],
   "web.admin.autoscan.activity.reason.pathOutsideLibrary": [
@@ -9606,7 +9606,7 @@
   "web.admin.autoscan.activity.reason.pathPermissionDenied": [
     {
       "type": 0,
-      "value": "Silol pole õigust seda teed lugeda."
+      "value": "WeFlixl pole õigust seda teed lugeda."
     }
   ],
   "web.admin.autoscan.activity.reason.pathRequired": [
@@ -10460,7 +10460,7 @@
   "web.admin.autoscan.connections.picker.reuseHelp": [
     {
       "type": 0,
-      "value": "Silol on need identimisandmed juba olemas – neid pole vaja uuesti sisestada."
+      "value": "WeFlixl on need identimisandmed juba olemas – neid pole vaja uuesti sisestada."
     }
   ],
   "web.admin.autoscan.connections.picker.reuseOption": [
@@ -10512,7 +10512,7 @@
   "web.admin.autoscan.page.subtitle": [
     {
       "type": 0,
-      "value": "Silo skannib meediakogu uuesti kohe, kui midagi muutub, selle asemel et oodata järgmist ajastatud skannimist. Lisage allikas kõige jaoks, mida soovite jälgida."
+      "value": "WeFlix skannib meediakogu uuesti kohe, kui midagi muutub, selle asemel et oodata järgmist ajastatud skannimist. Lisage allikas kõige jaoks, mida soovite jälgida."
     }
   ],
   "web.admin.autoscan.page.switchLabel": [
@@ -10548,7 +10548,7 @@
   "web.admin.autoscan.pathMapping.poll.description": [
     {
       "type": 0,
-      "value": "Vajalik ainult siis, kui see allikas teatab teedest, mis erinevad Silo nähtavatest, näiteks kui Sonarr töötab teises konteineris. Kui mõlemad pooled ühtivad, jätke tühjaks."
+      "value": "Vajalik ainult siis, kui see allikas teatab teedest, mis erinevad WeFlix nähtavatest, näiteks kui Sonarr töötab teises konteineris. Kui mõlemad pooled ühtivad, jätke tühjaks."
     }
   ],
   "web.admin.autoscan.pathMapping.poll.empty": [
@@ -10622,7 +10622,7 @@
   "web.admin.autoscan.pathMapping.toLabel": [
     {
       "type": 0,
-      "value": "Silo kasutatav tee"
+      "value": "WeFlix kasutatav tee"
     }
   ],
   "web.admin.autoscan.pathMapping.webhook.description": [
@@ -10642,7 +10642,7 @@
     },
     {
       "type": 0,
-      "value": " tee – oma juurkausta, mitte allalaadimiskliendi töökausta. Kui see juurkaust erineb teest, mida Silo näeb, vastendage see siin. Mõlemal pool sama tee? Sisestage see kaks korda."
+      "value": " tee – oma juurkausta, mitte allalaadimiskliendi töökausta. Kui see juurkaust erineb teest, mida WeFlix näeb, vastendage see siin. Mõlemal pool sama tee? Sisestage see kaks korda."
     }
   ],
   "web.admin.autoscan.pathMapping.webhook.empty": [
@@ -10780,7 +10780,7 @@
   "web.admin.autoscan.rewrites.unmatched": [
     {
       "type": 0,
-      "value": "Silos vastet pole ("
+      "value": "WeFlixs vastet pole ("
     },
     {
       "type": 1,
@@ -10800,7 +10800,7 @@
   "web.admin.autoscan.sourceDialog.addDescription": [
     {
       "type": 0,
-      "value": "Valige, mida Silo jälgima peab. Iga allikas küsib ainult seda, mida tal tegelikult vaja on."
+      "value": "Valige, mida WeFlix jälgima peab. Iga allikas küsib ainult seda, mida tal tegelikult vaja on."
     }
   ],
   "web.admin.autoscan.sourceDialog.addSource": [
@@ -10848,13 +10848,13 @@
   "web.admin.autoscan.sourceDialog.delivery.pollDescription": [
     {
       "type": 0,
-      "value": "Silo küsib ajakava järgi. Toimib ilma lähteteenuses midagi muutmata."
+      "value": "WeFlix küsib ajakava järgi. Toimib ilma lähteteenuses midagi muutmata."
     }
   ],
   "web.admin.autoscan.sourceDialog.delivery.pollTitle": [
     {
       "type": 0,
-      "value": "Silo kontrollib teenust"
+      "value": "WeFlix kontrollib teenust"
     }
   ],
   "web.admin.autoscan.sourceDialog.delivery.webhookDescription": [
@@ -10866,13 +10866,13 @@
   "web.admin.autoscan.sourceDialog.delivery.webhookTitle": [
     {
       "type": 0,
-      "value": "Teenus teavitab Silot"
+      "value": "Teenus teavitab WeFlixt"
     }
   ],
   "web.admin.autoscan.sourceDialog.deliveryLabel": [
     {
       "type": 0,
-      "value": "Kuidas peaks Silo muudatustest teada saama?"
+      "value": "Kuidas peaks WeFlix muudatustest teada saama?"
     }
   ],
   "web.admin.autoscan.sourceDialog.editTitle": [
@@ -11044,7 +11044,7 @@
   "web.admin.autoscan.sourceDialog.pluginLabel": [
     {
       "type": 0,
-      "value": "Mida peaks Silo jälgima?"
+      "value": "Mida peaks WeFlix jälgima?"
     }
   ],
   "web.admin.autoscan.sourceDialog.problem.chooseServer": [
@@ -11866,7 +11866,7 @@
   "web.admin.autoscan.webhook.instructions.otherTriggers": [
     {
       "type": 0,
-      "value": "Jätke kõik muud päästikud märkimata – Silo eirab neid."
+      "value": "Jätke kõik muud päästikud märkimata – WeFlix eirab neid."
     }
   ],
   "web.admin.autoscan.webhook.instructions.pasteURL": [
@@ -11926,7 +11926,7 @@
     },
     {
       "type": 0,
-      "value": " – Silo võtab testandmed vastu ja näitab edastust selle allika juures."
+      "value": " – WeFlix võtab testandmed vastu ja näitab edastust selle allika juures."
     }
   ],
   "web.admin.autoscan.webhook.instructions.triggersStep": [
@@ -11988,19 +11988,19 @@
   "web.admin.autoscan.webhook.trigger.anyFileDelete": [
     {
       "type": 0,
-      "value": "See, mida teie teenus pakub – võimaldab Silol eemaldada failid, mille te kustutasite."
+      "value": "See, mida teie teenus pakub – võimaldab WeFlixl eemaldada failid, mille te kustutasite."
     }
   ],
   "web.admin.autoscan.webhook.trigger.anyTitleDelete": [
     {
       "type": 0,
-      "value": "See, mida teie teenus pakub – võimaldab Silol eemaldada pealkirjad, mille te koos nende failidega kustutasite."
+      "value": "See, mida teie teenus pakub – võimaldab WeFlixl eemaldada pealkirjad, mille te koos nende failidega kustutasite."
     }
   ],
   "web.admin.autoscan.webhook.trigger.episodeFileDelete": [
     {
       "type": 0,
-      "value": "Võimaldab Silol eemaldada osad, mille te kustutasite, selle asemel et jätta alles kehtetuid kirjeid."
+      "value": "Võimaldab WeFlixl eemaldada osad, mille te kustutasite, selle asemel et jätta alles kehtetuid kirjeid."
     }
   ],
   "web.admin.autoscan.webhook.trigger.fileImport": [
@@ -12018,25 +12018,25 @@
   "web.admin.autoscan.webhook.trigger.movieDelete": [
     {
       "type": 0,
-      "value": "Võimaldab Silol eemaldada filmi, mille te koos selle failidega kustutasite."
+      "value": "Võimaldab WeFlixl eemaldada filmi, mille te koos selle failidega kustutasite."
     }
   ],
   "web.admin.autoscan.webhook.trigger.movieFileDelete": [
     {
       "type": 0,
-      "value": "Võimaldab Silol eemaldada filmid, mille te kustutasite, selle asemel et jätta alles kehtetuid kirjeid."
+      "value": "Võimaldab WeFlixl eemaldada filmid, mille te kustutasite, selle asemel et jätta alles kehtetuid kirjeid."
     }
   ],
   "web.admin.autoscan.webhook.trigger.rename": [
     {
       "type": 0,
-      "value": "Käivitub failide ümbernimetamisel, et Silo neid silmist ei kaotaks."
+      "value": "Käivitub failide ümbernimetamisel, et WeFlix neid silmist ei kaotaks."
     }
   ],
   "web.admin.autoscan.webhook.trigger.seriesDelete": [
     {
       "type": 0,
-      "value": "Võimaldab Silol eemaldada sarja, mille te koos selle failidega kustutasite."
+      "value": "Võimaldab WeFlixl eemaldada sarja, mille te koos selle failidega kustutasite."
     }
   ],
   "web.admin.autoscan.webhook.triggerHint.listAnd": [
@@ -12186,7 +12186,7 @@
   "web.admin.backups.command.groupDescription": [
     {
       "type": 0,
-      "value": "See asendab kogu andmebaasi, seega peatage Silo enne selle käsu käivitamist."
+      "value": "See asendab kogu andmebaasi, seega peatage WeFlix enne selle käsu käivitamist."
     }
   ],
   "web.admin.backups.command.hintBucket": [
@@ -12264,7 +12264,7 @@
   "web.admin.backups.content.introDescription": [
     {
       "type": 0,
-      "value": "Muudab iga koopia suuremaks. Ilma nendeta analüüsib Silo hooaega uuesti, kui selle järgmine osa saabub."
+      "value": "Muudab iga koopia suuremaks. Ilma nendeta analüüsib WeFlix hooaega uuesti, kui selle järgmine osa saabub."
     }
   ],
   "web.admin.backups.content.subtitles": [
@@ -12768,7 +12768,7 @@
   "web.admin.backups.error.noAnswer": [
     {
       "type": 0,
-      "value": "Server ei vastanud. Kontrollige, kas Silo töötab, ja proovige uuesti."
+      "value": "Server ei vastanud. Kontrollige, kas WeFlix töötab, ja proovige uuesti."
     }
   ],
   "web.admin.backups.error.notFound": [
@@ -12780,7 +12780,7 @@
   "web.admin.backups.header.subtitle": [
     {
       "type": 0,
-      "value": "Silo salvestab igal ööl oma andmebaasi ja kasutajate üleslaaditud failid."
+      "value": "WeFlix salvestab igal ööl oma andmebaasi ja kasutajate üleslaaditud failid."
     }
   ],
   "web.admin.backups.header.title": [
@@ -12860,7 +12860,7 @@
   "web.admin.backups.key.explanation": [
     {
       "type": 0,
-      "value": "Varukoopia taastamiseks on vaja selle serveri SECRET_KEY-d. Silo ei näita võtit kunagi ega hoia selle koopiat kusagil mujal. Kui võti on olemas ainult selle serveri .env-failis ja ketas rikneb, ei saa neid varukoopiaid taastada ja keegi ei saa neid päästa."
+      "value": "Varukoopia taastamiseks on vaja selle serveri SECRET_KEY-d. WeFlix ei näita võtit kunagi ega hoia selle koopiat kusagil mujal. Kui võti on olemas ainult selle serveri .env-failis ja ketas rikneb, ei saa neid varukoopiaid taastada ja keegi ei saa neid päästa."
     }
   ],
   "web.admin.backups.key.heading": [
@@ -13286,7 +13286,7 @@
   "web.admin.backups.location.bucketDescription": [
     {
       "type": 0,
-      "value": "Kasutab Silo privaatset S3 ämbrit (ühine avataride ja diagnostikapakettidega), krüpteerituna teie võtmega SECRET_KEY."
+      "value": "Kasutab WeFlix privaatset S3 ämbrit (ühine avataride ja diagnostikapakettidega), krüpteerituna teie võtmega SECRET_KEY."
     }
   ],
   "web.admin.backups.location.change": [
@@ -13304,7 +13304,7 @@
   "web.admin.backups.location.localDescription": [
     {
       "type": 0,
-      "value": "Silo andmekaustas, andmebaasiga samal kettal. Kaitseb ebaõnnestunud uuenduste ja vigade eest, mitte ketta rikke eest."
+      "value": "WeFlix andmekaustas, andmebaasiga samal kettal. Kaitseb ebaõnnestunud uuenduste ja vigade eest, mitte ketta rikke eest."
     }
   ],
   "web.admin.backups.location.noneDescription": [
@@ -15400,7 +15400,7 @@
   "web.admin.backups.restore.choose.recoveryPoint": [
     {
       "type": 0,
-      "value": "Enne muudatuste tegemist salvestab Silo selle serveri praegusest olekust varukoopia. See koopia on täieliku taastamise taastepunkt."
+      "value": "Enne muudatuste tegemist salvestab WeFlix selle serveri praegusest olekust varukoopia. See koopia on täieliku taastamise taastepunkt."
     }
   ],
   "web.admin.backups.restore.choose.review": [
@@ -15484,7 +15484,7 @@
   "web.admin.backups.restore.choose.summaryHeading": [
     {
       "type": 0,
-      "value": "Silo teeb järgmist"
+      "value": "WeFlix teeb järgmist"
     }
   ],
   "web.admin.backups.restore.counts.blockedLong": [
@@ -15922,7 +15922,7 @@
   "web.admin.backups.restore.heading.withVersion": [
     {
       "type": 0,
-      "value": "Silo versiooniga "
+      "value": "WeFlix versiooniga "
     },
     {
       "type": 1,
@@ -17662,19 +17662,19 @@
   "web.admin.backups.restore.reason.ambiguousAccount": [
     {
       "type": 0,
-      "value": "Siin vastab selle kasutajanimele või e-posti aadressile rohkem kui üks konto, seega ei suuda Silo kindlaks teha, milline neist see on."
+      "value": "Siin vastab selle kasutajanimele või e-posti aadressile rohkem kui üks konto, seega ei suuda WeFlix kindlaks teha, milline neist see on."
     }
   ],
   "web.admin.backups.restore.reason.ambiguousName": [
     {
       "type": 0,
-      "value": "Siin on selle nimega rohkem kui üks kollektsioon, seega ei suuda Silo kindlaks teha, millisesse lisada."
+      "value": "Siin on selle nimega rohkem kui üks kollektsioon, seega ei suuda WeFlix kindlaks teha, millisesse lisada."
     }
   ],
   "web.admin.backups.restore.reason.ambiguousProfile": [
     {
       "type": 0,
-      "value": "Siinsel kontol on selle nimega rohkem kui üks profiil, seega ei suuda Silo kindlaks teha, milline neist see on."
+      "value": "Siinsel kontol on selle nimega rohkem kui üks profiil, seega ei suuda WeFlix kindlaks teha, milline neist see on."
     }
   ],
   "web.admin.backups.restore.reason.changedSincePreview": [
@@ -18008,7 +18008,7 @@
   "web.admin.backups.restore.reportError.beforeRestoreBackupFailed": [
     {
       "type": 0,
-      "value": "Silo ei saanud enne selle serveri varukoopiat salvestada, seega midagi ei taastatud."
+      "value": "WeFlix ei saanud enne selle serveri varukoopiat salvestada, seega midagi ei taastatud."
     }
   ],
   "web.admin.backups.restore.reportError.busy": [
@@ -18068,7 +18068,7 @@
   "web.admin.backups.restore.review.duration": [
     {
       "type": 0,
-      "value": "Võtab umbes minuti. Silo varundab enne selle serveri."
+      "value": "Võtab umbes minuti. WeFlix varundab enne selle serveri."
     }
   ],
   "web.admin.backups.restore.review.leftOut": [
@@ -18092,7 +18092,7 @@
   "web.admin.backups.restore.review.refused": [
     {
       "type": 0,
-      "value": "Silo ei alustanud taastamist. "
+      "value": "WeFlix ei alustanud taastamist. "
     },
     {
       "type": 1,
@@ -18120,7 +18120,7 @@
   "web.admin.backups.restore.review.unauthenticated": [
     {
       "type": 0,
-      "value": "Silo ei saa kinnitada, et see varukoopia on muutmata: see kirjutati teise võtmega SECRET_KEY, nii et igaüks, kes sai selle salvestusruumi kirjutada, võis seda muuta."
+      "value": "WeFlix ei saa kinnitada, et see varukoopia on muutmata: see kirjutati teise võtmega SECRET_KEY, nii et igaüks, kes sai selle salvestusruumi kirjutada, võis seda muuta."
     }
   ],
   "web.admin.backups.restore.row.collectionAdds": [
@@ -18540,7 +18540,7 @@
   "web.admin.backups.restore.run.backsUpFirst": [
     {
       "type": 0,
-      "value": "Silo varundab enne selle serveri."
+      "value": "WeFlix varundab enne selle serveri."
     }
   ],
   "web.admin.backups.restore.run.canceled": [
@@ -18848,7 +18848,7 @@
   "web.admin.backups.restore.run.stopDescription": [
     {
       "type": 0,
-      "value": "Silo peatub pärast üksust, millega praegu tegeleb. Juba taastatud üksused jäävad taastatuks ja aruanne loetleb need. Sama taastamise hiljem uuesti käivitamine on ohutu."
+      "value": "WeFlix peatub pärast üksust, millega praegu tegeleb. Juba taastatud üksused jäävad taastatuks ja aruanne loetleb need. Sama taastamise hiljem uuesti käivitamine on ohutu."
     }
   ],
   "web.admin.backups.restore.run.stopTitle": [
@@ -19118,7 +19118,7 @@
   "web.admin.backups.restore.unverifiedBody": [
     {
       "type": 0,
-      "value": "See on üles laaditud, kirjutatud teise SECRET_KEY-ga või Silo versiooniga, mis ei salvestanud, mida selle kontrollimiseks vaja on. Igaüks, kes sai faili muuta, võis muuta ka seda, mida see taastab. Avage see ainult siis, kui usaldate selle päritolu. Väliste teenustega ühenduvaid seadistusi ja pistikprogrammide seadistusi sellest kunagi ei taastata."
+      "value": "See on üles laaditud, kirjutatud teise SECRET_KEY-ga või WeFlix versiooniga, mis ei salvestanud, mida selle kontrollimiseks vaja on. Igaüks, kes sai faili muuta, võis muuta ka seda, mida see taastab. Avage see ainult siis, kui usaldate selle päritolu. Väliste teenustega ühenduvaid seadistusi ja pistikprogrammide seadistusi sellest kunagi ei taastata."
     }
   ],
   "web.admin.backups.restore.unverifiedTitle": [
@@ -19406,7 +19406,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo hoiab alles kõige uuema koopia."
+              "value": "WeFlix hoiab alles kõige uuema koopia."
             }
           ]
         },
@@ -19414,7 +19414,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo hoiab alles "
+              "value": "WeFlix hoiab alles "
             },
             {
               "type": 1,
@@ -20118,7 +20118,7 @@
   "web.admin.backups.settings.loadFailed": [
     {
       "type": 0,
-      "value": "Varundamise seadete lugemine ebaõnnestus. Kontrollige, kas Silo töötab, ja proovige uuesti."
+      "value": "Varundamise seadete lugemine ebaõnnestus. Kontrollige, kas WeFlix töötab, ja proovige uuesti."
     }
   ],
   "web.admin.backups.settings.loading": [
@@ -20356,7 +20356,7 @@
   "web.admin.backups.table.siloVersion": [
     {
       "type": 0,
-      "value": "Silo versioon"
+      "value": "WeFlix versioon"
     }
   ],
   "web.admin.backups.table.size": [
@@ -20488,7 +20488,7 @@
   "web.admin.backups.upload.description": [
     {
       "type": 0,
-      "value": "Kasutage taastekomplekti faili. Selle saate mis tahes Silo serveri lehelt „Varukoopiad“ nupuga „Laadi alla“."
+      "value": "Kasutage taastekomplekti faili. Selle saate mis tahes WeFlix serveri lehelt „Varukoopiad“ nupuga „Laadi alla“."
     }
   ],
   "web.admin.backups.upload.drop": [
@@ -20666,7 +20666,7 @@
   "web.admin.backups.upload.noAnswer": [
     {
       "type": 0,
-      "value": "Server ei vastanud. Kontrollige, kas Silo töötab."
+      "value": "Server ei vastanud. Kontrollige, kas WeFlix töötab."
     }
   ],
   "web.admin.backups.upload.noAnswerShort": [
@@ -20722,7 +20722,7 @@
     },
     {
       "type": 0,
-      "value": ", Silo "
+      "value": ", WeFlix "
     },
     {
       "type": 1,
@@ -20794,13 +20794,13 @@
   "web.admin.backups.upload.rejected.newerSiloTitle": [
     {
       "type": 0,
-      "value": "See varukoopia on tehtud uuema Silo versiooniga"
+      "value": "See varukoopia on tehtud uuema WeFlix versiooniga"
     }
   ],
   "web.admin.backups.upload.rejected.notRestoreSetBody": [
     {
       "type": 0,
-      "value": "Kasutage faili restore-set.tar, mille saate Silo serveri lehelt „Varukoopiad“ nupuga „Laadi alla“."
+      "value": "Kasutage faili restore-set.tar, mille saate WeFlix serveri lehelt „Varukoopiad“ nupuga „Laadi alla“."
     }
   ],
   "web.admin.backups.upload.rejected.notRestoreSetTitle": [
@@ -20970,7 +20970,7 @@
   "web.admin.backups.uploads.siloVersion": [
     {
       "type": 0,
-      "value": "Silo "
+      "value": "WeFlix "
     },
     {
       "type": 1,
@@ -22354,7 +22354,7 @@
   "web.admin.catalogMaintenance.import.exportJobHelp": [
     {
       "type": 0,
-      "value": "Silo laadib valitud algandmed otse seadistatud operatiivsest S3 ämbrist."
+      "value": "WeFlix laadib valitud algandmed otse seadistatud operatiivsest S3 ämbrist."
     }
   ],
   "web.admin.catalogMaintenance.import.filePathHelp": [
@@ -22444,7 +22444,7 @@
     },
     {
       "type": 0,
-      "value": "). Silo laadib alla selle faili serveri poolel enne importimist."
+      "value": "). WeFlix laadib alla selle faili serveri poolel enne importimist."
     }
   ],
   "web.admin.catalogMaintenance.import.remoteUrlLabel": [
@@ -23744,7 +23744,7 @@
             },
             {
               "type": 0,
-              "value": " logib sisse selle teenusepakkuja kontoga. Hädajuurdepääsu kontona jääb sellele alles Silo parool."
+              "value": " logib sisse selle teenusepakkuja kontoga. Hädajuurdepääsu kontona jääb sellele alles WeFlix parool."
             }
           ]
         },
@@ -23760,7 +23760,7 @@
             },
             {
               "type": 0,
-              "value": " logib sisse selle teenusepakkuja kontoga. Ka Silo parool jääb alles."
+              "value": " logib sisse selle teenusepakkuja kontoga. Ka WeFlix parool jääb alles."
             }
           ]
         },
@@ -23874,7 +23874,7 @@
   "web.admin.common.adminUserSignIn.link.subjectHint": [
     {
       "type": 0,
-      "value": "Teenusepakkuja täpne ID selle isiku jaoks, nagu Silo selle salvestab. OpenID Connect: väljaandja ja subjekt, ühendatud märgiga | (Entra ID: rentniku ID ja objekti ID). LDAP: kataloogi kordumatu ID, näiteks entryUUID või objectGUID. Silo ei sobita kunagi nime ega e-posti aadressi järgi."
+      "value": "Teenusepakkuja täpne ID selle isiku jaoks, nagu WeFlix selle salvestab. OpenID Connect: väljaandja ja subjekt, ühendatud märgiga | (Entra ID: rentniku ID ja objekti ID). LDAP: kataloogi kordumatu ID, näiteks entryUUID või objectGUID. WeFlix ei sobita kunagi nime ega e-posti aadressi järgi."
     }
   ],
   "web.admin.common.adminUserSignIn.link.subjectPlaceholder": [
@@ -23912,7 +23912,7 @@
     },
     {
       "type": 0,
-      "value": " ei saa Silo parooliga sisse logida."
+      "value": " ei saa WeFlix parooliga sisse logida."
     }
   ],
   "web.admin.common.adminUserSignIn.password.on": [
@@ -23926,7 +23926,7 @@
     },
     {
       "type": 0,
-      "value": " saab Silo parooliga sisse logida."
+      "value": " saab WeFlix parooliga sisse logida."
     }
   ],
   "web.admin.common.adminUserSignIn.password.set": [
@@ -23978,7 +23978,7 @@
     },
     {
       "type": 0,
-      "value": " Silo parooliga sisse logida enne, kui see uuesti sisse lülitatakse."
+      "value": " WeFlix parooliga sisse logida enne, kui see uuesti sisse lülitatakse."
     }
   ],
   "web.admin.common.adminUserSignIn.provider.notEnabled": [
@@ -24088,7 +24088,7 @@
             },
             {
               "type": 0,
-              "value": " Silo rakenduse võtmed, mis on selle teenusepakkuja kontoga seotud, eemaldatakse ja need seadmed logitakse välja."
+              "value": " WeFlix rakenduse võtmed, mis on selle teenusepakkuja kontoga seotud, eemaldatakse ja need seadmed logitakse välja."
             }
           ]
         },
@@ -24104,7 +24104,7 @@
             },
             {
               "type": 0,
-              "value": " on selle teenusepakkuja kontoga seotud Silo rakenduse võtmeid, eemaldatakse need ja need seadmed logitakse välja."
+              "value": " on selle teenusepakkuja kontoga seotud WeFlix rakenduse võtmeid, eemaldatakse need ja need seadmed logitakse välja."
             }
           ]
         },
@@ -24553,7 +24553,7 @@
     },
     {
       "type": 0,
-      "value": "; Silo salvestab 1 kuni "
+      "value": "; WeFlix salvestab 1 kuni "
     },
     {
       "type": 1,
@@ -24639,7 +24639,7 @@
     },
     {
       "type": 0,
-      "value": "; Silo salvestab kõige rohkem "
+      "value": "; WeFlix salvestab kõige rohkem "
     },
     {
       "type": 1,
@@ -24707,7 +24707,7 @@
   "web.admin.common.connectionCheck.result.speechNoTimestamps": [
     {
       "type": 0,
-      "value": "Kõnetuvastusmudel ei tagasta ajatemplitega lõike, mida Silo vajab subtiitrite loomiseks. Valige mudel, mis toetab lõikude ajatempleid, näiteks whisper-1 teenuses OpenAI."
+      "value": "Kõnetuvastusmudel ei tagasta ajatemplitega lõike, mida WeFlix vajab subtiitrite loomiseks. Valige mudel, mis toetab lõikude ajatempleid, näiteks whisper-1 teenuses OpenAI."
     }
   ],
   "web.admin.common.connectionCheck.result.speechNotFound": [
@@ -24835,13 +24835,13 @@
   "web.admin.common.connectionCheck.result.textAIUnreachable": [
     {
       "type": 0,
-      "value": "Silo ei saanud tekstipõhise AI teenusepakkujaga ühendust. Kontrollige teenusepakkuja baas-URL-i ja seda, kas see server saab sellega ühenduse luua."
+      "value": "WeFlix ei saanud tekstipõhise AI teenusepakkujaga ühendust. Kontrollige teenusepakkuja baas-URL-i ja seda, kas see server saab sellega ühenduse luua."
     }
   ],
   "web.admin.common.connectionCheck.result.textAIUnusableResponse": [
     {
       "type": 0,
-      "value": "Tekstimudel tagastas vastuse, mida Silo ei saa kasutada. Valige muu mudel."
+      "value": "Tekstimudel tagastas vastuse, mida WeFlix ei saa kasutada. Valige muu mudel."
     }
   ],
   "web.admin.common.deviceConnections.bufferingAction.accepted": [
@@ -26449,7 +26449,7 @@
   "web.admin.common.libraryEditor.boxSets.lookupNote": [
     {
       "type": 0,
-      "value": "Filmisarjad ilmuvad, kui Silo on teie filmide kollektsioonid üles otsinud; see toimub pärast salvestamist taustal."
+      "value": "Filmisarjad ilmuvad, kui WeFlix on teie filmide kollektsioonid üles otsinud; see toimub pärast salvestamist taustal."
     }
   ],
   "web.admin.common.libraryEditor.boxSets.minMovies": [
@@ -26877,7 +26877,7 @@
     },
     {
       "type": 0,
-      "value": " pole sarja jaoks osi, kasutab Silo selle asemel teenusepakkuja "
+      "value": " pole sarja jaoks osi, kasutab WeFlix selle asemel teenusepakkuja "
     },
     {
       "type": 1,
@@ -27355,7 +27355,7 @@
   "web.admin.common.libraryEditor.section.foldersDescription": [
     {
       "type": 0,
-      "value": "Silo skannib nendest kaustadest meediat ja jälgib neis muudatusi."
+      "value": "WeFlix skannib nendest kaustadest meediat ja jälgib neis muudatusi."
     }
   ],
   "web.admin.common.libraryEditor.section.general": [
@@ -28745,7 +28745,7 @@
   "web.admin.common.restartServer.confirmDescription": [
     {
       "type": 0,
-      "value": "Silo lülitub välja. See käivitub iseenesest uuesti ainult siis, kui selle taaskäivitab teenusehaldur, näiteks Docker või systemd; muul juhul käivitage see ise uuesti. Aktiivsed voogedastused katkevad."
+      "value": "WeFlix lülitub välja. See käivitub iseenesest uuesti ainult siis, kui selle taaskäivitab teenusehaldur, näiteks Docker või systemd; muul juhul käivitage see ise uuesti. Aktiivsed voogedastused katkevad."
     }
   ],
   "web.admin.common.restartServer.confirmTitle": [
@@ -28763,7 +28763,7 @@
   "web.admin.common.restartServer.shuttingDown": [
     {
       "type": 0,
-      "value": "Silo lülitub taaskäivitamiseks välja."
+      "value": "WeFlix lülitub taaskäivitamiseks välja."
     }
   ],
   "web.admin.common.scans.entireLibrary": [
@@ -34619,7 +34619,7 @@
   "web.admin.dashboard.widgets.serverResources.siloProcess": [
     {
       "type": 0,
-      "value": "Silo protsess"
+      "value": "WeFlix protsess"
     }
   ],
   "web.admin.dashboard.widgets.serverResources.title": [
@@ -37967,7 +37967,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo rakendus kustutab selle järgmisel korral, kui seade ("
+              "value": "WeFlix rakendus kustutab selle järgmisel korral, kui seade ("
             },
             {
               "type": 1,
@@ -37983,7 +37983,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo rakendus kustutab need järgmisel korral, kui seade ("
+              "value": "WeFlix rakendus kustutab need järgmisel korral, kui seade ("
             },
             {
               "type": 1,
@@ -38009,7 +38009,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo rakendus kustutab selle järgmisel korral, kui profiili "
+              "value": "WeFlix rakendus kustutab selle järgmisel korral, kui profiili "
             },
             {
               "type": 1,
@@ -38033,7 +38033,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo rakendus kustutab need järgmisel korral, kui profiili "
+              "value": "WeFlix rakendus kustutab need järgmisel korral, kui profiili "
             },
             {
               "type": 1,
@@ -38950,7 +38950,7 @@
     },
     {
       "type": 0,
-      "value": ". Eelarve ületamisel kustutab Silo vahemälus olevad failid varem, alustades kõige kauem kasutamata failidest. Failid, mida mõni seade veel ootab, jäävad alles."
+      "value": ". Eelarve ületamisel kustutab WeFlix vahemälus olevad failid varem, alustades kõige kauem kasutamata failidest. Failid, mida mõni seade veel ootab, jäävad alles."
     }
   ],
   "web.admin.downloads.location.budgetInput": [
@@ -42124,7 +42124,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Seade ootab seda veel. Kui selle kustutate, valmistab Silo selle nende seadmete jaoks uuesti ette. Ruumi jäädavaks vabastamiseks tühistage hoopis allalaadimised vahekaardil „Seadmete koopiad“."
+              "value": "Seade ootab seda veel. Kui selle kustutate, valmistab WeFlix selle nende seadmete jaoks uuesti ette. Ruumi jäädavaks vabastamiseks tühistage hoopis allalaadimised vahekaardil „Seadmete koopiad“."
             }
           ]
         },
@@ -42132,7 +42132,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Seadmed ootavad neid veel. Kui need kustutate, valmistab Silo need nende seadmete jaoks uuesti ette. Ruumi jäädavaks vabastamiseks tühistage hoopis allalaadimised vahekaardil „Seadmete koopiad“."
+              "value": "Seadmed ootavad neid veel. Kui need kustutate, valmistab WeFlix need nende seadmete jaoks uuesti ette. Ruumi jäädavaks vabastamiseks tühistage hoopis allalaadimised vahekaardil „Seadmete koopiad“."
             }
           ]
         }
@@ -43312,7 +43312,7 @@
   "web.admin.downloads.presentation.warning.untracked.body": [
     {
       "type": 0,
-      "value": "Silol pole nende failide kohta kirjeid, seega puhastus ei eemalda neid kunagi."
+      "value": "WeFlixl pole nende failide kohta kirjeid, seega puhastus ei eemalda neid kunagi."
     }
   ],
   "web.admin.downloads.presentation.warning.untracked.title": [
@@ -43540,7 +43540,7 @@
   "web.admin.downloads.storage.card.recordsDrift": [
     {
       "type": 0,
-      "value": "Silo kirjete järgi "
+      "value": "WeFlix kirjete järgi "
     },
     {
       "type": 1,
@@ -43562,13 +43562,13 @@
   "web.admin.downloads.storage.card.recordsMatch": [
     {
       "type": 0,
-      "value": "Kettal olev vastab Silo kirjetele"
+      "value": "Kettal olev vastab WeFlix kirjetele"
     }
   ],
   "web.admin.downloads.storage.card.recordsMatchMeasured": [
     {
       "type": 0,
-      "value": "Kettal olev vastab Silo kirjetele · mõõdetud "
+      "value": "Kettal olev vastab WeFlix kirjetele · mõõdetud "
     },
     {
       "type": 1,
@@ -43578,7 +43578,7 @@
   "web.admin.downloads.storage.card.recordsUntracked": [
     {
       "type": 0,
-      "value": "Silo kirjete järgi "
+      "value": "WeFlix kirjete järgi "
     },
     {
       "type": 1,
@@ -43984,7 +43984,7 @@
   "web.admin.downloads.storage.stats.untrackedDetail": [
     {
       "type": 0,
-      "value": "pole Silo kirjetes"
+      "value": "pole WeFlix kirjetes"
     }
   ],
   "web.admin.downloads.storage.status.disabled": [
@@ -44036,7 +44036,7 @@
             },
             {
               "type": 0,
-              "value": " failis. Silo loetleb esmalt kataloogi uuesti ja kustutab ainult failid, mida ükski ettevalmistatud faili kirje ei kata ja kuhu pole tunni aja jooksul midagi kirjutatud."
+              "value": " failis. WeFlix loetleb esmalt kataloogi uuesti ja kustutab ainult failid, mida ükski ettevalmistatud faili kirje ei kata ja kuhu pole tunni aja jooksul midagi kirjutatud."
             }
           ]
         },
@@ -44060,7 +44060,7 @@
             },
             {
               "type": 0,
-              "value": " failis. Silo loetleb esmalt kataloogi uuesti ja kustutab ainult failid, mida ükski ettevalmistatud faili kirje ei kata ja kuhu pole tunni aja jooksul midagi kirjutatud."
+              "value": " failis. WeFlix loetleb esmalt kataloogi uuesti ja kustutab ainult failid, mida ükski ettevalmistatud faili kirje ei kata ja kuhu pole tunni aja jooksul midagi kirjutatud."
             }
           ]
         }
@@ -45802,7 +45802,7 @@
     },
     {
       "type": 0,
-      "value": " Silo kasutaja ja profiiliga:"
+      "value": " WeFlix kasutaja ja profiiliga:"
     }
   ],
   "web.admin.historyImport.discover.noMatches": [
@@ -45864,7 +45864,7 @@
   "web.admin.historyImport.discover.siloUser": [
     {
       "type": 0,
-      "value": "Silo kasutaja"
+      "value": "WeFlix kasutaja"
     }
   ],
   "web.admin.historyImport.discover.start": [
@@ -46044,7 +46044,7 @@
   "web.admin.historyImport.mappings.column.siloUser": [
     {
       "type": 0,
-      "value": "Silo kasutaja"
+      "value": "WeFlix kasutaja"
     }
   ],
   "web.admin.historyImport.mappings.column.sourceUser": [
@@ -46200,7 +46200,7 @@
   "web.admin.historyImport.page.subtitle": [
     {
       "type": 0,
-      "value": "Importige vaatamisajalugu välistest serveritest Silo kasutajaprofiilidesse."
+      "value": "Importige vaatamisajalugu välistest serveritest WeFlix kasutajaprofiilidesse."
     }
   ],
   "web.admin.historyImport.page.title": [
@@ -46218,7 +46218,7 @@
   "web.admin.historyImport.plexLimits.intro": [
     {
       "type": 0,
-      "value": "Silo loeb selle serveri esitusajalugu, mis salvestab iga pealkirja, mille keegi lõpuni esitas, ja selle aja. Muud Silo ei näe, seega järgmist ei impordita:"
+      "value": "WeFlix loeb selle serveri esitusajalugu, mis salvestab iga pealkirja, mille keegi lõpuni esitas, ja selle aja. Muud WeFlix ei näe, seega järgmist ei impordita:"
     }
   ],
   "web.admin.historyImport.plexLimits.markedWatched": [
@@ -47092,7 +47092,7 @@
   "web.admin.historyImport.tokenDialog.apiKeyIntro": [
     {
       "type": 0,
-      "value": "Selle võtme abil avastatakse serveris kasutajad ja imporditakse nende vaatamisajalugu Silosse."
+      "value": "Selle võtme abil avastatakse serveris kasutajad ja imporditakse nende vaatamisajalugu WeFlixsse."
     }
   ],
   "web.admin.historyImport.tokenDialog.email": [
@@ -47312,7 +47312,7 @@
   "web.admin.homeRows.more.restoreHelp": [
     {
       "type": 0,
-      "value": "Taastab sellel lehel read, millega Silo algselt alustab."
+      "value": "Taastab sellel lehel read, millega WeFlix algselt alustab."
     }
   ],
   "web.admin.homeRows.more.select": [
@@ -47658,7 +47658,7 @@
     },
     {
       "type": 0,
-      "value": ": see võib olla taastatud, kuid Silo ei saanud seda kinnitada. Kontrollimiseks laadige see uuesti."
+      "value": ": see võib olla taastatud, kuid WeFlix ei saanud seda kinnitada. Kontrollimiseks laadige see uuesti."
     }
   ],
   "web.admin.homeRows.row.cantCopyToLibraries": [
@@ -49554,19 +49554,19 @@
   "web.admin.insights.devices.protocol.silo": [
     {
       "type": 0,
-      "value": "Silo rakendused"
+      "value": "WeFlix rakendused"
     }
   ],
   "web.admin.insights.devices.protocol.subtitle": [
     {
       "type": 0,
-      "value": "Seansid Silo enda rakendustest ja rakendustest, mis ühenduvad Jellyfini ühilduvuse kaudu"
+      "value": "Seansid WeFlix enda rakendustest ja rakendustest, mis ühenduvad Jellyfini ühilduvuse kaudu"
     }
   ],
   "web.admin.insights.devices.protocol.title": [
     {
       "type": 0,
-      "value": "Silo rakendused vs. Jellyfini rakendused"
+      "value": "WeFlix rakendused vs. Jellyfini rakendused"
     }
   ],
   "web.admin.insights.devices.protocol.total": [
@@ -51534,7 +51534,7 @@
   "web.admin.issues.settings.general.destinationDescription": [
     {
       "type": 0,
-      "value": "Silo säilitab alati kõik probleemid. Ühendatud probleemihaldur saab lisaks koopia ja sünkroonib olekumuudatusi."
+      "value": "WeFlix säilitab alati kõik probleemid. Ühendatud probleemihaldur saab lisaks koopia ja sünkroonib olekumuudatusi."
     }
   ],
   "web.admin.issues.settings.general.enabled": [
@@ -51558,7 +51558,7 @@
   "web.admin.issues.settings.general.siloOnly": [
     {
       "type": 0,
-      "value": "Ainult Silo"
+      "value": "Ainult WeFlix"
     }
   ],
   "web.admin.issues.settings.loadFailed": [
@@ -52364,7 +52364,7 @@
     },
     {
       "type": 0,
-      "value": " saadetud probleemide sünkroonimine sellega lõpeb. Olemasolevad probleemid jäävad Silosse ja jälgijasse."
+      "value": " saadetud probleemide sünkroonimine sellega lõpeb. Olemasolevad probleemid jäävad WeFlixsse ja jälgijasse."
     }
   ],
   "web.admin.issues.trackers.deleteConfirm.title": [
@@ -52572,7 +52572,7 @@
   "web.admin.issues.trackers.empty": [
     {
       "type": 0,
-      "value": "Jälgijaid pole veel. Probleemid jäävad Silosse."
+      "value": "Jälgijaid pole veel. Probleemid jäävad WeFlixsse."
     }
   ],
   "web.admin.issues.trackers.label": [
@@ -54246,7 +54246,7 @@
   "web.admin.libraries.toast.ignoredDescription": [
     {
       "type": 0,
-      "value": "Silo ei proovi seda enam sobitada. Saate selle vaatest „Ignoreeritud“ taastada."
+      "value": "WeFlix ei proovi seda enam sobitada. Saate selle vaatest „Ignoreeritud“ taastada."
     }
   ],
   "web.admin.libraries.toast.importFailed": [
@@ -54466,7 +54466,7 @@
   "web.admin.libraries.toast.restoredDescription": [
     {
       "type": 0,
-      "value": "See on tagasi sobitamata üksuste loendis ja Silo proovib seda uuesti sobitada."
+      "value": "See on tagasi sobitamata üksuste loendis ja WeFlix proovib seda uuesti sobitada."
     }
   ],
   "web.admin.libraries.toast.rootOverrideRemoveFailed": [
@@ -54572,7 +54572,7 @@
   "web.admin.libraries.unmatched.ignoreTitle": [
     {
       "type": 0,
-      "value": "Märgi see üksus teadlikult sobitamata jäetuks: Silo lõpetab selle sobitamise katsed ja teisaldab selle vaatesse „Ignoreeritud“"
+      "value": "Märgi see üksus teadlikult sobitamata jäetuks: WeFlix lõpetab selle sobitamise katsed ja teisaldab selle vaatesse „Ignoreeritud“"
     }
   ],
   "web.admin.libraries.unmatched.restore": [
@@ -54594,7 +54594,7 @@
   "web.admin.libraries.unmatched.restoreTitle": [
     {
       "type": 0,
-      "value": "Pane see üksus tagasi sobitamata üksuste loendisse, et Silo prooviks seda uuesti sobitada"
+      "value": "Pane see üksus tagasi sobitamata üksuste loendisse, et WeFlix prooviks seda uuesti sobitada"
     }
   ],
   "web.admin.libraries.unmatched.searchAwaiting": [
@@ -58138,13 +58138,13 @@
   "web.admin.nodes.process.residentLabel": [
     {
       "type": 0,
-      "value": "Silo protsessi RAM"
+      "value": "WeFlix protsessi RAM"
     }
   ],
   "web.admin.nodes.process.residentTitle": [
     {
       "type": 0,
-      "value": "Selle Silo protsessi residentne mälu, sealhulgas natiivsed eraldised ja jagatud vastendused. Alamprotsesside mälu on eraldi; Go kuhja lahutamine ei anna täpset natiivse mälu mahtu."
+      "value": "Selle WeFlix protsessi residentne mälu, sealhulgas natiivsed eraldised ja jagatud vastendused. Alamprotsesside mälu on eraldi; Go kuhja lahutamine ei anna täpset natiivse mälu mahtu."
     }
   ],
   "web.admin.nodes.process.unmeasured": [
@@ -58942,7 +58942,7 @@
   "web.admin.plugins.catalog.groupSilo": [
     {
       "type": 0,
-      "value": "Silo loodud"
+      "value": "WeFlix loodud"
     }
   ],
   "web.admin.plugins.catalog.noMatches": [
@@ -58960,7 +58960,7 @@
   "web.admin.plugins.communityCatalog.description": [
     {
       "type": 0,
-      "value": "Silo hooldajad on need üle vaadanud, et need töötaksid kirjeldatud viisil ja oleksid dokumenteeritud kasutuseks turvalised. Neid pistikprogramme hooldavad ja toetavad endiselt kogukonna kaastöötajad."
+      "value": "WeFlix hooldajad on need üle vaadanud, et need töötaksid kirjeldatud viisil ja oleksid dokumenteeritud kasutuseks turvalised. Neid pistikprogramme hooldavad ja toetavad endiselt kogukonna kaastöötajad."
     }
   ],
   "web.admin.plugins.communityCatalog.hideConfirm": [
@@ -59159,7 +59159,7 @@
   "web.admin.plugins.detail.catalogErrorDescription": [
     {
       "type": 0,
-      "value": "See pistikprogramm pole installitud ja Silo ei saanud selle otsimiseks kataloogi lugeda."
+      "value": "See pistikprogramm pole installitud ja WeFlix ei saanud selle otsimiseks kataloogi lugeda."
     }
   ],
   "web.admin.plugins.detail.catalogErrorTitle": [
@@ -59183,7 +59183,7 @@
   "web.admin.plugins.detail.installationsErrorDescription": [
     {
       "type": 0,
-      "value": "Silo ei saanud installitud pistikprogramme lugeda. Proovige hetke pärast uuesti."
+      "value": "WeFlix ei saanud installitud pistikprogramme lugeda. Proovige hetke pärast uuesti."
     }
   ],
   "web.admin.plugins.detail.installationsErrorTitle": [
@@ -59273,7 +59273,7 @@
   "web.admin.plugins.detail.notFoundDescription": [
     {
       "type": 0,
-      "value": "See pistikprogramm pole installitud ega ole üheski kataloogis, mida Silo näeb."
+      "value": "See pistikprogramm pole installitud ega ole üheski kataloogis, mida WeFlix näeb."
     }
   ],
   "web.admin.plugins.detail.notFoundTitle": [
@@ -59313,7 +59313,7 @@
     },
     {
       "type": 0,
-      "value": " Heakskiidetud kogukonna pistikprogrammid on välja lülitatud, seega ei otsi Silo pistikprogrammi "
+      "value": " Heakskiidetud kogukonna pistikprogrammid on välja lülitatud, seega ei otsi WeFlix pistikprogrammi "
     },
     {
       "type": 1,
@@ -59393,7 +59393,7 @@
     },
     {
       "type": 0,
-      "value": " on keelatud, seega ei otsi Silo pistikprogrammi "
+      "value": " on keelatud, seega ei otsi WeFlix pistikprogrammi "
     },
     {
       "type": 1,
@@ -59465,7 +59465,7 @@
     },
     {
       "type": 0,
-      "value": " Selle hoidla on keelatud, seega ei otsi Silo pistikprogrammi "
+      "value": " Selle hoidla on keelatud, seega ei otsi WeFlix pistikprogrammi "
     },
     {
       "type": 1,
@@ -59583,7 +59583,7 @@
             },
             {
               "type": 0,
-              "value": " Silo on selle "
+              "value": " WeFlix on selle "
             },
             {
               "type": 1,
@@ -59613,7 +59613,7 @@
             },
             {
               "type": 0,
-              "value": " Silo on selle "
+              "value": " WeFlix on selle "
             },
             {
               "type": 1,
@@ -59653,7 +59653,7 @@
             },
             {
               "type": 0,
-              "value": " Silo on selle "
+              "value": " WeFlix on selle "
             },
             {
               "type": 1,
@@ -59691,7 +59691,7 @@
             },
             {
               "type": 0,
-              "value": " Silo on selle "
+              "value": " WeFlix on selle "
             },
             {
               "type": 1,
@@ -59739,7 +59739,7 @@
             },
             {
               "type": 0,
-              "value": " Silo on selle "
+              "value": " WeFlix on selle "
             },
             {
               "type": 1,
@@ -59769,7 +59769,7 @@
             },
             {
               "type": 0,
-              "value": " Silo on selle "
+              "value": " WeFlix on selle "
             },
             {
               "type": 1,
@@ -59807,7 +59807,7 @@
     },
     {
       "type": 0,
-      "value": " Silo proovib uuesti, kui pistikprogrammi järgmine kord vaja on."
+      "value": " WeFlix proovib uuesti, kui pistikprogrammi järgmine kord vaja on."
     }
   ],
   "web.admin.plugins.detail.tierNotice": [
@@ -59843,7 +59843,7 @@
   "web.admin.plugins.detail.uninstallDescription": [
     {
       "type": 0,
-      "value": "Silo peatab pistikprogrammi ning eemaldab seejärel selle installi, seadistuse ja installitud failid. Seda ei saa tagasi võtta."
+      "value": "WeFlix peatab pistikprogrammi ning eemaldab seejärel selle installi, seadistuse ja installitud failid. Seda ei saa tagasi võtta."
     }
   ],
   "web.admin.plugins.detail.uninstallMenu": [
@@ -59879,7 +59879,7 @@
       "children": [
         {
           "type": 0,
-          "value": "Silo ei saanud pistikprogrammi "
+          "value": "WeFlix ei saanud pistikprogrammi "
         },
         {
           "type": 1,
@@ -60427,7 +60427,7 @@
   "web.admin.plugins.page.subtitle": [
     {
       "type": 0,
-      "value": "Lisage Silole metaandmete allikaid, esitusmarkereid, taotluste suunamist ja vaatamise sünkroonimist."
+      "value": "Lisage WeFlixle metaandmete allikaid, esitusmarkereid, taotluste suunamist ja vaatamise sünkroonimist."
     }
   ],
   "web.admin.plugins.page.title": [
@@ -60741,13 +60741,13 @@
   "web.admin.plugins.repositories.description": [
     {
       "type": 0,
-      "value": "Kust Silo pistikprogramme leiab."
+      "value": "Kust WeFlix pistikprogramme leiab."
     }
   ],
   "web.admin.plugins.repositories.dialogDescription": [
     {
       "type": 0,
-      "value": "Automaatsete värskenduste jaoks lisage Silo kataloogi indeksi URL või otsene GitHubi, GitLabi, Forgejo või Gitea pistikprogrammide hoidla."
+      "value": "Automaatsete värskenduste jaoks lisage WeFlix kataloogi indeksi URL või otsene GitHubi, GitLabi, Forgejo või Gitea pistikprogrammide hoidla."
     }
   ],
   "web.admin.plugins.repositories.disable": [
@@ -60793,7 +60793,7 @@
   "web.admin.plugins.repositories.forgeHint": [
     {
       "type": 0,
-      "value": "Silo loeb väljalaskeid, mis sisaldavad platvormide binaarfaile (näiteks plugin-linux-amd64), faili checksums.txt ja faili manifest.json (väljalaskele lisatuna või hoidlas väljalaske sildi juures)."
+      "value": "WeFlix loeb väljalaskeid, mis sisaldavad platvormide binaarfaile (näiteks plugin-linux-amd64), faili checksums.txt ja faili manifest.json (väljalaskele lisatuna või hoidlas väljalaske sildi juures)."
     }
   ],
   "web.admin.plugins.repositories.heading": [
@@ -60811,7 +60811,7 @@
   "web.admin.plugins.repositories.managed": [
     {
       "type": 0,
-      "value": "Haldab Silo"
+      "value": "Haldab WeFlix"
     }
   ],
   "web.admin.plugins.repositories.name": [
@@ -61085,7 +61085,7 @@
   "web.admin.plugins.source.approvedCommunityNotice": [
     {
       "type": 0,
-      "value": "Silo haldajad on selle üle vaadanud, et see töötab kirjeldatud viisil ja on dokumenteeritud kasutuseks ohutu. Seda haldab ja toetab selle autor, mitte Silo projekt."
+      "value": "WeFlix haldajad on selle üle vaadanud, et see töötab kirjeldatud viisil ja on dokumenteeritud kasutuseks ohutu. Seda haldab ja toetab selle autor, mitte WeFlix projekt."
     }
   ],
   "web.admin.plugins.source.external": [
@@ -61097,13 +61097,13 @@
   "web.admin.plugins.source.externalNotice": [
     {
       "type": 0,
-      "value": "Silo ei ole seda pistikprogrammi üle vaadanud. See pärineb teie lisatud hoidlast, seega käivitage see ainult siis, kui usaldate selle allikat."
+      "value": "WeFlix ei ole seda pistikprogrammi üle vaadanud. See pärineb teie lisatud hoidlast, seega käivitage see ainult siis, kui usaldate selle allikat."
     }
   ],
   "web.admin.plugins.source.silo": [
     {
       "type": 0,
-      "value": "Silo hallatav"
+      "value": "WeFlix hallatav"
     }
   ],
   "web.admin.plugins.source.unverified": [
@@ -61115,7 +61115,7 @@
   "web.admin.plugins.source.unverifiedNotice": [
     {
       "type": 0,
-      "value": "See pole seotud ühegi teie kataloogiga, seega ei saa Silo seda kontrollida ega selle värskendusi otsida. Käivitage see ainult siis, kui usaldate selle allikat. Värskendamiseks laadige üles uus versioon."
+      "value": "See pole seotud ühegi teie kataloogiga, seega ei saa WeFlix seda kontrollida ega selle värskendusi otsida. Käivitage see ainult siis, kui usaldate selle allikat. Värskendamiseks laadige üles uus versioon."
     }
   ],
   "web.admin.plugins.status.missing": [
@@ -61577,7 +61577,7 @@
   "web.admin.recommendations.external.skipNoLock": [
     {
       "type": 0,
-      "value": "Käivitage esmalt töö „Manustused“, et Silol oleks meediakogu vektoreid, millega võrrelda."
+      "value": "Käivitage esmalt töö „Manustused“, et WeFlixl oleks meediakogu vektoreid, millega võrrelda."
     }
   ],
   "web.admin.recommendations.external.skipNoProvider": [
@@ -61979,7 +61979,7 @@
   "web.admin.recommendations.lock.body": [
     {
       "type": 0,
-      "value": "Silo lukustub esimesena kasutatud manustusmudelile, et kõik salvestatud manustused jääksid ühilduvaks."
+      "value": "WeFlix lukustub esimesena kasutatud manustusmudelile, et kõik salvestatud manustused jääksid ühilduvaks."
     }
   ],
   "web.admin.recommendations.lock.model": [
@@ -63787,7 +63787,7 @@
   "web.admin.requests.discoverPage.notice.default": [
     {
       "type": 0,
-      "value": "See on vaikimisi paigutus, mis järgib Silo vaikeseadeid, kuni te seda muudate."
+      "value": "See on vaikimisi paigutus, mis järgib WeFlix vaikeseadeid, kuni te seda muudate."
     }
   ],
   "web.admin.requests.discoverPage.notice.full": [
@@ -63869,13 +63869,13 @@
   "web.admin.requests.discoverPage.restore.description": [
     {
       "type": 0,
-      "value": "Kõigi kasutajate lehel „Avasta“ taastatakse read, millega Silo alustab."
+      "value": "Kõigi kasutajate lehel „Avasta“ taastatakse read, millega WeFlix alustab."
     }
   ],
   "web.admin.requests.discoverPage.restore.followsDefaults": [
     {
       "type": 0,
-      "value": "Leht järgib taas Silo vaikeseadeid, kuni te seda muudate."
+      "value": "Leht järgib taas WeFlix vaikeseadeid, kuni te seda muudate."
     }
   ],
   "web.admin.requests.discoverPage.restore.title": [
@@ -65063,7 +65063,7 @@
   "web.admin.requests.rowDialog.tmdbListLinkHelp": [
     {
       "type": 0,
-      "value": "Kleepige avalik loend saidilt themoviedb.org. Silo loeb seda uuesti umbes iga 12 tunni järel."
+      "value": "Kleepige avalik loend saidilt themoviedb.org. WeFlix loeb seda uuesti umbes iga 12 tunni järel."
     }
   ],
   "web.admin.requests.target.failed": [
@@ -65841,7 +65841,7 @@
   "web.admin.sessions.playback.toast.pauseFallback": [
     {
       "type": 0,
-      "value": "Peatamiskäsk ei jõudnud otse mängijani. Silo lõpetab selle asemel peagi seansi."
+      "value": "Peatamiskäsk ei jõudnud otse mängijani. WeFlix lõpetab selle asemel peagi seansi."
     }
   ],
   "web.admin.sessions.playback.toast.pauseSent": [
@@ -65891,7 +65891,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Teie varasem peatamistaotlus on juba vastu võetud. Silo ei jõudnud mängijani ja ajastas seansi lõpetamise. Uue käsu saatmiseks valige uuesti „Peata“."
+              "value": "Teie varasem peatamistaotlus on juba vastu võetud. WeFlix ei jõudnud mängijani ja ajastas seansi lõpetamise. Uue käsu saatmiseks valige uuesti „Peata“."
             }
           ]
         },
@@ -65899,7 +65899,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Teie varasem jätkamistaotlus on juba vastu võetud. Silo ei jõudnud mängijani ja ajastas seansi lõpetamise. Uue käsu saatmiseks valige uuesti „Jätka“."
+              "value": "Teie varasem jätkamistaotlus on juba vastu võetud. WeFlix ei jõudnud mängijani ja ajastas seansi lõpetamise. Uue käsu saatmiseks valige uuesti „Jätka“."
             }
           ]
         },
@@ -65907,7 +65907,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Teie varasem seiskamistaotlus on juba vastu võetud. Silo ei jõudnud mängijani ja ajastas seansi lõpetamise. Uue käsu saatmiseks valige uuesti „Seiska“."
+              "value": "Teie varasem seiskamistaotlus on juba vastu võetud. WeFlix ei jõudnud mängijani ja ajastas seansi lõpetamise. Uue käsu saatmiseks valige uuesti „Seiska“."
             }
           ]
         }
@@ -65917,7 +65917,7 @@
   "web.admin.sessions.playback.toast.resumeFallback": [
     {
       "type": 0,
-      "value": "Jätkamiskäsk ei jõudnud otse mängijani. Silo lõpetab selle asemel peagi seansi."
+      "value": "Jätkamiskäsk ei jõudnud otse mängijani. WeFlix lõpetab selle asemel peagi seansi."
     }
   ],
   "web.admin.sessions.playback.toast.resumeSent": [
@@ -65929,7 +65929,7 @@
   "web.admin.sessions.playback.toast.stopFallback": [
     {
       "type": 0,
-      "value": "Seiskamiskäsk ei jõudnud otse mängijani. Silo lõpetab selle asemel peagi seansi."
+      "value": "Seiskamiskäsk ei jõudnud otse mängijani. WeFlix lõpetab selle asemel peagi seansi."
     }
   ],
   "web.admin.sessions.playback.toast.stopSent": [
@@ -65941,7 +65941,7 @@
   "web.admin.sessions.playback.toast.terminateFallback": [
     {
       "type": 0,
-      "value": "Lõpetamiskäsk ei jõudnud otse mängijani. Silo lõpetab selle asemel peagi seansi."
+      "value": "Lõpetamiskäsk ei jõudnud otse mängijani. WeFlix lõpetab selle asemel peagi seansi."
     }
   ],
   "web.admin.sessions.playback.toast.terminateReceipt": [
@@ -66183,7 +66183,7 @@
   "web.admin.settings.ai.chatgptConnection.deadline": [
     {
       "type": 0,
-      "value": "Lõpetage kümne minuti jooksul. Silo salvestab ühendatud konto mandaadid turvaliselt teie serverisse."
+      "value": "Lõpetage kümne minuti jooksul. WeFlix salvestab ühendatud konto mandaadid turvaliselt teie serverisse."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.dialogDescription": [
@@ -66247,7 +66247,7 @@
   "web.admin.settings.ai.chatgptConnection.disconnectedLocally": [
     {
       "type": 0,
-      "value": "Silost eemaldatud, kuid ChatGPT ei saanud ühenduse katkestamist kinnitada. Kontrollige ChatGPT kasutuse seadeid, et seal juurdepääs tühistada."
+      "value": "WeFlixst eemaldatud, kuid ChatGPT ei saanud ühenduse katkestamist kinnitada. Kontrollige ChatGPT kasutuse seadeid, et seal juurdepääs tühistada."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.gotIt": [
@@ -66347,7 +66347,7 @@
   "web.admin.settings.ai.chatgptConnection.step1": [
     {
       "type": 0,
-      "value": "Avage ChatGPT ja lubage Silol teie paketti kasutada."
+      "value": "Avage ChatGPT ja lubage WeFlixl teie paketti kasutada."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.step2": [
@@ -66387,7 +66387,7 @@
   "web.admin.settings.ai.chatgptConnection.welcomeDescription": [
     {
       "type": 0,
-      "value": "Sobivad tekstipõhised AI-päringud kasutavad Silos teie ChatGPT paketti. Silo juurdepääsu ja kasutuslimiite saate hallata ChatGPT seadetes."
+      "value": "Sobivad tekstipõhised AI-päringud kasutavad WeFlixs teie ChatGPT paketti. WeFlix juurdepääsu ja kasutuslimiite saate hallata ChatGPT seadetes."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.welcomeTitle": [
@@ -66803,7 +66803,7 @@
   "web.admin.settings.ai.providers.baseUrlLocal": [
     {
       "type": 0,
-      "value": "Kasutage URL-i, millele Silo ligi pääseb. Dockeris viitab localhost Silo konteinerile endale."
+      "value": "Kasutage URL-i, millele WeFlix ligi pääseb. Dockeris viitab localhost WeFlix konteinerile endale."
     }
   ],
   "web.admin.settings.ai.providers.baseUrlProxy": [
@@ -67887,7 +67887,7 @@
   "web.admin.settings.appearance.restoreDialog.description": [
     {
       "type": 0,
-      "value": "Lähtestab kogu serveri märkide vaikeväärtused Silo sisseehitatud seadetele. Märkide pealüliti jääb muutmata ja midagi ei rakendu enne, kui salvestate."
+      "value": "Lähtestab kogu serveri märkide vaikeväärtused WeFlix sisseehitatud seadetele. Märkide pealüliti jääb muutmata ja midagi ei rakendu enne, kui salvestate."
     }
   ],
   "web.admin.settings.appearance.restoreDialog.title": [
@@ -68085,7 +68085,7 @@
   "web.admin.settings.compatibilityProxies.advanced.webDirDescription": [
     {
       "type": 0,
-      "value": "Vaikimisi kasutatakse Silo hallatavat kausta."
+      "value": "Vaikimisi kasutatakse WeFlix hallatavat kausta."
     }
   ],
   "web.admin.settings.compatibilityProxies.advanced.webVersion": [
@@ -68695,7 +68695,7 @@
   "web.admin.settings.email.mailServerDescription": [
     {
       "type": 0,
-      "value": "Silo saadab selle kaudu kutseid, parooli lähtestamise kirju ja teavitusmeile."
+      "value": "WeFlix saadab selle kaudu kutseid, parooli lähtestamise kirju ja teavitusmeile."
     }
   ],
   "web.admin.settings.email.password": [
@@ -68863,7 +68863,7 @@
   "web.admin.settings.general.network.lanDiscovery.description": [
     {
       "type": 0,
-      "value": "Võimaldab samas võrgus olevatel Silo rakendustel selle serveri automaatselt leida. Vajab multiedastusvõrku (kasutage Dockeris hostirežiimi, mitte vaikimisi silda)."
+      "value": "Võimaldab samas võrgus olevatel WeFlix rakendustel selle serveri automaatselt leida. Vajab multiedastusvõrku (kasutage Dockeris hostirežiimi, mitte vaikimisi silda)."
     }
   ],
   "web.admin.settings.general.network.lanDiscovery.label": [
@@ -68887,7 +68887,7 @@
   "web.admin.settings.general.network.publicUrl.description": [
     {
       "type": 0,
-      "value": "HTTPS-aadress, mille kaudu Silole ligi pääseb. Vajalik WebSocketi ühenduste, sisselogimise ümbersuunamiste ja e-kirja linkide jaoks."
+      "value": "HTTPS-aadress, mille kaudu WeFlixle ligi pääseb. Vajalik WebSocketi ühenduste, sisselogimise ümbersuunamiste ja e-kirja linkide jaoks."
     }
   ],
   "web.admin.settings.general.network.publicUrl.label": [
@@ -69457,7 +69457,7 @@
   "web.admin.settings.invitations.create.emailOptionBody": [
     {
       "type": 0,
-      "value": "Silo saadab lingi e-kirjaga. Saate selle ka kopeerida."
+      "value": "WeFlix saadab lingi e-kirjaga. Saate selle ka kopeerida."
     }
   ],
   "web.admin.settings.invitations.create.emailOptionUnavailable": [
@@ -70425,7 +70425,7 @@
   "web.admin.settings.lib.externalSignIn.checkStatus.unavailable": [
     {
       "type": 0,
-      "value": "Teenusepakkujaga ei õnnestunud ühendust saada; Silo proovib järgmisel värskendamisel uuesti"
+      "value": "Teenusepakkujaga ei õnnestunud ühendust saada; WeFlix proovib järgmisel värskendamisel uuesti"
     }
   ],
   "web.admin.settings.lib.externalSignIn.checkStatus.unsupported": [
@@ -70473,7 +70473,7 @@
   "web.admin.settings.lib.externalSignIn.problem.identityLinkedElsewhere": [
     {
       "type": 0,
-      "value": "See teenusepakkuja konto on juba ühendatud teise Silo kontoga. Eemaldage kõigepealt seal sidumine."
+      "value": "See teenusepakkuja konto on juba ühendatud teise WeFlix kontoga. Eemaldage kõigepealt seal sidumine."
     }
   ],
   "web.admin.settings.lib.externalSignIn.problem.lastSignInMethod": [
@@ -70615,7 +70615,7 @@
   "web.admin.settings.libraryMetadata.scanning.imageWorkers.description": [
     {
       "type": 0,
-      "value": "Mitu kujunduspilti Silo korraga kodeerib. 0 kasutab ühte protsessori tuuma kohta."
+      "value": "Mitu kujunduspilti WeFlix korraga kodeerib. 0 kasutab ühte protsessori tuuma kohta."
     }
   ],
   "web.admin.settings.libraryMetadata.scanning.imageWorkers.label": [
@@ -70639,7 +70639,7 @@
   "web.admin.settings.libraryMetadata.scanning.matcherWorkers.description": [
     {
       "type": 0,
-      "value": "Mitu üksust Silo korraga metaandmete teenusepakkujatega sobitab."
+      "value": "Mitu üksust WeFlix korraga metaandmete teenusepakkujatega sobitab."
     }
   ],
   "web.admin.settings.libraryMetadata.scanning.matcherWorkers.label": [
@@ -70681,7 +70681,7 @@
   "web.admin.settings.libraryMetadata.scanning.scannerWorkers.description": [
     {
       "type": 0,
-      "value": "Mitu faili Silo korraga loeb."
+      "value": "Mitu faili WeFlix korraga loeb."
     }
   ],
   "web.admin.settings.libraryMetadata.scanning.scannerWorkers.label": [
@@ -71021,7 +71021,7 @@
   "web.admin.settings.markers.provider.priorityDescription": [
     {
       "type": 0,
-      "value": "Silo kasutab kõige suurema usaldusväärsusega märki. Kui kaks teenusepakkujat on võrdselt usaldusväärsed, eelistab see väiksemat numbrit."
+      "value": "WeFlix kasutab kõige suurema usaldusväärsusega märki. Kui kaks teenusepakkujat on võrdselt usaldusväärsed, eelistab see väiksemat numbrit."
     }
   ],
   "web.admin.settings.markers.provider.priorityInvalid": [
@@ -72179,7 +72179,7 @@
   "web.admin.settings.network.direct.stunServers.description": [
     {
       "type": 0,
-      "value": "Kuni 8 serverit, mis teatavad Silole selle avaliku aadressi; kui ühtegi pole, kasutab Silo oma vaikeservereid."
+      "value": "Kuni 8 serverit, mis teatavad WeFlixle selle avaliku aadressi; kui ühtegi pole, kasutab WeFlix oma vaikeservereid."
     }
   ],
   "web.admin.settings.network.direct.stunServers.label": [
@@ -72395,7 +72395,7 @@
   "web.admin.settings.network.provider.description": [
     {
       "type": 0,
-      "value": "Juurdepääs Silole teie võrgu "
+      "value": "Juurdepääs WeFlixle teie võrgu "
     },
     {
       "type": 1,
@@ -72619,7 +72619,7 @@
   "web.admin.settings.nodeRouting.presets.standard": [
     {
       "type": 0,
-      "value": "Silo vaikeväärtused"
+      "value": "WeFlix vaikeväärtused"
     }
   ],
   "web.admin.settings.nodeRouting.preview.apiOnly": [
@@ -72723,7 +72723,7 @@
   "web.admin.settings.notifications.deliveryDescription": [
     {
       "type": 0,
-      "value": "Valige, kuhu Silo teavitusi saadab. Saate mis tahes kanali enne selle sisselülitamist seadistada."
+      "value": "Valige, kuhu WeFlix teavitusi saadab. Saate mis tahes kanali enne selle sisselülitamist seadistada."
     }
   ],
   "web.admin.settings.notifications.digestHour": [
@@ -72929,7 +72929,7 @@
     },
     {
       "type": 0,
-      "value": " – Silo ei ühendu kunagi lüüsiga; see saadab ainult otsesõnumeid."
+      "value": " – WeFlix ei ühendu kunagi lüüsiga; see saadab ainult otsesõnumeid."
     }
   ],
   "web.admin.settings.notifications.discord.guideCreate": [
@@ -73269,7 +73269,7 @@
   "web.admin.settings.notifications.email.mailMissingStatus": [
     {
       "type": 0,
-      "value": "E-posti serverit pole veel seadistatud. Silo ei saa e-kirju saata enne, kui seadistate selle jaotises "
+      "value": "E-posti serverit pole veel seadistatud. WeFlix ei saa e-kirju saata enne, kui seadistate selle jaotises "
     },
     {
       "type": 8,
@@ -73465,19 +73465,19 @@
   "web.admin.settings.notifications.relay.description": [
     {
       "type": 0,
-      "value": "Tõuketeavitused iOS-i ja Androidi rakendustele Silo relee kaudu (APNs ja FCM)."
+      "value": "Tõuketeavitused iOS-i ja Androidi rakendustele WeFlix relee kaudu (APNs ja FCM)."
     }
   ],
   "web.admin.settings.notifications.relay.expirationUnknown": [
     {
       "type": 0,
-      "value": "Mandaadi aegumisaeg pole teada. Silo värskendab seda automaatselt."
+      "value": "Mandaadi aegumisaeg pole teada. WeFlix värskendab seda automaatselt."
     }
   ],
   "web.admin.settings.notifications.relay.expired": [
     {
       "type": 0,
-      "value": "Mandaat on aegunud. Silo uuendab selle enne järgmist tõuketeavitust."
+      "value": "Mandaat on aegunud. WeFlix uuendab selle enne järgmist tõuketeavitust."
     }
   ],
   "web.admin.settings.notifications.relay.expires": [
@@ -73491,7 +73491,7 @@
     },
     {
       "type": 0,
-      "value": ". Silo uuendab selle automaatselt."
+      "value": ". WeFlix uuendab selle automaatselt."
     }
   ],
   "web.admin.settings.notifications.relay.noCredential": [
@@ -73503,7 +73503,7 @@
   "web.admin.settings.notifications.relay.notRegistered": [
     {
       "type": 0,
-      "value": "Pole veel registreeritud. Silo registreerib automaatselt esimesel tõuketeavitusel."
+      "value": "Pole veel registreeritud. WeFlix registreerib automaatselt esimesel tõuketeavitusel."
     }
   ],
   "web.admin.settings.notifications.relay.ready": [
@@ -73717,7 +73717,7 @@
   "web.admin.settings.notifications.serverChannels.deleteDescription": [
     {
       "type": 0,
-      "value": "Silo lõpetab serveri sündmuste postitamise sellesse kanalisse. Seda ei saa tagasi võtta."
+      "value": "WeFlix lõpetab serveri sündmuste postitamise sellesse kanalisse. Seda ei saa tagasi võtta."
     }
   ],
   "web.admin.settings.notifications.serverChannels.deleteTitle": [
@@ -74433,7 +74433,7 @@
   "web.admin.settings.notifications.serverChannelsCard.mentionRequesterDescription": [
     {
       "type": 0,
-      "value": "Sidumata kontode puhul kuvatakse selle asemel Silo kasutajanimi."
+      "value": "Sidumata kontode puhul kuvatakse selle asemel WeFlix kasutajanimi."
     }
   ],
   "web.admin.settings.notifications.serverChannelsCard.title": [
@@ -74651,7 +74651,7 @@
   "web.admin.settings.playback.hwAccel.description": [
     {
       "type": 0,
-      "value": "Valik „Auto“ valib parima seadme. Kui GPU-transkodeerimise käivitamine ebaõnnestub, proovib Silo enne tarkvarale üleminekut CPU-dekodeerimist koos GPU-kodeerimisega."
+      "value": "Valik „Auto“ valib parima seadme. Kui GPU-transkodeerimise käivitamine ebaõnnestub, proovib WeFlix enne tarkvarale üleminekut CPU-dekodeerimist koos GPU-kodeerimisega."
     }
   ],
   "web.admin.settings.playback.hwAccel.detected": [
@@ -74737,7 +74737,7 @@
     },
     {
       "type": 0,
-      "value": " vajab, et Silo töötaks otse macOS-is, mitte Dockeris"
+      "value": " vajab, et WeFlix töötaks otse macOS-is, mitte Dockeris"
     }
   ],
   "web.admin.settings.playback.hwAccel.needsNativeMacNode": [
@@ -74925,7 +74925,7 @@
   "web.admin.settings.playback.markers.modeDescription": [
     {
       "type": 0,
-      "value": "Veebimarkerid on eelisjärjekorras – Silo jätab kohaliku tuvastamise vahele, kui sissejuhatuse või lõputiitrite veebimarker on juba salvestatud. Kohalik tuvastamine kasutab protsessorit."
+      "value": "Veebimarkerid on eelisjärjekorras – WeFlix jätab kohaliku tuvastamise vahele, kui sissejuhatuse või lõputiitrite veebimarker on juba salvestatud. Kohalik tuvastamine kasutab protsessorit."
     }
   ],
   "web.admin.settings.playback.markers.modeLocal": [
@@ -74961,7 +74961,7 @@
   "web.admin.settings.playback.markers.onlineStorageStored": [
     {
       "type": 0,
-      "value": "Silo salvestab markerid lubatud teenusepakkujatelt, näiteks teenusest TheIntroDB. Ülesanne „Sünkrooni veebimarkerid“ laadib puuduvad markerid ja värskendab salvestatud markereid vaikimisi iga päev kell 03:00 (serveri aja järgi)."
+      "value": "WeFlix salvestab markerid lubatud teenusepakkujatelt, näiteks teenusest TheIntroDB. Ülesanne „Sünkrooni veebimarkerid“ laadib puuduvad markerid ja värskendab salvestatud markereid vaikimisi iga päev kell 03:00 (serveri aja järgi)."
     }
   ],
   "web.admin.settings.playback.markers.providersLink": [
@@ -74997,7 +74997,7 @@
   "web.admin.settings.playback.pausedPlayback.timeoutDescription": [
     {
       "type": 0,
-      "value": "Lõpetab Silo rakendustes peatatud videoseansid, et vabastada vood ja transkodeerimised; esitus jätkub samast kohast. Ei mõjuta funktsiooni „Vaata koos“, ülekandmist ega audioraamatuid. 0–1440 (0 lülitab selle välja)."
+      "value": "Lõpetab WeFlix rakendustes peatatud videoseansid, et vabastada vood ja transkodeerimised; esitus jätkub samast kohast. Ei mõjuta funktsiooni „Vaata koos“, ülekandmist ega audioraamatuid. 0–1440 (0 lülitab selle välja)."
     }
   ],
   "web.admin.settings.playback.previews.chapterExecution": [
@@ -75393,7 +75393,7 @@
   "web.admin.settings.playback.transcoding.enabledDescription": [
     {
       "type": 0,
-      "value": "Kui see on väljas, ei kodeeri Silo videot kunagi ümber. Faile pakitakse siiski ümber ja heli teisendatakse, kui seade seda vajab."
+      "value": "Kui see on väljas, ei kodeeri WeFlix videot kunagi ümber. Faile pakitakse siiski ümber ja heli teisendatakse, kui seade seda vajab."
     }
   ],
   "web.admin.settings.playback.transcoding.ffmpegPath": [
@@ -75747,7 +75747,7 @@
     },
     {
       "type": 0,
-      "value": " välja ja eemaldab selle salvestatud mandaadid. Pärast salvestamist näitab Silo, kas see server rakendas muudatuse; teised serverid võivad endiselt kasutada vanemaid seadeid."
+      "value": " välja ja eemaldab selle salvestatud mandaadid. Pärast salvestamist näitab WeFlix, kas see server rakendas muudatuse; teised serverid võivad endiselt kasutada vanemaid seadeid."
     }
   ],
   "web.admin.settings.providers.subtitles.clearTitle": [
@@ -76115,7 +76115,7 @@
   "web.admin.settings.redis.db.description": [
     {
       "type": 0,
-      "value": "Asendab URL-is oleva andmebaasi numbri. Igal Silo serveril, mis jagab Redist, peab olema oma number."
+      "value": "Asendab URL-is oleva andmebaasi numbri. Igal WeFlix serveril, mis jagab Redist, peab olema oma number."
     }
   ],
   "web.admin.settings.redis.db.label": [
@@ -79127,7 +79127,7 @@
   "web.admin.settings.requests.routing.standardDescription": [
     {
       "type": 0,
-      "value": "Valige, kuidas Silo iga taotluse jaoks serveri valib. Muudatused salvestatakse kohe."
+      "value": "Valige, kuidas WeFlix iga taotluse jaoks serveri valib. Muudatused salvestatakse kohe."
     }
   ],
   "web.admin.settings.requests.routingMode.advanced": [
@@ -79251,7 +79251,7 @@
     },
     {
       "type": 0,
-      "value": " Silo kasutab režiimi „Täpsem“ reegleid, kuni lülitute režiimile „Täpsem“ või eemaldate serveri."
+      "value": " WeFlix kasutab režiimi „Täpsem“ reegleid, kuni lülitute režiimile „Täpsem“ või eemaldate serveri."
     }
   ],
   "web.admin.settings.requests.routingMode.standardDescription": [
@@ -79423,7 +79423,7 @@
   "web.admin.settings.requests.serverEditor.deleteDescription": [
     {
       "type": 0,
-      "value": "Silo lõpetab sellele serverile taotluste saatmise ning kõik seda jagavad Autoscani ühendused kaotavad oma ühenduse üksikasjad."
+      "value": "WeFlix lõpetab sellele serverile taotluste saatmise ning kõik seda jagavad Autoscani ühendused kaotavad oma ühenduse üksikasjad."
     }
   ],
   "web.admin.settings.requests.serverEditor.deleteDescriptionClearsFallback": [
@@ -79435,7 +79435,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo lõpetab sellele serverile taotluste saatmise ning jagatud Autoscani ühendused kaotavad oma ühenduse üksikasjad. See tühjendab ka sarjade marsruudi „Kõik muu“, nii et taotlusi, millele ükski reegel ei vasta, ei marsruudita enne, kui lisate teise serveri."
+              "value": "WeFlix lõpetab sellele serverile taotluste saatmise ning jagatud Autoscani ühendused kaotavad oma ühenduse üksikasjad. See tühjendab ka sarjade marsruudi „Kõik muu“, nii et taotlusi, millele ükski reegel ei vasta, ei marsruudita enne, kui lisate teise serveri."
             }
           ]
         },
@@ -79443,7 +79443,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo lõpetab sellele serverile taotluste saatmise ning jagatud Autoscani ühendused kaotavad oma ühenduse üksikasjad. See tühjendab ka filmide marsruudi „Kõik muu“, nii et taotlusi, millele ükski reegel ei vasta, ei marsruudita enne, kui lisate teise serveri."
+              "value": "WeFlix lõpetab sellele serverile taotluste saatmise ning jagatud Autoscani ühendused kaotavad oma ühenduse üksikasjad. See tühjendab ka filmide marsruudi „Kõik muu“, nii et taotlusi, millele ükski reegel ei vasta, ei marsruudita enne, kui lisate teise serveri."
             }
           ]
         }
@@ -79479,7 +79479,7 @@
   "web.admin.settings.requests.serverEditor.description": [
     {
       "type": 0,
-      "value": "Silo saadab siia kinnitatud taotlused vastavalt teie marsruutimise seadetele."
+      "value": "WeFlix saadab siia kinnitatud taotlused vastavalt teie marsruutimise seadetele."
     }
   ],
   "web.admin.settings.requests.serverEditor.detected": [
@@ -80865,7 +80865,7 @@
   "web.admin.settings.search.general.setting.siloPublicUrl": [
     {
       "type": 0,
-      "value": "Silo avalik URL"
+      "value": "WeFlix avalik URL"
     }
   ],
   "web.admin.settings.search.general.setting.trustedProxies": [
@@ -81099,7 +81099,7 @@
   "web.admin.settings.search.meili.index.description": [
     {
       "type": 0,
-      "value": "Vajalik ainult siis, kui mitu Silo serverit kasutab ühist Meilisearchi."
+      "value": "Vajalik ainult siis, kui mitu WeFlix serverit kasutab ühist Meilisearchi."
     }
   ],
   "web.admin.settings.search.meili.index.label": [
@@ -81147,7 +81147,7 @@
   "web.admin.settings.search.meili.semantic.enablingWarning": [
     {
       "type": 0,
-      "value": "Selle sisselülitamine muudab indeksi vormingut. Pärast salvestamist ja taaskäivitamist loob Silo indeksi automaatselt uuesti. Märksõnaotsing jääb uuesti loomise ajal kättesaadavaks."
+      "value": "Selle sisselülitamine muudab indeksi vormingut. Pärast salvestamist ja taaskäivitamist loob WeFlix indeksi automaatselt uuesti. Märksõnaotsing jääb uuesti loomise ajal kättesaadavaks."
     }
   ],
   "web.admin.settings.search.meili.semantic.label": [
@@ -81339,7 +81339,7 @@
   "web.admin.settings.search.notifications.setting.siloPushRelay": [
     {
       "type": 0,
-      "value": "Silo Push Relay"
+      "value": "WeFlix Push Relay"
     }
   ],
   "web.admin.settings.search.notifications.setting.webPush": [
@@ -82037,7 +82037,7 @@
   "web.admin.settings.search.signIn.description": [
     {
       "type": 0,
-      "value": "Silo paroolid ja registreerumised, ühekordne sisselogimine ning võrgu kaudu sisselogimine."
+      "value": "WeFlix paroolid ja registreerumised, ühekordne sisselogimine ning võrgu kaudu sisselogimine."
     }
   ],
   "web.admin.settings.search.signIn.label": [
@@ -82151,7 +82151,7 @@
   "web.admin.settings.search.signIn.setting.siloPasswords": [
     {
       "type": 0,
-      "value": "Silo paroolid"
+      "value": "WeFlix paroolid"
     }
   ],
   "web.admin.settings.search.signIn.setting.singleSignOn": [
@@ -83267,7 +83267,7 @@
   "web.admin.settings.signIn.groupMapping.fallbackDescription": [
     {
       "type": 0,
-      "value": "Inimestele, kes ei kuulu ühtegi allolevasse rühma, ja neile, kelle rühmi ei õnnestunud Silol värskendustokeni eluea jooksul kinnitada."
+      "value": "Inimestele, kes ei kuulu ühtegi allolevasse rühma, ja neile, kelle rühmi ei õnnestunud WeFlixl värskendustokeni eluea jooksul kinnitada."
     }
   ],
   "web.admin.settings.signIn.groupMapping.fallbackLabel": [
@@ -83619,7 +83619,7 @@
     },
     {
       "type": 0,
-      "value": " uued kasutajad saavad esimesel sisselogimisel Silo konto."
+      "value": " uued kasutajad saavad esimesel sisselogimisel WeFlix konto."
     }
   ],
   "web.admin.settings.signIn.network.changeFailed": [
@@ -83703,7 +83703,7 @@
     },
     {
       "type": 0,
-      "value": " Silo administraatori ja "
+      "value": " WeFlix administraatori ja "
     },
     {
       "type": 8,
@@ -83717,7 +83717,7 @@
     },
     {
       "type": 0,
-      "value": " tavakasutaja jaoks. Igaüks, kes saab poliitikat muuta, saab teha end Silo administraatoriks. Õiguse eemaldamine jätab rollid muutmata; administraatori rolli alandamiseks andke õigus "
+      "value": " tavakasutaja jaoks. Igaüks, kes saab poliitikat muuta, saab teha end WeFlix administraatoriks. Õiguse eemaldamine jätab rollid muutmata; administraatori rolli alandamiseks andke õigus "
     },
     {
       "type": 8,
@@ -83915,7 +83915,7 @@
   "web.admin.settings.signIn.page.demoAccountDescription": [
     {
       "type": 0,
-      "value": "Konto, millesse iga avaliku demo külastaja sisse logib. Kui demorežiim on sees, ei arvestata selle konto sisselogimisnimede ja Silo parooliga ebaõnnestunud sisselogimisi nimepõhise limiidi hulka, mida muidu jagaksid kõik külastajad. Aadressipõhised päringulimiidid ei muutu. Kui te ei soovi ühtegi kontot määrata, jätke väli tühjaks."
+      "value": "Konto, millesse iga avaliku demo külastaja sisse logib. Kui demorežiim on sees, ei arvestata selle konto sisselogimisnimede ja WeFlix parooliga ebaõnnestunud sisselogimisi nimepõhise limiidi hulka, mida muidu jagaksid kõik külastajad. Aadressipõhised päringulimiidid ei muutu. Kui te ei soovi ühtegi kontot määrata, jätke väli tühjaks."
     }
   ],
   "web.admin.settings.signIn.page.demoAccountLabel": [
@@ -83947,7 +83947,7 @@
   "web.admin.settings.signIn.page.emailMatchDescription": [
     {
       "type": 0,
-      "value": "Esimesel sisselogimisel luuakse ühendus olemasoleva sama e-posti aadressiga Silo kontoga, kui teenusepakkuja märgib selle kinnitatuks. Administraatori-, omaniku- ja hädaolukorra kontosid ei seota kunagi."
+      "value": "Esimesel sisselogimisel luuakse ühendus olemasoleva sama e-posti aadressiga WeFlix kontoga, kui teenusepakkuja märgib selle kinnitatuks. Administraatori-, omaniku- ja hädaolukorra kontosid ei seota kunagi."
     }
   ],
   "web.admin.settings.signIn.page.emailMatchLabel": [
@@ -83959,13 +83959,13 @@
   "web.admin.settings.signIn.page.emailMatchWarning": [
     {
       "type": 0,
-      "value": "Igaüks, kelle kontrolli all on mõni e-posti aadress teie teenusepakkuja juures, saab üle võtta Silo konto, mis selle esimesena registreeris või määras (Silo ei kinnita e-posti aadresse). Sidumine logib selle konto kõikjal välja ja kustutab selle API-võtmed. Lülitage see sisse ainult siis, kui teie teenusepakkuja kinnitab iga e-posti aadressi ja inimesed ei saa oma aadressi ise muuta."
+      "value": "Igaüks, kelle kontrolli all on mõni e-posti aadress teie teenusepakkuja juures, saab üle võtta WeFlix konto, mis selle esimesena registreeris või määras (WeFlix ei kinnita e-posti aadresse). Sidumine logib selle konto kõikjal välja ja kustutab selle API-võtmed. Lülitage see sisse ainult siis, kui teie teenusepakkuja kinnitab iga e-posti aadressi ja inimesed ei saa oma aadressi ise muuta."
     }
   ],
   "web.admin.settings.signIn.page.externalUnavailable": [
     {
       "type": 0,
-      "value": "Väline sisselogimine pole selles serveris saadaval. Inimesed saavad sisse logida ainult Silo paroolidega."
+      "value": "Väline sisselogimine pole selles serveris saadaval. Inimesed saavad sisse logida ainult WeFlix paroolidega."
     }
   ],
   "web.admin.settings.signIn.page.loading": [
@@ -84111,7 +84111,7 @@
   "web.admin.settings.signIn.page.passwordsGroup": [
     {
       "type": 0,
-      "value": "Silo paroolid"
+      "value": "WeFlix paroolid"
     }
   ],
   "web.admin.settings.signIn.page.publicSignupsDescription": [
@@ -84259,7 +84259,7 @@
     },
     {
       "type": 0,
-      "value": " kinnitab sisselogimisel mõne neist e-posti aadressidest, ühendab Silo selle kasutaja tema kontoga."
+      "value": " kinnitab sisselogimisel mõne neist e-posti aadressidest, ühendab WeFlix selle kasutaja tema kontoga."
     }
   ],
   "web.admin.settings.signIn.passwordsOff.matchHeading": [
@@ -84409,7 +84409,7 @@
   "web.admin.settings.signIn.provider.autoProvision.description": [
     {
       "type": 0,
-      "value": "Loob automaatselt Silo konto, kui keegi logib esimest korda teie teenusepakkuja kaudu sisse. Kui see on väljas, saavad sisse logida ainult juba ühendatud Silo kontod."
+      "value": "Loob automaatselt WeFlix konto, kui keegi logib esimest korda teie teenusepakkuja kaudu sisse. Kui see on väljas, saavad sisse logida ainult juba ühendatud WeFlix kontod."
     }
   ],
   "web.admin.settings.signIn.provider.autoProvision.label": [
@@ -84471,7 +84471,7 @@
     },
     {
       "type": 0,
-      "value": " kasutavad inimesed ei saa sisse logida enne, kui te selle uuesti sisse lülitate. Nende Silo kontod ja ühendused teenusega "
+      "value": " kasutavad inimesed ei saa sisse logida enne, kui te selle uuesti sisse lülitate. Nende WeFlix kontod ja ühendused teenusega "
     },
     {
       "type": 1,
@@ -84493,7 +84493,7 @@
     },
     {
       "type": 0,
-      "value": " on uuesti sees. Silo kontod ja nende ühendused teenusega "
+      "value": " on uuesti sees. WeFlix kontod ja nende ühendused teenusega "
     },
     {
       "type": 1,
@@ -84529,7 +84529,7 @@
     },
     {
       "type": 0,
-      "value": " on välja lülitatud. Inimesed saavad sisse logida ainult Silo paroolidega."
+      "value": " on välja lülitatud. Inimesed saavad sisse logida ainult WeFlix paroolidega."
     }
   ],
   "web.admin.settings.signIn.provider.binding.turnedOffBreakGlass": [
@@ -84767,13 +84767,13 @@
     },
     {
       "type": 0,
-      "value": " on sisse lülitatud. Ainult Silo paroolidega sisselogimiseks lülitage see välja."
+      "value": " on sisse lülitatud. Ainult WeFlix paroolidega sisselogimiseks lülitage see välja."
     }
   ],
   "web.admin.settings.signIn.provider.none.description": [
     {
       "type": 0,
-      "value": "Ükski sisselogimise teenusepakkuja pole sisse lülitatud, seega logivad inimesed sisse Silo paroolidega. Seadistamiseks valige ülalt teenusepakkuja."
+      "value": "Ükski sisselogimise teenusepakkuja pole sisse lülitatud, seega logivad inimesed sisse WeFlix paroolidega. Seadistamiseks valige ülalt teenusepakkuja."
     }
   ],
   "web.admin.settings.signIn.provider.none.turnOffActive": [
@@ -84793,7 +84793,7 @@
   "web.admin.settings.signIn.provider.register.description": [
     {
       "type": 0,
-      "value": "Looge Silo jaoks konfidentsiaalne klient ja lisage sellele see ümbersuunamise URI."
+      "value": "Looge WeFlix jaoks konfidentsiaalne klient ja lisage sellele see ümbersuunamise URI."
     }
   ],
   "web.admin.settings.signIn.provider.register.postLogoutUri": [
@@ -84855,7 +84855,7 @@
   "web.admin.settings.signIn.provider.register.title": [
     {
       "type": 0,
-      "value": "Registreerige Silo oma teenusepakkuja juures"
+      "value": "Registreerige WeFlix oma teenusepakkuja juures"
     }
   ],
   "web.admin.settings.signIn.provider.slot.groupLabel": [
@@ -84915,7 +84915,7 @@
   "web.admin.settings.signIn.provider.slot.noneDetail": [
     {
       "type": 0,
-      "value": "Ainult Silo paroolid."
+      "value": "Ainult WeFlix paroolid."
     }
   ],
   "web.admin.settings.signIn.provider.slot.noneTitle": [
@@ -85037,7 +85037,7 @@
   "web.admin.settings.signIn.provider.test.lookUpNote": [
     {
       "type": 0,
-      "value": "Sisestage kasutajanimi, et näha selle inimese gruppide ja Silo rolli eelvaadet. Parooli pole vaja."
+      "value": "Sisestage kasutajanimi, et näha selle inimese gruppide ja WeFlix rolli eelvaadet. Parooli pole vaja."
     }
   ],
   "web.admin.settings.signIn.provider.test.run": [
@@ -85241,7 +85241,7 @@
   "web.admin.settings.storage.backendDescription": [
     {
       "type": 0,
-      "value": "Kus Silo hoiab pildimaterjali, subtiitreid ja muid meediakogu faile."
+      "value": "Kus WeFlix hoiab pildimaterjali, subtiitreid ja muid meediakogu faile."
     }
   ],
   "web.admin.settings.storage.backendLocal": [
@@ -85301,7 +85301,7 @@
   "web.admin.settings.storage.dialog.description": [
     {
       "type": 0,
-      "value": "Silo kontrollib ja kopeerib teie valitud failid enne ümberlülitamist. Kui avalik salvestusruum muutub, värskendatakse meediakogu pildimaterjali linke pärast taaskäivitust taustal. Teie vana salvestusruumi ei kustutata kunagi automaatselt."
+      "value": "WeFlix kontrollib ja kopeerib teie valitud failid enne ümberlülitamist. Kui avalik salvestusruum muutub, värskendatakse meediakogu pildimaterjali linke pärast taaskäivitust taustal. Teie vana salvestusruumi ei kustutata kunagi automaatselt."
     }
   ],
   "web.admin.settings.storage.dialog.localPath": [
@@ -85533,7 +85533,7 @@
   "web.admin.settings.storage.manualRestart.body": [
     {
       "type": 0,
-      "value": "Teie uued salvestusruumi seaded on salvestatud, kuid Silo ei saanud automaatselt taaskäivituda. Uue salvestusruumi kasutamiseks taaskäivitage server."
+      "value": "Teie uued salvestusruumi seaded on salvestatud, kuid WeFlix ei saanud automaatselt taaskäivituda. Uue salvestusruumi kasutamiseks taaskäivitage server."
     }
   ],
   "web.admin.settings.storage.manualRestart.title": [
@@ -85911,25 +85911,25 @@
   "web.admin.settings.storage.s3.locationChangePrivate": [
     {
       "type": 0,
-      "value": "Salvestamisel avaneb salvestusruumi teisaldamine. Saate alustada nullist või kopeerida profiilide avatarid, diagnostikapaketid ja kataloogitööde failid; Silo kontrollib enne ümberlülitamist mõlemat asukohta."
+      "value": "Salvestamisel avaneb salvestusruumi teisaldamine. Saate alustada nullist või kopeerida profiilide avatarid, diagnostikapaketid ja kataloogitööde failid; WeFlix kontrollib enne ümberlülitamist mõlemat asukohta."
     }
   ],
   "web.admin.settings.storage.s3.locationChangeS3": [
     {
       "type": 0,
-      "value": "Salvestamisel avaneb salvestusruumi teisaldamine. Saate alustada nullist või kopeerida failid praegusest S3-asukohast; Silo kontrollib enne ümberlülitamist mõlemat asukohta."
+      "value": "Salvestamisel avaneb salvestusruumi teisaldamine. Saate alustada nullist või kopeerida failid praegusest S3-asukohast; WeFlix kontrollib enne ümberlülitamist mõlemat asukohta."
     }
   ],
   "web.admin.settings.storage.s3.locationUnlockedPrivate": [
     {
       "type": 0,
-      "value": "Silo lukustab seadistatud privaatse ämbri käivitamisel. Valige see enne profiilide avataride, diagnostikapakettide või kataloogitööde failide salvestamist; hilisem muutmine nõuab salvestusruumi teisaldamist."
+      "value": "WeFlix lukustab seadistatud privaatse ämbri käivitamisel. Valige see enne profiilide avataride, diagnostikapakettide või kataloogitööde failide salvestamist; hilisem muutmine nõuab salvestusruumi teisaldamist."
     }
   ],
   "web.admin.settings.storage.s3.locationUnlockedPublic": [
     {
       "type": 0,
-      "value": "See asukoht lukustatakse, kui Silo salvestab esimese pildimaterjali. Üleslaaditud plakateid, kollektsioonide pildimaterjali ja brändingut ei saa uuesti alla laadida, seega valige ämber enne skannimist."
+      "value": "See asukoht lukustatakse, kui WeFlix salvestab esimese pildimaterjali. Üleslaaditud plakateid, kollektsioonide pildimaterjali ja brändingut ei saa uuesti alla laadida, seega valige ämber enne skannimist."
     }
   ],
   "web.admin.settings.storage.s3.pathStyle": [
@@ -88149,7 +88149,7 @@
   "web.admin.tasks.task.backfill_attachment_bitrate.description": [
     {
       "type": 0,
-      "value": "Loeb uuesti nende ASS-subtiitritega MKV-failide päise, mis skanniti enne, kui Silo hakkas manustatud fonte bitikiirusest välja jätma, et neid ei transkooditaks bitikiiruse tõttu, millega neid tegelikult ei voogedastata."
+      "value": "Loeb uuesti nende ASS-subtiitritega MKV-failide päise, mis skanniti enne, kui WeFlix hakkas manustatud fonte bitikiirusest välja jätma, et neid ei transkooditaks bitikiiruse tõttu, millega neid tegelikult ei voogedastata."
     }
   ],
   "web.admin.tasks.task.backfill_attachment_bitrate.name": [
@@ -88173,7 +88173,7 @@
   "web.admin.tasks.task.backfill_hdr10_plus.description": [
     {
       "type": 0,
-      "value": "Loeb nende HDR-videote esimese kaadri, mis skanniti enne, kui Silo oskas HDR10+ tuvastada, iga faili kohta üks kord, et HDR10+ failid oleksid tähistatud kui HDR10+, mitte HDR10."
+      "value": "Loeb nende HDR-videote esimese kaadri, mis skanniti enne, kui WeFlix oskas HDR10+ tuvastada, iga faili kohta üks kord, et HDR10+ failid oleksid tähistatud kui HDR10+, mitte HDR10."
     }
   ],
   "web.admin.tasks.task.backfill_hdr10_plus.name": [
@@ -88185,7 +88185,7 @@
   "web.admin.tasks.task.backfill_matroska_track_numbers.description": [
     {
       "type": 0,
-      "value": "Loeb nende tekstisubtiitritega MKV-failide radade loendi, mis skanniti enne, kui Silo hakkas subtiitrite radade numbreid salvestama, iga faili kohta üks kord, et rakendused saaksid manustatud subtiitreid näidata ilma serveripoolse eraldamiseta."
+      "value": "Loeb nende tekstisubtiitritega MKV-failide radade loendi, mis skanniti enne, kui WeFlix hakkas subtiitrite radade numbreid salvestama, iga faili kohta üks kord, et rakendused saaksid manustatud subtiitreid näidata ilma serveripoolse eraldamiseta."
     }
   ],
   "web.admin.tasks.task.backfill_matroska_track_numbers.name": [
@@ -88605,7 +88605,7 @@
   "web.admin.tasks.task.reconcile_requests.description": [
     {
       "type": 0,
-      "value": "Kontrollib kinnitatud ja aktiivseid meediataotlusi Radarri, Sonarri ja Silo kataloogi alusel"
+      "value": "Kontrollib kinnitatud ja aktiivseid meediataotlusi Radarri, Sonarri ja WeFlix kataloogi alusel"
     }
   ],
   "web.admin.tasks.task.reconcile_requests.name": [
@@ -91489,7 +91489,7 @@
     },
     {
       "type": 0,
-      "value": " kontole sisse logida. Kui see oli tema seade, saab ta selle Silo rakenduses uuesti lisada."
+      "value": " kontole sisse logida. Kui see oli tema seade, saab ta selle WeFlix rakenduses uuesti lisada."
     }
   ],
   "web.admin.users.detail.appKeys.confirm.personKey": [
@@ -91509,7 +91509,7 @@
     },
     {
       "type": 0,
-      "value": " Silo rakendus seadistab uue võtme, kui ta järgmine kord sisselogituna seadme lisab."
+      "value": " WeFlix rakendus seadistab uue võtme, kui ta järgmine kord sisselogituna seadme lisab."
     }
   ],
   "web.admin.users.detail.appKeys.confirm.personKeyTitle": [
@@ -91553,7 +91553,7 @@
     },
     {
       "type": 0,
-      "value": " selle Silo rakenduses uuesti lisama."
+      "value": " selle WeFlix rakenduses uuesti lisama."
     }
   ],
   "web.admin.users.detail.appKeys.confirm.withdrawDescription": [
@@ -91589,13 +91589,13 @@
     },
     {
       "type": 0,
-      "value": " kontole sisse Silo rakendusega, ilma paroolita."
+      "value": " kontole sisse WeFlix rakendusega, ilma paroolita."
     }
   ],
   "web.admin.users.detail.appKeys.empty": [
     {
       "type": 0,
-      "value": "Selle konto ükski seade ei kasuta Silo rakendust."
+      "value": "Selle konto ükski seade ei kasuta WeFlix rakendust."
     }
   ],
   "web.admin.users.detail.appKeys.loadFailed": [
@@ -91607,7 +91607,7 @@
   "web.admin.users.detail.appKeys.off": [
     {
       "type": 0,
-      "value": "Silo rakendusega sisselogimine on selles serveris välja lülitatud, seega ei saa need seadmed sisse logida. Saate need siiski eemaldada."
+      "value": "WeFlix rakendusega sisselogimine on selles serveris välja lülitatud, seega ei saa need seadmed sisse logida. Saate need siiski eemaldada."
     }
   ],
   "web.admin.users.detail.appKeys.ownerOnly": [
@@ -91619,7 +91619,7 @@
   "web.admin.users.detail.appKeys.personKey.description": [
     {
       "type": 0,
-      "value": "Silo rakendus kasutab seda võtit kasutaja "
+      "value": "WeFlix rakendus kasutab seda võtit kasutaja "
     },
     {
       "type": 1,
@@ -91649,7 +91649,7 @@
     },
     {
       "type": 0,
-      "value": " Silo rakendus seadistab selle, kui ta järgmine kord sisselogituna seadme lisab."
+      "value": " WeFlix rakendus seadistab selle, kui ta järgmine kord sisselogituna seadme lisab."
     }
   ],
   "web.admin.users.detail.appKeys.personKey.remove": [
@@ -96725,7 +96725,7 @@
   "web.admin.users.list.subtitle": [
     {
       "type": 0,
-      "value": "Hallake Silo kasutajate juurdepääsu, vaikeväärtusi ja kutsumist."
+      "value": "Hallake WeFlix kasutajate juurdepääsu, vaikeväärtusi ja kutsumist."
     }
   ],
   "web.admin.users.list.tab.invitations": [
@@ -97093,7 +97093,7 @@
   "web.admin.users.passwordResetDialog.linkHintNoUrl": [
     {
       "type": 0,
-      "value": "Lähtestuslinkide loomiseks määrake Silo avalik URL. "
+      "value": "Lähtestuslinkide loomiseks määrake WeFlix avalik URL. "
     },
     {
       "type": 8,
@@ -97251,7 +97251,7 @@
     },
     {
       "type": 0,
-      "value": " ei saa praegu Silo parooliga sisse logida. Parooli määramine lülitab selle konto jaoks parooliga sisselogimise uuesti sisse. Ühendatud sisselogimise teenusepakkuja töötab edasi."
+      "value": " ei saa praegu WeFlix parooliga sisse logida. Parooli määramine lülitab selle konto jaoks parooliga sisselogimise uuesti sisse. Ühendatud sisselogimise teenusepakkuja töötab edasi."
     }
   ],
   "web.admin.users.setPasswordDialog.descriptionServerOff": [
@@ -97265,7 +97265,7 @@
     },
     {
       "type": 0,
-      "value": " ei saa praegu Silo parooliga sisse logida. Parooli määramine lülitab selle konto jaoks parooliga sisselogimise uuesti sisse. Ühendatud sisselogimise teenusepakkuja töötab edasi. Parooliga sisselogimine on serveris välja lülitatud, seega töötab parool alles siis, kui see on jaotises Seaded → Sisselogimine uuesti sisse lülitatud."
+      "value": " ei saa praegu WeFlix parooliga sisse logida. Parooli määramine lülitab selle konto jaoks parooliga sisselogimise uuesti sisse. Ühendatud sisselogimise teenusepakkuja töötab edasi. Parooliga sisselogimine on serveris välja lülitatud, seega töötab parool alles siis, kui see on jaotises Seaded → Sisselogimine uuesti sisse lülitatud."
     }
   ],
   "web.admin.users.setPasswordDialog.done": [
@@ -97411,7 +97411,7 @@
     },
     {
       "type": 0,
-      "value": ", kui ta on kaotanud kõik oma seadmed. See avab lehe, mis annab talle Silo rakenduse jaoks koodi või laseb tal valida parooli. Link kehtib 24 tundi ja uus link asendab eelmise."
+      "value": ", kui ta on kaotanud kõik oma seadmed. See avab lehe, mis annab talle WeFlix rakenduse jaoks koodi või laseb tal valida parooli. Link kehtib 24 tundi ja uus link asendab eelmise."
     }
   ],
   "web.admin.users.signInLinkDialog.emailAction": [
@@ -97513,7 +97513,7 @@
     },
     {
       "type": 0,
-      "value": " logida teenusepakkujaga sisse selle serveri saidil ja seejärel kasutada oma konto seadetes valikut „Ava Silos“."
+      "value": " logida teenusepakkujaga sisse selle serveri saidil ja seejärel kasutada oma konto seadetes valikut „Ava WeFlixs“."
     }
   ],
   "web.admin.users.signInLinkDialog.title": [
@@ -98515,7 +98515,7 @@
   "web.audiobooks.player.intervalsShared": [
     {
       "type": 0,
-      "value": "Salvestatud teie profiilile kõigi Silo rakenduste jaoks"
+      "value": "Salvestatud teie profiilile kõigi WeFlix rakenduste jaoks"
     }
   ],
   "web.audiobooks.player.narratedBy": [
@@ -99045,7 +99045,7 @@
   "web.auth.activate.remotePlaybackApproveInApp": [
     {
       "type": 0,
-      "value": "See taotlus pärineb Silo rakendusest, mis saatis esituse sellesse telerisse. Kinnitage see selles rakenduses."
+      "value": "See taotlus pärineb WeFlix rakendusest, mis saatis esituse sellesse telerisse. Kinnitage see selles rakenduses."
     }
   ],
   "web.auth.activate.remotePlaybackCantApprove": [
@@ -99183,13 +99183,13 @@
   "web.auth.activate.result.remoteApproved": [
     {
       "type": 0,
-      "value": "See taotlus kinnitati Silo rakenduses."
+      "value": "See taotlus kinnitati WeFlix rakenduses."
     }
   ],
   "web.auth.activate.result.remoteCanceled": [
     {
       "type": 0,
-      "value": "Teler lõpetas ootamise. Saatke esitus Silo rakendusest uuesti."
+      "value": "Teler lõpetas ootamise. Saatke esitus WeFlix rakendusest uuesti."
     }
   ],
   "web.auth.activate.result.remoteDeclined": [
@@ -99201,7 +99201,7 @@
   "web.auth.activate.result.remoteExpired": [
     {
       "type": 0,
-      "value": "See taotlus aegus. Saatke esitus Silo rakendusest uuesti."
+      "value": "See taotlus aegus. Saatke esitus WeFlix rakendusest uuesti."
     }
   ],
   "web.auth.activate.result.tvAlreadySignedIn": [
@@ -99345,25 +99345,25 @@
   "web.auth.appCode.failed": [
     {
       "type": 0,
-      "value": "Silo ei saanud koodi luua. Proovige uuesti."
+      "value": "WeFlix ei saanud koodi luua. Proovige uuesti."
     }
   ],
   "web.auth.appCode.instructions": [
     {
       "type": 0,
-      "value": "Vajutage nuppu „Ava Silo“, et jätkata selles seadmes Silo rakenduses. Kui rakendus pole installitud, installige see, naaske sellele vahelehele ja vajutage uuesti nuppu „Ava Silo“."
+      "value": "Vajutage nuppu „Ava WeFlix“, et jätkata selles seadmes WeFlix rakenduses. Kui rakendus pole installitud, installige see, naaske sellele vahelehele ja vajutage uuesti nuppu „Ava WeFlix“."
     }
   ],
   "web.auth.appCode.noScanCode": [
     {
       "type": 0,
-      "value": "Selle serveri aadress on skannimiskoodi jaoks liiga pikk. Sisestage serveri aadress ja kood Silo rakenduses või kopeerige kood ja kleepige see sinna."
+      "value": "Selle serveri aadress on skannimiskoodi jaoks liiga pikk. Sisestage serveri aadress ja kood WeFlix rakenduses või kopeerige kood ja kleepige see sinna."
     }
   ],
   "web.auth.appCode.open": [
     {
       "type": 0,
-      "value": "Ava Silo"
+      "value": "Ava WeFlix"
     }
   ],
   "web.auth.appCode.renew": [
@@ -99375,19 +99375,19 @@
   "web.auth.appCode.scanCodeLabel": [
     {
       "type": 0,
-      "value": "Skannimiskood Silo rakenduse jaoks"
+      "value": "Skannimiskood WeFlix rakenduse jaoks"
     }
   ],
   "web.auth.appCode.scanCodeUnavailable": [
     {
       "type": 0,
-      "value": "Selle serveri jaoks ei saa skannimiskoodi näidata. Sisestage serveri aadress ja kood Silo rakenduses või kopeerige kood ja kleepige see sinna."
+      "value": "Selle serveri jaoks ei saa skannimiskoodi näidata. Sisestage serveri aadress ja kood WeFlix rakenduses või kopeerige kood ja kleepige see sinna."
     }
   ],
   "web.auth.appCode.scanHint": [
     {
       "type": 0,
-      "value": "Skannige see Silo rakenduse skanneriga või sisestage või kopeerige allolev serveri aadress ja kood."
+      "value": "Skannige see WeFlix rakenduse skanneriga või sisestage või kopeerige allolev serveri aadress ja kood."
     }
   ],
   "web.auth.appCode.serverAddress": [
@@ -99405,13 +99405,13 @@
   "web.auth.appCode.title": [
     {
       "type": 0,
-      "value": "Ava Silo"
+      "value": "Ava WeFlix"
     }
   ],
   "web.auth.appCode.typeInstructions": [
     {
       "type": 0,
-      "value": "Lisage oma telefoni või tahvelarvuti Silo rakenduses see server aadressi järgi ja sisestage see kood, et oma konto luua. Igaüks, kellel on see kood, saab teie asemel liituda, seega ärge seda jagage."
+      "value": "Lisage oma telefoni või tahvelarvuti WeFlix rakenduses see server aadressi järgi ja sisestage see kood, et oma konto luua. Igaüks, kellel on see kood, saab teie asemel liituda, seega ärge seda jagage."
     }
   ],
   "web.auth.appCode.typeTitle": [
@@ -99667,7 +99667,7 @@
     },
     {
       "type": 0,
-      "value": " lisab kasutajaid oma sisselogimise teenusepakkuja kaudu. Logige selle kaudu sellel saidil sisse ja avage seejärel Silo oma konto seadetest."
+      "value": " lisab kasutajaid oma sisselogimise teenusepakkuja kaudu. Logige selle kaudu sellel saidil sisse ja avage seejärel WeFlix oma konto seadetest."
     }
   ],
   "web.auth.invite.created": [
@@ -99699,7 +99699,7 @@
   "web.auth.invite.descriptionWithApp": [
     {
       "type": 0,
-      "value": "Liituge oma telefoni või tahvelarvuti Silo rakendusega või valige sisselogimiseks parool."
+      "value": "Liituge oma telefoni või tahvelarvuti WeFlix rakendusega või valige sisselogimiseks parool."
     }
   ],
   "web.auth.invite.emailOptional": [
@@ -99733,13 +99733,13 @@
   "web.auth.invite.joinWithApp": [
     {
       "type": 0,
-      "value": "Liitu Silo rakendusega"
+      "value": "Liitu WeFlix rakendusega"
     }
   ],
   "web.auth.invite.joinWithAppInstead": [
     {
       "type": 0,
-      "value": "Liitu hoopis Silo rakendusega"
+      "value": "Liitu hoopis WeFlix rakendusega"
     }
   ],
   "web.auth.invite.loadFailed": [
@@ -100115,7 +100115,7 @@
   "web.auth.login.providerAutomaticHint": [
     {
       "type": 0,
-      "value": "Automaatne: Silo parooliga kontod logivad sisse selle parooliga, kõik teised kataloogiteenusega."
+      "value": "Automaatne: WeFlix parooliga kontod logivad sisse selle parooliga, kõik teised kataloogiteenusega."
     }
   ],
   "web.auth.login.providerLabel": [
@@ -100453,7 +100453,7 @@
   "web.auth.openInApp": [
     {
       "type": 0,
-      "value": "Ava Silo rakenduses"
+      "value": "Ava WeFlix rakenduses"
     }
   ],
   "web.auth.password": [
@@ -100843,19 +100843,19 @@
   "web.auth.signInLink.failed": [
     {
       "type": 0,
-      "value": "Silo ei saanud seda linki avada. Proovige uuesti."
+      "value": "WeFlix ei saanud seda linki avada. Proovige uuesti."
     }
   ],
   "web.auth.signInLink.installFirst": [
     {
       "type": 0,
-      "value": "Link töötab ühe korra ja kood kehtib mõne minuti. Installige esmalt Silo rakendus oma telefoni või tahvelarvutisse ja vajutage seejärel nuppu „Jätka“."
+      "value": "Link töötab ühe korra ja kood kehtib mõne minuti. Installige esmalt WeFlix rakendus oma telefoni või tahvelarvutisse ja vajutage seejärel nuppu „Jätka“."
     }
   ],
   "web.auth.signInLink.intro": [
     {
       "type": 0,
-      "value": "Administraator saatis teile selle lingi, et saaksite uuesti sisse logida. Jätkake, et saada Silo rakenduse jaoks kood või valida parool."
+      "value": "Administraator saatis teile selle lingi, et saaksite uuesti sisse logida. Jätkake, et saada WeFlix rakenduse jaoks kood või valida parool."
     }
   ],
   "web.auth.signInLink.keepOpen": [
@@ -100873,7 +100873,7 @@
   "web.auth.signInLink.leaveDescription": [
     {
       "type": 0,
-      "value": "Link on ära kasutatud. Kui lahkute, kaovad Silo rakenduse kood ja võimalus parool määrata ning teil on vaja uut linki."
+      "value": "Link on ära kasutatud. Kui lahkute, kaovad WeFlix rakenduse kood ja võimalus parool määrata ning teil on vaja uut linki."
     }
   ],
   "web.auth.signInLink.leaveTitle": [
@@ -100885,19 +100885,19 @@
   "web.auth.signInLink.noCodeAdministrator": [
     {
       "type": 0,
-      "value": "See on administraatori konto, seega saab selle lingiga ainult parooli määrata. Määrake parool, logige sisse selle serveri saidil ja avage seal oma konto seadetest Silo rakendus."
+      "value": "See on administraatori konto, seega saab selle lingiga ainult parooli määrata. Määrake parool, logige sisse selle serveri saidil ja avage seal oma konto seadetest WeFlix rakendus."
     }
   ],
   "web.auth.signInLink.noCodeAppKeysOff": [
     {
       "type": 0,
-      "value": "Silo rakendus ei saa praegu selles serveris sisse logida, seega saab selle lingiga ainult parooli määrata."
+      "value": "WeFlix rakendus ei saa praegu selles serveris sisse logida, seega saab selle lingiga ainult parooli määrata."
     }
   ],
   "web.auth.signInLink.passwordDescription": [
     {
       "type": 0,
-      "value": "Salvestamisel logitakse see konto kõigis seadmetes välja. Silo rakendusega sisse logitud seadmed logivad ise uuesti sisse."
+      "value": "Salvestamisel logitakse see konto kõigis seadmetes välja. WeFlix rakendusega sisse logitud seadmed logivad ise uuesti sisse."
     }
   ],
   "web.auth.signInLink.passwordSet": [
@@ -100909,7 +100909,7 @@
   "web.auth.signInLink.passwordSetLostDevices": [
     {
       "type": 0,
-      "value": "Kaotatud seadmed, mis kasutasid Silo rakendust, saavad endiselt sisse logida, kuni te need eemaldate. Pärast sisselogimist eemaldage need konto seadetes oma seadmete hulgast."
+      "value": "Kaotatud seadmed, mis kasutasid WeFlix rakendust, saavad endiselt sisse logida, kuni te need eemaldate. Pärast sisselogimist eemaldage need konto seadetes oma seadmete hulgast."
     }
   ],
   "web.auth.signInLink.passwordTitle": [
@@ -114454,7 +114454,7 @@
   "web.common.markers.sharingDisclosure": [
     {
       "type": 0,
-      "value": "Aidake teistel Silo serveritel sissejuhatusi, lõputiitreid, kokkuvõtteid ja eelvaateid vahele jätta. Silo jagab filmide, sarjade ja osade ID-sid, iga faili räsi, suurust ja kestust ning leitud või teie muudetud märgiste aegu, sealhulgas puuduvaks märgitud jaotisi, koos teabega, kuidas iga märgis leiti ja kui kindel see on. Failinimesid, teid ega teie meediakogude loendit ei jagata kunagi."
+      "value": "Aidake teistel WeFlix serveritel sissejuhatusi, lõputiitreid, kokkuvõtteid ja eelvaateid vahele jätta. WeFlix jagab filmide, sarjade ja osade ID-sid, iga faili räsi, suurust ja kestust ning leitud või teie muudetud märgiste aegu, sealhulgas puuduvaks märgitud jaotisi, koos teabega, kuidas iga märgis leiti ja kui kindel see on. Failinimesid, teid ega teie meediakogude loendit ei jagata kunagi."
     }
   ],
   "web.common.overlays.episodesLeft": [
@@ -114940,7 +114940,7 @@
   "web.common.signingSecret.description": [
     {
       "type": 0,
-      "value": "Silo allkirjastab webhooke selle saladusega, et teie teenus saaks neid kontrollida. Salvestage see kohe – seda näidatakse ainult üks kord, kuid kadumise korral saate selle välja vahetada."
+      "value": "WeFlix allkirjastab webhooke selle saladusega, et teie teenus saaks neid kontrollida. Salvestage see kohe – seda näidatakse ainult üks kord, kuid kadumise korral saate selle välja vahetada."
     }
   ],
   "web.common.signingSecret.saved": [
@@ -122188,7 +122188,7 @@
   "web.home.addRow.seasonal.sourceRecommendations": [
     {
       "type": 0,
-      "value": "Silo soovitused"
+      "value": "WeFlix soovitused"
     }
   ],
   "web.home.addRow.seasonal.sourceRecommendationsHint": [
@@ -122642,7 +122642,7 @@
   "web.home.layout.description": [
     {
       "type": 0,
-      "value": "Laadige paigutus, mis on eksporditud teisest profiilist või teisest Silo serverist. Enne salvestamist näete, mis muutub."
+      "value": "Laadige paigutus, mis on eksporditud teisest profiilist või teisest WeFlix serverist. Enne salvestamist näete, mis muutub."
     }
   ],
   "web.home.layout.fileLabel": [
@@ -122944,7 +122944,7 @@
   "web.home.layout.transfer.newerVersion": [
     {
       "type": 0,
-      "value": "See eksport pärineb Silo uuemast versioonist."
+      "value": "See eksport pärineb WeFlix uuemast versioonist."
     }
   ],
   "web.home.layout.transfer.noProfile": [
@@ -122956,7 +122956,7 @@
   "web.home.layout.transfer.notExport": [
     {
       "type": 0,
-      "value": "See ei ole Silo avalehe paigutuse eksport."
+      "value": "See ei ole WeFlix avalehe paigutuse eksport."
     }
   ],
   "web.home.layout.transfer.pageTooLarge": [
@@ -123308,7 +123308,7 @@
     },
     {
       "type": 0,
-      "value": " kõigi jaoks. Kui Silo lõi kollektsiooni ainult selle rea jaoks, eemaldab see ka selle kollektsiooni, kui miski muu seda ei kasuta."
+      "value": " kõigi jaoks. Kui WeFlix lõi kollektsiooni ainult selle rea jaoks, eemaldab see ka selle kollektsiooni, kui miski muu seda ei kasuta."
     }
   ],
   "web.home.rows.delete.reloadRow": [
@@ -123374,7 +123374,7 @@
             },
             {
               "type": 0,
-              "value": " kõigi jaoks. Kui Silo lõi kollektsiooni ainult selle rea jaoks, eemaldab see ka selle kollektsiooni, kui miski muu seda ei kasuta."
+              "value": " kõigi jaoks. Kui WeFlix lõi kollektsiooni ainult selle rea jaoks, eemaldab see ka selle kollektsiooni, kui miski muu seda ei kasuta."
             }
           ]
         },
@@ -123390,7 +123390,7 @@
             },
             {
               "type": 0,
-              "value": " kõigi jaoks. Kui Silo lõi kollektsiooni ainult ühe neist jaoks, eemaldab see ka selle kollektsiooni, kui miski muu seda ei kasuta."
+              "value": " kõigi jaoks. Kui WeFlix lõi kollektsiooni ainult ühe neist jaoks, eemaldab see ka selle kollektsiooni, kui miski muu seda ei kasuta."
             }
           ]
         }
@@ -126667,7 +126667,7 @@
     },
     {
       "type": 0,
-      "value": ") taastatakse Silo vaikeread ja nende kollektsioonide read eemaldatakse."
+      "value": ") taastatakse WeFlix vaikeread ja nende kollektsioonide read eemaldatakse."
     }
   ],
   "web.home.rows.restore.allFromLibrary": [
@@ -126681,7 +126681,7 @@
     },
     {
       "type": 0,
-      "value": ") taastatakse Silo vaikeread ja nende kollektsioonide read eemaldatakse. Avaleht ei muutu."
+      "value": ") taastatakse WeFlix vaikeread ja nende kollektsioonide read eemaldatakse. Avaleht ei muutu."
     }
   ],
   "web.home.rows.restore.alsoEveryLibrary": [
@@ -126701,7 +126701,7 @@
     },
     {
       "type": 0,
-      "value": " lehtedele taastatakse Silo vaikeread."
+      "value": " lehtedele taastatakse WeFlix vaikeread."
     }
   ],
   "web.home.rows.restore.alsoOtherLibraries": [
@@ -126759,7 +126759,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Avalehele taastatakse read, millega Silo alustab."
+              "value": "Avalehele taastatakse read, millega WeFlix alustab."
             }
           ]
         },
@@ -126775,7 +126775,7 @@
             },
             {
               "type": 0,
-              "value": " lehele taastatakse read, millega Silo alustab."
+              "value": " lehele taastatakse read, millega WeFlix alustab."
             }
           ]
         },
@@ -126783,7 +126783,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Avalehele ja kõigile meediakogude lehtedele taastatakse read, millega Silo alustab."
+              "value": "Avalehele ja kõigile meediakogude lehtedele taastatakse read, millega WeFlix alustab."
             }
           ]
         },
@@ -126791,7 +126791,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Kõigile meediakogude lehtedele taastatakse read, millega Silo alustab."
+              "value": "Kõigile meediakogude lehtedele taastatakse read, millega WeFlix alustab."
             }
           ]
         }
@@ -127054,7 +127054,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " rida asendatakse Silo vaikeridadega."
+                      "value": " rida asendatakse WeFlix vaikeridadega."
                     }
                   ]
                 },
@@ -127069,7 +127069,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " rida asendatakse Silo vaikeridadega."
+                      "value": " rida asendatakse WeFlix vaikeridadega."
                     }
                   ]
                 }
@@ -127104,7 +127104,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " rida asendatakse Silo vaikeridadega."
+                      "value": " rida asendatakse WeFlix vaikeridadega."
                     }
                   ]
                 },
@@ -127127,7 +127127,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " rida asendatakse Silo vaikeridadega."
+                      "value": " rida asendatakse WeFlix vaikeridadega."
                     }
                   ]
                 }
@@ -127149,7 +127149,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Avalehele lisatakse Silo vaikeread."
+              "value": "Avalehele lisatakse WeFlix vaikeread."
             }
           ]
         },
@@ -127165,7 +127165,7 @@
             },
             {
               "type": 0,
-              "value": " lehele lisatakse Silo vaikeread."
+              "value": " lehele lisatakse WeFlix vaikeread."
             }
           ]
         }
@@ -128859,19 +128859,19 @@
   "web.issues.report.descriptionChannels": [
     {
       "type": 0,
-      "value": "Andke administraatoritele teada, mis on valesti. Teised selle serveri kasutajad ei näe seda Silos, kuid see saadetakse koos teie nimega ka teavituskanalitesse, mida administraatorid kasutavad."
+      "value": "Andke administraatoritele teada, mis on valesti. Teised selle serveri kasutajad ei näe seda WeFlixs, kuid see saadetakse koos teie nimega ka teavituskanalitesse, mida administraatorid kasutavad."
     }
   ],
   "web.issues.report.descriptionTracker": [
     {
       "type": 0,
-      "value": "Teie teadet näevad Silos ainult teie ja administraatorid. See saadetakse koos teie nimega ka probleemide jälgimise süsteemi, mida administraatorid kasutavad."
+      "value": "Teie teadet näevad WeFlixs ainult teie ja administraatorid. See saadetakse koos teie nimega ka probleemide jälgimise süsteemi, mida administraatorid kasutavad."
     }
   ],
   "web.issues.report.descriptionTrackerAndChannels": [
     {
       "type": 0,
-      "value": "Andke administraatoritele teada, mis on valesti. Teised selle serveri kasutajad ei näe seda Silos, kuid see saadetakse koos teie nimega ka probleemide jälgimise süsteemi ja teavituskanalitesse, mida administraatorid kasutavad."
+      "value": "Andke administraatoritele teada, mis on valesti. Teised selle serveri kasutajad ei näe seda WeFlixs, kuid see saadetakse koos teie nimega ka probleemide jälgimise süsteemi ja teavituskanalitesse, mida administraatorid kasutavad."
     }
   ],
   "web.issues.report.error.disabled": [
@@ -130422,7 +130422,7 @@
   "web.item.episodeOrder.appliedBody": [
     {
       "type": 0,
-      "value": "Silo nummerdab osad ümber. Vaatamisajalugu jääb iga osa juurde."
+      "value": "WeFlix nummerdab osad ümber. Vaatamisajalugu jääb iga osa juurde."
     }
   ],
   "web.item.episodeOrder.appliedDone": [
@@ -130502,7 +130502,7 @@
   "web.item.episodeOrder.description": [
     {
       "type": 0,
-      "value": "Valige, millise teenusepakkuja järjestust Silo selle sarja puhul kasutab ja kuidas selle hooajad on paigutatud."
+      "value": "Valige, millise teenusepakkuja järjestust WeFlix selle sarja puhul kasutab ja kuidas selle hooajad on paigutatud."
     }
   ],
   "web.item.episodeOrder.discardBody": [
@@ -130548,7 +130548,7 @@
   "web.item.episodeOrder.files.help": [
     {
       "type": 0,
-      "value": "Kuidas Silo failinimesid loeb: S02E05 tähendab selle järjestuse 2. hooaja 5. osa. Seejärel läheb iga osa sinna, kuhu ülaltoodud järjestus selle paigutab."
+      "value": "Kuidas WeFlix failinimesid loeb: S02E05 tähendab selle järjestuse 2. hooaja 5. osa. Seejärel läheb iga osa sinna, kuhu ülaltoodud järjestus selle paigutab."
     }
   ],
   "web.item.episodeOrder.files.label": [
@@ -134384,7 +134384,7 @@
   "web.notifications.pushPrivacy.relay": [
     {
       "type": 0,
-      "value": "Kui tõuketeated on lubatud, saadab teie server Silo tõuketeadete vahendusserverile sisuta päringu edastamiseks teenuse Apple Push Notification service või Firebase Cloud Messaging kaudu. Vahendusserver on "
+      "value": "Kui tõuketeated on lubatud, saadab teie server WeFlix tõuketeadete vahendusserverile sisuta päringu edastamiseks teenuse Apple Push Notification service või Firebase Cloud Messaging kaudu. Vahendusserver on "
     },
     {
       "type": 8,
@@ -135826,7 +135826,7 @@
   "web.player.connection.lostDetail": [
     {
       "type": 0,
-      "value": "Silo ei saanud serveriga uuesti ühendust."
+      "value": "WeFlix ei saanud serveriga uuesti ühendust."
     }
   ],
   "web.player.connection.lostTitle": [
@@ -136156,7 +136156,7 @@
   "web.player.error.connectionLost.message": [
     {
       "type": 0,
-      "value": "Silo kaotas ühenduse serveriga ega suutnud uuesti ühenduda. Kontrollige oma ühendust ja proovige siis uuesti, et jätkata sealt, kus pooleli jäite."
+      "value": "WeFlix kaotas ühenduse serveriga ega suutnud uuesti ühenduda. Kontrollige oma ühendust ja proovige siis uuesti, et jätkata sealt, kus pooleli jäite."
     }
   ],
   "web.player.error.conversionUnavailable.message": [
@@ -136168,7 +136168,7 @@
   "web.player.error.conversionUnsupported.message": [
     {
       "type": 0,
-      "value": "Silo ei saa seda faili teisendada vormingusse, mida see seade suudab esitada."
+      "value": "WeFlix ei saa seda faili teisendada vormingusse, mida see seade suudab esitada."
     }
   ],
   "web.player.error.conversionUnsupported.title": [
@@ -136264,7 +136264,7 @@
   "web.player.error.noPlayableVersion.message": [
     {
       "type": 0,
-      "value": "Silo ei leidnud viisi selle faili esitamiseks selles seadmes. Proovige mõnda teist versiooni, kui see on saadaval."
+      "value": "WeFlix ei leidnud viisi selle faili esitamiseks selles seadmes. Proovige mõnda teist versiooni, kui see on saadaval."
     }
   ],
   "web.player.error.noPlayableVersion.title": [
@@ -136352,19 +136352,19 @@
   "web.player.error.serverError.start": [
     {
       "type": 0,
-      "value": "Silo ei saanud praegu esitust alustada. Proovige uuesti."
+      "value": "WeFlix ei saanud praegu esitust alustada. Proovige uuesti."
     }
   ],
   "web.player.error.serverError.update": [
     {
       "type": 0,
-      "value": "Silo ei saanud praegu esitust uuendada. Proovige uuesti."
+      "value": "WeFlix ei saanud praegu esitust uuendada. Proovige uuesti."
     }
   ],
   "web.player.error.serverUnreachable": [
     {
       "type": 0,
-      "value": "Silo ei saanud serveriga ühendust. Kontrollige oma ühendust ja proovige siis uuesti."
+      "value": "WeFlix ei saanud serveriga ühendust. Kontrollige oma ühendust ja proovige siis uuesti."
     }
   ],
   "web.player.error.sessionExpired.message": [
@@ -136382,7 +136382,7 @@
   "web.player.error.sourceMetadataIncomplete.message": [
     {
       "type": 0,
-      "value": "Silo ei tea sellest failist veel piisavalt, et esitust planeerida. Proovige uuesti, kui skannimine on lõppenud."
+      "value": "WeFlix ei tea sellest failist veel piisavalt, et esitust planeerida. Proovige uuesti, kui skannimine on lõppenud."
     }
   ],
   "web.player.error.sourceMetadataIncomplete.title": [
@@ -136406,7 +136406,7 @@
   "web.player.error.sourceUnreadable.message": [
     {
       "type": 0,
-      "value": "Silo ei suutnud seda faili lugeda. See näib olevat tühi või kahjustatud. Asendage fail ja skannige seejärel meediakogu uuesti."
+      "value": "WeFlix ei suutnud seda faili lugeda. See näib olevat tühi või kahjustatud. Asendage fail ja skannige seejärel meediakogu uuesti."
     }
   ],
   "web.player.error.sourceUnreadable.title": [
@@ -136430,7 +136430,7 @@
   "web.player.error.subtitleUnusable.message": [
     {
       "type": 0,
-      "value": "Silo ei suutnud valitud subtiitreid selle seadme jaoks ette valmistada. Proovige mõnda teist rada."
+      "value": "WeFlix ei suutnud valitud subtiitreid selle seadme jaoks ette valmistada. Proovige mõnda teist rada."
     }
   ],
   "web.player.error.transcodeLimitReached.title": [
@@ -137884,7 +137884,7 @@
   "web.player.unreadableFile.title": [
     {
       "type": 0,
-      "value": "Silo ei saanud seda faili lugeda. See näib olevat tühi või kahjustatud."
+      "value": "WeFlix ei saanud seda faili lugeda. See näib olevat tühi või kahjustatud."
     }
   ],
   "web.player.upNext.autoplay": [
@@ -138168,7 +138168,7 @@
   "web.player.watch.startFailed": [
     {
       "type": 0,
-      "value": "Silo ei saanud esitust alustada."
+      "value": "WeFlix ei saanud esitust alustada."
     }
   ],
   "web.player.watch.subtitleTrackUnusable": [
@@ -141590,7 +141590,7 @@
   "web.requests.hub.statusFailed": [
     {
       "type": 0,
-      "value": "Silos või allalaadimisautomaatikas tekkis tõrge. Kui midagi ei edastatud, saate selle eemaldada."
+      "value": "WeFlixs või allalaadimisautomaatikas tekkis tõrge. Kui midagi ei edastatud, saate selle eemaldada."
     }
   ],
   "web.requests.hub.statusHelp": [
@@ -143172,7 +143172,7 @@
     },
     {
       "type": 0,
-      "value": " kaudu sisse logida. Edaspidi logige sisse oma Silo parooliga. Server lubab seda ainult siis, kui teie kontole saab veel muul viisil sisse logida."
+      "value": " kaudu sisse logida. Edaspidi logige sisse oma WeFlix parooliga. Server lubab seda ainult siis, kui teie kontole saab veel muul viisil sisse logida."
     }
   ],
   "web.settings.accountSignIn.disconnectTitle": [
@@ -143254,7 +143254,7 @@
     },
     {
       "type": 0,
-      "value": " on ainus viis teie kontole sisse logida, seega ei saa selle ühendust katkestada. Paluge esmalt administraatoril teile Silo parool määrata."
+      "value": " on ainus viis teie kontole sisse logida, seega ei saa selle ühendust katkestada. Paluge esmalt administraatoril teile WeFlix parool määrata."
     }
   ],
   "web.settings.accountSignIn.error.networkIdentityRequired": [
@@ -143282,7 +143282,7 @@
   "web.settings.accountSignIn.error.noLocalPassword": [
     {
       "type": 0,
-      "value": "Teie kontol pole Silo parooli, millega seda kinnitada. Paluge administraatoril teenusepakkuja teie eest ühendada."
+      "value": "Teie kontol pole WeFlix parooli, millega seda kinnitada. Paluge administraatoril teenusepakkuja teie eest ühendada."
     }
   ],
   "web.settings.accountSignIn.error.passwordExpired": [
@@ -143346,7 +143346,7 @@
   "web.settings.accountSignIn.error.wrongPassword": [
     {
       "type": 0,
-      "value": "See pole teie praegune Silo parool."
+      "value": "See pole teie praegune WeFlix parool."
     }
   ],
   "web.settings.accountSignIn.history.connected": [
@@ -143394,7 +143394,7 @@
   "web.settings.accountSignIn.intro.credentials": [
     {
       "type": 0,
-      "value": "Kinnitage oma Silo parool ja sisestage seejärel oma teenuse "
+      "value": "Kinnitage oma WeFlix parool ja sisestage seejärel oma teenuse "
     },
     {
       "type": 1,
@@ -143410,13 +143410,13 @@
     },
     {
       "type": 0,
-      "value": " kaudu, mitte Silo parooliga."
+      "value": " kaudu, mitte WeFlix parooliga."
     }
   ],
   "web.settings.accountSignIn.intro.network": [
     {
       "type": 0,
-      "value": "Kinnitage oma Silo parool, et ühendada selles seadmes kasutatav teenuse "
+      "value": "Kinnitage oma WeFlix parool, et ühendada selles seadmes kasutatav teenuse "
     },
     {
       "type": 1,
@@ -143432,13 +143432,13 @@
     },
     {
       "type": 0,
-      "value": " kaudu, mitte Silo parooliga."
+      "value": " kaudu, mitte WeFlix parooliga."
     }
   ],
   "web.settings.accountSignIn.intro.networkOwner": [
     {
       "type": 0,
-      "value": "Kinnitage oma Silo parool, et ühendada selles seadmes kasutaja "
+      "value": "Kinnitage oma WeFlix parool, et ühendada selles seadmes kasutaja "
     },
     {
       "type": 1,
@@ -143462,13 +143462,13 @@
     },
     {
       "type": 0,
-      "value": " kaudu, mitte Silo parooliga."
+      "value": " kaudu, mitte WeFlix parooliga."
     }
   ],
   "web.settings.accountSignIn.intro.oauth": [
     {
       "type": 0,
-      "value": "Kinnitage oma Silo parool ja logige seejärel sisse teenuses "
+      "value": "Kinnitage oma WeFlix parool ja logige seejärel sisse teenuses "
     },
     {
       "type": 1,
@@ -143484,7 +143484,7 @@
     },
     {
       "type": 0,
-      "value": " kaudu, mitte Silo parooliga."
+      "value": " kaudu, mitte WeFlix parooliga."
     }
   ],
   "web.settings.accountSignIn.linked": [
@@ -143548,7 +143548,7 @@
   "web.settings.accountSignIn.siloPassword": [
     {
       "type": 0,
-      "value": "Silo parool"
+      "value": "WeFlix parool"
     }
   ],
   "web.settings.accountSignIn.title": [
@@ -143886,7 +143886,7 @@
   "web.settings.apiKeys.subtitle": [
     {
       "type": 0,
-      "value": "Võtmed lubavad skriptidel ja rakendustel teie Silo andmeid ilma paroolita lugeda ja värskendada."
+      "value": "Võtmed lubavad skriptidel ja rakendustel teie WeFlix andmeid ilma paroolita lugeda ja värskendada."
     }
   ],
   "web.settings.apiKeys.title": [
@@ -143992,7 +143992,7 @@
     },
     {
       "type": 0,
-      "value": " saab teie kontole Silo rakendusega sisse logida, kuni selle eemaldate. Kinnitage see ainult siis, kui just seadistasite selle."
+      "value": " saab teie kontole WeFlix rakendusega sisse logida, kuni selle eemaldate. Kinnitage see ainult siis, kui just seadistasite selle."
     }
   ],
   "web.settings.appKeys.confirm.approveTitle": [
@@ -144026,7 +144026,7 @@
     },
     {
       "type": 0,
-      "value": " ei saa teie kontole sisse logida. Kui see oli teie seade, lisage see Silo rakenduses uuesti."
+      "value": " ei saa teie kontole sisse logida. Kui see oli teie seade, lisage see WeFlix rakenduses uuesti."
     }
   ],
   "web.settings.appKeys.confirm.denyTitle": [
@@ -144060,7 +144060,7 @@
     },
     {
       "type": 0,
-      "value": " eemaldamine logib selle kohe välja ja lõpetab selle võtme kehtivuse: seade ei saa sellega enam sisse logida. Seadme uuesti kasutamiseks lisage see Silo rakenduses uuesti."
+      "value": " eemaldamine logib selle kohe välja ja lõpetab selle võtme kehtivuse: seade ei saa sellega enam sisse logida. Seadme uuesti kasutamiseks lisage see WeFlix rakenduses uuesti."
     }
   ],
   "web.settings.appKeys.confirm.removeTitle": [
@@ -144134,7 +144134,7 @@
   "web.settings.appKeys.description": [
     {
       "type": 0,
-      "value": "Seadmed ja rakendused, mis logivad teie kontole sisse Silo rakendusega ilma paroolita."
+      "value": "Seadmed ja rakendused, mis logivad teie kontole sisse WeFlix rakendusega ilma paroolita."
     }
   ],
   "web.settings.appKeys.devices.title": [
@@ -144146,7 +144146,7 @@
   "web.settings.appKeys.empty": [
     {
       "type": 0,
-      "value": "Teie kontol ei kasuta ükski seade Silo rakendust."
+      "value": "Teie kontol ei kasuta ükski seade WeFlix rakendust."
     }
   ],
   "web.settings.appKeys.footnote": [
@@ -144170,13 +144170,13 @@
   "web.settings.appKeys.off": [
     {
       "type": 0,
-      "value": "Silo rakendusega sisselogimine on selles serveris välja lülitatud, seega need seadmed ei saa sisse logida ja ootel seadmeid ei saa kinnitada. Saate need siiski eemaldada."
+      "value": "WeFlix rakendusega sisselogimine on selles serveris välja lülitatud, seega need seadmed ei saa sisse logida ja ootel seadmeid ei saa kinnitada. Saate need siiski eemaldada."
     }
   ],
   "web.settings.appKeys.personKey.description": [
     {
       "type": 0,
-      "value": "Teie Silo rakendus kasutab seda võtit teie uute seadmete lisamiseks. Seadistatud "
+      "value": "Teie WeFlix rakendus kasutab seda võtit teie uute seadmete lisamiseks. Seadistatud "
     },
     {
       "type": 1,
@@ -144190,7 +144190,7 @@
   "web.settings.appKeys.personKey.none": [
     {
       "type": 0,
-      "value": "Konto võti puudub. Teie Silo rakendus seadistab selle järgmisel korral, kui lisate sisselogituna seadme."
+      "value": "Konto võti puudub. Teie WeFlix rakendus seadistab selle järgmisel korral, kui lisate sisselogituna seadme."
     }
   ],
   "web.settings.appKeys.personKey.title": [
@@ -144226,7 +144226,7 @@
   "web.settings.appKeys.refreshLabel": [
     {
       "type": 0,
-      "value": "Värskenda Silo rakenduse seadmeid"
+      "value": "Värskenda WeFlix rakenduse seadmeid"
     }
   ],
   "web.settings.appKeys.removed": [
@@ -144314,7 +144314,7 @@
   "web.settings.appKeys.row.kindDevice": [
     {
       "type": 0,
-      "value": "Silo rakendus"
+      "value": "WeFlix rakendus"
     }
   ],
   "web.settings.appKeys.row.lastUsed": [
@@ -144374,7 +144374,7 @@
   "web.settings.appKeys.row.viaPersonKey": [
     {
       "type": 0,
-      "value": "Lisatud teise seadme Silo rakendusega"
+      "value": "Lisatud teise seadme WeFlix rakendusega"
     }
   ],
   "web.settings.appKeys.row.viaSession": [
@@ -144416,7 +144416,7 @@
   "web.settings.appKeys.signsBackIn": [
     {
       "type": 0,
-      "value": "Silo rakendusega sisse logitud seadmed logivad ise uuesti sisse. Selle peatamiseks "
+      "value": "WeFlix rakendusega sisse logitud seadmed logivad ise uuesti sisse. Selle peatamiseks "
     },
     {
       "type": 8,
@@ -144436,19 +144436,19 @@
   "web.settings.appKeys.title": [
     {
       "type": 0,
-      "value": "Silo rakenduse seadmed"
+      "value": "WeFlix rakenduse seadmed"
     }
   ],
   "web.settings.appKeys.unavailable": [
     {
       "type": 0,
-      "value": "Silo rakendusega sisselogimine pole selles serveris saadaval, seega need seadmed ei saa sisse logida. Saate need siiski eemaldada."
+      "value": "WeFlix rakendusega sisselogimine pole selles serveris saadaval, seega need seadmed ei saa sisse logida. Saate need siiski eemaldada."
     }
   ],
   "web.settings.appKeys.waiting.description": [
     {
       "type": 0,
-      "value": "Uus seade palus teie kontole Silo rakendusega sisse logida. Kinnitage see ainult siis, kui just seadistasite selle."
+      "value": "Uus seade palus teie kontole WeFlix rakendusega sisse logida. Kinnitage see ainult siis, kui just seadistasite selle."
     }
   ],
   "web.settings.appKeys.waiting.title": [
@@ -144664,7 +144664,7 @@
   "web.settings.connectApps.appType.silo": [
     {
       "type": 0,
-      "value": "Silo rakendus või veebisait"
+      "value": "WeFlix rakendus või veebisait"
     }
   ],
   "web.settings.connectApps.appTypeLabel": [
@@ -144758,7 +144758,7 @@
   "web.settings.connectApps.jellyfinFormatNote": [
     {
       "type": 0,
-      "value": "Jellyfini rakendustes on ainult kaks välja ja need ei küsi kunagi profiili, seetõttu lisatakse siin profiili nimi ja PIN. Silo sisselogimiskuval seda vormingut ei aktsepteerita."
+      "value": "Jellyfini rakendustes on ainult kaks välja ja need ei küsi kunagi profiili, seetõttu lisatakse siin profiili nimi ja PIN. WeFlix sisselogimiskuval seda vormingut ei aktsepteerita."
     }
   ],
   "web.settings.connectApps.loadFailed.body": [
@@ -144792,19 +144792,19 @@
     },
     {
       "type": 0,
-      "value": " kaudu ja valige sisselogimiskuval „Jätka kasutajana“. Silo parooli pole vaja sisestada."
+      "value": " kaudu ja valige sisselogimiskuval „Jätka kasutajana“. WeFlix parooli pole vaja sisestada."
     }
   ],
   "web.settings.connectApps.noJellyfinSignIn.externalProvider": [
     {
       "type": 0,
-      "value": "See konto logib sisse välise teenusepakkuja kaudu, mitte Silo parooliga, ja ühilduvus-API aktsepteerib ainult Silo paroole. Kasutage Silo rakendust või küsige administraatorilt parooliga sisselogimisega kontot."
+      "value": "See konto logib sisse välise teenusepakkuja kaudu, mitte WeFlix parooliga, ja ühilduvus-API aktsepteerib ainult WeFlix paroole. Kasutage WeFlix rakendust või küsige administraatorilt parooliga sisselogimisega kontot."
     }
   ],
   "web.settings.connectApps.noJellyfinSignIn.passwordSignInOff": [
     {
       "type": 0,
-      "value": "Administraator on selles serveris parooliga sisselogimise välja lülitanud ja ühilduvus-API aktsepteerib ainult Silo paroole. Kasutage selle asemel Silo rakendust."
+      "value": "Administraator on selles serveris parooliga sisselogimise välja lülitanud ja ühilduvus-API aktsepteerib ainult WeFlix paroole. Kasutage selle asemel WeFlix rakendust."
     }
   ],
   "web.settings.connectApps.noJellyfinSignIn.title": [
@@ -144816,13 +144816,13 @@
   "web.settings.connectApps.noSiloSignIn.body": [
     {
       "type": 0,
-      "value": "Silo sisselogimiskuvad ei paku sellele kontole sobivat parooliga sisselogimist ja konto pole ühendatud ühegi sisselogimise teenusepakkujaga. Ühendage see jaotises „Seaded → Konto“ või pöörduge administraatori poole."
+      "value": "WeFlix sisselogimiskuvad ei paku sellele kontole sobivat parooliga sisselogimist ja konto pole ühendatud ühegi sisselogimise teenusepakkujaga. Ühendage see jaotises „Seaded → Konto“ või pöörduge administraatori poole."
     }
   ],
   "web.settings.connectApps.noSiloSignIn.recoveryBody": [
     {
       "type": 0,
-      "value": "Selles serveris on parooliga sisselogimine välja lülitatud, seega peidavad Silo rakendused ja telerid paroolivormi. Taastekontona saab see konto siiski kasutada oma parooli sellel veebisaidil aadressil "
+      "value": "Selles serveris on parooliga sisselogimine välja lülitatud, seega peidavad WeFlix rakendused ja telerid paroolivormi. Taastekontona saab see konto siiski kasutada oma parooli sellel veebisaidil aadressil "
     },
     {
       "type": 8,
@@ -144856,7 +144856,7 @@
   "web.settings.connectApps.noSiloSignIn.recoveryTitle": [
     {
       "type": 0,
-      "value": "Silo telefonirakendused ei paku sellele kontole sisselogimisvõimalust"
+      "value": "WeFlix telefonirakendused ei paku sellele kontole sisselogimisvõimalust"
     }
   ],
   "web.settings.connectApps.noSiloSignIn.title": [
@@ -144876,7 +144876,7 @@
     },
     {
       "type": 0,
-      "value": ", mitte Silo parool. Profiili PIN-i küsitakse eraldi rakenduses."
+      "value": ", mitte WeFlix parool. Profiili PIN-i küsitakse eraldi rakenduses."
     }
   ],
   "web.settings.connectApps.password.pin": [
@@ -144954,7 +144954,7 @@
     },
     {
       "type": 0,
-      "value": " ja logige seal sisse. Silo parooli pole vaja sisestada."
+      "value": " ja logige seal sisse. WeFlix parooli pole vaja sisestada."
     }
   ],
   "web.settings.connectApps.provider.noPublicAddress": [
@@ -144994,7 +144994,7 @@
   "web.settings.connectApps.scope.jellyfinBody": [
     {
       "type": 0,
-      "value": "Infuse, Swiftfin, JellyCon, Findroid, Jellyfin Media Player. Need mandaadid ei tööta Silo sisselogimiskuval."
+      "value": "Infuse, Swiftfin, JellyCon, Findroid, Jellyfin Media Player. Need mandaadid ei tööta WeFlix sisselogimiskuval."
     }
   ],
   "web.settings.connectApps.scope.jellyfinTitle": [
@@ -145006,19 +145006,19 @@
   "web.settings.connectApps.scope.siloBody": [
     {
       "type": 0,
-      "value": "Silo iPhone’i, Apple TV, Androidi ja Android TV jaoks ning see veebisait."
+      "value": "WeFlix iPhone’i, Apple TV, Androidi ja Android TV jaoks ning see veebisait."
     }
   ],
   "web.settings.connectApps.scope.siloBodyTyped": [
     {
       "type": 0,
-      "value": "Silo iPhone’i, Apple TV, Androidi ja Android TV jaoks ning see veebisait. Ärge lisage siin kummassegi välja märki #."
+      "value": "WeFlix iPhone’i, Apple TV, Androidi ja Android TV jaoks ning see veebisait. Ärge lisage siin kummassegi välja märki #."
     }
   ],
   "web.settings.connectApps.scope.siloTitle": [
     {
       "type": 0,
-      "value": "Silo enda rakendustele"
+      "value": "WeFlix enda rakendustele"
     }
   ],
   "web.settings.connectApps.server.compatHint": [
@@ -145066,7 +145066,7 @@
   "web.settings.connectApps.troubleshooting.hashPasswordAnswer": [
     {
       "type": 0,
-      "value": "Sisestage see täielikult ja lisage ikkagi #PIN. Silo jagab teksti ainult viimase märgi # kohalt."
+      "value": "Sisestage see täielikult ja lisage ikkagi #PIN. WeFlix jagab teksti ainult viimase märgi # kohalt."
     }
   ],
   "web.settings.connectApps.troubleshooting.hashPasswordQuestion": [
@@ -145128,7 +145128,7 @@
   "web.settings.connectApps.troubleshooting.siloAddressQuestion": [
     {
       "type": 0,
-      "value": "Kasutasite Silo rakenduse aadressi"
+      "value": "Kasutasite WeFlix rakenduse aadressi"
     }
   ],
   "web.settings.connectApps.troubleshooting.title": [
@@ -145240,7 +145240,7 @@
   "web.settings.device.capabilitiesFailed.body": [
     {
       "type": 0,
-      "value": "Seadme juhtelemendid pole saadaval, kuni Silo on kinnitanud, milliseid seadistusi see server toetab."
+      "value": "Seadme juhtelemendid pole saadaval, kuni WeFlix on kinnitanud, milliseid seadistusi see server toetab."
     }
   ],
   "web.settings.device.capabilitiesFailed.checking": [
@@ -145434,7 +145434,7 @@
     },
     {
       "type": 0,
-      "value": " See leht näitab, kuidas Silo on igas seadmes seadistatud – mitte seda, mida keegi vaatas. Vaatamisajalugu jääb iga profiili jaoks privaatseks."
+      "value": " See leht näitab, kuidas WeFlix on igas seadmes seadistatud – mitte seda, mida keegi vaatas. Vaatamisajalugu jääb iga profiili jaoks privaatseks."
     }
   ],
   "web.settings.device.rename": [
@@ -146938,7 +146938,7 @@
   "web.settings.historyImport.subtitle": [
     {
       "type": 0,
-      "value": "Importige vaatamisajalugu välisest meediaserverist Silo profiili."
+      "value": "Importige vaatamisajalugu välisest meediaserverist WeFlix profiili."
     }
   ],
   "web.settings.historyImport.summary.empty": [
@@ -147268,7 +147268,7 @@
   "web.settings.interface.menuDescription": [
     {
       "type": 0,
-      "value": "Lingid Silo ülaosas teie veebibrauserites. Otsing ja teie profiil on alati olemas."
+      "value": "Lingid WeFlix ülaosas teie veebibrauserites. Otsing ja teie profiil on alati olemas."
     }
   ],
   "web.settings.interface.menuDeviceOverride": [
@@ -147494,7 +147494,7 @@
   "web.settings.interface.unsupportedDescription": [
     {
       "type": 0,
-      "value": "Plakatite suurust ja menüüd saab muuta, kui teie server kasutab Silo uuemat versiooni."
+      "value": "Plakatite suurust ja menüüd saab muuta, kui teie server kasutab WeFlix uuemat versiooni."
     }
   ],
   "web.settings.interface.unsupportedTitle": [
@@ -147548,7 +147548,7 @@
   "web.settings.layout.subtitle": [
     {
       "type": 0,
-      "value": "Kohandage Silo endale sobivaks."
+      "value": "Kohandage WeFlix endale sobivaks."
     }
   ],
   "web.settings.layout.title": [
@@ -147954,7 +147954,7 @@
   "web.settings.nav.connectApps.description": [
     {
       "type": 0,
-      "value": "Sisselogimisandmed Silo rakenduste ja Jellyfiniga ühilduvate rakenduste jaoks."
+      "value": "Sisselogimisandmed WeFlix rakenduste ja Jellyfiniga ühilduvate rakenduste jaoks."
     }
   ],
   "web.settings.nav.devices.description": [
@@ -148582,7 +148582,7 @@
   "web.settings.notifications.discord.description": [
     {
       "type": 0,
-      "value": "Kogu kontole: Silo bot saadab otsesõnumeid, mis hõlmavad kõiki selle konto profiile. Teil peab olema botiga ühine Discordi server."
+      "value": "Kogu kontole: WeFlix bot saadab otsesõnumeid, mis hõlmavad kõiki selle konto profiile. Teil peab olema botiga ühine Discordi server."
     }
   ],
   "web.settings.notifications.discord.enableHint": [
@@ -148926,7 +148926,7 @@
   "web.settings.notifications.push.description": [
     {
       "type": 0,
-      "value": "Saate teavitusi ka siis, kui Silo on suletud. Teavitused on otsast lõpuni krüpteeritud – brauseri tootja tõuketeenus ei näe kunagi nende sisu."
+      "value": "Saate teavitusi ka siis, kui WeFlix on suletud. Teavitused on otsast lõpuni krüpteeritud – brauseri tootja tõuketeenus ei näe kunagi nende sisu."
     }
   ],
   "web.settings.notifications.push.disable": [
@@ -149544,49 +149544,49 @@
   "web.settings.openInSilo.action": [
     {
       "type": 0,
-      "value": "Hangi Silo rakenduse kood"
+      "value": "Hangi WeFlix rakenduse kood"
     }
   ],
   "web.settings.openInSilo.codeInstructions": [
     {
       "type": 0,
-      "value": "Lisage oma telefoni või tahvelarvuti Silo rakenduses see server selle aadressi järgi ja sisestage see kood. Igaüks, kellel on see kood, saab sellele kontole sisse logida, seega ärge jagage seda."
+      "value": "Lisage oma telefoni või tahvelarvuti WeFlix rakenduses see server selle aadressi järgi ja sisestage see kood. Igaüks, kellel on see kood, saab sellele kontole sisse logida, seega ärge jagage seda."
     }
   ],
   "web.settings.openInSilo.codeTitle": [
     {
       "type": 0,
-      "value": "Silo rakenduse kood"
+      "value": "WeFlix rakenduse kood"
     }
   ],
   "web.settings.openInSilo.description": [
     {
       "type": 0,
-      "value": "Logige oma telefoni või tahvelarvuti Silo rakendus sellele kontole sisse ilma paroolita."
+      "value": "Logige oma telefoni või tahvelarvuti WeFlix rakendus sellele kontole sisse ilma paroolita."
     }
   ],
   "web.settings.openInSilo.loadFailed": [
     {
       "type": 0,
-      "value": "Ei õnnestunud kontrollida, kas see brauser saab Silo rakenduse koodi hankida."
+      "value": "Ei õnnestunud kontrollida, kas see brauser saab WeFlix rakenduse koodi hankida."
     }
   ],
   "web.settings.openInSilo.mainProfileOnly": [
     {
       "type": 0,
-      "value": "Silo rakenduse koodi saab hankida ainult leibkonna põhiprofiil. Lülituge sellele profiilile ja proovige uuesti."
+      "value": "WeFlix rakenduse koodi saab hankida ainult leibkonna põhiprofiil. Lülituge sellele profiilile ja proovige uuesti."
     }
   ],
   "web.settings.openInSilo.pinDescription": [
     {
       "type": 0,
-      "value": "Silo rakenduse koodi hankimiseks sisestage põhiprofiili PIN."
+      "value": "WeFlix rakenduse koodi hankimiseks sisestage põhiprofiili PIN."
     }
   ],
   "web.settings.openInSilo.title": [
     {
       "type": 0,
-      "value": "Silo rakendus"
+      "value": "WeFlix rakendus"
     }
   ],
   "web.settings.overlays.accent.amber": [
@@ -150994,7 +150994,7 @@
   "web.settings.playback.maxBitrate.description": [
     {
       "type": 0,
-      "value": "Piirake, kui palju ribalaiust esitus kasutada tohib. Valiku „Piiranguta“ korral valib Silo bitikiiruse valitud eraldusvõime järgi."
+      "value": "Piirake, kui palju ribalaiust esitus kasutada tohib. Valiku „Piiranguta“ korral valib WeFlix bitikiiruse valitud eraldusvõime järgi."
     }
   ],
   "web.settings.playback.maxBitrate.saveFailed": [
@@ -151108,7 +151108,7 @@
   "web.settings.playback.seek.description": [
     {
       "type": 0,
-      "value": "Kui kaugele tagasi- ja edasikerimine hüppab. Need kuuluvad aktiivsele profiilile ja järgivad seda toetatud Silo rakendustes."
+      "value": "Kui kaugele tagasi- ja edasikerimine hüppab. Need kuuluvad aktiivsele profiilile ja järgivad seda toetatud WeFlix rakendustes."
     }
   ],
   "web.settings.playback.seek.discoveryFailed": [
@@ -151238,13 +151238,13 @@
   "web.settings.playback.skipping.introModeUnknown": [
     {
       "type": 0,
-      "value": "Saadaval, kui Silo on kontrollinud, mida see server toetab."
+      "value": "Saadaval, kui WeFlix on kontrollinud, mida see server toetab."
     }
   ],
   "web.settings.playback.skipping.recapDescription": [
     {
       "type": 0,
-      "value": "Jätab „Eelmises osas…“ kokkuvõtted automaatselt vahele, kui Silo suudab need tuvastada."
+      "value": "Jätab „Eelmises osas…“ kokkuvõtted automaatselt vahele, kui WeFlix suudab need tuvastada."
     }
   ],
   "web.settings.playback.skipping.title": [
@@ -152670,7 +152670,7 @@
   "web.settings.signInAgain.useApp": [
     {
       "type": 0,
-      "value": "Hallake oma seadmeid Silo rakenduses."
+      "value": "Hallake oma seadmeid WeFlix rakenduses."
     }
   ],
   "web.settings.signedInSessions.loadFailed": [
@@ -152916,7 +152916,7 @@
   "web.settings.subtitleAppearance.subtitles.description": [
     {
       "type": 0,
-      "value": "Milliseid subtiitreid Silo selle profiili jaoks valib."
+      "value": "Milliseid subtiitreid WeFlix selle profiili jaoks valib."
     }
   ],
   "web.settings.subtitleAppearance.subtitles.forcedDescription": [
@@ -154462,7 +154462,7 @@
   "web.settings.watchProviders.toggle.watchlistOrder.description": [
     {
       "type": 0,
-      "value": "Järjestab teie Silo vaatamisloendi teenuse "
+      "value": "Järjestab teie WeFlix vaatamisloendi teenuse "
     },
     {
       "type": 1,
@@ -154524,7 +154524,7 @@
   "web.settings.webhooks.add.description": [
     {
       "type": 0,
-      "value": "Looge teenusepakkujapõhine webhooki lõpp-punkt ja valige Silo vaikeprofiil."
+      "value": "Looge teenusepakkujapõhine webhooki lõpp-punkt ja valige WeFlix vaikeprofiil."
     }
   ],
   "web.settings.webhooks.add.embyNamePlaceholder": [
@@ -155008,7 +155008,7 @@
   "web.settings.webhooks.mapping.description": [
     {
       "type": 0,
-      "value": "Vastendage iga väline kasutaja Silo profiiliga. Vastendamata kasutajaid eiratakse."
+      "value": "Vastendage iga väline kasutaja WeFlix profiiliga. Vastendamata kasutajaid eiratakse."
     }
   ],
   "web.settings.webhooks.mapping.empty": [
@@ -155256,7 +155256,7 @@
   "web.settings.webhooks.setup.emby.noteFavorites": [
     {
       "type": 0,
-      "value": "Sünkroonib lemmikud vastendatud Silo profiili."
+      "value": "Sünkroonib lemmikud vastendatud WeFlix profiili."
     }
   ],
   "web.settings.webhooks.setup.emby.noteMarkPlayed": [
@@ -155268,7 +155268,7 @@
   "web.settings.webhooks.setup.emby.notePlaybackOther": [
     {
       "type": 0,
-      "value": "Silo salvestab ainult vaatamise lõpetamise, mitte pooleliolevat olekut."
+      "value": "WeFlix salvestab ainult vaatamise lõpetamise, mitte pooleliolevat olekut."
     }
   ],
   "web.settings.webhooks.setup.emby.notePlaybackStop": [
@@ -155542,7 +155542,7 @@
     },
     {
       "type": 0,
-      "value": ". User Data Saved käivitub ka esituse ajal; Silo eirab neid saadetisi. Jätke "
+      "value": ". User Data Saved käivitub ka esituse ajal; WeFlix eirab neid saadetisi. Jätke "
     },
     {
       "type": 8,
@@ -155556,7 +155556,7 @@
     },
     {
       "type": 0,
-      "value": " välja lülitatuks – Silo eirab seda ja see tekitab palju liiklust."
+      "value": " välja lülitatuks – WeFlix eirab seda ja see tekitab palju liiklust."
     }
   ],
   "web.settings.webhooks.setup.jellyfin.step5": [
@@ -155634,7 +155634,7 @@
   "web.settings.webhooks.setup.plex.step4": [
     {
       "type": 0,
-      "value": "Plex ei saada webhooki, kui keegi märgib üksuse käsitsi vaadatuks või vaatamata, seega jõuab Silosse ainult esitus."
+      "value": "Plex ei saada webhooki, kui keegi märgib üksuse käsitsi vaadatuks või vaatamata, seega jõuab WeFlixsse ainult esitus."
     }
   ],
   "web.settings.webhooks.setup.title": [
@@ -155730,7 +155730,7 @@
   "web.settings.yourData.import.notAnExport": [
     {
       "type": 0,
-      "value": "See fail ei ole Silo profiili eksport või on see pärit Silo uuemast versioonist."
+      "value": "See fail ei ole WeFlix profiili eksport või on see pärit WeFlix uuemast versioonist."
     }
   ],
   "web.settings.yourData.import.title": [
@@ -155950,13 +155950,13 @@
   "web.setup.connect.lede": [
     {
       "type": 0,
-      "value": "Silo enda rakendused iOS-ile, Androidile ja telerile töötavad kohe. Silo saab vastata ka Jellyfini jaoks loodud rakendustele."
+      "value": "WeFlix enda rakendused iOS-ile, Androidile ja telerile töötavad kohe. WeFlix saab vastata ka Jellyfini jaoks loodud rakendustele."
     }
   ],
   "web.setup.connect.sectionCaption": [
     {
       "type": 0,
-      "value": "Infuse, Findroid, VidHub, Swiftfin ja teised logivad sisse ning esitavad sisu Silo ühilduvus-API kaudu."
+      "value": "Infuse, Findroid, VidHub, Swiftfin ja teised logivad sisse ning esitavad sisu WeFlix ühilduvus-API kaudu."
     }
   ],
   "web.setup.connect.sectionTitle": [
@@ -155974,7 +155974,7 @@
   "web.setup.connect.summarySiloOnly": [
     {
       "type": 0,
-      "value": "Ainult Silo rakendused"
+      "value": "Ainult WeFlix rakendused"
     }
   ],
   "web.setup.connect.title": [
@@ -155992,7 +155992,7 @@
   "web.setup.done.ledeEmpty": [
     {
       "type": 0,
-      "value": "Kui olete valmis, lisage haldusalas meediakogu ja Silo alustab skannimist."
+      "value": "Kui olete valmis, lisage haldusalas meediakogu ja WeFlix alustab skannimist."
     }
   ],
   "web.setup.done.ledeLibraries": [
@@ -156028,7 +156028,7 @@
   "web.setup.done.start": [
     {
       "type": 0,
-      "value": "Alusta Silo kasutamist"
+      "value": "Alusta WeFlix kasutamist"
     }
   ],
   "web.setup.done.starting": [
@@ -156040,7 +156040,7 @@
   "web.setup.done.title": [
     {
       "type": 0,
-      "value": "Silo on valmis"
+      "value": "WeFlix on valmis"
     }
   ],
   "web.setup.features.downloads": [
@@ -156106,13 +156106,13 @@
   "web.setup.features.onlineMarkersDescription": [
     {
       "type": 0,
-      "value": "TheIntroDB ja Silo markeriteenus leiavad sissejuhatused, lõputiitrid, kokkuvõtted ja muud lõigud, mida saate vahele jätta. TheIntroDB on vaikimisi installitud. Veebimarkereid eelistatakse kohalikule tuvastamisele."
+      "value": "TheIntroDB ja WeFlix markeriteenus leiavad sissejuhatused, lõputiitrid, kokkuvõtted ja muud lõigud, mida saate vahele jätta. TheIntroDB on vaikimisi installitud. Veebimarkereid eelistatakse kohalikule tuvastamisele."
     }
   ],
   "web.setup.features.onlineMarkersLabel": [
     {
       "type": 0,
-      "value": "Vahelejätmise markerid TheIntroDB-st ja Silost"
+      "value": "Vahelejätmise markerid TheIntroDB-st ja WeFlixst"
     }
   ],
   "web.setup.features.providerTitle": [
@@ -156124,7 +156124,7 @@
   "web.setup.features.pushDescription": [
     {
       "type": 0,
-      "value": "Edastab teavitused iOS-i ja Androidi rakendustesse Silo avatud lähtekoodiga vahendusserveri kaudu. Vaikimisi sees."
+      "value": "Edastab teavitused iOS-i ja Androidi rakendustesse WeFlix avatud lähtekoodiga vahendusserveri kaudu. Vaikimisi sees."
     }
   ],
   "web.setup.features.pushDisclosureHide": [
@@ -156178,7 +156178,7 @@
   "web.setup.features.shareMarkersLabel": [
     {
       "type": 0,
-      "value": "Jaga markereid Siloga"
+      "value": "Jaga markereid WeFlixga"
     }
   ],
   "web.setup.features.storageLabel": [
@@ -156208,7 +156208,7 @@
   "web.setup.features.storageStoredDescription": [
     {
       "type": 0,
-      "value": "Silo salvestab lubatud teenusepakkujate, näiteks TheIntroDB, markerid. Ülesanne „Sünkrooni veebimarkerid“ toob vaikimisi iga päev kell 03:00 (serveri aja järgi) puuduvad markerid ja värskendab salvestatud markereid."
+      "value": "WeFlix salvestab lubatud teenusepakkujate, näiteks TheIntroDB, markerid. Ülesanne „Sünkrooni veebimarkerid“ toob vaikimisi iga päev kell 03:00 (serveri aja järgi) puuduvad markerid ja värskendab salvestatud markereid."
     }
   ],
   "web.setup.features.summaryNone": [
@@ -156274,7 +156274,7 @@
   "web.setup.library.deleteDescription": [
     {
       "type": 0,
-      "value": "Eemaldab meediakogu ja kõik, mida Silo selle kohta teada sai. Teie kettal olevaid faile ei puudutata."
+      "value": "Eemaldab meediakogu ja kõik, mida WeFlix selle kohta teada sai. Teie kettal olevaid faile ei puudutata."
     }
   ],
   "web.setup.library.deleteLabel": [
@@ -156338,7 +156338,7 @@
   "web.setup.library.lede": [
     {
       "type": 0,
-      "value": "Suunake Silo kaustadesse, kus teie failid asuvad. Iga meediakogu sisaldab üht tüüpi meediat ja seda skannitakse oma ajakava järgi."
+      "value": "Suunake WeFlix kaustadesse, kus teie failid asuvad. Iga meediakogu sisaldab üht tüüpi meediat ja seda skannitakse oma ajakava järgi."
     }
   ],
   "web.setup.library.listTitle": [
@@ -156520,7 +156520,7 @@
   "web.setup.playback.lede": [
     {
       "type": 0,
-      "value": "Kui seade ei saa faili sellisena esitada, teisendab Silo selle jooksvalt. GPU teeb selle odavaks; ilma selleta töötab see CPU-l."
+      "value": "Kui seade ei saa faili sellisena esitada, teisendab WeFlix selle jooksvalt. GPU teeb selle odavaks; ilma selleta töötab see CPU-l."
     }
   ],
   "web.setup.playback.pathsTitle": [
@@ -156556,7 +156556,7 @@
   "web.setup.playback.toneMapCaption": [
     {
       "type": 0,
-      "value": "Teisendab HDR-video SDR-iks ekraanidele, mis HDR-i näidata ei saa. Iga viis tuleb lubada, enne kui Silo seda kasutab."
+      "value": "Teisendab HDR-video SDR-iks ekraanidele, mis HDR-i näidata ei saa. Iga viis tuleb lubada, enne kui WeFlix seda kasutab."
     }
   ],
   "web.setup.playback.toneMapTitle": [
@@ -156588,7 +156588,7 @@
   "web.setup.playback.transcodingDescription": [
     {
       "type": 0,
-      "value": "Väärtusega „Väljas“ videot kunagi ümber ei kodeerita. Silo pakib failid siiski ümber ja teisendab heli seadmete jaoks, mis seda vajavad."
+      "value": "Väärtusega „Väljas“ videot kunagi ümber ei kodeerita. WeFlix pakib failid siiski ümber ja teisendab heli seadmete jaoks, mis seda vajavad."
     }
   ],
   "web.setup.playback.transcodingLabel": [
@@ -156714,7 +156714,7 @@
   "web.setup.server.trustedProxiesDescription": [
     {
       "type": 0,
-      "value": "Silo loeb kliendi tegeliku aadressi nendest puhverserverite vahemikest. Jätke tühjaks, et usaldada ainult privaatvõrke."
+      "value": "WeFlix loeb kliendi tegeliku aadressi nendest puhverserverite vahemikest. Jätke tühjaks, et usaldada ainult privaatvõrke."
     }
   ],
   "web.setup.server.trustedProxiesLabel": [
@@ -156732,7 +156732,7 @@
   "web.setup.storage.applyingBody": [
     {
       "type": 0,
-      "value": "Silo taaskäivitub, et kasutada uut salvestusruumi. Seadistamine jätkub, kui Silo on taas töös."
+      "value": "WeFlix taaskäivitub, et kasutada uut salvestusruumi. Seadistamine jätkub, kui WeFlix on taas töös."
     }
   ],
   "web.setup.storage.applyingTitle": [
@@ -156768,7 +156768,7 @@
   "web.setup.storage.backendDescription": [
     {
       "type": 0,
-      "value": "Koht, kus Silo hoiab pildimaterjali, subtiitreid ja muid meediakogu faile."
+      "value": "Koht, kus WeFlix hoiab pildimaterjali, subtiitreid ja muid meediakogu faile."
     }
   ],
   "web.setup.storage.backendLabel": [
@@ -156924,7 +156924,7 @@
   "web.setup.storage.privateLocked": [
     {
       "type": 0,
-      "value": "Lukustatud: Silo registreerib seadistatud privaatse bucketi käivitamisel, isegi kui see on tühi. Ka salvestatud meediakogu failid lukustavad selle asukoha. Muutke seda jaotises Haldus › Server › Salvestusruum."
+      "value": "Lukustatud: WeFlix registreerib seadistatud privaatse bucketi käivitamisel, isegi kui see on tühi. Ka salvestatud meediakogu failid lukustavad selle asukoha. Muutke seda jaotises Haldus › Server › Salvestusruum."
     }
   ],
   "web.setup.storage.privateTitle": [
@@ -157020,13 +157020,13 @@
   "web.setup.storage.restartSlowBody": [
     {
       "type": 0,
-      "value": "Silo käivitub ise uuesti ainult siis, kui Docker, Kubernetes või systemd on seadistatud seda taaskäivitama. Vastasel juhul käivitage Silo ise uuesti. Seadistamine jätkub, kui Silo on taas töös."
+      "value": "WeFlix käivitub ise uuesti ainult siis, kui Docker, Kubernetes või systemd on seadistatud seda taaskäivitama. Vastasel juhul käivitage WeFlix ise uuesti. Seadistamine jätkub, kui WeFlix on taas töös."
     }
   ],
   "web.setup.storage.restartSlowTitle": [
     {
       "type": 0,
-      "value": "Silo pole veel taaskäivitunud"
+      "value": "WeFlix pole veel taaskäivitunud"
     }
   ],
   "web.setup.storage.saveFailed": [
@@ -157150,7 +157150,7 @@
   "web.setup.subtitles.lede": [
     {
       "type": 0,
-      "value": "Kui failil pole subtiitreid soovitud keeles, saab Silo need hankida. Iga allikas vajab oma tasuta kontot või API-võtit."
+      "value": "Kui failil pole subtiitreid soovitud keeles, saab WeFlix need hankida. Iga allikas vajab oma tasuta kontot või API-võtit."
     }
   ],
   "web.setup.subtitles.listLoadFailed": [
@@ -158102,7 +158102,7 @@
   "web.subtitles.sync.failure.noAudio": [
     {
       "type": 0,
-      "value": "Selles videos pole heli, mida Silo saaks lugeda."
+      "value": "Selles videos pole heli, mida WeFlix saaks lugeda."
     }
   ],
   "web.subtitles.sync.failure.subtitleChanged": [
@@ -160488,7 +160488,7 @@
   "web.watchTogether.invite.body": [
     {
       "type": 0,
-      "value": "Avage see kutse Silo rakenduses või jätkake brauseris."
+      "value": "Avage see kutse WeFlix rakenduses või jätkake brauseris."
     }
   ],
   "web.watchTogether.invite.continueBrowser": [
@@ -160512,7 +160512,7 @@
   "web.watchTogether.invite.openApp": [
     {
       "type": 0,
-      "value": "Ava Silo rakenduses"
+      "value": "Ava WeFlix rakenduses"
     }
   ],
   "web.watchTogether.invite.title": [

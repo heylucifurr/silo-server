@@ -141,7 +141,7 @@ function makeInstallation(overrides: Partial<PluginInstallation> = {}): PluginIn
     enabled: true,
     runtime: { resident: false, state: "stopped", restart_count: 0 },
     source_kind: "silo",
-    repository_name: "Silo plugins",
+    repository_name: "WeFlix plugins",
     updates_paused: false,
     connection_check_supported: true,
     presentation: PRESENTATION,
@@ -175,7 +175,7 @@ function makeCatalogEntry(overrides: Partial<PluginCatalogEntry> = {}): PluginCa
     version: "0.1.1",
     archive_url: "https://example.com/manga",
     source_kind: "silo",
-    repository_name: "Silo plugins",
+    repository_name: "WeFlix plugins",
     presentation: { ...PRESENTATION, display_name: "Manga Metadata", setup_markdown: "" },
     capabilities: [{ type: "metadata_provider.v1", id: "manga", display_name: "Manga" }],
     global_config_schema: [
@@ -326,10 +326,10 @@ describe("AdminPluginDetail", () => {
       }),
     ]);
     catalogQuery = query([
-      makeCatalogEntry({ plugin_id: "silo.mdblist", repository_name: "Silo plugins" }),
+      makeCatalogEntry({ plugin_id: "silo.mdblist", repository_name: "WeFlix plugins" }),
     ]);
     renderPage();
-    expect(screen.queryByText("Silo plugins")).not.toBeInTheDocument();
+    expect(screen.queryByText("WeFlix plugins")).not.toBeInTheDocument();
     expect(screen.getAllByText("Unverified").length).toBeGreaterThan(0);
   });
 

@@ -2316,7 +2316,7 @@
   "settingsManifest.catalog.metadata_language.description": [
     {
       "type": 0,
-      "value": "Záložní jazyk, kterému Silo dává přednost u názvů, popisů a obrázků."
+      "value": "Záložní jazyk, kterému WeFlix dává přednost u názvů, popisů a obrázků."
     }
   ],
   "settingsManifest.catalog.metadata_language.label": [
@@ -2478,7 +2478,7 @@
   "settingsManifest.playback.audio_language.description": [
     {
       "type": 0,
-      "value": "Vyberte, kterému mluvenému jazyku má Silo dávat přednost."
+      "value": "Vyberte, kterému mluvenému jazyku má WeFlix dávat přednost."
     }
   ],
   "settingsManifest.playback.audio_language.label": [
@@ -2532,7 +2532,7 @@
   "settingsManifest.playback.auto_skip_intro.description": [
     {
       "type": 0,
-      "value": "Automaticky přeskočit úvody, pokud je Silo dokáže rozpoznat."
+      "value": "Automaticky přeskočit úvody, pokud je WeFlix dokáže rozpoznat."
     }
   ],
   "settingsManifest.playback.auto_skip_intro.label": [
@@ -2544,7 +2544,7 @@
   "settingsManifest.playback.auto_skip_recap.description": [
     {
       "type": 0,
-      "value": "Automaticky přeskočit shrnutí „v minulém díle“, pokud je Silo dokáže rozpoznat."
+      "value": "Automaticky přeskočit shrnutí „v minulém díle“, pokud je WeFlix dokáže rozpoznat."
     }
   ],
   "settingsManifest.playback.auto_skip_recap.label": [
@@ -2556,7 +2556,7 @@
   "settingsManifest.playback.buffering_quality_mode.description": [
     {
       "type": 0,
-      "value": "Co Silo udělá v režimu Auto, když se přehrávání opakovaně načítá. Před snížením ručně zvolené kvality se Silo vždy zeptá."
+      "value": "Co WeFlix udělá v režimu Auto, když se přehrávání opakovaně načítá. Před snížením ručně zvolené kvality se WeFlix vždy zeptá."
     }
   ],
   "settingsManifest.playback.buffering_quality_mode.label": [
@@ -2664,7 +2664,7 @@
   "settingsManifest.playback.intro_skip_mode.description": [
     {
       "type": 0,
-      "value": "Co Silo udělá, když začne úvod: nechá ho běžet, nabídne tlačítko Přeskočit úvod, nebo ho přeskočí a nabídne vrácení."
+      "value": "Co WeFlix udělá, když začne úvod: nechá ho běžet, nabídne tlačítko Přeskočit úvod, nebo ho přeskočí a nabídne vrácení."
     }
   ],
   "settingsManifest.playback.intro_skip_mode.label": [
@@ -2694,7 +2694,7 @@
   "settingsManifest.playback.max_bitrate_kbps.description": [
     {
       "type": 0,
-      "value": "Omezí, kolik šířky pásma smí přehrávání využít. Bez omezení vybere Silo hodnotu podle zvoleného rozlišení."
+      "value": "Omezí, kolik šířky pásma smí přehrávání využít. Bez omezení vybere WeFlix hodnotu podle zvoleného rozlišení."
     }
   ],
   "settingsManifest.playback.max_bitrate_kbps.label": [
@@ -2718,7 +2718,7 @@
   "settingsManifest.playback.preferred_quality.description": [
     {
       "type": 0,
-      "value": "Vyberte kvalitu, které má Silo dávat přednost."
+      "value": "Vyberte kvalitu, které má WeFlix dávat přednost."
     }
   ],
   "settingsManifest.playback.preferred_quality.label": [
@@ -2790,7 +2790,7 @@
   "settingsManifest.playback.show_marker_source.description": [
     {
       "type": 0,
-      "value": "Nad tlačítkem Přeskočit úvod zobrazí, odkud přeskočení pochází: z vlastní detekce Silo, od člověka, nebo od poskytovatele, který značku dodal."
+      "value": "Nad tlačítkem Přeskočit úvod zobrazí, odkud přeskočení pochází: z vlastní detekce WeFlix, od člověka, nebo od poskytovatele, který značku dodal."
     }
   ],
   "settingsManifest.playback.show_marker_source.label": [
@@ -2826,7 +2826,7 @@
   "settingsManifest.playback.subtitle_language.description": [
     {
       "type": 0,
-      "value": "Vyberte, kterému jazyku titulků má Silo dávat přednost."
+      "value": "Vyberte, kterému jazyku titulků má WeFlix dávat přednost."
     }
   ],
   "settingsManifest.playback.subtitle_language.label": [
@@ -2844,7 +2844,7 @@
   "settingsManifest.playback.subtitle_mode.description": [
     {
       "type": 0,
-      "value": "Kdy má Silo zapnout titulky."
+      "value": "Kdy má WeFlix zapnout titulky."
     }
   ],
   "settingsManifest.playback.subtitle_mode.label": [
@@ -3066,7 +3066,7 @@
   "settingsManifest.player.passout_threshold.description": [
     {
       "type": 0,
-      "value": "Kolik dílů se automaticky přehraje, než se Silo zeptá, zda se stále díváte. Při hodnotě 0 se nikdy nezeptá."
+      "value": "Kolik dílů se automaticky přehraje, než se WeFlix zeptá, zda se stále díváte. Při hodnotě 0 se nikdy nezeptá."
     }
   ],
   "settingsManifest.player.passout_threshold.label": [
@@ -3330,7 +3330,7 @@
   "settingsManifest.subtitle.matches_device.description": [
     {
       "type": 0,
-      "value": "Použít styl titulků operačního systému místo stylu Silo."
+      "value": "Použít styl titulků operačního systému místo stylu WeFlix."
     }
   ],
   "settingsManifest.subtitle.matches_device.label": [
@@ -3642,7 +3642,7 @@
   "settingsManifest.ui.theme.description": [
     {
       "type": 0,
-      "value": "Barevný motiv rozhraní Silo."
+      "value": "Barevný motiv rozhraní WeFlix."
     }
   ],
   "settingsManifest.ui.theme.label": [
@@ -5678,7 +5678,7 @@
   "web.admin.access.policy.baseline.intro": [
     {
       "type": 0,
-      "value": "Tato pravidla jsou součástí každého vydání Silo a platí vždy — aktualizace Silo je upraví, aniž by se dotkla vašich přepsání. Níže jsou shrnutí; závazná verze je zdrojový kód Rego pod každou kartou."
+      "value": "Tato pravidla jsou součástí každého vydání WeFlix a platí vždy — aktualizace WeFlix je upraví, aniž by se dotkla vašich přepsání. Níže jsou shrnutí; závazná verze je zdrojový kód Rego pod každou kartou."
     }
   ],
   "web.admin.access.policy.baseline.loadFailed": [
@@ -6218,7 +6218,7 @@
   "web.admin.access.policy.editor.disabledNote": [
     {
       "type": 0,
-      "value": "Tato výjimka je vypnutá: základní pravidla Silo platí beze změny, dokud ji znovu nezapnete v seznamu výjimek."
+      "value": "Tato výjimka je vypnutá: základní pravidla WeFlix platí beze změny, dokud ji znovu nezapnete v seznamu výjimek."
     }
   ],
   "web.admin.access.policy.editor.editsNotSaved": [
@@ -6812,7 +6812,7 @@
   "web.admin.access.policy.pipeline.baseline.title": [
     {
       "type": 0,
-      "value": "Silo určuje základ"
+      "value": "WeFlix určuje základ"
     }
   ],
   "web.admin.access.policy.pipeline.log.detail": [
@@ -7084,7 +7084,7 @@
   "web.admin.access.policy.subtitle": [
     {
       "type": 0,
-      "value": "Pravidla přístupu pro domácnost: co Silo ve výchozím stavu povoluje a kde to zpřísníte."
+      "value": "Pravidla přístupu pro domácnost: co WeFlix ve výchozím stavu povoluje a kde to zpřísníte."
     }
   ],
   "web.admin.access.policy.tab.baseline": [
@@ -10304,7 +10304,7 @@
   "web.admin.autoscan.activity.reason.noLibraryMatch": [
     {
       "type": 0,
-      "value": "Tuto cestu neobsahuje žádná složka knihovny Silo. Přidejte pro tento zdroj mapování cest nebo zkontrolujte složky knihovny."
+      "value": "Tuto cestu neobsahuje žádná složka knihovny WeFlix. Přidejte pro tento zdroj mapování cest nebo zkontrolujte složky knihovny."
     }
   ],
   "web.admin.autoscan.activity.reason.pathAmbiguous": [
@@ -10328,7 +10328,7 @@
   "web.admin.autoscan.activity.reason.pathNotInspectable": [
     {
       "type": 0,
-      "value": "Silo nemohlo tuto cestu prozkoumat."
+      "value": "WeFlix nemohlo tuto cestu prozkoumat."
     }
   ],
   "web.admin.autoscan.activity.reason.pathOutsideLibrary": [
@@ -10340,7 +10340,7 @@
   "web.admin.autoscan.activity.reason.pathPermissionDenied": [
     {
       "type": 0,
-      "value": "Silo nemá oprávnění číst tuto cestu."
+      "value": "WeFlix nemá oprávnění číst tuto cestu."
     }
   ],
   "web.admin.autoscan.activity.reason.pathRequired": [
@@ -11394,7 +11394,7 @@
   "web.admin.autoscan.connections.picker.reuseHelp": [
     {
       "type": 0,
-      "value": "Silo už tyto přihlašovací údaje má — není třeba je zadávat znovu."
+      "value": "WeFlix už tyto přihlašovací údaje má — není třeba je zadávat znovu."
     }
   ],
   "web.admin.autoscan.connections.picker.reuseOption": [
@@ -11446,7 +11446,7 @@
   "web.admin.autoscan.page.subtitle": [
     {
       "type": 0,
-      "value": "Silo znovu prohledá knihovnu, jakmile se něco změní, a nečeká na další naplánované skenování. Přidejte zdroj pro každou věc, kterou chcete sledovat."
+      "value": "WeFlix znovu prohledá knihovnu, jakmile se něco změní, a nečeká na další naplánované skenování. Přidejte zdroj pro každou věc, kterou chcete sledovat."
     }
   ],
   "web.admin.autoscan.page.switchLabel": [
@@ -11482,7 +11482,7 @@
   "web.admin.autoscan.pathMapping.poll.description": [
     {
       "type": 0,
-      "value": "Potřeba jen tehdy, když tento zdroj hlásí jiné cesty, než jaké vidí Silo, například když Sonarr běží v jiném kontejneru. Pokud se obě strany shodují, ponechte prázdné."
+      "value": "Potřeba jen tehdy, když tento zdroj hlásí jiné cesty, než jaké vidí WeFlix, například když Sonarr běží v jiném kontejneru. Pokud se obě strany shodují, ponechte prázdné."
     }
   ],
   "web.admin.autoscan.pathMapping.poll.empty": [
@@ -11586,7 +11586,7 @@
   "web.admin.autoscan.pathMapping.toLabel": [
     {
       "type": 0,
-      "value": "Cesta, kterou používá Silo"
+      "value": "Cesta, kterou používá WeFlix"
     }
   ],
   "web.admin.autoscan.pathMapping.webhook.description": [
@@ -11606,7 +11606,7 @@
     },
     {
       "type": 0,
-      "value": " – svou kořenovou složku, ne pracovní adresář klienta pro stahování. Pokud se tento kořen liší od cesty, kterou vidí Silo, namapujte ho zde. Stejná cesta na obou stranách? Zadejte ji dvakrát."
+      "value": " – svou kořenovou složku, ne pracovní adresář klienta pro stahování. Pokud se tento kořen liší od cesty, kterou vidí WeFlix, namapujte ho zde. Stejná cesta na obou stranách? Zadejte ji dvakrát."
     }
   ],
   "web.admin.autoscan.pathMapping.webhook.empty": [
@@ -11766,7 +11766,7 @@
   "web.admin.autoscan.rewrites.unmatched": [
     {
       "type": 0,
-      "value": "Bez shody v Silo ("
+      "value": "Bez shody v WeFlix ("
     },
     {
       "type": 1,
@@ -11786,7 +11786,7 @@
   "web.admin.autoscan.sourceDialog.addDescription": [
     {
       "type": 0,
-      "value": "Vyberte, co má Silo sledovat. Každý zdroj žádá jen to, co skutečně potřebuje."
+      "value": "Vyberte, co má WeFlix sledovat. Každý zdroj žádá jen to, co skutečně potřebuje."
     }
   ],
   "web.admin.autoscan.sourceDialog.addSource": [
@@ -11834,13 +11834,13 @@
   "web.admin.autoscan.sourceDialog.delivery.pollDescription": [
     {
       "type": 0,
-      "value": "Silo se ptá podle plánu. Funguje bez jakýchkoli změn na straně služby."
+      "value": "WeFlix se ptá podle plánu. Funguje bez jakýchkoli změn na straně služby."
     }
   ],
   "web.admin.autoscan.sourceDialog.delivery.pollTitle": [
     {
       "type": 0,
-      "value": "Silo kontroluje službu"
+      "value": "WeFlix kontroluje službu"
     }
   ],
   "web.admin.autoscan.sourceDialog.delivery.webhookDescription": [
@@ -11852,13 +11852,13 @@
   "web.admin.autoscan.sourceDialog.delivery.webhookTitle": [
     {
       "type": 0,
-      "value": "Služba informuje Silo"
+      "value": "Služba informuje WeFlix"
     }
   ],
   "web.admin.autoscan.sourceDialog.deliveryLabel": [
     {
       "type": 0,
-      "value": "Jak se má Silo dozvídat o změnách?"
+      "value": "Jak se má WeFlix dozvídat o změnách?"
     }
   ],
   "web.admin.autoscan.sourceDialog.editTitle": [
@@ -12030,7 +12030,7 @@
   "web.admin.autoscan.sourceDialog.pluginLabel": [
     {
       "type": 0,
-      "value": "Co má Silo sledovat?"
+      "value": "Co má WeFlix sledovat?"
     }
   ],
   "web.admin.autoscan.sourceDialog.problem.chooseServer": [
@@ -12856,7 +12856,7 @@
   "web.admin.autoscan.webhook.instructions.otherTriggers": [
     {
       "type": 0,
-      "value": "Všechny ostatní spouštěče nechte nezaškrtnuté – Silo je ignoruje."
+      "value": "Všechny ostatní spouštěče nechte nezaškrtnuté – WeFlix je ignoruje."
     }
   ],
   "web.admin.autoscan.webhook.instructions.pasteURL": [
@@ -12916,7 +12916,7 @@
     },
     {
       "type": 0,
-      "value": " – Silo testovací data přijme a zobrazí doručení u tohoto zdroje."
+      "value": " – WeFlix testovací data přijme a zobrazí doručení u tohoto zdroje."
     }
   ],
   "web.admin.autoscan.webhook.instructions.triggersStep": [
@@ -12978,19 +12978,19 @@
   "web.admin.autoscan.webhook.trigger.anyFileDelete": [
     {
       "type": 0,
-      "value": "Podle toho, co vaše služba nabízí – Silo pak může odebrat soubory, které jste smazali."
+      "value": "Podle toho, co vaše služba nabízí – WeFlix pak může odebrat soubory, které jste smazali."
     }
   ],
   "web.admin.autoscan.webhook.trigger.anyTitleDelete": [
     {
       "type": 0,
-      "value": "Podle toho, co vaše služba nabízí – Silo pak může odebrat tituly, které jste smazali i se soubory."
+      "value": "Podle toho, co vaše služba nabízí – WeFlix pak může odebrat tituly, které jste smazali i se soubory."
     }
   ],
   "web.admin.autoscan.webhook.trigger.episodeFileDelete": [
     {
       "type": 0,
-      "value": "Silo pak může odebrat smazané díly a nenechávat po nich neplatné položky."
+      "value": "WeFlix pak může odebrat smazané díly a nenechávat po nich neplatné položky."
     }
   ],
   "web.admin.autoscan.webhook.trigger.fileImport": [
@@ -13008,25 +13008,25 @@
   "web.admin.autoscan.webhook.trigger.movieDelete": [
     {
       "type": 0,
-      "value": "Silo pak může odebrat film, který jste smazali i s jeho soubory."
+      "value": "WeFlix pak může odebrat film, který jste smazali i s jeho soubory."
     }
   ],
   "web.admin.autoscan.webhook.trigger.movieFileDelete": [
     {
       "type": 0,
-      "value": "Silo pak může odebrat smazané filmy a nenechávat po nich neplatné položky."
+      "value": "WeFlix pak může odebrat smazané filmy a nenechávat po nich neplatné položky."
     }
   ],
   "web.admin.autoscan.webhook.trigger.rename": [
     {
       "type": 0,
-      "value": "Aktivuje se při přejmenování souborů, aby o ně Silo nepřišlo."
+      "value": "Aktivuje se při přejmenování souborů, aby o ně WeFlix nepřišlo."
     }
   ],
   "web.admin.autoscan.webhook.trigger.seriesDelete": [
     {
       "type": 0,
-      "value": "Silo pak může odebrat seriál, který jste smazali i s jeho soubory."
+      "value": "WeFlix pak může odebrat seriál, který jste smazali i s jeho soubory."
     }
   ],
   "web.admin.autoscan.webhook.triggerHint.listAnd": [
@@ -13176,7 +13176,7 @@
   "web.admin.backups.command.groupDescription": [
     {
       "type": 0,
-      "value": "Nahradí celou databázi, proto před spuštěním tohoto příkazu zastavte Silo."
+      "value": "Nahradí celou databázi, proto před spuštěním tohoto příkazu zastavte WeFlix."
     }
   ],
   "web.admin.backups.command.hintBucket": [
@@ -13254,7 +13254,7 @@
   "web.admin.backups.content.introDescription": [
     {
       "type": 0,
-      "value": "Každá kopie bude větší. Bez nich Silo znovu analyzuje řadu, až přibude její další díl."
+      "value": "Každá kopie bude větší. Bez nich WeFlix znovu analyzuje řadu, až přibude její další díl."
     }
   ],
   "web.admin.backups.content.subtitles": [
@@ -13922,7 +13922,7 @@
   "web.admin.backups.error.noAnswer": [
     {
       "type": 0,
-      "value": "Server neodpověděl. Zkontrolujte, že Silo běží, a zkuste to znovu."
+      "value": "Server neodpověděl. Zkontrolujte, že WeFlix běží, a zkuste to znovu."
     }
   ],
   "web.admin.backups.error.notFound": [
@@ -13934,7 +13934,7 @@
   "web.admin.backups.header.subtitle": [
     {
       "type": 0,
-      "value": "Silo každou noc ukládá svou databázi a soubory nahrané uživateli."
+      "value": "WeFlix každou noc ukládá svou databázi a soubory nahrané uživateli."
     }
   ],
   "web.admin.backups.header.title": [
@@ -14014,7 +14014,7 @@
   "web.admin.backups.key.explanation": [
     {
       "type": 0,
-      "value": "K obnovení zálohy je nutný SECRET_KEY tohoto serveru. Silo klíč nikdy nezobrazuje a nikde jinde jeho kopii neuchovává. Pokud klíč existuje jen v souboru .env tohoto serveru a disk selže, tyto zálohy nepůjde obnovit a nikdo je nezachrání."
+      "value": "K obnovení zálohy je nutný SECRET_KEY tohoto serveru. WeFlix klíč nikdy nezobrazuje a nikde jinde jeho kopii neuchovává. Pokud klíč existuje jen v souboru .env tohoto serveru a disk selže, tyto zálohy nepůjde obnovit a nikdo je nezachrání."
     }
   ],
   "web.admin.backups.key.heading": [
@@ -14456,7 +14456,7 @@
   "web.admin.backups.location.bucketDescription": [
     {
       "type": 0,
-      "value": "Používá soukromý bucket S3 serveru Silo (sdílený s avatary a diagnostickými balíčky) a zálohy šifruje vaším klíčem SECRET_KEY."
+      "value": "Používá soukromý bucket S3 serveru WeFlix (sdílený s avatary a diagnostickými balíčky) a zálohy šifruje vaším klíčem SECRET_KEY."
     }
   ],
   "web.admin.backups.location.change": [
@@ -14474,7 +14474,7 @@
   "web.admin.backups.location.localDescription": [
     {
       "type": 0,
-      "value": "Ve složce dat Silo na stejném disku jako databáze. Chrání před nepovedenými aktualizacemi a chybami, ne před selháním disku."
+      "value": "Ve složce dat WeFlix na stejném disku jako databáze. Chrání před nepovedenými aktualizacemi a chybami, ne před selháním disku."
     }
   ],
   "web.admin.backups.location.noneDescription": [
@@ -17378,7 +17378,7 @@
   "web.admin.backups.restore.choose.recoveryPoint": [
     {
       "type": 0,
-      "value": "Před jakoukoli změnou Silo uloží zálohu tohoto serveru v aktuálním stavu. Tato kopie slouží jako bod obnovy pro úplné obnovení."
+      "value": "Před jakoukoli změnou WeFlix uloží zálohu tohoto serveru v aktuálním stavu. Tato kopie slouží jako bod obnovy pro úplné obnovení."
     }
   ],
   "web.admin.backups.restore.choose.review": [
@@ -17486,7 +17486,7 @@
   "web.admin.backups.restore.choose.summaryHeading": [
     {
       "type": 0,
-      "value": "Silo provede"
+      "value": "WeFlix provede"
     }
   ],
   "web.admin.backups.restore.counts.blockedLong": [
@@ -18104,7 +18104,7 @@
   "web.admin.backups.restore.heading.withVersion": [
     {
       "type": 0,
-      "value": "s verzí Silo "
+      "value": "s verzí WeFlix "
     },
     {
       "type": 1,
@@ -20464,19 +20464,19 @@
   "web.admin.backups.restore.reason.ambiguousAccount": [
     {
       "type": 0,
-      "value": "Uživatelskému jménu nebo e-mailu odpovídá na tomto serveru více účtů, takže Silo nedokáže určit, o který jde."
+      "value": "Uživatelskému jménu nebo e-mailu odpovídá na tomto serveru více účtů, takže WeFlix nedokáže určit, o který jde."
     }
   ],
   "web.admin.backups.restore.reason.ambiguousName": [
     {
       "type": 0,
-      "value": "Tento název má na tomto serveru více kolekcí, takže Silo nedokáže určit, do které přidávat."
+      "value": "Tento název má na tomto serveru více kolekcí, takže WeFlix nedokáže určit, do které přidávat."
     }
   ],
   "web.admin.backups.restore.reason.ambiguousProfile": [
     {
       "type": 0,
-      "value": "Tento název má více profilů účtu na tomto serveru, takže Silo nedokáže určit, o který jde."
+      "value": "Tento název má více profilů účtu na tomto serveru, takže WeFlix nedokáže určit, o který jde."
     }
   ],
   "web.admin.backups.restore.reason.changedSincePreview": [
@@ -20974,7 +20974,7 @@
   "web.admin.backups.restore.review.duration": [
     {
       "type": 0,
-      "value": "Trvá asi minutu. Silo nejprve zálohuje tento server."
+      "value": "Trvá asi minutu. WeFlix nejprve zálohuje tento server."
     }
   ],
   "web.admin.backups.restore.review.leftOut": [
@@ -20998,7 +20998,7 @@
   "web.admin.backups.restore.review.refused": [
     {
       "type": 0,
-      "value": "Silo obnovení nespustilo. "
+      "value": "WeFlix obnovení nespustilo. "
     },
     {
       "type": 1,
@@ -21026,7 +21026,7 @@
   "web.admin.backups.restore.review.unauthenticated": [
     {
       "type": 0,
-      "value": "Silo nemůže potvrdit, že tato záloha nebyla změněna: byla zapsána s jiným SECRET_KEY, takže ji mohl změnit kdokoli s možností zápisu do jejího úložiště."
+      "value": "WeFlix nemůže potvrdit, že tato záloha nebyla změněna: byla zapsána s jiným SECRET_KEY, takže ji mohl změnit kdokoli s možností zápisu do jejího úložiště."
     }
   ],
   "web.admin.backups.restore.row.collectionAdds": [
@@ -21582,7 +21582,7 @@
   "web.admin.backups.restore.run.backsUpFirst": [
     {
       "type": 0,
-      "value": "Silo nejprve zálohuje tento server."
+      "value": "WeFlix nejprve zálohuje tento server."
     }
   ],
   "web.admin.backups.restore.run.canceled": [
@@ -21978,7 +21978,7 @@
   "web.admin.backups.restore.run.stopDescription": [
     {
       "type": 0,
-      "value": "Silo se zastaví po položce, kterou právě zpracovává. Již obnovené položky zůstanou obnovené a přehled je uvede. Stejné obnovení lze později bezpečně spustit znovu."
+      "value": "WeFlix se zastaví po položce, kterou právě zpracovává. Již obnovené položky zůstanou obnovené a přehled je uvede. Stejné obnovení lze později bezpečně spustit znovu."
     }
   ],
   "web.admin.backups.restore.run.stopTitle": [
@@ -22248,7 +22248,7 @@
   "web.admin.backups.restore.unverifiedBody": [
     {
       "type": 0,
-      "value": "Záloha byla nahrána, zapsána pod jiným klíčem SECRET_KEY nebo pochází z verze Silo, která nezaznamenala, co je k jejímu ověření potřeba. Kdokoli, kdo mohl soubor změnit, mohl změnit i to, co obnoví. Otevřete ji, jen pokud důvěřujete jejímu původu. Nastavení připojení k externím službám a nastavení pluginů se z ní nikdy neobnovují."
+      "value": "Záloha byla nahrána, zapsána pod jiným klíčem SECRET_KEY nebo pochází z verze WeFlix, která nezaznamenala, co je k jejímu ověření potřeba. Kdokoli, kdo mohl soubor změnit, mohl změnit i to, co obnoví. Otevřete ji, jen pokud důvěřujete jejímu původu. Nastavení připojení k externím službám a nastavení pluginů se z ní nikdy neobnovují."
     }
   ],
   "web.admin.backups.restore.unverifiedTitle": [
@@ -22604,7 +22604,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo uchovává nejnovější kopii."
+              "value": "WeFlix uchovává nejnovější kopii."
             }
           ]
         },
@@ -22612,7 +22612,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo uchovává "
+              "value": "WeFlix uchovává "
             },
             {
               "type": 1,
@@ -22628,7 +22628,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo uchovává "
+              "value": "WeFlix uchovává "
             },
             {
               "type": 1,
@@ -22644,7 +22644,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo uchovává "
+              "value": "WeFlix uchovává "
             },
             {
               "type": 1,
@@ -23452,7 +23452,7 @@
   "web.admin.backups.settings.loadFailed": [
     {
       "type": 0,
-      "value": "Nastavení záloh se nepodařilo načíst. Zkontrolujte, že Silo běží, a zkuste to znovu."
+      "value": "Nastavení záloh se nepodařilo načíst. Zkontrolujte, že WeFlix běží, a zkuste to znovu."
     }
   ],
   "web.admin.backups.settings.loading": [
@@ -23714,7 +23714,7 @@
   "web.admin.backups.table.siloVersion": [
     {
       "type": 0,
-      "value": "Verze Silo"
+      "value": "Verze WeFlix"
     }
   ],
   "web.admin.backups.table.size": [
@@ -23846,7 +23846,7 @@
   "web.admin.backups.upload.description": [
     {
       "type": 0,
-      "value": "Použijte soubor sady pro obnovení. Získáte ho tlačítkem Stáhnout na stránce Zálohy libovolného serveru Silo."
+      "value": "Použijte soubor sady pro obnovení. Získáte ho tlačítkem Stáhnout na stránce Zálohy libovolného serveru WeFlix."
     }
   ],
   "web.admin.backups.upload.drop": [
@@ -24072,7 +24072,7 @@
   "web.admin.backups.upload.noAnswer": [
     {
       "type": 0,
-      "value": "Server neodpověděl. Zkontrolujte, že Silo běží."
+      "value": "Server neodpověděl. Zkontrolujte, že WeFlix běží."
     }
   ],
   "web.admin.backups.upload.noAnswerShort": [
@@ -24128,7 +24128,7 @@
     },
     {
       "type": 0,
-      "value": ", Silo "
+      "value": ", WeFlix "
     },
     {
       "type": 1,
@@ -24200,13 +24200,13 @@
   "web.admin.backups.upload.rejected.newerSiloTitle": [
     {
       "type": 0,
-      "value": "Záloha pochází z novější verze Silo"
+      "value": "Záloha pochází z novější verze WeFlix"
     }
   ],
   "web.admin.backups.upload.rejected.notRestoreSetBody": [
     {
       "type": 0,
-      "value": "Použijte soubor restore-set.tar získaný tlačítkem Stáhnout na stránce Zálohy serveru Silo."
+      "value": "Použijte soubor restore-set.tar získaný tlačítkem Stáhnout na stránce Zálohy serveru WeFlix."
     }
   ],
   "web.admin.backups.upload.rejected.notRestoreSetTitle": [
@@ -24380,7 +24380,7 @@
   "web.admin.backups.uploads.siloVersion": [
     {
       "type": 0,
-      "value": "Silo "
+      "value": "WeFlix "
     },
     {
       "type": 1,
@@ -26388,7 +26388,7 @@
   "web.admin.catalogMaintenance.import.exportJobHelp": [
     {
       "type": 0,
-      "value": "Silo načte vybraný seed přímo z nakonfigurovaného provozního bucketu S3."
+      "value": "WeFlix načte vybraný seed přímo z nakonfigurovaného provozního bucketu S3."
     }
   ],
   "web.admin.catalogMaintenance.import.filePathHelp": [
@@ -26478,7 +26478,7 @@
     },
     {
       "type": 0,
-      "value": ". Silo jej před importem stáhne na straně serveru."
+      "value": ". WeFlix jej před importem stáhne na straně serveru."
     }
   ],
   "web.admin.catalogMaintenance.import.remoteUrlLabel": [
@@ -28050,7 +28050,7 @@
             },
             {
               "type": 0,
-              "value": " se bude přihlašovat tímto účtem poskytovatele. Jako nouzový účet si ponechá heslo Silo."
+              "value": " se bude přihlašovat tímto účtem poskytovatele. Jako nouzový účet si ponechá heslo WeFlix."
             }
           ]
         },
@@ -28066,7 +28066,7 @@
             },
             {
               "type": 0,
-              "value": " se bude přihlašovat tímto účtem poskytovatele. Ponechá si i heslo Silo."
+              "value": " se bude přihlašovat tímto účtem poskytovatele. Ponechá si i heslo WeFlix."
             }
           ]
         },
@@ -28180,7 +28180,7 @@
   "web.admin.common.adminUserSignIn.link.subjectHint": [
     {
       "type": 0,
-      "value": "Přesné ID osoby u poskytovatele, jak ho ukládá Silo. OpenID Connect: vydavatel (issuer) a subjekt spojené znakem | (Entra ID: ID tenanta a ID objektu). LDAP: jedinečné ID v adresáři, například entryUUID nebo objectGUID. Silo nikdy nepáruje podle jména ani e-mailu."
+      "value": "Přesné ID osoby u poskytovatele, jak ho ukládá WeFlix. OpenID Connect: vydavatel (issuer) a subjekt spojené znakem | (Entra ID: ID tenanta a ID objektu). LDAP: jedinečné ID v adresáři, například entryUUID nebo objectGUID. WeFlix nikdy nepáruje podle jména ani e-mailu."
     }
   ],
   "web.admin.common.adminUserSignIn.link.subjectPlaceholder": [
@@ -28218,7 +28218,7 @@
     },
     {
       "type": 0,
-      "value": " se nemůže přihlásit heslem Silo."
+      "value": " se nemůže přihlásit heslem WeFlix."
     }
   ],
   "web.admin.common.adminUserSignIn.password.on": [
@@ -28232,7 +28232,7 @@
     },
     {
       "type": 0,
-      "value": " se může přihlásit heslem Silo."
+      "value": " se může přihlásit heslem WeFlix."
     }
   ],
   "web.admin.common.adminUserSignIn.password.set": [
@@ -28284,7 +28284,7 @@
     },
     {
       "type": 0,
-      "value": " nemůže přihlásit heslem Silo, dokud se znovu nezapne."
+      "value": " nemůže přihlásit heslem WeFlix, dokud se znovu nezapne."
     }
   ],
   "web.admin.common.adminUserSignIn.provider.notEnabled": [
@@ -28402,7 +28402,7 @@
           "value": [
             {
               "type": 0,
-              "value": " Klíče aplikace Silo účtu "
+              "value": " Klíče aplikace WeFlix účtu "
             },
             {
               "type": 1,
@@ -28418,7 +28418,7 @@
           "value": [
             {
               "type": 0,
-              "value": " Případné klíče aplikace Silo účtu "
+              "value": " Případné klíče aplikace WeFlix účtu "
             },
             {
               "type": 1,
@@ -28875,7 +28875,7 @@
     },
     {
       "type": 0,
-      "value": " dimenzích; Silo ukládá 1 až "
+      "value": " dimenzích; WeFlix ukládá 1 až "
     },
     {
       "type": 1,
@@ -28961,7 +28961,7 @@
     },
     {
       "type": 0,
-      "value": "; Silo ukládá nejvýše "
+      "value": "; WeFlix ukládá nejvýše "
     },
     {
       "type": 1,
@@ -29029,7 +29029,7 @@
   "web.admin.common.connectionCheck.result.speechNoTimestamps": [
     {
       "type": 0,
-      "value": "Model převodu řeči na text nevrací segmenty s časovými značkami, které Silo potřebuje k vytvoření titulků. Vyberte model, který podporuje časové značky segmentů, například whisper-1 od OpenAI."
+      "value": "Model převodu řeči na text nevrací segmenty s časovými značkami, které WeFlix potřebuje k vytvoření titulků. Vyberte model, který podporuje časové značky segmentů, například whisper-1 od OpenAI."
     }
   ],
   "web.admin.common.connectionCheck.result.speechNotFound": [
@@ -29157,13 +29157,13 @@
   "web.admin.common.connectionCheck.result.textAIUnreachable": [
     {
       "type": 0,
-      "value": "Silo se nepodařilo spojit s poskytovatelem textové AI. Zkontrolujte základní URL poskytovatele a to, zda se k němu tento server může připojit."
+      "value": "WeFlix se nepodařilo spojit s poskytovatelem textové AI. Zkontrolujte základní URL poskytovatele a to, zda se k němu tento server může připojit."
     }
   ],
   "web.admin.common.connectionCheck.result.textAIUnusableResponse": [
     {
       "type": 0,
-      "value": "Textový model vrátil odpověď, kterou Silo nemůže použít. Vyberte jiný model."
+      "value": "Textový model vrátil odpověď, kterou WeFlix nemůže použít. Vyberte jiný model."
     }
   ],
   "web.admin.common.deviceConnections.bufferingAction.accepted": [
@@ -31155,7 +31155,7 @@
   "web.admin.common.libraryEditor.boxSets.lookupNote": [
     {
       "type": 0,
-      "value": "Filmové série se zobrazí, jakmile Silo dohledá kolekce vašich filmů. To probíhá na pozadí po uložení."
+      "value": "Filmové série se zobrazí, jakmile WeFlix dohledá kolekce vašich filmů. To probíhá na pozadí po uložení."
     }
   ],
   "web.admin.common.libraryEditor.boxSets.minMovies": [
@@ -31583,7 +31583,7 @@
     },
     {
       "type": 0,
-      "value": " nemá pro seriál žádné díly, Silo místo toho použije pořadí poskytovatele "
+      "value": " nemá pro seriál žádné díly, WeFlix místo toho použije pořadí poskytovatele "
     },
     {
       "type": 1,
@@ -32137,7 +32137,7 @@
   "web.admin.common.libraryEditor.section.foldersDescription": [
     {
       "type": 0,
-      "value": "Silo v těchto složkách hledá média a sleduje v nich změny."
+      "value": "WeFlix v těchto složkách hledá média a sleduje v nich změny."
     }
   ],
   "web.admin.common.libraryEditor.section.general": [
@@ -33915,7 +33915,7 @@
   "web.admin.common.restartServer.confirmDescription": [
     {
       "type": 0,
-      "value": "Silo se vypne. Samo se znovu spustí, jen pokud ho restartuje správce služeb, například Docker nebo systemd; jinak ho spusťte znovu ručně. Aktivní streamy budou přerušeny."
+      "value": "WeFlix se vypne. Samo se znovu spustí, jen pokud ho restartuje správce služeb, například Docker nebo systemd; jinak ho spusťte znovu ručně. Aktivní streamy budou přerušeny."
     }
   ],
   "web.admin.common.restartServer.confirmTitle": [
@@ -33933,7 +33933,7 @@
   "web.admin.common.restartServer.shuttingDown": [
     {
       "type": 0,
-      "value": "Silo se kvůli restartu vypíná."
+      "value": "WeFlix se kvůli restartu vypíná."
     }
   ],
   "web.admin.common.scans.entireLibrary": [
@@ -41229,7 +41229,7 @@
   "web.admin.dashboard.widgets.serverResources.siloProcess": [
     {
       "type": 0,
-      "value": "Proces Silo"
+      "value": "Proces WeFlix"
     }
   ],
   "web.admin.dashboard.widgets.serverResources.title": [
@@ -45563,7 +45563,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Aplikace Silo v zařízení "
+              "value": "Aplikace WeFlix v zařízení "
             },
             {
               "type": 1,
@@ -45579,7 +45579,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Aplikace Silo v zařízení "
+              "value": "Aplikace WeFlix v zařízení "
             },
             {
               "type": 1,
@@ -45595,7 +45595,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Aplikace Silo v zařízení "
+              "value": "Aplikace WeFlix v zařízení "
             },
             {
               "type": 1,
@@ -45611,7 +45611,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Aplikace Silo v zařízení "
+              "value": "Aplikace WeFlix v zařízení "
             },
             {
               "type": 1,
@@ -45637,7 +45637,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Aplikace Silo v zařízení "
+              "value": "Aplikace WeFlix v zařízení "
             },
             {
               "type": 1,
@@ -45661,7 +45661,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Aplikace Silo v zařízení "
+              "value": "Aplikace WeFlix v zařízení "
             },
             {
               "type": 1,
@@ -45685,7 +45685,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Aplikace Silo v zařízení "
+              "value": "Aplikace WeFlix v zařízení "
             },
             {
               "type": 1,
@@ -45709,7 +45709,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Aplikace Silo v zařízení "
+              "value": "Aplikace WeFlix v zařízení "
             },
             {
               "type": 1,
@@ -46942,7 +46942,7 @@
     },
     {
       "type": 0,
-      "value": ". Při překročení limitu Silo maže soubory v mezipaměti dříve, od nejdéle nepoužitých. Soubory, na které zařízení ještě čeká, zůstanou."
+      "value": ". Při překročení limitu WeFlix maže soubory v mezipaměti dříve, od nejdéle nepoužitých. Soubory, na které zařízení ještě čeká, zůstanou."
     }
   ],
   "web.admin.downloads.location.budgetInput": [
@@ -51362,7 +51362,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Na soubor stále čeká zařízení. Pokud ho smažete, Silo ho pro tato zařízení připraví znovu. Chcete-li místo uvolnit natrvalo, zrušte raději stahování na kartě Kopie v zařízeních."
+              "value": "Na soubor stále čeká zařízení. Pokud ho smažete, WeFlix ho pro tato zařízení připraví znovu. Chcete-li místo uvolnit natrvalo, zrušte raději stahování na kartě Kopie v zařízeních."
             }
           ]
         },
@@ -51370,7 +51370,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Na soubory stále čekají zařízení. Pokud je smažete, Silo je pro tato zařízení připraví znovu. Chcete-li místo uvolnit natrvalo, zrušte raději stahování na kartě Kopie v zařízeních."
+              "value": "Na soubory stále čekají zařízení. Pokud je smažete, WeFlix je pro tato zařízení připraví znovu. Chcete-li místo uvolnit natrvalo, zrušte raději stahování na kartě Kopie v zařízeních."
             }
           ]
         },
@@ -51378,7 +51378,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Na soubory stále čekají zařízení. Pokud je smažete, Silo je pro tato zařízení připraví znovu. Chcete-li místo uvolnit natrvalo, zrušte raději stahování na kartě Kopie v zařízeních."
+              "value": "Na soubory stále čekají zařízení. Pokud je smažete, WeFlix je pro tato zařízení připraví znovu. Chcete-li místo uvolnit natrvalo, zrušte raději stahování na kartě Kopie v zařízeních."
             }
           ]
         },
@@ -51386,7 +51386,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Na soubory stále čekají zařízení. Pokud je smažete, Silo je pro tato zařízení připraví znovu. Chcete-li místo uvolnit natrvalo, zrušte raději stahování na kartě Kopie v zařízeních."
+              "value": "Na soubory stále čekají zařízení. Pokud je smažete, WeFlix je pro tato zařízení připraví znovu. Chcete-li místo uvolnit natrvalo, zrušte raději stahování na kartě Kopie v zařízeních."
             }
           ]
         }
@@ -53134,7 +53134,7 @@
   "web.admin.downloads.presentation.warning.untracked.body": [
     {
       "type": 0,
-      "value": "Silo o těchto souborech nemá záznam, takže je úklid nikdy neodstraní."
+      "value": "WeFlix o těchto souborech nemá záznam, takže je úklid nikdy neodstraní."
     }
   ],
   "web.admin.downloads.presentation.warning.untracked.title": [
@@ -53382,7 +53382,7 @@
   "web.admin.downloads.storage.card.recordsDrift": [
     {
       "type": 0,
-      "value": "Záznamy Silo uvádějí "
+      "value": "Záznamy WeFlix uvádějí "
     },
     {
       "type": 1,
@@ -53404,13 +53404,13 @@
   "web.admin.downloads.storage.card.recordsMatch": [
     {
       "type": 0,
-      "value": "Obsah disku odpovídá záznamům Silo"
+      "value": "Obsah disku odpovídá záznamům WeFlix"
     }
   ],
   "web.admin.downloads.storage.card.recordsMatchMeasured": [
     {
       "type": 0,
-      "value": "Obsah disku odpovídá záznamům Silo · změřeno "
+      "value": "Obsah disku odpovídá záznamům WeFlix · změřeno "
     },
     {
       "type": 1,
@@ -53420,7 +53420,7 @@
   "web.admin.downloads.storage.card.recordsUntracked": [
     {
       "type": 0,
-      "value": "Záznamy Silo uvádějí "
+      "value": "Záznamy WeFlix uvádějí "
     },
     {
       "type": 1,
@@ -53954,7 +53954,7 @@
   "web.admin.downloads.storage.stats.untrackedDetail": [
     {
       "type": 0,
-      "value": "není v záznamech Silo"
+      "value": "není v záznamech WeFlix"
     }
   ],
   "web.admin.downloads.storage.status.disabled": [
@@ -54006,7 +54006,7 @@
             },
             {
               "type": 0,
-              "value": " souboru. Silo nejprve znovu načte obsah adresáře a smaže jen soubory, které nepokrývá žádný záznam připraveného souboru a do kterých hodinu nic nezapisovalo."
+              "value": " souboru. WeFlix nejprve znovu načte obsah adresáře a smaže jen soubory, které nepokrývá žádný záznam připraveného souboru a do kterých hodinu nic nezapisovalo."
             }
           ]
         },
@@ -54030,7 +54030,7 @@
             },
             {
               "type": 0,
-              "value": " souborech. Silo nejprve znovu načte obsah adresáře a smaže jen soubory, které nepokrývá žádný záznam připraveného souboru a do kterých hodinu nic nezapisovalo."
+              "value": " souborech. WeFlix nejprve znovu načte obsah adresáře a smaže jen soubory, které nepokrývá žádný záznam připraveného souboru a do kterých hodinu nic nezapisovalo."
             }
           ]
         },
@@ -54054,7 +54054,7 @@
             },
             {
               "type": 0,
-              "value": " souboru. Silo nejprve znovu načte obsah adresáře a smaže jen soubory, které nepokrývá žádný záznam připraveného souboru a do kterých hodinu nic nezapisovalo."
+              "value": " souboru. WeFlix nejprve znovu načte obsah adresáře a smaže jen soubory, které nepokrývá žádný záznam připraveného souboru a do kterých hodinu nic nezapisovalo."
             }
           ]
         },
@@ -54078,7 +54078,7 @@
             },
             {
               "type": 0,
-              "value": " souborech. Silo nejprve znovu načte obsah adresáře a smaže jen soubory, které nepokrývá žádný záznam připraveného souboru a do kterých hodinu nic nezapisovalo."
+              "value": " souborech. WeFlix nejprve znovu načte obsah adresáře a smaže jen soubory, které nepokrývá žádný záznam připraveného souboru a do kterých hodinu nic nezapisovalo."
             }
           ]
         }
@@ -56072,7 +56072,7 @@
     },
     {
       "type": 0,
-      "value": " k uživateli a profilu Silo:"
+      "value": " k uživateli a profilu WeFlix:"
     }
   ],
   "web.admin.historyImport.discover.noMatches": [
@@ -56134,7 +56134,7 @@
   "web.admin.historyImport.discover.siloUser": [
     {
       "type": 0,
-      "value": "Uživatel Silo"
+      "value": "Uživatel WeFlix"
     }
   ],
   "web.admin.historyImport.discover.start": [
@@ -56346,7 +56346,7 @@
   "web.admin.historyImport.mappings.column.siloUser": [
     {
       "type": 0,
-      "value": "Uživatel Silo"
+      "value": "Uživatel WeFlix"
     }
   ],
   "web.admin.historyImport.mappings.column.sourceUser": [
@@ -56502,7 +56502,7 @@
   "web.admin.historyImport.page.subtitle": [
     {
       "type": 0,
-      "value": "Importujte historii sledování z externích serverů do profilů uživatelů Silo."
+      "value": "Importujte historii sledování z externích serverů do profilů uživatelů WeFlix."
     }
   ],
   "web.admin.historyImport.page.title": [
@@ -56520,7 +56520,7 @@
   "web.admin.historyImport.plexLimits.intro": [
     {
       "type": 0,
-      "value": "Silo čte historii přehrávání tohoto serveru, která zaznamenává každý titul, který někdo přehrál až do konce, a kdy. Nic jiného nevidí, proto se neimportuje:"
+      "value": "WeFlix čte historii přehrávání tohoto serveru, která zaznamenává každý titul, který někdo přehrál až do konce, a kdy. Nic jiného nevidí, proto se neimportuje:"
     }
   ],
   "web.admin.historyImport.plexLimits.markedWatched": [
@@ -57530,7 +57530,7 @@
   "web.admin.historyImport.tokenDialog.apiKeyIntro": [
     {
       "type": 0,
-      "value": "Tento klíč slouží k objevení uživatelů na serveru a k importu jejich historie sledování do Silo."
+      "value": "Tento klíč slouží k objevení uživatelů na serveru a k importu jejich historie sledování do WeFlix."
     }
   ],
   "web.admin.historyImport.tokenDialog.email": [
@@ -57794,7 +57794,7 @@
   "web.admin.homeRows.more.restoreHelp": [
     {
       "type": 0,
-      "value": "Vrátí na tuto stránku řádky, se kterými Silo začíná."
+      "value": "Vrátí na tuto stránku řádky, se kterými WeFlix začíná."
     }
   ],
   "web.admin.homeRows.more.select": [
@@ -58336,7 +58336,7 @@
     },
     {
       "type": 0,
-      "value": ": stránka mohla být obnovena, ale Silo to nedokázalo potvrdit. Načtěte ji znovu a zkontrolujte to."
+      "value": ": stránka mohla být obnovena, ale WeFlix to nedokázalo potvrdit. Načtěte ji znovu a zkontrolujte to."
     }
   ],
   "web.admin.homeRows.row.cantCopyToLibraries": [
@@ -60794,19 +60794,19 @@
   "web.admin.insights.devices.protocol.silo": [
     {
       "type": 0,
-      "value": "Aplikace Silo"
+      "value": "Aplikace WeFlix"
     }
   ],
   "web.admin.insights.devices.protocol.subtitle": [
     {
       "type": 0,
-      "value": "Relace z vlastních aplikací Silo a z aplikací připojených přes kompatibilitu s Jellyfin"
+      "value": "Relace z vlastních aplikací WeFlix a z aplikací připojených přes kompatibilitu s Jellyfin"
     }
   ],
   "web.admin.insights.devices.protocol.title": [
     {
       "type": 0,
-      "value": "Aplikace Silo vs. aplikace Jellyfin"
+      "value": "Aplikace WeFlix vs. aplikace Jellyfin"
     }
   ],
   "web.admin.insights.devices.protocol.total": [
@@ -63142,7 +63142,7 @@
   "web.admin.issues.settings.general.destinationDescription": [
     {
       "type": 0,
-      "value": "Silo vždy uchovává všechny problémy. Připojený tracker navíc dostane kopii a synchronizuje změny stavu."
+      "value": "WeFlix vždy uchovává všechny problémy. Připojený tracker navíc dostane kopii a synchronizuje změny stavu."
     }
   ],
   "web.admin.issues.settings.general.enabled": [
@@ -63166,7 +63166,7 @@
   "web.admin.issues.settings.general.siloOnly": [
     {
       "type": 0,
-      "value": "Pouze Silo"
+      "value": "Pouze WeFlix"
     }
   ],
   "web.admin.issues.settings.loadFailed": [
@@ -64066,7 +64066,7 @@
     },
     {
       "type": 0,
-      "value": " se s ním přestanou synchronizovat. Stávající problémy zůstanou v Silo i v trackeru."
+      "value": " se s ním přestanou synchronizovat. Stávající problémy zůstanou v WeFlix i v trackeru."
     }
   ],
   "web.admin.issues.trackers.deleteConfirm.title": [
@@ -64274,7 +64274,7 @@
   "web.admin.issues.trackers.empty": [
     {
       "type": 0,
-      "value": "Zatím žádné trackery. Problémy zůstávají v Silo."
+      "value": "Zatím žádné trackery. Problémy zůstávají v WeFlix."
     }
   ],
   "web.admin.issues.trackers.label": [
@@ -66366,7 +66366,7 @@
   "web.admin.libraries.toast.ignoredDescription": [
     {
       "type": 0,
-      "value": "Silo se ji už nebude pokoušet přiřadit. Obnovit ji můžete v zobrazení Ignorované."
+      "value": "WeFlix se ji už nebude pokoušet přiřadit. Obnovit ji můžete v zobrazení Ignorované."
     }
   ],
   "web.admin.libraries.toast.importFailed": [
@@ -66630,7 +66630,7 @@
   "web.admin.libraries.toast.restoredDescription": [
     {
       "type": 0,
-      "value": "Položka je zpět v seznamu nepřiřazených a Silo se ji znovu pokusí přiřadit."
+      "value": "Položka je zpět v seznamu nepřiřazených a WeFlix se ji znovu pokusí přiřadit."
     }
   ],
   "web.admin.libraries.toast.rootOverrideRemoveFailed": [
@@ -66736,7 +66736,7 @@
   "web.admin.libraries.unmatched.ignoreTitle": [
     {
       "type": 0,
-      "value": "Označit tuto položku jako záměrně nepřiřazenou: Silo ji přestane zkoušet přiřadit a přesune ji do zobrazení Ignorované"
+      "value": "Označit tuto položku jako záměrně nepřiřazenou: WeFlix ji přestane zkoušet přiřadit a přesune ji do zobrazení Ignorované"
     }
   ],
   "web.admin.libraries.unmatched.restore": [
@@ -66758,7 +66758,7 @@
   "web.admin.libraries.unmatched.restoreTitle": [
     {
       "type": 0,
-      "value": "Vrátit tuto položku do seznamu nepřiřazených, aby se ji Silo znovu pokusilo přiřadit"
+      "value": "Vrátit tuto položku do seznamu nepřiřazených, aby se ji WeFlix znovu pokusilo přiřadit"
     }
   ],
   "web.admin.libraries.unmatched.searchAwaiting": [
@@ -70624,13 +70624,13 @@
   "web.admin.nodes.process.residentLabel": [
     {
       "type": 0,
-      "value": "RAM procesu Silo"
+      "value": "RAM procesu WeFlix"
     }
   ],
   "web.admin.nodes.process.residentTitle": [
     {
       "type": 0,
-      "value": "Rezidentní paměť tohoto procesu Silo včetně nativních alokací a sdílených mapování. Paměť podřízených procesů se počítá zvlášť; odečtením haldy Go nezískáte přesnou nativní paměť."
+      "value": "Rezidentní paměť tohoto procesu WeFlix včetně nativních alokací a sdílených mapování. Paměť podřízených procesů se počítá zvlášť; odečtením haldy Go nezískáte přesnou nativní paměť."
     }
   ],
   "web.admin.nodes.process.unmeasured": [
@@ -71446,7 +71446,7 @@
   "web.admin.plugins.catalog.groupSilo": [
     {
       "type": 0,
-      "value": "Vytvořeno týmem Silo"
+      "value": "Vytvořeno týmem WeFlix"
     }
   ],
   "web.admin.plugins.catalog.noMatches": [
@@ -71464,7 +71464,7 @@
   "web.admin.plugins.communityCatalog.description": [
     {
       "type": 0,
-      "value": "Správci projektu Silo tyto pluginy zkontrolovali, zda fungují podle popisu a jsou bezpečné pro zdokumentované použití. Nadále je však udržují a podporují přispěvatelé z komunity."
+      "value": "Správci projektu WeFlix tyto pluginy zkontrolovali, zda fungují podle popisu a jsou bezpečné pro zdokumentované použití. Nadále je však udržují a podporují přispěvatelé z komunity."
     }
   ],
   "web.admin.plugins.communityCatalog.hideConfirm": [
@@ -71825,7 +71825,7 @@
   "web.admin.plugins.detail.notFoundDescription": [
     {
       "type": 0,
-      "value": "Tento plugin není nainstalovaný a není v žádném katalogu, který Silo vidí."
+      "value": "Tento plugin není nainstalovaný a není v žádném katalogu, který WeFlix vidí."
     }
   ],
   "web.admin.plugins.detail.notFoundTitle": [
@@ -71865,7 +71865,7 @@
     },
     {
       "type": 0,
-      "value": " Schválené komunitní pluginy jsou vypnuté, takže Silo nehledá nové verze pluginu "
+      "value": " Schválené komunitní pluginy jsou vypnuté, takže WeFlix nehledá nové verze pluginu "
     },
     {
       "type": 1,
@@ -71945,7 +71945,7 @@
     },
     {
       "type": 0,
-      "value": " je zakázaný, takže Silo nehledá nové verze pluginu "
+      "value": " je zakázaný, takže WeFlix nehledá nové verze pluginu "
     },
     {
       "type": 1,
@@ -72017,7 +72017,7 @@
     },
     {
       "type": 0,
-      "value": " Jeho repozitář je zakázaný, takže Silo nehledá nové verze pluginu "
+      "value": " Jeho repozitář je zakázaný, takže WeFlix nehledá nové verze pluginu "
     },
     {
       "type": 1,
@@ -72139,7 +72139,7 @@
             },
             {
               "type": 0,
-              "value": " Silo ho restartovalo "
+              "value": " WeFlix ho restartovalo "
             },
             {
               "type": 1,
@@ -72173,7 +72173,7 @@
             },
             {
               "type": 0,
-              "value": " Silo ho restartovalo "
+              "value": " WeFlix ho restartovalo "
             },
             {
               "type": 1,
@@ -72207,7 +72207,7 @@
             },
             {
               "type": 0,
-              "value": " Silo ho restartovalo "
+              "value": " WeFlix ho restartovalo "
             },
             {
               "type": 1,
@@ -72241,7 +72241,7 @@
             },
             {
               "type": 0,
-              "value": " Silo ho restartovalo "
+              "value": " WeFlix ho restartovalo "
             },
             {
               "type": 1,
@@ -72285,7 +72285,7 @@
             },
             {
               "type": 0,
-              "value": " Silo ho restartovalo "
+              "value": " WeFlix ho restartovalo "
             },
             {
               "type": 1,
@@ -72327,7 +72327,7 @@
             },
             {
               "type": 0,
-              "value": " Silo ho restartovalo "
+              "value": " WeFlix ho restartovalo "
             },
             {
               "type": 1,
@@ -72369,7 +72369,7 @@
             },
             {
               "type": 0,
-              "value": " Silo ho restartovalo "
+              "value": " WeFlix ho restartovalo "
             },
             {
               "type": 1,
@@ -72411,7 +72411,7 @@
             },
             {
               "type": 0,
-              "value": " Silo ho restartovalo "
+              "value": " WeFlix ho restartovalo "
             },
             {
               "type": 1,
@@ -72463,7 +72463,7 @@
             },
             {
               "type": 0,
-              "value": " Silo ho restartovalo "
+              "value": " WeFlix ho restartovalo "
             },
             {
               "type": 1,
@@ -72497,7 +72497,7 @@
             },
             {
               "type": 0,
-              "value": " Silo ho restartovalo "
+              "value": " WeFlix ho restartovalo "
             },
             {
               "type": 1,
@@ -72531,7 +72531,7 @@
             },
             {
               "type": 0,
-              "value": " Silo ho restartovalo "
+              "value": " WeFlix ho restartovalo "
             },
             {
               "type": 1,
@@ -72565,7 +72565,7 @@
             },
             {
               "type": 0,
-              "value": " Silo ho restartovalo "
+              "value": " WeFlix ho restartovalo "
             },
             {
               "type": 1,
@@ -72603,7 +72603,7 @@
     },
     {
       "type": 0,
-      "value": " Silo to zkusí znovu, až bude plugin příště potřebovat."
+      "value": " WeFlix to zkusí znovu, až bude plugin příště potřebovat."
     }
   ],
   "web.admin.plugins.detail.tierNotice": [
@@ -72639,7 +72639,7 @@
   "web.admin.plugins.detail.uninstallDescription": [
     {
       "type": 0,
-      "value": "Silo plugin zastaví a poté odebere jeho instalaci, konfiguraci a nainstalované soubory. Tuto akci nelze vrátit zpět."
+      "value": "WeFlix plugin zastaví a poté odebere jeho instalaci, konfiguraci a nainstalované soubory. Tuto akci nelze vrátit zpět."
     }
   ],
   "web.admin.plugins.detail.uninstallMenu": [
@@ -73287,7 +73287,7 @@
   "web.admin.plugins.page.subtitle": [
     {
       "type": 0,
-      "value": "Do Silo přidejte zdroje metadat, značky přehrávání, směrování žádostí a synchronizaci sledování."
+      "value": "Do WeFlix přidejte zdroje metadat, značky přehrávání, směrování žádostí a synchronizaci sledování."
     }
   ],
   "web.admin.plugins.page.title": [
@@ -73601,13 +73601,13 @@
   "web.admin.plugins.repositories.description": [
     {
       "type": 0,
-      "value": "Kde Silo hledá pluginy."
+      "value": "Kde WeFlix hledá pluginy."
     }
   ],
   "web.admin.plugins.repositories.dialogDescription": [
     {
       "type": 0,
-      "value": "Pro automatické aktualizace přidejte URL indexu katalogu Silo nebo přímo repozitář pluginu na GitHubu, GitLabu, Forgejo nebo Gitea."
+      "value": "Pro automatické aktualizace přidejte URL indexu katalogu WeFlix nebo přímo repozitář pluginu na GitHubu, GitLabu, Forgejo nebo Gitea."
     }
   ],
   "web.admin.plugins.repositories.disable": [
@@ -73653,7 +73653,7 @@
   "web.admin.plugins.repositories.forgeHint": [
     {
       "type": 0,
-      "value": "Silo čte vydání obsahující binární soubory pro platformy (například plugin-linux-amd64), checksums.txt a manifest.json (připojený k vydání nebo uložený v repozitáři u značky vydání)."
+      "value": "WeFlix čte vydání obsahující binární soubory pro platformy (například plugin-linux-amd64), checksums.txt a manifest.json (připojený k vydání nebo uložený v repozitáři u značky vydání)."
     }
   ],
   "web.admin.plugins.repositories.heading": [
@@ -73671,7 +73671,7 @@
   "web.admin.plugins.repositories.managed": [
     {
       "type": 0,
-      "value": "Spravováno systémem Silo"
+      "value": "Spravováno systémem WeFlix"
     }
   ],
   "web.admin.plugins.repositories.name": [
@@ -73949,7 +73949,7 @@
   "web.admin.plugins.source.approvedCommunityNotice": [
     {
       "type": 0,
-      "value": "Správci projektu Silo ověřili, že funguje podle popisu a je bezpečný pro zdokumentované použití. Udržuje a podporuje ho jeho autor, nikoli projekt Silo."
+      "value": "Správci projektu WeFlix ověřili, že funguje podle popisu a je bezpečný pro zdokumentované použití. Udržuje a podporuje ho jeho autor, nikoli projekt WeFlix."
     }
   ],
   "web.admin.plugins.source.external": [
@@ -73961,13 +73961,13 @@
   "web.admin.plugins.source.externalNotice": [
     {
       "type": 0,
-      "value": "Silo tento plugin nezkontrolovalo. Pochází z vámi přidaného repozitáře, proto ho spouštějte, jen pokud jeho zdroji důvěřujete."
+      "value": "WeFlix tento plugin nezkontrolovalo. Pochází z vámi přidaného repozitáře, proto ho spouštějte, jen pokud jeho zdroji důvěřujete."
     }
   ],
   "web.admin.plugins.source.silo": [
     {
       "type": 0,
-      "value": "Spravováno projektem Silo"
+      "value": "Spravováno projektem WeFlix"
     }
   ],
   "web.admin.plugins.source.unverified": [
@@ -73979,7 +73979,7 @@
   "web.admin.plugins.source.unverifiedNotice": [
     {
       "type": 0,
-      "value": "Není propojen s žádným z vašich katalogů, takže ho Silo nemůže ověřit ani u něj kontrolovat aktualizace. Spouštějte ho, jen pokud jeho zdroji důvěřujete. Chcete-li ho aktualizovat, nahrajte novou verzi."
+      "value": "Není propojen s žádným z vašich katalogů, takže ho WeFlix nemůže ověřit ani u něj kontrolovat aktualizace. Spouštějte ho, jen pokud jeho zdroji důvěřujete. Chcete-li ho aktualizovat, nahrajte novou verzi."
     }
   ],
   "web.admin.plugins.status.missing": [
@@ -74497,7 +74497,7 @@
   "web.admin.recommendations.external.skipNoLock": [
     {
       "type": 0,
-      "value": "Nejprve spusťte úlohu Embeddingy, aby měl server Silo k dispozici vektory knihovny pro porovnání."
+      "value": "Nejprve spusťte úlohu Embeddingy, aby měl server WeFlix k dispozici vektory knihovny pro porovnání."
     }
   ],
   "web.admin.recommendations.external.skipNoProvider": [
@@ -75011,7 +75011,7 @@
   "web.admin.recommendations.lock.body": [
     {
       "type": 0,
-      "value": "Silo se uzamkne na první použitý model embeddingů, aby všechny uložené embeddingy zůstaly kompatibilní."
+      "value": "WeFlix se uzamkne na první použitý model embeddingů, aby všechny uložené embeddingy zůstaly kompatibilní."
     }
   ],
   "web.admin.recommendations.lock.model": [
@@ -77561,7 +77561,7 @@
   "web.admin.requests.discoverPage.notice.default": [
     {
       "type": 0,
-      "value": "Toto je výchozí rozvržení, které se řídí výchozím nastavením Silo, dokud ho nezměníte."
+      "value": "Toto je výchozí rozvržení, které se řídí výchozím nastavením WeFlix, dokud ho nezměníte."
     }
   ],
   "web.admin.requests.discoverPage.notice.full": [
@@ -77673,13 +77673,13 @@
   "web.admin.requests.discoverPage.restore.description": [
     {
       "type": 0,
-      "value": "Stránka Objevovat se všem vrátí k řádkům, se kterými Silo začíná."
+      "value": "Stránka Objevovat se všem vrátí k řádkům, se kterými WeFlix začíná."
     }
   ],
   "web.admin.requests.discoverPage.restore.followsDefaults": [
     {
       "type": 0,
-      "value": "Stránka se znovu řídí výchozím nastavením Silo, dokud ji nezměníte."
+      "value": "Stránka se znovu řídí výchozím nastavením WeFlix, dokud ji nezměníte."
     }
   ],
   "web.admin.requests.discoverPage.restore.title": [
@@ -78953,7 +78953,7 @@
   "web.admin.requests.rowDialog.tmdbListLinkHelp": [
     {
       "type": 0,
-      "value": "Vložte veřejný seznam z themoviedb.org. Silo ho znovu načítá přibližně každých 12 hodin."
+      "value": "Vložte veřejný seznam z themoviedb.org. WeFlix ho znovu načítá přibližně každých 12 hodin."
     }
   ],
   "web.admin.requests.target.failed": [
@@ -79859,7 +79859,7 @@
   "web.admin.sessions.playback.toast.pauseFallback": [
     {
       "type": 0,
-      "value": "Příkaz Pozastavit se nepodařilo doručit přímo do přehrávače. Silo místo toho relaci brzy ukončí."
+      "value": "Příkaz Pozastavit se nepodařilo doručit přímo do přehrávače. WeFlix místo toho relaci brzy ukončí."
     }
   ],
   "web.admin.sessions.playback.toast.pauseSent": [
@@ -79909,7 +79909,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Vaše dřívější žádost o pozastavení už byla přijata. Silo se nepodařilo spojit s přehrávačem a naplánovalo ukončení relace. Chcete-li odeslat nový příkaz, zvolte znovu Pozastavit."
+              "value": "Vaše dřívější žádost o pozastavení už byla přijata. WeFlix se nepodařilo spojit s přehrávačem a naplánovalo ukončení relace. Chcete-li odeslat nový příkaz, zvolte znovu Pozastavit."
             }
           ]
         },
@@ -79917,7 +79917,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Vaše dřívější žádost o pokračování už byla přijata. Silo se nepodařilo spojit s přehrávačem a naplánovalo ukončení relace. Chcete-li odeslat nový příkaz, zvolte znovu Pokračovat."
+              "value": "Vaše dřívější žádost o pokračování už byla přijata. WeFlix se nepodařilo spojit s přehrávačem a naplánovalo ukončení relace. Chcete-li odeslat nový příkaz, zvolte znovu Pokračovat."
             }
           ]
         },
@@ -79925,7 +79925,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Vaše dřívější žádost o zastavení už byla přijata. Silo se nepodařilo spojit s přehrávačem a naplánovalo ukončení relace. Chcete-li odeslat nový příkaz, zvolte znovu Zastavit."
+              "value": "Vaše dřívější žádost o zastavení už byla přijata. WeFlix se nepodařilo spojit s přehrávačem a naplánovalo ukončení relace. Chcete-li odeslat nový příkaz, zvolte znovu Zastavit."
             }
           ]
         }
@@ -79935,7 +79935,7 @@
   "web.admin.sessions.playback.toast.resumeFallback": [
     {
       "type": 0,
-      "value": "Příkaz Pokračovat se nepodařilo doručit přímo do přehrávače. Silo místo toho relaci brzy ukončí."
+      "value": "Příkaz Pokračovat se nepodařilo doručit přímo do přehrávače. WeFlix místo toho relaci brzy ukončí."
     }
   ],
   "web.admin.sessions.playback.toast.resumeSent": [
@@ -79947,7 +79947,7 @@
   "web.admin.sessions.playback.toast.stopFallback": [
     {
       "type": 0,
-      "value": "Příkaz Zastavit se nepodařilo doručit přímo do přehrávače. Silo místo toho relaci brzy ukončí."
+      "value": "Příkaz Zastavit se nepodařilo doručit přímo do přehrávače. WeFlix místo toho relaci brzy ukončí."
     }
   ],
   "web.admin.sessions.playback.toast.stopSent": [
@@ -79959,7 +79959,7 @@
   "web.admin.sessions.playback.toast.terminateFallback": [
     {
       "type": 0,
-      "value": "Příkaz Ukončit se nepodařilo doručit přímo do přehrávače. Silo místo toho relaci brzy ukončí."
+      "value": "Příkaz Ukončit se nepodařilo doručit přímo do přehrávače. WeFlix místo toho relaci brzy ukončí."
     }
   ],
   "web.admin.sessions.playback.toast.terminateReceipt": [
@@ -80201,7 +80201,7 @@
   "web.admin.settings.ai.chatgptConnection.deadline": [
     {
       "type": 0,
-      "value": "Dokončete to do deseti minut. Silo bezpečně uloží přihlašovací údaje připojeného účtu na váš server."
+      "value": "Dokončete to do deseti minut. WeFlix bezpečně uloží přihlašovací údaje připojeného účtu na váš server."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.dialogDescription": [
@@ -80257,7 +80257,7 @@
   "web.admin.settings.ai.chatgptConnection.disconnectedLocally": [
     {
       "type": 0,
-      "value": "Odebráno ze systému Silo, ale ChatGPT nemohl potvrdit odpojení. Zkontrolujte nastavení využití ChatGPT a přístup tam odvolejte."
+      "value": "Odebráno ze systému WeFlix, ale ChatGPT nemohl potvrdit odpojení. Zkontrolujte nastavení využití ChatGPT a přístup tam odvolejte."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.gotIt": [
@@ -80349,7 +80349,7 @@
   "web.admin.settings.ai.chatgptConnection.step1": [
     {
       "type": 0,
-      "value": "Otevřete ChatGPT a povolte Silo používat váš plán."
+      "value": "Otevřete ChatGPT a povolte WeFlix používat váš plán."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.step2": [
@@ -80389,7 +80389,7 @@
   "web.admin.settings.ai.chatgptConnection.welcomeDescription": [
     {
       "type": 0,
-      "value": "Způsobilé textové požadavky AI v systému Silo používají váš plán ChatGPT. Přístup systému Silo a limity využití můžete spravovat v nastavení ChatGPT."
+      "value": "Způsobilé textové požadavky AI v systému WeFlix používají váš plán ChatGPT. Přístup systému WeFlix a limity využití můžete spravovat v nastavení ChatGPT."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.welcomeTitle": [
@@ -80829,7 +80829,7 @@
   "web.admin.settings.ai.providers.baseUrlLocal": [
     {
       "type": 0,
-      "value": "Použijte adresu URL, na kterou Silo dosáhne. V Dockeru odkazuje localhost na samotný kontejner Silo."
+      "value": "Použijte adresu URL, na kterou WeFlix dosáhne. V Dockeru odkazuje localhost na samotný kontejner WeFlix."
     }
   ],
   "web.admin.settings.ai.providers.baseUrlProxy": [
@@ -82015,7 +82015,7 @@
   "web.admin.settings.appearance.restoreDialog.description": [
     {
       "type": 0,
-      "value": "Obnoví výchozí nastavení odznaků pro celý server na vestavěné hodnoty Silo. Hlavní přepínač odznaků zůstane beze změny a nic se neprojeví, dokud změny neuložíte."
+      "value": "Obnoví výchozí nastavení odznaků pro celý server na vestavěné hodnoty WeFlix. Hlavní přepínač odznaků zůstane beze změny a nic se neprojeví, dokud změny neuložíte."
     }
   ],
   "web.admin.settings.appearance.restoreDialog.title": [
@@ -82213,7 +82213,7 @@
   "web.admin.settings.compatibilityProxies.advanced.webDirDescription": [
     {
       "type": 0,
-      "value": "Výchozí je složka spravovaná systémem Silo."
+      "value": "Výchozí je složka spravovaná systémem WeFlix."
     }
   ],
   "web.admin.settings.compatibilityProxies.advanced.webVersion": [
@@ -82823,7 +82823,7 @@
   "web.admin.settings.email.mailServerDescription": [
     {
       "type": 0,
-      "value": "Silo přes něj odesílá pozvánky, obnovení hesla a e-mailová oznámení."
+      "value": "WeFlix přes něj odesílá pozvánky, obnovení hesla a e-mailová oznámení."
     }
   ],
   "web.admin.settings.email.password": [
@@ -82991,7 +82991,7 @@
   "web.admin.settings.general.network.lanDiscovery.description": [
     {
       "type": 0,
-      "value": "Umožňuje aplikacím Silo ve stejné síti najít tento server automaticky. Vyžaduje síť s podporou multicastu (v Dockeru použijte režim host, ne výchozí bridge)."
+      "value": "Umožňuje aplikacím WeFlix ve stejné síti najít tento server automaticky. Vyžaduje síť s podporou multicastu (v Dockeru použijte režim host, ne výchozí bridge)."
     }
   ],
   "web.admin.settings.general.network.lanDiscovery.label": [
@@ -83015,7 +83015,7 @@
   "web.admin.settings.general.network.publicUrl.description": [
     {
       "type": 0,
-      "value": "Adresa HTTPS pro přístup k serveru Silo. Je potřeba pro připojení WebSocket, přesměrování při přihlášení a odkazy v e-mailech."
+      "value": "Adresa HTTPS pro přístup k serveru WeFlix. Je potřeba pro připojení WebSocket, přesměrování při přihlášení a odkazy v e-mailech."
     }
   ],
   "web.admin.settings.general.network.publicUrl.label": [
@@ -83617,7 +83617,7 @@
   "web.admin.settings.invitations.create.emailOptionBody": [
     {
       "type": 0,
-      "value": "Silo pošle odkaz e-mailem. Můžete ho také zkopírovat."
+      "value": "WeFlix pošle odkaz e-mailem. Můžete ho také zkopírovat."
     }
   ],
   "web.admin.settings.invitations.create.emailOptionUnavailable": [
@@ -84581,7 +84581,7 @@
   "web.admin.settings.lib.externalSignIn.checkStatus.unavailable": [
     {
       "type": 0,
-      "value": "Poskytovatele se nepodařilo kontaktovat; Silo to zkusí znovu při příštím obnovení"
+      "value": "Poskytovatele se nepodařilo kontaktovat; WeFlix to zkusí znovu při příštím obnovení"
     }
   ],
   "web.admin.settings.lib.externalSignIn.checkStatus.unsupported": [
@@ -84629,7 +84629,7 @@
   "web.admin.settings.lib.externalSignIn.problem.identityLinkedElsewhere": [
     {
       "type": 0,
-      "value": "Tento účet poskytovatele je již připojen k jinému účtu Silo. Nejprve ho tam odpojte."
+      "value": "Tento účet poskytovatele je již připojen k jinému účtu WeFlix. Nejprve ho tam odpojte."
     }
   ],
   "web.admin.settings.lib.externalSignIn.problem.lastSignInMethod": [
@@ -84771,7 +84771,7 @@
   "web.admin.settings.libraryMetadata.scanning.imageWorkers.description": [
     {
       "type": 0,
-      "value": "Kolik obrázků Silo kóduje najednou. 0 použije jeden na každé jádro CPU."
+      "value": "Kolik obrázků WeFlix kóduje najednou. 0 použije jeden na každé jádro CPU."
     }
   ],
   "web.admin.settings.libraryMetadata.scanning.imageWorkers.label": [
@@ -84795,7 +84795,7 @@
   "web.admin.settings.libraryMetadata.scanning.matcherWorkers.description": [
     {
       "type": 0,
-      "value": "Kolik položek Silo najednou páruje s poskytovateli metadat."
+      "value": "Kolik položek WeFlix najednou páruje s poskytovateli metadat."
     }
   ],
   "web.admin.settings.libraryMetadata.scanning.matcherWorkers.label": [
@@ -84837,7 +84837,7 @@
   "web.admin.settings.libraryMetadata.scanning.scannerWorkers.description": [
     {
       "type": 0,
-      "value": "Kolik souborů Silo čte najednou."
+      "value": "Kolik souborů WeFlix čte najednou."
     }
   ],
   "web.admin.settings.libraryMetadata.scanning.scannerWorkers.label": [
@@ -85177,7 +85177,7 @@
   "web.admin.settings.markers.provider.priorityDescription": [
     {
       "type": 0,
-      "value": "Silo použije značku s nejvyšší spolehlivostí. Pokud mají dva poskytovatelé stejnou spolehlivost, dá přednost nižšímu číslu."
+      "value": "WeFlix použije značku s nejvyšší spolehlivostí. Pokud mají dva poskytovatelé stejnou spolehlivost, dá přednost nižšímu číslu."
     }
   ],
   "web.admin.settings.markers.provider.priorityInvalid": [
@@ -86487,7 +86487,7 @@
   "web.admin.settings.network.direct.stunServers.description": [
     {
       "type": 0,
-      "value": "Až 8 serverů, které systému Silo sdělují jeho veřejnou adresu; pokud žádný nezadáte, Silo použije výchozí servery."
+      "value": "Až 8 serverů, které systému WeFlix sdělují jeho veřejnou adresu; pokud žádný nezadáte, WeFlix použije výchozí servery."
     }
   ],
   "web.admin.settings.network.direct.stunServers.label": [
@@ -86727,7 +86727,7 @@
   "web.admin.settings.network.provider.description": [
     {
       "type": 0,
-      "value": "Přistupujte k Silo přes svou síť "
+      "value": "Přistupujte k WeFlix přes svou síť "
     },
     {
       "type": 1,
@@ -86951,7 +86951,7 @@
   "web.admin.settings.nodeRouting.presets.standard": [
     {
       "type": 0,
-      "value": "Výchozí nastavení Silo"
+      "value": "Výchozí nastavení WeFlix"
     }
   ],
   "web.admin.settings.nodeRouting.preview.apiOnly": [
@@ -87055,7 +87055,7 @@
   "web.admin.settings.notifications.deliveryDescription": [
     {
       "type": 0,
-      "value": "Vyberte, kam Silo posílá oznámení. Libovolný kanál můžete nastavit ještě před jeho zapnutím."
+      "value": "Vyberte, kam WeFlix posílá oznámení. Libovolný kanál můžete nastavit ještě před jeho zapnutím."
     }
   ],
   "web.admin.settings.notifications.digestHour": [
@@ -87261,7 +87261,7 @@
     },
     {
       "type": 0,
-      "value": " — Silo se ke gateway nikdy nepřipojuje, pouze posílá přímé zprávy."
+      "value": " — WeFlix se ke gateway nikdy nepřipojuje, pouze posílá přímé zprávy."
     }
   ],
   "web.admin.settings.notifications.discord.guideCreate": [
@@ -87601,7 +87601,7 @@
   "web.admin.settings.notifications.email.mailMissingStatus": [
     {
       "type": 0,
-      "value": "Zatím není nastaven žádný poštovní server. Silo nemůže odesílat e-maily, dokud ho nenastavíte v "
+      "value": "Zatím není nastaven žádný poštovní server. WeFlix nemůže odesílat e-maily, dokud ho nenastavíte v "
     },
     {
       "type": 8,
@@ -87797,19 +87797,19 @@
   "web.admin.settings.notifications.relay.description": [
     {
       "type": 0,
-      "value": "Push oznámení do aplikací pro iOS a Android přes relay Silo (APNs a FCM)."
+      "value": "Push oznámení do aplikací pro iOS a Android přes relay WeFlix (APNs a FCM)."
     }
   ],
   "web.admin.settings.notifications.relay.expirationUnknown": [
     {
       "type": 0,
-      "value": "Konec platnosti pověření není znám. Silo ho obnovuje automaticky."
+      "value": "Konec platnosti pověření není znám. WeFlix ho obnovuje automaticky."
     }
   ],
   "web.admin.settings.notifications.relay.expired": [
     {
       "type": 0,
-      "value": "Platnost pověření vypršela. Silo ho obnoví před dalším push oznámením."
+      "value": "Platnost pověření vypršela. WeFlix ho obnoví před dalším push oznámením."
     }
   ],
   "web.admin.settings.notifications.relay.expires": [
@@ -87823,7 +87823,7 @@
     },
     {
       "type": 0,
-      "value": ". Silo ho obnovuje automaticky."
+      "value": ". WeFlix ho obnovuje automaticky."
     }
   ],
   "web.admin.settings.notifications.relay.noCredential": [
@@ -87835,7 +87835,7 @@
   "web.admin.settings.notifications.relay.notRegistered": [
     {
       "type": 0,
-      "value": "Zatím neregistrováno. Silo se zaregistruje automaticky při prvním push oznámení."
+      "value": "Zatím neregistrováno. WeFlix se zaregistruje automaticky při prvním push oznámení."
     }
   ],
   "web.admin.settings.notifications.relay.ready": [
@@ -88049,7 +88049,7 @@
   "web.admin.settings.notifications.serverChannels.deleteDescription": [
     {
       "type": 0,
-      "value": "Silo přestane posílat události serveru do tohoto kanálu. Tuto akci nelze vrátit."
+      "value": "WeFlix přestane posílat události serveru do tohoto kanálu. Tuto akci nelze vrátit."
     }
   ],
   "web.admin.settings.notifications.serverChannels.deleteTitle": [
@@ -88813,7 +88813,7 @@
   "web.admin.settings.notifications.serverChannelsCard.mentionRequesterDescription": [
     {
       "type": 0,
-      "value": "U nepropojených účtů se místo toho zobrazí uživatelské jméno v Silo."
+      "value": "U nepropojených účtů se místo toho zobrazí uživatelské jméno v WeFlix."
     }
   ],
   "web.admin.settings.notifications.serverChannelsCard.title": [
@@ -89039,7 +89039,7 @@
   "web.admin.settings.playback.hwAccel.description": [
     {
       "type": 0,
-      "value": "Možnost Automaticky vybere nejlepší zařízení. Pokud se nepodaří spustit překódování na GPU, Silo zkusí dekódování na CPU s kódováním na GPU, než přejde na softwarové překódování."
+      "value": "Možnost Automaticky vybere nejlepší zařízení. Pokud se nepodaří spustit překódování na GPU, WeFlix zkusí dekódování na CPU s kódováním na GPU, než přejde na softwarové překódování."
     }
   ],
   "web.admin.settings.playback.hwAccel.detected": [
@@ -89125,7 +89125,7 @@
     },
     {
       "type": 0,
-      "value": " vyžaduje Silo spuštěné nativně v macOS, ne v Dockeru"
+      "value": " vyžaduje WeFlix spuštěné nativně v macOS, ne v Dockeru"
     }
   ],
   "web.admin.settings.playback.hwAccel.needsNativeMacNode": [
@@ -89305,7 +89305,7 @@
   "web.admin.settings.playback.markers.modeDescription": [
     {
       "type": 0,
-      "value": "Online značky mají přednost – Silo přeskočí místní detekci, když je online značka úvodu nebo závěrečných titulků již uložena. Místní detekce využívá CPU."
+      "value": "Online značky mají přednost – WeFlix přeskočí místní detekci, když je online značka úvodu nebo závěrečných titulků již uložena. Místní detekce využívá CPU."
     }
   ],
   "web.admin.settings.playback.markers.modeLocal": [
@@ -89341,7 +89341,7 @@
   "web.admin.settings.playback.markers.onlineStorageStored": [
     {
       "type": 0,
-      "value": "Silo ukládá značky od zapnutých poskytovatelů, například TheIntroDB. Úloha Synchronizovat online značky ve výchozím nastavení denně ve 03:00 (čas serveru) načte chybějící značky a obnoví uložené."
+      "value": "WeFlix ukládá značky od zapnutých poskytovatelů, například TheIntroDB. Úloha Synchronizovat online značky ve výchozím nastavení denně ve 03:00 (čas serveru) načte chybějící značky a obnoví uložené."
     }
   ],
   "web.admin.settings.playback.markers.providersLink": [
@@ -89377,7 +89377,7 @@
   "web.admin.settings.playback.pausedPlayback.timeoutDescription": [
     {
       "type": 0,
-      "value": "Ukončí pozastavené relace videa v aplikacích Silo, čímž uvolní streamy a překódování; přehrávání pokračuje od stejného místa. Nevztahuje se na Společné sledování, odesílání do jiných zařízení ani audioknihy. 0–1440 (0 tuto funkci vypne)."
+      "value": "Ukončí pozastavené relace videa v aplikacích WeFlix, čímž uvolní streamy a překódování; přehrávání pokračuje od stejného místa. Nevztahuje se na Společné sledování, odesílání do jiných zařízení ani audioknihy. 0–1440 (0 tuto funkci vypne)."
     }
   ],
   "web.admin.settings.playback.previews.chapterExecution": [
@@ -89845,7 +89845,7 @@
   "web.admin.settings.playback.transcoding.enabledDescription": [
     {
       "type": 0,
-      "value": "Když je tato možnost vypnuta, Silo nikdy nepřekódovává video. Stále však přebaluje soubory a převádí zvuk, pokud to zařízení potřebuje."
+      "value": "Když je tato možnost vypnuta, WeFlix nikdy nepřekódovává video. Stále však přebaluje soubory a převádí zvuk, pokud to zařízení potřebuje."
     }
   ],
   "web.admin.settings.playback.transcoding.ffmpegPath": [
@@ -90199,7 +90199,7 @@
     },
     {
       "type": 0,
-      "value": " a odebere jeho uložené přihlašovací údaje. Po uložení Silo zobrazí, zda tento server změnu použil; ostatní servery mohou stále používat starší nastavení."
+      "value": " a odebere jeho uložené přihlašovací údaje. Po uložení WeFlix zobrazí, zda tento server změnu použil; ostatní servery mohou stále používat starší nastavení."
     }
   ],
   "web.admin.settings.providers.subtitles.clearTitle": [
@@ -90567,7 +90567,7 @@
   "web.admin.settings.redis.db.description": [
     {
       "type": 0,
-      "value": "Přepíše číslo databáze v URL. Každý server Silo sdílející Redis potřebuje vlastní."
+      "value": "Přepíše číslo databáze v URL. Každý server WeFlix sdílející Redis potřebuje vlastní."
     }
   ],
   "web.admin.settings.redis.db.label": [
@@ -93577,7 +93577,7 @@
   "web.admin.settings.requests.routing.standardDescription": [
     {
       "type": 0,
-      "value": "Zvolte, jak Silo vybírá server pro každou žádost. Změny se ukládají ihned."
+      "value": "Zvolte, jak WeFlix vybírá server pro každou žádost. Změny se ukládají ihned."
     }
   ],
   "web.admin.settings.requests.routingMode.advanced": [
@@ -93725,7 +93725,7 @@
     },
     {
       "type": 0,
-      "value": " Silo používá vaše pravidla z režimu Pokročilé, dokud nepřepnete na Pokročilé nebo neodeberete server."
+      "value": " WeFlix používá vaše pravidla z režimu Pokročilé, dokud nepřepnete na Pokročilé nebo neodeberete server."
     }
   ],
   "web.admin.settings.requests.routingMode.standardDescription": [
@@ -93897,7 +93897,7 @@
   "web.admin.settings.requests.serverEditor.deleteDescription": [
     {
       "type": 0,
-      "value": "Silo přestane na tento server posílat žádosti a všechna připojení Autoscan, která ho sdílejí, přijdou o své údaje o připojení."
+      "value": "WeFlix přestane na tento server posílat žádosti a všechna připojení Autoscan, která ho sdílejí, přijdou o své údaje o připojení."
     }
   ],
   "web.admin.settings.requests.serverEditor.deleteDescriptionClearsFallback": [
@@ -93909,7 +93909,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo přestane na tento server posílat žádosti a sdílená připojení Autoscan přijdou o své údaje o připojení. Vymaže se tím také „Vše ostatní“ pro seriály, takže žádosti bez shody nebudou směrovány, dokud nepřidáte další server."
+              "value": "WeFlix přestane na tento server posílat žádosti a sdílená připojení Autoscan přijdou o své údaje o připojení. Vymaže se tím také „Vše ostatní“ pro seriály, takže žádosti bez shody nebudou směrovány, dokud nepřidáte další server."
             }
           ]
         },
@@ -93917,7 +93917,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo přestane na tento server posílat žádosti a sdílená připojení Autoscan přijdou o své údaje o připojení. Vymaže se tím také „Vše ostatní“ pro filmy, takže žádosti bez shody nebudou směrovány, dokud nepřidáte další server."
+              "value": "WeFlix přestane na tento server posílat žádosti a sdílená připojení Autoscan přijdou o své údaje o připojení. Vymaže se tím také „Vše ostatní“ pro filmy, takže žádosti bez shody nebudou směrovány, dokud nepřidáte další server."
             }
           ]
         }
@@ -93953,7 +93953,7 @@
   "web.admin.settings.requests.serverEditor.description": [
     {
       "type": 0,
-      "value": "Silo sem posílá schválené žádosti podle vašeho nastavení směrování."
+      "value": "WeFlix sem posílá schválené žádosti podle vašeho nastavení směrování."
     }
   ],
   "web.admin.settings.requests.serverEditor.detected": [
@@ -95387,7 +95387,7 @@
   "web.admin.settings.search.general.setting.siloPublicUrl": [
     {
       "type": 0,
-      "value": "Veřejná URL serveru Silo"
+      "value": "Veřejná URL serveru WeFlix"
     }
   ],
   "web.admin.settings.search.general.setting.trustedProxies": [
@@ -95621,7 +95621,7 @@
   "web.admin.settings.search.meili.index.description": [
     {
       "type": 0,
-      "value": "Potřeba jen tehdy, když servery Silo sdílejí jednu instanci Meilisearch."
+      "value": "Potřeba jen tehdy, když servery WeFlix sdílejí jednu instanci Meilisearch."
     }
   ],
   "web.admin.settings.search.meili.index.label": [
@@ -95669,7 +95669,7 @@
   "web.admin.settings.search.meili.semantic.enablingWarning": [
     {
       "type": 0,
-      "value": "Zapnutím této možnosti se změní formát indexu. Po uložení a restartu Silo index automaticky znovu sestaví. Vyhledávání podle klíčových slov zůstane během sestavování dostupné."
+      "value": "Zapnutím této možnosti se změní formát indexu. Po uložení a restartu WeFlix index automaticky znovu sestaví. Vyhledávání podle klíčových slov zůstane během sestavování dostupné."
     }
   ],
   "web.admin.settings.search.meili.semantic.label": [
@@ -95861,7 +95861,7 @@
   "web.admin.settings.search.notifications.setting.siloPushRelay": [
     {
       "type": 0,
-      "value": "Silo Push Relay"
+      "value": "WeFlix Push Relay"
     }
   ],
   "web.admin.settings.search.notifications.setting.webPush": [
@@ -96559,7 +96559,7 @@
   "web.admin.settings.search.signIn.description": [
     {
       "type": 0,
-      "value": "Hesla a registrace Silo, jednotné přihlašování a síťové přihlášení."
+      "value": "Hesla a registrace WeFlix, jednotné přihlašování a síťové přihlášení."
     }
   ],
   "web.admin.settings.search.signIn.label": [
@@ -96673,7 +96673,7 @@
   "web.admin.settings.search.signIn.setting.siloPasswords": [
     {
       "type": 0,
-      "value": "Hesla Silo"
+      "value": "Hesla WeFlix"
     }
   ],
   "web.admin.settings.search.signIn.setting.singleSignOn": [
@@ -97911,7 +97911,7 @@
   "web.admin.settings.signIn.groupMapping.fallbackDescription": [
     {
       "type": 0,
-      "value": "Pro uživatele, kteří nejsou v žádné z níže uvedených skupin, a pro každého, jehož skupiny se systému Silo nepodařilo potvrdit během platnosti obnovovacího tokenu."
+      "value": "Pro uživatele, kteří nejsou v žádné z níže uvedených skupin, a pro každého, jehož skupiny se systému WeFlix nepodařilo potvrdit během platnosti obnovovacího tokenu."
     }
   ],
   "web.admin.settings.signIn.groupMapping.fallbackLabel": [
@@ -98315,7 +98315,7 @@
     },
     {
       "type": 0,
-      "value": " dostanou při prvním přihlášení účet Silo."
+      "value": " dostanou při prvním přihlášení účet WeFlix."
     }
   ],
   "web.admin.settings.signIn.network.changeFailed": [
@@ -98399,7 +98399,7 @@
     },
     {
       "type": 0,
-      "value": " pro správce Silo, "
+      "value": " pro správce WeFlix, "
     },
     {
       "type": 8,
@@ -98413,7 +98413,7 @@
     },
     {
       "type": 0,
-      "value": " pro běžného uživatele. Kdokoli, kdo může upravovat zásady, se může udělat správcem Silo. Odebrání oprávnění ponechá role beze změny; pro odebrání role správce udělte "
+      "value": " pro běžného uživatele. Kdokoli, kdo může upravovat zásady, se může udělat správcem WeFlix. Odebrání oprávnění ponechá role beze změny; pro odebrání role správce udělte "
     },
     {
       "type": 8,
@@ -98631,7 +98631,7 @@
   "web.admin.settings.signIn.page.demoAccountDescription": [
     {
       "type": 0,
-      "value": "Účet, ke kterému se přihlašuje každý návštěvník veřejného dema. Když je režim dema zapnutý, neúspěšná přihlášení se jmény tohoto účtu a jeho heslem Silo se nezapočítávají do limitu pro jednotlivá jména, který by jinak sdíleli všichni návštěvníci. Limity požadavků podle adresy se nemění. Pokud nechcete určit žádný účet, nechte pole prázdné."
+      "value": "Účet, ke kterému se přihlašuje každý návštěvník veřejného dema. Když je režim dema zapnutý, neúspěšná přihlášení se jmény tohoto účtu a jeho heslem WeFlix se nezapočítávají do limitu pro jednotlivá jména, který by jinak sdíleli všichni návštěvníci. Limity požadavků podle adresy se nemění. Pokud nechcete určit žádný účet, nechte pole prázdné."
     }
   ],
   "web.admin.settings.signIn.page.demoAccountLabel": [
@@ -98663,7 +98663,7 @@
   "web.admin.settings.signIn.page.emailMatchDescription": [
     {
       "type": 0,
-      "value": "Při prvním přihlášení se propojí s existujícím účtem Silo se stejným e-mailem, pokud ho poskytovatel označí jako ověřený. Účty správců, vlastníka a nouzové účty se nikdy nepřiřazují."
+      "value": "Při prvním přihlášení se propojí s existujícím účtem WeFlix se stejným e-mailem, pokud ho poskytovatel označí jako ověřený. Účty správců, vlastníka a nouzové účty se nikdy nepřiřazují."
     }
   ],
   "web.admin.settings.signIn.page.emailMatchLabel": [
@@ -98675,13 +98675,13 @@
   "web.admin.settings.signIn.page.emailMatchWarning": [
     {
       "type": 0,
-      "value": "Kdokoli, kdo u vašeho poskytovatele ovládá daný e-mail, může převzít účet Silo, který si ho zaregistroval nebo nastavil jako první (Silo e-maily neověřuje). Přiřazení tento účet všude odhlásí a smaže jeho klíče API. Zapněte to, jen pokud váš poskytovatel ověřuje každý e-mail a lidé si ho nemohou sami změnit."
+      "value": "Kdokoli, kdo u vašeho poskytovatele ovládá daný e-mail, může převzít účet WeFlix, který si ho zaregistroval nebo nastavil jako první (WeFlix e-maily neověřuje). Přiřazení tento účet všude odhlásí a smaže jeho klíče API. Zapněte to, jen pokud váš poskytovatel ověřuje každý e-mail a lidé si ho nemohou sami změnit."
     }
   ],
   "web.admin.settings.signIn.page.externalUnavailable": [
     {
       "type": 0,
-      "value": "Externí přihlášení není na tomto serveru k dispozici. Lidé se mohou přihlásit jen hesly Silo."
+      "value": "Externí přihlášení není na tomto serveru k dispozici. Lidé se mohou přihlásit jen hesly WeFlix."
     }
   ],
   "web.admin.settings.signIn.page.loading": [
@@ -98827,7 +98827,7 @@
   "web.admin.settings.signIn.page.passwordsGroup": [
     {
       "type": 0,
-      "value": "Hesla Silo"
+      "value": "Hesla WeFlix"
     }
   ],
   "web.admin.settings.signIn.page.publicSignupsDescription": [
@@ -98997,7 +98997,7 @@
     },
     {
       "type": 0,
-      "value": " při přihlášení potvrdí některý z těchto e-mailů, Silo daného uživatele propojí s jeho účtem."
+      "value": " při přihlášení potvrdí některý z těchto e-mailů, WeFlix daného uživatele propojí s jeho účtem."
     }
   ],
   "web.admin.settings.signIn.passwordsOff.matchHeading": [
@@ -99207,7 +99207,7 @@
   "web.admin.settings.signIn.provider.autoProvision.description": [
     {
       "type": 0,
-      "value": "Automaticky vytvoří účet Silo při prvním přihlášení přes vašeho poskytovatele. Když je tato možnost vypnutá, mohou se přihlásit jen již propojené účty Silo."
+      "value": "Automaticky vytvoří účet WeFlix při prvním přihlášení přes vašeho poskytovatele. Když je tato možnost vypnutá, mohou se přihlásit jen již propojené účty WeFlix."
     }
   ],
   "web.admin.settings.signIn.provider.autoProvision.label": [
@@ -99269,7 +99269,7 @@
     },
     {
       "type": 0,
-      "value": ", se nebudou moci přihlásit, dokud ho znovu nezapnete. Jejich účty Silo i propojení s poskytovatelem "
+      "value": ", se nebudou moci přihlásit, dokud ho znovu nezapnete. Jejich účty WeFlix i propojení s poskytovatelem "
     },
     {
       "type": 1,
@@ -99291,7 +99291,7 @@
     },
     {
       "type": 0,
-      "value": " znovu zapnut. Účty Silo i jejich propojení s poskytovatelem "
+      "value": " znovu zapnut. Účty WeFlix i jejich propojení s poskytovatelem "
     },
     {
       "type": 1,
@@ -99327,7 +99327,7 @@
     },
     {
       "type": 0,
-      "value": " je vypnut. Lidé se mohou přihlásit jen hesly Silo."
+      "value": " je vypnut. Lidé se mohou přihlásit jen hesly WeFlix."
     }
   ],
   "web.admin.settings.signIn.provider.binding.turnedOffBreakGlass": [
@@ -99565,13 +99565,13 @@
     },
     {
       "type": 0,
-      "value": " je zapnut. Chcete-li se přihlašovat jen hesly Silo, vypněte ho."
+      "value": " je zapnut. Chcete-li se přihlašovat jen hesly WeFlix, vypněte ho."
     }
   ],
   "web.admin.settings.signIn.provider.none.description": [
     {
       "type": 0,
-      "value": "Žádný poskytovatel přihlášení není zapnut, takže se lidé přihlašují hesly Silo. Chcete-li poskytovatele nastavit, vyberte ho výše."
+      "value": "Žádný poskytovatel přihlášení není zapnut, takže se lidé přihlašují hesly WeFlix. Chcete-li poskytovatele nastavit, vyberte ho výše."
     }
   ],
   "web.admin.settings.signIn.provider.none.turnOffActive": [
@@ -99587,7 +99587,7 @@
   "web.admin.settings.signIn.provider.register.description": [
     {
       "type": 0,
-      "value": "Vytvořte pro Silo důvěrného klienta (confidential client) a přidejte k němu tuto URI přesměrování."
+      "value": "Vytvořte pro WeFlix důvěrného klienta (confidential client) a přidejte k němu tuto URI přesměrování."
     }
   ],
   "web.admin.settings.signIn.provider.register.postLogoutUri": [
@@ -99649,7 +99649,7 @@
   "web.admin.settings.signIn.provider.register.title": [
     {
       "type": 0,
-      "value": "Zaregistrujte Silo u svého poskytovatele"
+      "value": "Zaregistrujte WeFlix u svého poskytovatele"
     }
   ],
   "web.admin.settings.signIn.provider.slot.groupLabel": [
@@ -99709,7 +99709,7 @@
   "web.admin.settings.signIn.provider.slot.noneDetail": [
     {
       "type": 0,
-      "value": "Pouze hesla Silo."
+      "value": "Pouze hesla WeFlix."
     }
   ],
   "web.admin.settings.signIn.provider.slot.noneTitle": [
@@ -99831,7 +99831,7 @@
   "web.admin.settings.signIn.provider.test.lookUpNote": [
     {
       "type": 0,
-      "value": "Zadejte uživatelské jméno pro zobrazení náhledu skupin daného uživatele a jeho role v Silo. Heslo není potřeba."
+      "value": "Zadejte uživatelské jméno pro zobrazení náhledu skupin daného uživatele a jeho role v WeFlix. Heslo není potřeba."
     }
   ],
   "web.admin.settings.signIn.provider.test.run": [
@@ -100081,7 +100081,7 @@
   "web.admin.settings.storage.backendDescription": [
     {
       "type": 0,
-      "value": "Kam Silo ukládá obrázky, titulky a další soubory knihovny."
+      "value": "Kam WeFlix ukládá obrázky, titulky a další soubory knihovny."
     }
   ],
   "web.admin.settings.storage.backendLocal": [
@@ -100141,7 +100141,7 @@
   "web.admin.settings.storage.dialog.description": [
     {
       "type": 0,
-      "value": "Silo před přepnutím vybrané soubory ověří a zkopíruje. Pokud se změní veřejné úložiště, odkazy na obrázky knihovny se po restartu aktualizují na pozadí. Staré úložiště se nikdy automaticky nesmaže."
+      "value": "WeFlix před přepnutím vybrané soubory ověří a zkopíruje. Pokud se změní veřejné úložiště, odkazy na obrázky knihovny se po restartu aktualizují na pozadí. Staré úložiště se nikdy automaticky nesmaže."
     }
   ],
   "web.admin.settings.storage.dialog.localPath": [
@@ -100373,7 +100373,7 @@
   "web.admin.settings.storage.manualRestart.body": [
     {
       "type": 0,
-      "value": "Nové nastavení úložiště je uloženo, ale Silo se nepodařilo automaticky restartovat. Restartujte server, aby se začalo používat nové úložiště."
+      "value": "Nové nastavení úložiště je uloženo, ale WeFlix se nepodařilo automaticky restartovat. Restartujte server, aby se začalo používat nové úložiště."
     }
   ],
   "web.admin.settings.storage.manualRestart.title": [
@@ -100751,25 +100751,25 @@
   "web.admin.settings.storage.s3.locationChangePrivate": [
     {
       "type": 0,
-      "value": "Uložením se otevře migrace úložiště. Můžete začít od nuly, nebo zkopírovat avatary profilů, diagnostické balíčky a soubory úloh katalogu; Silo před přepnutím ověří obě umístění."
+      "value": "Uložením se otevře migrace úložiště. Můžete začít od nuly, nebo zkopírovat avatary profilů, diagnostické balíčky a soubory úloh katalogu; WeFlix před přepnutím ověří obě umístění."
     }
   ],
   "web.admin.settings.storage.s3.locationChangeS3": [
     {
       "type": 0,
-      "value": "Uložením se otevře migrace úložiště. Můžete začít od nuly, nebo zkopírovat soubory z aktuálního umístění S3; Silo před přepnutím ověří obě umístění."
+      "value": "Uložením se otevře migrace úložiště. Můžete začít od nuly, nebo zkopírovat soubory z aktuálního umístění S3; WeFlix před přepnutím ověří obě umístění."
     }
   ],
   "web.admin.settings.storage.s3.locationUnlockedPrivate": [
     {
       "type": 0,
-      "value": "Silo při spuštění uzamkne nakonfigurovaný soukromý bucket. Vyberte ho dříve, než začnete ukládat avatary profilů, diagnostické balíčky nebo soubory úloh katalogu; pozdější změna vyžaduje migraci úložiště."
+      "value": "WeFlix při spuštění uzamkne nakonfigurovaný soukromý bucket. Vyberte ho dříve, než začnete ukládat avatary profilů, diagnostické balíčky nebo soubory úloh katalogu; pozdější změna vyžaduje migraci úložiště."
     }
   ],
   "web.admin.settings.storage.s3.locationUnlockedPublic": [
     {
       "type": 0,
-      "value": "Toto umístění se uzamkne, jakmile Silo uloží první obrázek. Nahrané plakáty, obrázky kolekcí a branding nelze znovu stáhnout, proto bucket vyberte před skenováním."
+      "value": "Toto umístění se uzamkne, jakmile WeFlix uloží první obrázek. Nahrané plakáty, obrázky kolekcí a branding nelze znovu stáhnout, proto bucket vyberte před skenováním."
     }
   ],
   "web.admin.settings.storage.s3.pathStyle": [
@@ -103165,7 +103165,7 @@
   "web.admin.tasks.task.backfill_attachment_bitrate.description": [
     {
       "type": 0,
-      "value": "Znovu přečte hlavičku souborů MKV s titulky ASS naskenovaných dříve, než se v Silo vložená písma přestala započítávat do datového toku, aby se tyto soubory nepřekódovávaly kvůli datovému toku, který ve skutečnosti nestreamují."
+      "value": "Znovu přečte hlavičku souborů MKV s titulky ASS naskenovaných dříve, než se v WeFlix vložená písma přestala započítávat do datového toku, aby se tyto soubory nepřekódovávaly kvůli datovému toku, který ve skutečnosti nestreamují."
     }
   ],
   "web.admin.tasks.task.backfill_attachment_bitrate.name": [
@@ -103189,7 +103189,7 @@
   "web.admin.tasks.task.backfill_hdr10_plus.description": [
     {
       "type": 0,
-      "value": "Jednou pro každý soubor přečte první snímek videa HDR naskenovaného před zavedením rozpoznávání HDR10+ v Silo, aby byly soubory HDR10+ označeny jako HDR10+, a ne HDR10."
+      "value": "Jednou pro každý soubor přečte první snímek videa HDR naskenovaného před zavedením rozpoznávání HDR10+ v WeFlix, aby byly soubory HDR10+ označeny jako HDR10+, a ne HDR10."
     }
   ],
   "web.admin.tasks.task.backfill_hdr10_plus.name": [
@@ -103201,7 +103201,7 @@
   "web.admin.tasks.task.backfill_matroska_track_numbers.description": [
     {
       "type": 0,
-      "value": "Jednou pro každý soubor přečte seznam stop souborů MKV s textovými titulky naskenovaných dříve, než se v Silo začala ukládat čísla stop titulků, aby aplikace mohly zobrazit vložené titulky bez extrakce na serveru."
+      "value": "Jednou pro každý soubor přečte seznam stop souborů MKV s textovými titulky naskenovaných dříve, než se v WeFlix začala ukládat čísla stop titulků, aby aplikace mohly zobrazit vložené titulky bez extrakce na serveru."
     }
   ],
   "web.admin.tasks.task.backfill_matroska_track_numbers.name": [
@@ -103621,7 +103621,7 @@
   "web.admin.tasks.task.reconcile_requests.description": [
     {
       "type": 0,
-      "value": "Kontroluje schválené a aktivní žádosti o média oproti Radarr, Sonarr a katalogu Silo"
+      "value": "Kontroluje schválené a aktivní žádosti o média oproti Radarr, Sonarr a katalogu WeFlix"
     }
   ],
   "web.admin.tasks.task.reconcile_requests.name": [
@@ -107203,7 +107203,7 @@
     },
     {
       "type": 0,
-      "value": ". Pokud patřilo tomuto uživateli, může ho znovu přidat v aplikaci Silo."
+      "value": ". Pokud patřilo tomuto uživateli, může ho znovu přidat v aplikaci WeFlix."
     }
   ],
   "web.admin.users.detail.appKeys.confirm.personKey": [
@@ -107215,7 +107215,7 @@
   "web.admin.users.detail.appKeys.confirm.personKeyDescription": [
     {
       "type": 0,
-      "value": "Již přihlášená zařízení budou fungovat, dokud je neodeberete. S tímto klíčem už nepůjde přidat žádné nové zařízení a čekající zařízení přidaná tímto klíčem budou zamítnuta. Aplikace Silo uživatele "
+      "value": "Již přihlášená zařízení budou fungovat, dokud je neodeberete. S tímto klíčem už nepůjde přidat žádné nové zařízení a čekající zařízení přidaná tímto klíčem budou zamítnuta. Aplikace WeFlix uživatele "
     },
     {
       "type": 1,
@@ -107267,7 +107267,7 @@
     },
     {
       "type": 0,
-      "value": " musí znovu přidat v aplikaci Silo."
+      "value": " musí znovu přidat v aplikaci WeFlix."
     }
   ],
   "web.admin.users.detail.appKeys.confirm.withdrawDescription": [
@@ -107303,13 +107303,13 @@
     },
     {
       "type": 0,
-      "value": " přihlašují přes aplikaci Silo, bez hesla."
+      "value": " přihlašují přes aplikaci WeFlix, bez hesla."
     }
   ],
   "web.admin.users.detail.appKeys.empty": [
     {
       "type": 0,
-      "value": "Aplikaci Silo na tomto účtu nepoužívá žádné zařízení."
+      "value": "Aplikaci WeFlix na tomto účtu nepoužívá žádné zařízení."
     }
   ],
   "web.admin.users.detail.appKeys.loadFailed": [
@@ -107321,7 +107321,7 @@
   "web.admin.users.detail.appKeys.off": [
     {
       "type": 0,
-      "value": "Přihlašování přes aplikaci Silo je na tomto serveru vypnuté, takže se tato zařízení nemohou přihlásit. Stále je můžete odebrat."
+      "value": "Přihlašování přes aplikaci WeFlix je na tomto serveru vypnuté, takže se tato zařízení nemohou přihlásit. Stále je můžete odebrat."
     }
   ],
   "web.admin.users.detail.appKeys.ownerOnly": [
@@ -107333,7 +107333,7 @@
   "web.admin.users.detail.appKeys.personKey.description": [
     {
       "type": 0,
-      "value": "Aplikace Silo tímto klíčem přidává nová zařízení uživatele "
+      "value": "Aplikace WeFlix tímto klíčem přidává nová zařízení uživatele "
     },
     {
       "type": 1,
@@ -107355,7 +107355,7 @@
   "web.admin.users.detail.appKeys.personKey.none": [
     {
       "type": 0,
-      "value": "Žádný klíč účtu. Aplikace Silo uživatele "
+      "value": "Žádný klíč účtu. Aplikace WeFlix uživatele "
     },
     {
       "type": 1,
@@ -113063,7 +113063,7 @@
   "web.admin.users.list.subtitle": [
     {
       "type": 0,
-      "value": "Spravujte přístup, výchozí nastavení a průběh pozvánek pro lidi, kteří používají Silo."
+      "value": "Spravujte přístup, výchozí nastavení a průběh pozvánek pro lidi, kteří používají WeFlix."
     }
   ],
   "web.admin.users.list.tab.invitations": [
@@ -113435,7 +113435,7 @@
   "web.admin.users.passwordResetDialog.linkHintNoUrl": [
     {
       "type": 0,
-      "value": "Chcete-li vytvářet odkazy k obnovení, nastavte veřejnou adresu URL serveru Silo. "
+      "value": "Chcete-li vytvářet odkazy k obnovení, nastavte veřejnou adresu URL serveru WeFlix. "
     },
     {
       "type": 8,
@@ -113589,7 +113589,7 @@
     },
     {
       "type": 0,
-      "value": " se nyní nemůže přihlásit heslem Silo. Nastavením hesla se pro tento účet znovu zapne přihlašování heslem. Připojený poskytovatel přihlášení bude fungovat dál."
+      "value": " se nyní nemůže přihlásit heslem WeFlix. Nastavením hesla se pro tento účet znovu zapne přihlašování heslem. Připojený poskytovatel přihlášení bude fungovat dál."
     }
   ],
   "web.admin.users.setPasswordDialog.descriptionServerOff": [
@@ -113603,7 +113603,7 @@
     },
     {
       "type": 0,
-      "value": " se nyní nemůže přihlásit heslem Silo. Nastavením hesla se pro tento účet znovu zapne přihlašování heslem. Připojený poskytovatel přihlášení bude fungovat dál. Přihlašování heslem je na serveru vypnuté, takže heslo začne fungovat, až ho znovu zapnete v Nastavení → Přihlášení."
+      "value": " se nyní nemůže přihlásit heslem WeFlix. Nastavením hesla se pro tento účet znovu zapne přihlašování heslem. Připojený poskytovatel přihlášení bude fungovat dál. Přihlašování heslem je na serveru vypnuté, takže heslo začne fungovat, až ho znovu zapnete v Nastavení → Přihlášení."
     }
   ],
   "web.admin.users.setPasswordDialog.done": [
@@ -113749,7 +113749,7 @@
     },
     {
       "type": 0,
-      "value": ", pokud ztratil všechna zařízení. Otevře stránku, která mu dá kód pro aplikaci Silo nebo mu umožní zvolit heslo. Platí 24 hodin a nový odkaz nahradí předchozí."
+      "value": ", pokud ztratil všechna zařízení. Otevře stránku, která mu dá kód pro aplikaci WeFlix nebo mu umožní zvolit heslo. Platí 24 hodin a nový odkaz nahradí předchozí."
     }
   ],
   "web.admin.users.signInLinkDialog.emailAction": [
@@ -113851,7 +113851,7 @@
     },
     {
       "type": 0,
-      "value": ", aby se přihlásil přes poskytovatele na webu tohoto serveru a pak v nastavení účtu použil „Otevřít v Silo“."
+      "value": ", aby se přihlásil přes poskytovatele na webu tohoto serveru a pak v nastavení účtu použil „Otevřít v WeFlix“."
     }
   ],
   "web.admin.users.signInLinkDialog.title": [
@@ -115207,7 +115207,7 @@
   "web.audiobooks.player.intervalsShared": [
     {
       "type": 0,
-      "value": "Uloženo do vašeho profilu pro všechny aplikace Silo"
+      "value": "Uloženo do vašeho profilu pro všechny aplikace WeFlix"
     }
   ],
   "web.audiobooks.player.narratedBy": [
@@ -115889,7 +115889,7 @@
   "web.auth.activate.remotePlaybackApproveInApp": [
     {
       "type": 0,
-      "value": "Tato žádost pochází z aplikace Silo, která do této televize odeslala přehrávání. Schvalte ji v této aplikaci."
+      "value": "Tato žádost pochází z aplikace WeFlix, která do této televize odeslala přehrávání. Schvalte ji v této aplikaci."
     }
   ],
   "web.auth.activate.remotePlaybackCantApprove": [
@@ -116031,13 +116031,13 @@
   "web.auth.activate.result.remoteApproved": [
     {
       "type": 0,
-      "value": "Tato žádost byla schválena v aplikaci Silo."
+      "value": "Tato žádost byla schválena v aplikaci WeFlix."
     }
   ],
   "web.auth.activate.result.remoteCanceled": [
     {
       "type": 0,
-      "value": "Televize přestala čekat. Odešlete přehrávání z aplikace Silo znovu."
+      "value": "Televize přestala čekat. Odešlete přehrávání z aplikace WeFlix znovu."
     }
   ],
   "web.auth.activate.result.remoteDeclined": [
@@ -116049,7 +116049,7 @@
   "web.auth.activate.result.remoteExpired": [
     {
       "type": 0,
-      "value": "Platnost této žádosti vypršela. Odešlete přehrávání z aplikace Silo znovu."
+      "value": "Platnost této žádosti vypršela. Odešlete přehrávání z aplikace WeFlix znovu."
     }
   ],
   "web.auth.activate.result.tvAlreadySignedIn": [
@@ -116199,19 +116199,19 @@
   "web.auth.appCode.instructions": [
     {
       "type": 0,
-      "value": "Stiskněte Otevřít Silo a pokračujte v aplikaci Silo na tomto zařízení. Pokud aplikaci nemáte nainstalovanou, nainstalujte ji, vraťte se na tuto kartu a znovu stiskněte Otevřít Silo."
+      "value": "Stiskněte Otevřít WeFlix a pokračujte v aplikaci WeFlix na tomto zařízení. Pokud aplikaci nemáte nainstalovanou, nainstalujte ji, vraťte se na tuto kartu a znovu stiskněte Otevřít WeFlix."
     }
   ],
   "web.auth.appCode.noScanCode": [
     {
       "type": 0,
-      "value": "Adresa tohoto serveru je pro kód ke skenování příliš dlouhá. Zadejte adresu serveru a kód v aplikaci Silo, nebo kód zkopírujte a vložte ho tam."
+      "value": "Adresa tohoto serveru je pro kód ke skenování příliš dlouhá. Zadejte adresu serveru a kód v aplikaci WeFlix, nebo kód zkopírujte a vložte ho tam."
     }
   ],
   "web.auth.appCode.open": [
     {
       "type": 0,
-      "value": "Otevřít Silo"
+      "value": "Otevřít WeFlix"
     }
   ],
   "web.auth.appCode.renew": [
@@ -116223,19 +116223,19 @@
   "web.auth.appCode.scanCodeLabel": [
     {
       "type": 0,
-      "value": "Kód ke skenování pro aplikaci Silo"
+      "value": "Kód ke skenování pro aplikaci WeFlix"
     }
   ],
   "web.auth.appCode.scanCodeUnavailable": [
     {
       "type": 0,
-      "value": "Pro tento server nelze zobrazit kód ke skenování. Zadejte adresu serveru a kód v aplikaci Silo, nebo kód zkopírujte a vložte ho tam."
+      "value": "Pro tento server nelze zobrazit kód ke skenování. Zadejte adresu serveru a kód v aplikaci WeFlix, nebo kód zkopírujte a vložte ho tam."
     }
   ],
   "web.auth.appCode.scanHint": [
     {
       "type": 0,
-      "value": "Naskenujte ho skenerem v aplikaci Silo, nebo níže zadejte či zkopírujte adresu serveru a kód."
+      "value": "Naskenujte ho skenerem v aplikaci WeFlix, nebo níže zadejte či zkopírujte adresu serveru a kód."
     }
   ],
   "web.auth.appCode.serverAddress": [
@@ -116253,13 +116253,13 @@
   "web.auth.appCode.title": [
     {
       "type": 0,
-      "value": "Otevřít Silo"
+      "value": "Otevřít WeFlix"
     }
   ],
   "web.auth.appCode.typeInstructions": [
     {
       "type": 0,
-      "value": "V aplikaci Silo na telefonu nebo tabletu přidejte tento server podle jeho adresy a zadáním tohoto kódu vytvořte účet. Kdokoli s tímto kódem se může připojit místo vás, proto ho nikomu nesdílejte."
+      "value": "V aplikaci WeFlix na telefonu nebo tabletu přidejte tento server podle jeho adresy a zadáním tohoto kódu vytvořte účet. Kdokoli s tímto kódem se může připojit místo vás, proto ho nikomu nesdílejte."
     }
   ],
   "web.auth.appCode.typeTitle": [
@@ -116519,7 +116519,7 @@
     },
     {
       "type": 0,
-      "value": " přidává uživatele přes svého poskytovatele přihlášení. Přihlaste se přes něj na tomto webu a potom otevřete Silo z nastavení účtu."
+      "value": " přidává uživatele přes svého poskytovatele přihlášení. Přihlaste se přes něj na tomto webu a potom otevřete WeFlix z nastavení účtu."
     }
   ],
   "web.auth.invite.created": [
@@ -116551,7 +116551,7 @@
   "web.auth.invite.descriptionWithApp": [
     {
       "type": 0,
-      "value": "Připojte se pomocí aplikace Silo na telefonu nebo tabletu, nebo si pro přihlášení zvolte heslo."
+      "value": "Připojte se pomocí aplikace WeFlix na telefonu nebo tabletu, nebo si pro přihlášení zvolte heslo."
     }
   ],
   "web.auth.invite.emailOptional": [
@@ -116585,13 +116585,13 @@
   "web.auth.invite.joinWithApp": [
     {
       "type": 0,
-      "value": "Připojit se pomocí aplikace Silo"
+      "value": "Připojit se pomocí aplikace WeFlix"
     }
   ],
   "web.auth.invite.joinWithAppInstead": [
     {
       "type": 0,
-      "value": "Raději se připojit pomocí aplikace Silo"
+      "value": "Raději se připojit pomocí aplikace WeFlix"
     }
   ],
   "web.auth.invite.loadFailed": [
@@ -116963,7 +116963,7 @@
   "web.auth.login.providerAutomaticHint": [
     {
       "type": 0,
-      "value": "Automaticky: účty s heslem Silo se přihlásí jím, všechny ostatní přes adresář."
+      "value": "Automaticky: účty s heslem WeFlix se přihlásí jím, všechny ostatní přes adresář."
     }
   ],
   "web.auth.login.providerLabel": [
@@ -117365,7 +117365,7 @@
   "web.auth.openInApp": [
     {
       "type": 0,
-      "value": "Otevřít v aplikaci Silo"
+      "value": "Otevřít v aplikaci WeFlix"
     }
   ],
   "web.auth.password": [
@@ -117817,13 +117817,13 @@
   "web.auth.signInLink.installFirst": [
     {
       "type": 0,
-      "value": "Odkaz funguje jen jednou a kód platí několik minut. Nejdřív si na telefon nebo tablet nainstalujte aplikaci Silo a potom stiskněte Pokračovat."
+      "value": "Odkaz funguje jen jednou a kód platí několik minut. Nejdřív si na telefon nebo tablet nainstalujte aplikaci WeFlix a potom stiskněte Pokračovat."
     }
   ],
   "web.auth.signInLink.intro": [
     {
       "type": 0,
-      "value": "Správce vám poslal tento odkaz, abyste se mohli znovu přihlásit. Pokračujte a získejte kód pro aplikaci Silo, nebo si zvolte heslo."
+      "value": "Správce vám poslal tento odkaz, abyste se mohli znovu přihlásit. Pokračujte a získejte kód pro aplikaci WeFlix, nebo si zvolte heslo."
     }
   ],
   "web.auth.signInLink.keepOpen": [
@@ -117841,7 +117841,7 @@
   "web.auth.signInLink.leaveDescription": [
     {
       "type": 0,
-      "value": "Odkaz je už spotřebovaný. Pokud odejdete, přijdete o kód pro aplikaci Silo i o možnost nastavit heslo a budete potřebovat nový odkaz."
+      "value": "Odkaz je už spotřebovaný. Pokud odejdete, přijdete o kód pro aplikaci WeFlix i o možnost nastavit heslo a budete potřebovat nový odkaz."
     }
   ],
   "web.auth.signInLink.leaveTitle": [
@@ -117853,19 +117853,19 @@
   "web.auth.signInLink.noCodeAdministrator": [
     {
       "type": 0,
-      "value": "Toto je účet správce, takže tento odkaz jen nastaví heslo. Nastavte ho, přihlaste se na webu tohoto serveru a potom tam otevřete aplikaci Silo z nastavení účtu."
+      "value": "Toto je účet správce, takže tento odkaz jen nastaví heslo. Nastavte ho, přihlaste se na webu tohoto serveru a potom tam otevřete aplikaci WeFlix z nastavení účtu."
     }
   ],
   "web.auth.signInLink.noCodeAppKeysOff": [
     {
       "type": 0,
-      "value": "Aplikace Silo se teď na tomto serveru nemůže přihlásit, takže tento odkaz jen nastaví heslo."
+      "value": "Aplikace WeFlix se teď na tomto serveru nemůže přihlásit, takže tento odkaz jen nastaví heslo."
     }
   ],
   "web.auth.signInLink.passwordDescription": [
     {
       "type": 0,
-      "value": "Uložením se tento účet odhlásí na všech zařízeních. Zařízení přihlášená přes aplikaci Silo se znovu přihlásí sama."
+      "value": "Uložením se tento účet odhlásí na všech zařízeních. Zařízení přihlášená přes aplikaci WeFlix se znovu přihlásí sama."
     }
   ],
   "web.auth.signInLink.passwordSet": [
@@ -117877,7 +117877,7 @@
   "web.auth.signInLink.passwordSetLostDevices": [
     {
       "type": 0,
-      "value": "Ztracená zařízení, která používala aplikaci Silo, se mohou dál přihlašovat, dokud je neodeberete. Po přihlášení je odeberte ze seznamu zařízení v nastavení účtu."
+      "value": "Ztracená zařízení, která používala aplikaci WeFlix, se mohou dál přihlašovat, dokud je neodeberete. Po přihlášení je odeberte ze seznamu zařízení v nastavení účtu."
     }
   ],
   "web.auth.signInLink.passwordTitle": [
@@ -134540,7 +134540,7 @@
   "web.common.markers.sharingDisclosure": [
     {
       "type": 0,
-      "value": "Pomozte ostatním serverům Silo přeskakovat úvody, závěrečné titulky, shrnutí a upoutávky. Silo sdílí ID filmů, seriálů a dílů, hash, velikost a délku každého souboru a časy značek, které najde nebo které upravíte, včetně sekcí označených jako chybějící, spolu s tím, jak byla každá značka nalezena a jak je jistá. Nikdy nesdílí názvy souborů, cesty ani seznam vašich knihoven."
+      "value": "Pomozte ostatním serverům WeFlix přeskakovat úvody, závěrečné titulky, shrnutí a upoutávky. WeFlix sdílí ID filmů, seriálů a dílů, hash, velikost a délku každého souboru a časy značek, které najde nebo které upravíte, včetně sekcí označených jako chybějící, spolu s tím, jak byla každá značka nalezena a jak je jistá. Nikdy nesdílí názvy souborů, cesty ani seznam vašich knihoven."
     }
   ],
   "web.common.overlays.episodesLeft": [
@@ -135162,7 +135162,7 @@
   "web.common.signingSecret.description": [
     {
       "type": 0,
-      "value": "Silo podepisuje webhooky tímto klíčem, aby je vaše služba mohla ověřit. Uložte si ho hned – zobrazí se jen jednou, ale pokud ho ztratíte, můžete ho vyměnit."
+      "value": "WeFlix podepisuje webhooky tímto klíčem, aby je vaše služba mohla ověřit. Uložte si ho hned – zobrazí se jen jednou, ale pokud ho ztratíte, můžete ho vyměnit."
     }
   ],
   "web.common.signingSecret.saved": [
@@ -143458,7 +143458,7 @@
   "web.home.addRow.seasonal.sourceRecommendations": [
     {
       "type": 0,
-      "value": "Doporučení Silo"
+      "value": "Doporučení WeFlix"
     }
   ],
   "web.home.addRow.seasonal.sourceRecommendationsHint": [
@@ -143912,7 +143912,7 @@
   "web.home.layout.description": [
     {
       "type": 0,
-      "value": "Načtěte rozložení exportované z jiného profilu nebo z jiného serveru Silo. Před uložením uvidíte, co se změní."
+      "value": "Načtěte rozložení exportované z jiného profilu nebo z jiného serveru WeFlix. Před uložením uvidíte, co se změní."
     }
   ],
   "web.home.layout.fileLabel": [
@@ -144236,7 +144236,7 @@
   "web.home.layout.transfer.newerVersion": [
     {
       "type": 0,
-      "value": "Tento export pochází z novější verze Silo."
+      "value": "Tento export pochází z novější verze WeFlix."
     }
   ],
   "web.home.layout.transfer.noProfile": [
@@ -144248,7 +144248,7 @@
   "web.home.layout.transfer.notExport": [
     {
       "type": 0,
-      "value": "Toto není export rozložení domovské obrazovky Silo."
+      "value": "Toto není export rozložení domovské obrazovky WeFlix."
     }
   ],
   "web.home.layout.transfer.pageTooLarge": [
@@ -144630,7 +144630,7 @@
     },
     {
       "type": 0,
-      "value": " pro všechny. Pokud Silo vytvořilo kolekci jen pro tento řádek, odebere i tuto kolekci, pokud ji nic jiného nepoužívá."
+      "value": " pro všechny. Pokud WeFlix vytvořilo kolekci jen pro tento řádek, odebere i tuto kolekci, pokud ji nic jiného nepoužívá."
     }
   ],
   "web.home.rows.delete.reloadRow": [
@@ -144726,7 +144726,7 @@
             },
             {
               "type": 0,
-              "value": " pro všechny. Pokud Silo vytvořilo kolekci jen pro tento řádek, odebere i tuto kolekci, pokud ji nic jiného nepoužívá."
+              "value": " pro všechny. Pokud WeFlix vytvořilo kolekci jen pro tento řádek, odebere i tuto kolekci, pokud ji nic jiného nepoužívá."
             }
           ]
         },
@@ -144742,7 +144742,7 @@
             },
             {
               "type": 0,
-              "value": " pro všechny. Pokud Silo vytvořilo kolekci jen pro některý z nich, odebere i tuto kolekci, pokud ji nic jiného nepoužívá."
+              "value": " pro všechny. Pokud WeFlix vytvořilo kolekci jen pro některý z nich, odebere i tuto kolekci, pokud ji nic jiného nepoužívá."
             }
           ]
         },
@@ -144758,7 +144758,7 @@
             },
             {
               "type": 0,
-              "value": " pro všechny. Pokud Silo vytvořilo kolekci jen pro některý z nich, odebere i tuto kolekci, pokud ji nic jiného nepoužívá."
+              "value": " pro všechny. Pokud WeFlix vytvořilo kolekci jen pro některý z nich, odebere i tuto kolekci, pokud ji nic jiného nepoužívá."
             }
           ]
         },
@@ -144774,7 +144774,7 @@
             },
             {
               "type": 0,
-              "value": " pro všechny. Pokud Silo vytvořilo kolekci jen pro některý z nich, odebere i tuto kolekci, pokud ji nic jiného nepoužívá."
+              "value": " pro všechny. Pokud WeFlix vytvořilo kolekci jen pro některý z nich, odebere i tuto kolekci, pokud ji nic jiného nepoužívá."
             }
           ]
         }
@@ -148401,7 +148401,7 @@
     },
     {
       "type": 0,
-      "value": ") se také vrátí k výchozím řádkům Silo a jejich řádky kolekcí budou odebrány."
+      "value": ") se také vrátí k výchozím řádkům WeFlix a jejich řádky kolekcí budou odebrány."
     }
   ],
   "web.home.rows.restore.allFromLibrary": [
@@ -148415,7 +148415,7 @@
     },
     {
       "type": 0,
-      "value": ") se také vrátí k výchozím řádkům Silo a jejich řádky kolekcí budou odebrány. Stránka Domů se nezmění."
+      "value": ") se také vrátí k výchozím řádkům WeFlix a jejich řádky kolekcí budou odebrány. Stránka Domů se nezmění."
     }
   ],
   "web.home.rows.restore.alsoEveryLibrary": [
@@ -148427,7 +148427,7 @@
   "web.home.rows.restore.alsoHelp": [
     {
       "type": 0,
-      "value": "Výchozí řádky Silo dostanou také: "
+      "value": "Výchozí řádky WeFlix dostanou také: "
     },
     {
       "type": 1,
@@ -148493,7 +148493,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Stránka Domů se vrátí k řádkům, se kterými Silo začíná."
+              "value": "Stránka Domů se vrátí k řádkům, se kterými WeFlix začíná."
             }
           ]
         },
@@ -148509,7 +148509,7 @@
             },
             {
               "type": 0,
-              "value": " se vrátí k řádkům, se kterými Silo začíná."
+              "value": " se vrátí k řádkům, se kterými WeFlix začíná."
             }
           ]
         },
@@ -148517,7 +148517,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Stránka Domů a všechny stránky knihoven se vrátí k řádkům, se kterými Silo začíná."
+              "value": "Stránka Domů a všechny stránky knihoven se vrátí k řádkům, se kterými WeFlix začíná."
             }
           ]
         },
@@ -148525,7 +148525,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Všechny stránky knihoven se vrátí k řádkům, se kterými Silo začíná."
+              "value": "Všechny stránky knihoven se vrátí k řádkům, se kterými WeFlix začíná."
             }
           ]
         }
@@ -148806,7 +148806,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " řádek na stránce Domů bude nahrazen výchozími řádky Silo."
+                      "value": " řádek na stránce Domů bude nahrazen výchozími řádky WeFlix."
                     }
                   ]
                 },
@@ -148817,7 +148817,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " řádky na stránce Domů budou nahrazeny výchozími řádky Silo."
+                      "value": " řádky na stránce Domů budou nahrazeny výchozími řádky WeFlix."
                     }
                   ]
                 },
@@ -148828,7 +148828,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " řádku na stránce Domů bude nahrazeno výchozími řádky Silo."
+                      "value": " řádku na stránce Domů bude nahrazeno výchozími řádky WeFlix."
                     }
                   ]
                 },
@@ -148839,7 +148839,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " řádků na stránce Domů bude nahrazeno výchozími řádky Silo."
+                      "value": " řádků na stránce Domů bude nahrazeno výchozími řádky WeFlix."
                     }
                   ]
                 }
@@ -148870,7 +148870,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " bude nahrazen výchozími řádky Silo."
+                      "value": " bude nahrazen výchozími řádky WeFlix."
                     }
                   ]
                 },
@@ -148889,7 +148889,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " budou nahrazeny výchozími řádky Silo."
+                      "value": " budou nahrazeny výchozími řádky WeFlix."
                     }
                   ]
                 },
@@ -148908,7 +148908,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " bude nahrazeno výchozími řádky Silo."
+                      "value": " bude nahrazeno výchozími řádky WeFlix."
                     }
                   ]
                 },
@@ -148927,7 +148927,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " bude nahrazeno výchozími řádky Silo."
+                      "value": " bude nahrazeno výchozími řádky WeFlix."
                     }
                   ]
                 }
@@ -148949,7 +148949,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Stránka Domů dostane výchozí řádky Silo."
+              "value": "Stránka Domů dostane výchozí řádky WeFlix."
             }
           ]
         },
@@ -148965,7 +148965,7 @@
             },
             {
               "type": 0,
-              "value": " dostane výchozí řádky Silo."
+              "value": " dostane výchozí řádky WeFlix."
             }
           ]
         }
@@ -150841,19 +150841,19 @@
   "web.issues.report.descriptionChannels": [
     {
       "type": 0,
-      "value": "Dejte správcům vědět, co je špatně. Ostatní uživatelé na tomto serveru hlášení v aplikaci Silo nevidí, ale spolu s vaším jménem se odešle také do kanálů oznámení, které správci používají."
+      "value": "Dejte správcům vědět, co je špatně. Ostatní uživatelé na tomto serveru hlášení v aplikaci WeFlix nevidí, ale spolu s vaším jménem se odešle také do kanálů oznámení, které správci používají."
     }
   ],
   "web.issues.report.descriptionTracker": [
     {
       "type": 0,
-      "value": "Vaše hlášení v aplikaci Silo vidíte jen vy a správci. Spolu s vaším jménem se odešle také do systému pro sledování problémů, který správci používají."
+      "value": "Vaše hlášení v aplikaci WeFlix vidíte jen vy a správci. Spolu s vaším jménem se odešle také do systému pro sledování problémů, který správci používají."
     }
   ],
   "web.issues.report.descriptionTrackerAndChannels": [
     {
       "type": 0,
-      "value": "Dejte správcům vědět, co je špatně. Ostatní uživatelé na tomto serveru hlášení v aplikaci Silo nevidí, ale spolu s vaším jménem se odešle také do systému pro sledování problémů a do kanálů oznámení, které správci používají."
+      "value": "Dejte správcům vědět, co je špatně. Ostatní uživatelé na tomto serveru hlášení v aplikaci WeFlix nevidí, ale spolu s vaším jménem se odešle také do systému pro sledování problémů a do kanálů oznámení, které správci používají."
     }
   ],
   "web.issues.report.error.disabled": [
@@ -152566,7 +152566,7 @@
   "web.item.episodeOrder.appliedBody": [
     {
       "type": 0,
-      "value": "Silo přečíslovává díly. Historie sledování zůstane u každého dílu."
+      "value": "WeFlix přečíslovává díly. Historie sledování zůstane u každého dílu."
     }
   ],
   "web.item.episodeOrder.appliedDone": [
@@ -152646,7 +152646,7 @@
   "web.item.episodeOrder.description": [
     {
       "type": 0,
-      "value": "Vyberte, které pořadí poskytovatele Silo pro tento seriál použije a jak budou rozvrženy jeho řady."
+      "value": "Vyberte, které pořadí poskytovatele WeFlix pro tento seriál použije a jak budou rozvrženy jeho řady."
     }
   ],
   "web.item.episodeOrder.discardBody": [
@@ -152696,7 +152696,7 @@
   "web.item.episodeOrder.files.help": [
     {
       "type": 0,
-      "value": "Jak Silo čte názvy souborů: S02E05 je 2. řada, 5. díl tohoto pořadí. Každý díl se pak umístí tam, kam ho zařadí pořadí výše."
+      "value": "Jak WeFlix čte názvy souborů: S02E05 je 2. řada, 5. díl tohoto pořadí. Každý díl se pak umístí tam, kam ho zařadí pořadí výše."
     }
   ],
   "web.item.episodeOrder.files.label": [
@@ -157108,7 +157108,7 @@
   "web.notifications.pushPrivacy.relay": [
     {
       "type": 0,
-      "value": "Když jsou push oznámení zapnutá, váš server odešle push relay serveru Silo požadavek bez obsahu k doručení prostřednictvím služby Apple Push Notification service nebo Firebase Cloud Messaging. Relay server je "
+      "value": "Když jsou push oznámení zapnutá, váš server odešle push relay serveru WeFlix požadavek bez obsahu k doručení prostřednictvím služby Apple Push Notification service nebo Firebase Cloud Messaging. Relay server je "
     },
     {
       "type": 8,
@@ -158786,7 +158786,7 @@
   "web.player.connection.lostDetail": [
     {
       "type": 0,
-      "value": "Silo se nepodařilo znovu připojit k serveru."
+      "value": "WeFlix se nepodařilo znovu připojit k serveru."
     }
   ],
   "web.player.connection.lostTitle": [
@@ -159176,7 +159176,7 @@
   "web.player.error.connectionLost.message": [
     {
       "type": 0,
-      "value": "Silo ztratilo připojení k serveru a nepodařilo se ho obnovit. Zkontrolujte připojení a zkuste to znovu, abyste mohli pokračovat tam, kde jste skončili."
+      "value": "WeFlix ztratilo připojení k serveru a nepodařilo se ho obnovit. Zkontrolujte připojení a zkuste to znovu, abyste mohli pokračovat tam, kde jste skončili."
     }
   ],
   "web.player.error.conversionUnavailable.message": [
@@ -159188,7 +159188,7 @@
   "web.player.error.conversionUnsupported.message": [
     {
       "type": 0,
-      "value": "Silo nemůže tento soubor převést do podoby, kterou toto zařízení dokáže přehrát."
+      "value": "WeFlix nemůže tento soubor převést do podoby, kterou toto zařízení dokáže přehrát."
     }
   ],
   "web.player.error.conversionUnsupported.title": [
@@ -159284,7 +159284,7 @@
   "web.player.error.noPlayableVersion.message": [
     {
       "type": 0,
-      "value": "Silo nenašlo způsob, jak tento soubor na tomto zařízení přehrát. Zkuste jinou verzi, pokud je k dispozici."
+      "value": "WeFlix nenašlo způsob, jak tento soubor na tomto zařízení přehrát. Zkuste jinou verzi, pokud je k dispozici."
     }
   ],
   "web.player.error.noPlayableVersion.title": [
@@ -159372,19 +159372,19 @@
   "web.player.error.serverError.start": [
     {
       "type": 0,
-      "value": "Silo teď nemohlo spustit přehrávání. Zkuste to znovu."
+      "value": "WeFlix teď nemohlo spustit přehrávání. Zkuste to znovu."
     }
   ],
   "web.player.error.serverError.update": [
     {
       "type": 0,
-      "value": "Silo teď nemohlo aktualizovat přehrávání. Zkuste to znovu."
+      "value": "WeFlix teď nemohlo aktualizovat přehrávání. Zkuste to znovu."
     }
   ],
   "web.player.error.serverUnreachable": [
     {
       "type": 0,
-      "value": "Silo se nepodařilo spojit se serverem. Zkontrolujte připojení a zkuste to znovu."
+      "value": "WeFlix se nepodařilo spojit se serverem. Zkontrolujte připojení a zkuste to znovu."
     }
   ],
   "web.player.error.sessionExpired.message": [
@@ -159402,7 +159402,7 @@
   "web.player.error.sourceMetadataIncomplete.message": [
     {
       "type": 0,
-      "value": "Silo o tomto souboru zatím neví dost na to, aby naplánovalo přehrávání. Zkuste to znovu po dokončení skenování."
+      "value": "WeFlix o tomto souboru zatím neví dost na to, aby naplánovalo přehrávání. Zkuste to znovu po dokončení skenování."
     }
   ],
   "web.player.error.sourceMetadataIncomplete.title": [
@@ -159426,7 +159426,7 @@
   "web.player.error.sourceUnreadable.message": [
     {
       "type": 0,
-      "value": "Silo nemohlo tento soubor přečíst. Zdá se, že je prázdný nebo poškozený. Nahraďte soubor a znovu prohledejte knihovnu."
+      "value": "WeFlix nemohlo tento soubor přečíst. Zdá se, že je prázdný nebo poškozený. Nahraďte soubor a znovu prohledejte knihovnu."
     }
   ],
   "web.player.error.sourceUnreadable.title": [
@@ -159450,7 +159450,7 @@
   "web.player.error.subtitleUnusable.message": [
     {
       "type": 0,
-      "value": "Silo nemohlo připravit vybrané titulky pro toto zařízení. Zkuste jinou stopu."
+      "value": "WeFlix nemohlo připravit vybrané titulky pro toto zařízení. Zkuste jinou stopu."
     }
   ],
   "web.player.error.transcodeLimitReached.title": [
@@ -161014,7 +161014,7 @@
   "web.player.unreadableFile.title": [
     {
       "type": 0,
-      "value": "Silo nemůže tento soubor přečíst. Zdá se, že je prázdný nebo poškozený."
+      "value": "WeFlix nemůže tento soubor přečíst. Zdá se, že je prázdný nebo poškozený."
     }
   ],
   "web.player.upNext.autoplay": [
@@ -161390,7 +161390,7 @@
   "web.player.watch.startFailed": [
     {
       "type": 0,
-      "value": "Silo nemohlo spustit přehrávání."
+      "value": "WeFlix nemohlo spustit přehrávání."
     }
   ],
   "web.player.watch.subtitleTrackUnusable": [
@@ -165256,7 +165256,7 @@
   "web.requests.hub.statusFailed": [
     {
       "type": 0,
-      "value": "Silo nebo automatizace stahování narazily na chybu. Pokud nebylo nic doručeno, můžete žádost odebrat."
+      "value": "WeFlix nebo automatizace stahování narazily na chybu. Pokud nebylo nic doručeno, můžete žádost odebrat."
     }
   ],
   "web.requests.hub.statusHelp": [
@@ -167222,7 +167222,7 @@
     },
     {
       "type": 0,
-      "value": " se už nebudete moci přihlásit. Poté se přihlaste heslem Silo. Server to povolí jen tehdy, když se k účtu stále můžete přihlásit jiným způsobem."
+      "value": " se už nebudete moci přihlásit. Poté se přihlaste heslem WeFlix. Server to povolí jen tehdy, když se k účtu stále můžete přihlásit jiným způsobem."
     }
   ],
   "web.settings.accountSignIn.disconnectTitle": [
@@ -167300,7 +167300,7 @@
     },
     {
       "type": 0,
-      "value": " je jediný způsob přihlášení k vašemu účtu, proto ho nelze odpojit. Nejdříve požádejte správce, aby vám nastavil heslo Silo."
+      "value": " je jediný způsob přihlášení k vašemu účtu, proto ho nelze odpojit. Nejdříve požádejte správce, aby vám nastavil heslo WeFlix."
     }
   ],
   "web.settings.accountSignIn.error.networkIdentityRequired": [
@@ -167328,7 +167328,7 @@
   "web.settings.accountSignIn.error.noLocalPassword": [
     {
       "type": 0,
-      "value": "Váš účet nemá heslo Silo, kterým by se to dalo potvrdit. Požádejte správce, aby poskytovatele připojil za vás."
+      "value": "Váš účet nemá heslo WeFlix, kterým by se to dalo potvrdit. Požádejte správce, aby poskytovatele připojil za vás."
     }
   ],
   "web.settings.accountSignIn.error.passwordExpired": [
@@ -167392,7 +167392,7 @@
   "web.settings.accountSignIn.error.wrongPassword": [
     {
       "type": 0,
-      "value": "Toto není vaše současné heslo Silo."
+      "value": "Toto není vaše současné heslo WeFlix."
     }
   ],
   "web.settings.accountSignIn.history.connected": [
@@ -167440,7 +167440,7 @@
   "web.settings.accountSignIn.intro.credentials": [
     {
       "type": 0,
-      "value": "Potvrďte své heslo Silo a pak zadejte uživatelské jméno a heslo "
+      "value": "Potvrďte své heslo WeFlix a pak zadejte uživatelské jméno a heslo "
     },
     {
       "type": 1,
@@ -167456,13 +167456,13 @@
     },
     {
       "type": 0,
-      "value": " místo hesla Silo."
+      "value": " místo hesla WeFlix."
     }
   ],
   "web.settings.accountSignIn.intro.network": [
     {
       "type": 0,
-      "value": "Potvrďte své heslo Silo a připojte účet "
+      "value": "Potvrďte své heslo WeFlix a připojte účet "
     },
     {
       "type": 1,
@@ -167478,13 +167478,13 @@
     },
     {
       "type": 0,
-      "value": " místo hesla Silo."
+      "value": " místo hesla WeFlix."
     }
   ],
   "web.settings.accountSignIn.intro.networkOwner": [
     {
       "type": 0,
-      "value": "Potvrďte své heslo Silo a připojte účet "
+      "value": "Potvrďte své heslo WeFlix a připojte účet "
     },
     {
       "type": 1,
@@ -167508,13 +167508,13 @@
     },
     {
       "type": 0,
-      "value": " místo hesla Silo."
+      "value": " místo hesla WeFlix."
     }
   ],
   "web.settings.accountSignIn.intro.oauth": [
     {
       "type": 0,
-      "value": "Potvrďte své heslo Silo a pak se přihlaste u poskytovatele "
+      "value": "Potvrďte své heslo WeFlix a pak se přihlaste u poskytovatele "
     },
     {
       "type": 1,
@@ -167530,7 +167530,7 @@
     },
     {
       "type": 0,
-      "value": " místo hesla Silo."
+      "value": " místo hesla WeFlix."
     }
   ],
   "web.settings.accountSignIn.linked": [
@@ -167586,7 +167586,7 @@
   "web.settings.accountSignIn.siloPassword": [
     {
       "type": 0,
-      "value": "Heslo Silo"
+      "value": "Heslo WeFlix"
     }
   ],
   "web.settings.accountSignIn.title": [
@@ -167948,7 +167948,7 @@
   "web.settings.apiKeys.subtitle": [
     {
       "type": 0,
-      "value": "Klíče umožňují skriptům a aplikacím číst a aktualizovat vaše data v Silo bez vašeho hesla."
+      "value": "Klíče umožňují skriptům a aplikacím číst a aktualizovat vaše data v WeFlix bez vašeho hesla."
     }
   ],
   "web.settings.apiKeys.title": [
@@ -168054,7 +168054,7 @@
     },
     {
       "type": 0,
-      "value": " se bude moci přihlašovat k vašemu účtu přes aplikaci Silo, dokud ho neodeberete. Schvalte ho, jen pokud jde o vaše právě nastavené zařízení."
+      "value": " se bude moci přihlašovat k vašemu účtu přes aplikaci WeFlix, dokud ho neodeberete. Schvalte ho, jen pokud jde o vaše právě nastavené zařízení."
     }
   ],
   "web.settings.appKeys.confirm.approveTitle": [
@@ -168088,7 +168088,7 @@
     },
     {
       "type": 0,
-      "value": " se nebude moci přihlásit k vašemu účtu. Pokud je vaše, přidejte ho znovu v aplikaci Silo."
+      "value": " se nebude moci přihlásit k vašemu účtu. Pokud je vaše, přidejte ho znovu v aplikaci WeFlix."
     }
   ],
   "web.settings.appKeys.confirm.denyTitle": [
@@ -168122,7 +168122,7 @@
     },
     {
       "type": 0,
-      "value": " ho ihned odhlásíte a zneplatníte jeho klíč: už se s ním nebude moci přihlásit. Chcete-li ho znovu používat, přidejte ho znovu v aplikaci Silo."
+      "value": " ho ihned odhlásíte a zneplatníte jeho klíč: už se s ním nebude moci přihlásit. Chcete-li ho znovu používat, přidejte ho znovu v aplikaci WeFlix."
     }
   ],
   "web.settings.appKeys.confirm.removeTitle": [
@@ -168196,7 +168196,7 @@
   "web.settings.appKeys.description": [
     {
       "type": 0,
-      "value": "Zařízení a aplikace, které se k vašemu účtu přihlašují přes aplikaci Silo bez hesla."
+      "value": "Zařízení a aplikace, které se k vašemu účtu přihlašují přes aplikaci WeFlix bez hesla."
     }
   ],
   "web.settings.appKeys.devices.title": [
@@ -168208,7 +168208,7 @@
   "web.settings.appKeys.empty": [
     {
       "type": 0,
-      "value": "Na vašem účtu aplikaci Silo nepoužívá žádné zařízení."
+      "value": "Na vašem účtu aplikaci WeFlix nepoužívá žádné zařízení."
     }
   ],
   "web.settings.appKeys.footnote": [
@@ -168232,13 +168232,13 @@
   "web.settings.appKeys.off": [
     {
       "type": 0,
-      "value": "Přihlašování přes aplikaci Silo je na tomto serveru vypnuté, takže se tato zařízení nemohou přihlásit a čekající zařízení nelze schválit. Stále je však můžete odebrat."
+      "value": "Přihlašování přes aplikaci WeFlix je na tomto serveru vypnuté, takže se tato zařízení nemohou přihlásit a čekající zařízení nelze schválit. Stále je však můžete odebrat."
     }
   ],
   "web.settings.appKeys.personKey.description": [
     {
       "type": 0,
-      "value": "Vaše aplikace Silo tento klíč používá k přidávání vašich nových zařízení. Nastaveno "
+      "value": "Vaše aplikace WeFlix tento klíč používá k přidávání vašich nových zařízení. Nastaveno "
     },
     {
       "type": 1,
@@ -168252,7 +168252,7 @@
   "web.settings.appKeys.personKey.none": [
     {
       "type": 0,
-      "value": "Žádný klíč účtu. Aplikace Silo ho nastaví, až příště přidáte zařízení během přihlášení."
+      "value": "Žádný klíč účtu. Aplikace WeFlix ho nastaví, až příště přidáte zařízení během přihlášení."
     }
   ],
   "web.settings.appKeys.personKey.title": [
@@ -168288,7 +168288,7 @@
   "web.settings.appKeys.refreshLabel": [
     {
       "type": 0,
-      "value": "Obnovit zařízení s aplikací Silo"
+      "value": "Obnovit zařízení s aplikací WeFlix"
     }
   ],
   "web.settings.appKeys.removed": [
@@ -168372,7 +168372,7 @@
   "web.settings.appKeys.row.kindDevice": [
     {
       "type": 0,
-      "value": "Aplikace Silo"
+      "value": "Aplikace WeFlix"
     }
   ],
   "web.settings.appKeys.row.lastUsed": [
@@ -168432,7 +168432,7 @@
   "web.settings.appKeys.row.viaPersonKey": [
     {
       "type": 0,
-      "value": "Přidáno aplikací Silo na jiném zařízení"
+      "value": "Přidáno aplikací WeFlix na jiném zařízení"
     }
   ],
   "web.settings.appKeys.row.viaSession": [
@@ -168470,7 +168470,7 @@
   "web.settings.appKeys.signsBackIn": [
     {
       "type": 0,
-      "value": "Zařízení přihlášená přes aplikaci Silo se znovu přihlásí sama. Chcete-li to zastavit, "
+      "value": "Zařízení přihlášená přes aplikaci WeFlix se znovu přihlásí sama. Chcete-li to zastavit, "
     },
     {
       "type": 8,
@@ -168490,19 +168490,19 @@
   "web.settings.appKeys.title": [
     {
       "type": 0,
-      "value": "Zařízení s aplikací Silo"
+      "value": "Zařízení s aplikací WeFlix"
     }
   ],
   "web.settings.appKeys.unavailable": [
     {
       "type": 0,
-      "value": "Přihlašování přes aplikaci Silo není na tomto serveru k dispozici, takže se tato zařízení nemohou přihlásit. Stále je však můžete odebrat."
+      "value": "Přihlašování přes aplikaci WeFlix není na tomto serveru k dispozici, takže se tato zařízení nemohou přihlásit. Stále je však můžete odebrat."
     }
   ],
   "web.settings.appKeys.waiting.description": [
     {
       "type": 0,
-      "value": "Nové zařízení požádalo o přihlášení k vašemu účtu přes aplikaci Silo. Schvalte ho, jen pokud jde o vaše právě nastavené zařízení."
+      "value": "Nové zařízení požádalo o přihlášení k vašemu účtu přes aplikaci WeFlix. Schvalte ho, jen pokud jde o vaše právě nastavené zařízení."
     }
   ],
   "web.settings.appKeys.waiting.title": [
@@ -168718,7 +168718,7 @@
   "web.settings.connectApps.appType.silo": [
     {
       "type": 0,
-      "value": "Aplikace nebo web Silo"
+      "value": "Aplikace nebo web WeFlix"
     }
   ],
   "web.settings.connectApps.appTypeLabel": [
@@ -168812,7 +168812,7 @@
   "web.settings.connectApps.jellyfinFormatNote": [
     {
       "type": 0,
-      "value": "Aplikace Jellyfin nabízejí jen dvě pole a nikdy se neptají na profil, proto se zde připojuje název profilu a PIN. Přihlašovací obrazovka Silo tento formát odmítne."
+      "value": "Aplikace Jellyfin nabízejí jen dvě pole a nikdy se neptají na profil, proto se zde připojuje název profilu a PIN. Přihlašovací obrazovka WeFlix tento formát odmítne."
     }
   ],
   "web.settings.connectApps.loadFailed.body": [
@@ -168846,19 +168846,19 @@
     },
     {
       "type": 0,
-      "value": " a na přihlašovací obrazovce zvolte „Pokračovat jako“. Žádné heslo Silo zadávat nemusíte."
+      "value": " a na přihlašovací obrazovce zvolte „Pokračovat jako“. Žádné heslo WeFlix zadávat nemusíte."
     }
   ],
   "web.settings.connectApps.noJellyfinSignIn.externalProvider": [
     {
       "type": 0,
-      "value": "Přihlašuje se přes externího poskytovatele, nikoli heslem Silo, a rozhraní API pro kompatibilitu přijímá jen hesla Silo. Použijte aplikaci Silo nebo se zeptejte správce na účet s přihlášením heslem."
+      "value": "Přihlašuje se přes externího poskytovatele, nikoli heslem WeFlix, a rozhraní API pro kompatibilitu přijímá jen hesla WeFlix. Použijte aplikaci WeFlix nebo se zeptejte správce na účet s přihlášením heslem."
     }
   ],
   "web.settings.connectApps.noJellyfinSignIn.passwordSignInOff": [
     {
       "type": 0,
-      "value": "Správce na tomto serveru vypnul přihlašování heslem a rozhraní API pro kompatibilitu přijímá jen hesla Silo. Použijte místo toho aplikaci Silo."
+      "value": "Správce na tomto serveru vypnul přihlašování heslem a rozhraní API pro kompatibilitu přijímá jen hesla WeFlix. Použijte místo toho aplikaci WeFlix."
     }
   ],
   "web.settings.connectApps.noJellyfinSignIn.title": [
@@ -168870,13 +168870,13 @@
   "web.settings.connectApps.noSiloSignIn.body": [
     {
       "type": 0,
-      "value": "Přihlašovací obrazovky Silo tomuto účtu nenabízejí použitelné přihlášení heslem a účet není propojen s žádným poskytovatelem přihlášení. Propojte ho v Nastavení → Účet nebo se obraťte na správce."
+      "value": "Přihlašovací obrazovky WeFlix tomuto účtu nenabízejí použitelné přihlášení heslem a účet není propojen s žádným poskytovatelem přihlášení. Propojte ho v Nastavení → Účet nebo se obraťte na správce."
     }
   ],
   "web.settings.connectApps.noSiloSignIn.recoveryBody": [
     {
       "type": 0,
-      "value": "Přihlašování heslem je na tomto serveru vypnuté, takže aplikace Silo a televize formulář pro heslo skrývají. Jako záchranný účet může tento účet své heslo stále použít na tomto webu na adrese "
+      "value": "Přihlašování heslem je na tomto serveru vypnuté, takže aplikace WeFlix a televize formulář pro heslo skrývají. Jako záchranný účet může tento účet své heslo stále použít na tomto webu na adrese "
     },
     {
       "type": 8,
@@ -168910,7 +168910,7 @@
   "web.settings.connectApps.noSiloSignIn.recoveryTitle": [
     {
       "type": 0,
-      "value": "Telefonní aplikace Silo tomuto účtu nenabízejí žádný způsob přihlášení"
+      "value": "Telefonní aplikace WeFlix tomuto účtu nenabízejí žádný způsob přihlášení"
     }
   ],
   "web.settings.connectApps.noSiloSignIn.title": [
@@ -168930,7 +168930,7 @@
     },
     {
       "type": 0,
-      "value": ", ne heslo Silo. PIN profilu se zadává zvlášť, v aplikaci."
+      "value": ", ne heslo WeFlix. PIN profilu se zadává zvlášť, v aplikaci."
     }
   ],
   "web.settings.connectApps.password.pin": [
@@ -169008,7 +169008,7 @@
     },
     {
       "type": 0,
-      "value": " a přihlaste se tam. Žádné heslo Silo zadávat nemusíte."
+      "value": " a přihlaste se tam. Žádné heslo WeFlix zadávat nemusíte."
     }
   ],
   "web.settings.connectApps.provider.noPublicAddress": [
@@ -169048,7 +169048,7 @@
   "web.settings.connectApps.scope.jellyfinBody": [
     {
       "type": 0,
-      "value": "Infuse, Swiftfin, JellyCon, Findroid, Jellyfin Media Player. Tyto přihlašovací údaje na přihlašovací obrazovce Silo nefungují."
+      "value": "Infuse, Swiftfin, JellyCon, Findroid, Jellyfin Media Player. Tyto přihlašovací údaje na přihlašovací obrazovce WeFlix nefungují."
     }
   ],
   "web.settings.connectApps.scope.jellyfinTitle": [
@@ -169060,19 +169060,19 @@
   "web.settings.connectApps.scope.siloBody": [
     {
       "type": 0,
-      "value": "Silo pro iPhone, Apple TV, Android, Android TV a tento web."
+      "value": "WeFlix pro iPhone, Apple TV, Android, Android TV a tento web."
     }
   ],
   "web.settings.connectApps.scope.siloBodyTyped": [
     {
       "type": 0,
-      "value": "Silo pro iPhone, Apple TV, Android, Android TV a tento web. Do žádného z polí zde nepřidávejte #."
+      "value": "WeFlix pro iPhone, Apple TV, Android, Android TV a tento web. Do žádného z polí zde nepřidávejte #."
     }
   ],
   "web.settings.connectApps.scope.siloTitle": [
     {
       "type": 0,
-      "value": "Pro vlastní aplikace Silo"
+      "value": "Pro vlastní aplikace WeFlix"
     }
   ],
   "web.settings.connectApps.server.compatHint": [
@@ -169120,7 +169120,7 @@
   "web.settings.connectApps.troubleshooting.hashPasswordAnswer": [
     {
       "type": 0,
-      "value": "Zadejte ho celé a #PIN přesto připojte. Silo rozděluje jen u posledního znaku #."
+      "value": "Zadejte ho celé a #PIN přesto připojte. WeFlix rozděluje jen u posledního znaku #."
     }
   ],
   "web.settings.connectApps.troubleshooting.hashPasswordQuestion": [
@@ -169182,7 +169182,7 @@
   "web.settings.connectApps.troubleshooting.siloAddressQuestion": [
     {
       "type": 0,
-      "value": "Byla použita adresa aplikace Silo"
+      "value": "Byla použita adresa aplikace WeFlix"
     }
   ],
   "web.settings.connectApps.troubleshooting.title": [
@@ -169290,7 +169290,7 @@
   "web.settings.device.capabilitiesFailed.body": [
     {
       "type": 0,
-      "value": "Ovládání zařízení zůstane nedostupné, dokud Silo neověří, která nastavení tento server podporuje."
+      "value": "Ovládání zařízení zůstane nedostupné, dokud WeFlix neověří, která nastavení tento server podporuje."
     }
   ],
   "web.settings.device.capabilitiesFailed.checking": [
@@ -169508,7 +169508,7 @@
     },
     {
       "type": 0,
-      "value": " Tato stránka ukazuje, jak je Silo nastavené na jednotlivých zařízeních — ne co kdo sledoval. Historie sledování zůstává soukromá pro každý profil."
+      "value": " Tato stránka ukazuje, jak je WeFlix nastavené na jednotlivých zařízeních — ne co kdo sledoval. Historie sledování zůstává soukromá pro každý profil."
     }
   ],
   "web.settings.device.rename": [
@@ -171404,7 +171404,7 @@
   "web.settings.historyImport.subtitle": [
     {
       "type": 0,
-      "value": "Importujte historii sledování z externího mediálního serveru do profilu Silo."
+      "value": "Importujte historii sledování z externího mediálního serveru do profilu WeFlix."
     }
   ],
   "web.settings.historyImport.summary.empty": [
@@ -171734,7 +171734,7 @@
   "web.settings.interface.menuDescription": [
     {
       "type": 0,
-      "value": "Odkazy v horní části Silo ve vašich webových prohlížečích. Hledání a váš profil jsou zde vždy."
+      "value": "Odkazy v horní části WeFlix ve vašich webových prohlížečích. Hledání a váš profil jsou zde vždy."
     }
   ],
   "web.settings.interface.menuDeviceOverride": [
@@ -171960,7 +171960,7 @@
   "web.settings.interface.unsupportedDescription": [
     {
       "type": 0,
-      "value": "Velikost plakátů a nabídku bude možné změnit, až na vašem serveru poběží novější verze Silo."
+      "value": "Velikost plakátů a nabídku bude možné změnit, až na vašem serveru poběží novější verze WeFlix."
     }
   ],
   "web.settings.interface.unsupportedTitle": [
@@ -172014,7 +172014,7 @@
   "web.settings.layout.subtitle": [
     {
       "type": 0,
-      "value": "Přizpůsobte si Silo podle sebe."
+      "value": "Přizpůsobte si WeFlix podle sebe."
     }
   ],
   "web.settings.layout.title": [
@@ -172472,7 +172472,7 @@
   "web.settings.nav.connectApps.description": [
     {
       "type": 0,
-      "value": "Přihlašovací údaje pro aplikace Silo a aplikace kompatibilní s Jellyfin."
+      "value": "Přihlašovací údaje pro aplikace WeFlix a aplikace kompatibilní s Jellyfin."
     }
   ],
   "web.settings.nav.devices.description": [
@@ -173132,7 +173132,7 @@
   "web.settings.notifications.discord.description": [
     {
       "type": 0,
-      "value": "Pro celý účet: bot Silo posílá přímé zprávy, které pokrývají všechny profily tohoto účtu. S botem musíte sdílet server Discord."
+      "value": "Pro celý účet: bot WeFlix posílá přímé zprávy, které pokrývají všechny profily tohoto účtu. S botem musíte sdílet server Discord."
     }
   ],
   "web.settings.notifications.discord.enableHint": [
@@ -173476,7 +173476,7 @@
   "web.settings.notifications.push.description": [
     {
       "type": 0,
-      "value": "Dostávejte oznámení, i když je Silo zavřené. Oznámení jsou koncově šifrovaná — push služba výrobce prohlížeče nikdy nevidí jejich obsah."
+      "value": "Dostávejte oznámení, i když je WeFlix zavřené. Oznámení jsou koncově šifrovaná — push služba výrobce prohlížeče nikdy nevidí jejich obsah."
     }
   ],
   "web.settings.notifications.push.disable": [
@@ -174126,49 +174126,49 @@
   "web.settings.openInSilo.action": [
     {
       "type": 0,
-      "value": "Získat kód pro aplikaci Silo"
+      "value": "Získat kód pro aplikaci WeFlix"
     }
   ],
   "web.settings.openInSilo.codeInstructions": [
     {
       "type": 0,
-      "value": "V aplikaci Silo v telefonu nebo tabletu přidejte tento server podle jeho adresy a zadejte tento kód. Kdokoli s tímto kódem se může přihlásit k tomuto účtu, proto ho s nikým nesdílejte."
+      "value": "V aplikaci WeFlix v telefonu nebo tabletu přidejte tento server podle jeho adresy a zadejte tento kód. Kdokoli s tímto kódem se může přihlásit k tomuto účtu, proto ho s nikým nesdílejte."
     }
   ],
   "web.settings.openInSilo.codeTitle": [
     {
       "type": 0,
-      "value": "Kód pro aplikaci Silo"
+      "value": "Kód pro aplikaci WeFlix"
     }
   ],
   "web.settings.openInSilo.description": [
     {
       "type": 0,
-      "value": "Přihlaste aplikaci Silo v telefonu nebo tabletu k tomuto účtu bez hesla."
+      "value": "Přihlaste aplikaci WeFlix v telefonu nebo tabletu k tomuto účtu bez hesla."
     }
   ],
   "web.settings.openInSilo.loadFailed": [
     {
       "type": 0,
-      "value": "Nepodařilo se ověřit, zda tento prohlížeč může získat kód pro aplikaci Silo."
+      "value": "Nepodařilo se ověřit, zda tento prohlížeč může získat kód pro aplikaci WeFlix."
     }
   ],
   "web.settings.openInSilo.mainProfileOnly": [
     {
       "type": 0,
-      "value": "Kód pro aplikaci Silo může získat pouze hlavní profil domácnosti. Přepněte se na něj a zkuste to znovu."
+      "value": "Kód pro aplikaci WeFlix může získat pouze hlavní profil domácnosti. Přepněte se na něj a zkuste to znovu."
     }
   ],
   "web.settings.openInSilo.pinDescription": [
     {
       "type": 0,
-      "value": "Pro získání kódu pro aplikaci Silo zadejte PIN hlavního profilu."
+      "value": "Pro získání kódu pro aplikaci WeFlix zadejte PIN hlavního profilu."
     }
   ],
   "web.settings.openInSilo.title": [
     {
       "type": 0,
-      "value": "Aplikace Silo"
+      "value": "Aplikace WeFlix"
     }
   ],
   "web.settings.overlays.accent.amber": [
@@ -175572,7 +175572,7 @@
   "web.settings.playback.maxBitrate.description": [
     {
       "type": 0,
-      "value": "Omezte, kolik přenosové kapacity smí přehrávání využívat. Při volbě Bez omezení vybere Silo datový tok podle zvoleného rozlišení."
+      "value": "Omezte, kolik přenosové kapacity smí přehrávání využívat. Při volbě Bez omezení vybere WeFlix datový tok podle zvoleného rozlišení."
     }
   ],
   "web.settings.playback.maxBitrate.saveFailed": [
@@ -175686,7 +175686,7 @@
   "web.settings.playback.seek.description": [
     {
       "type": 0,
-      "value": "Jak daleko přeskočí přetočení zpět a vpřed. Hodnoty patří k aktivnímu profilu a platí v podporovaných aplikacích Silo."
+      "value": "Jak daleko přeskočí přetočení zpět a vpřed. Hodnoty patří k aktivnímu profilu a platí v podporovaných aplikacích WeFlix."
     }
   ],
   "web.settings.playback.seek.discoveryFailed": [
@@ -175840,13 +175840,13 @@
   "web.settings.playback.skipping.introModeUnknown": [
     {
       "type": 0,
-      "value": "Dostupné, jakmile Silo ověří, co tento server podporuje."
+      "value": "Dostupné, jakmile WeFlix ověří, co tento server podporuje."
     }
   ],
   "web.settings.playback.skipping.recapDescription": [
     {
       "type": 0,
-      "value": "Automaticky přeskakovat shrnutí „v minulém díle…“, když je Silo dokáže rozpoznat."
+      "value": "Automaticky přeskakovat shrnutí „v minulém díle…“, když je WeFlix dokáže rozpoznat."
     }
   ],
   "web.settings.playback.skipping.title": [
@@ -177570,7 +177570,7 @@
   "web.settings.signInAgain.useApp": [
     {
       "type": 0,
-      "value": "Svá zařízení spravujte v aplikaci Silo."
+      "value": "Svá zařízení spravujte v aplikaci WeFlix."
     }
   ],
   "web.settings.signedInSessions.loadFailed": [
@@ -177816,7 +177816,7 @@
   "web.settings.subtitleAppearance.subtitles.description": [
     {
       "type": 0,
-      "value": "Které titulky Silo pro tento profil vybere."
+      "value": "Které titulky WeFlix pro tento profil vybere."
     }
   ],
   "web.settings.subtitleAppearance.subtitles.forcedDescription": [
@@ -179454,7 +179454,7 @@
   "web.settings.watchProviders.toggle.watchlistOrder.description": [
     {
       "type": 0,
-      "value": "Seřadit váš seznam ke zhlédnutí v Silo podle řazení ve službě "
+      "value": "Seřadit váš seznam ke zhlédnutí v WeFlix podle řazení ve službě "
     },
     {
       "type": 1,
@@ -179516,7 +179516,7 @@
   "web.settings.webhooks.add.description": [
     {
       "type": 0,
-      "value": "Vytvořte endpoint webhooku pro konkrétního poskytovatele a vyberte výchozí profil Silo."
+      "value": "Vytvořte endpoint webhooku pro konkrétního poskytovatele a vyberte výchozí profil WeFlix."
     }
   ],
   "web.settings.webhooks.add.embyNamePlaceholder": [
@@ -180028,7 +180028,7 @@
   "web.settings.webhooks.mapping.description": [
     {
       "type": 0,
-      "value": "Přiřaďte každého externího uživatele k profilu Silo. Nepřiřazení uživatelé se ignorují."
+      "value": "Přiřaďte každého externího uživatele k profilu WeFlix. Nepřiřazení uživatelé se ignorují."
     }
   ],
   "web.settings.webhooks.mapping.empty": [
@@ -180336,7 +180336,7 @@
   "web.settings.webhooks.setup.emby.noteFavorites": [
     {
       "type": 0,
-      "value": "Synchronizuje oblíbené do přiřazeného profilu Silo."
+      "value": "Synchronizuje oblíbené do přiřazeného profilu WeFlix."
     }
   ],
   "web.settings.webhooks.setup.emby.noteMarkPlayed": [
@@ -180348,7 +180348,7 @@
   "web.settings.webhooks.setup.emby.notePlaybackOther": [
     {
       "type": 0,
-      "value": "Silo zaznamenává jen dokončení, ne rozpracovaný stav."
+      "value": "WeFlix zaznamenává jen dokončení, ne rozpracovaný stav."
     }
   ],
   "web.settings.webhooks.setup.emby.notePlaybackStop": [
@@ -180622,7 +180622,7 @@
     },
     {
       "type": 0,
-      "value": " pro položky označené jako zhlédnuté nebo nezhlédnuté. User Data Saved se spouští i během přehrávání; Silo tato doručení ignoruje. "
+      "value": " pro položky označené jako zhlédnuté nebo nezhlédnuté. User Data Saved se spouští i během přehrávání; WeFlix tato doručení ignoruje. "
     },
     {
       "type": 8,
@@ -180636,7 +180636,7 @@
     },
     {
       "type": 0,
-      "value": " nechte vypnuté — Silo ho ignoruje a vytváří velký provoz."
+      "value": " nechte vypnuté — WeFlix ho ignoruje a vytváří velký provoz."
     }
   ],
   "web.settings.webhooks.setup.jellyfin.step5": [
@@ -180714,7 +180714,7 @@
   "web.settings.webhooks.setup.plex.step4": [
     {
       "type": 0,
-      "value": "Když někdo ručně označí položku jako zhlédnutou nebo nezhlédnutou, Plex žádný webhook neodešle, takže do Silo dorazí jen přehrávání."
+      "value": "Když někdo ručně označí položku jako zhlédnutou nebo nezhlédnutou, Plex žádný webhook neodešle, takže do WeFlix dorazí jen přehrávání."
     }
   ],
   "web.settings.webhooks.setup.title": [
@@ -180810,7 +180810,7 @@
   "web.settings.yourData.import.notAnExport": [
     {
       "type": 0,
-      "value": "Tento soubor není export profilu ze Silo, nebo pochází z novější verze Silo."
+      "value": "Tento soubor není export profilu ze WeFlix, nebo pochází z novější verze WeFlix."
     }
   ],
   "web.settings.yourData.import.title": [
@@ -181030,13 +181030,13 @@
   "web.setup.connect.lede": [
     {
       "type": 0,
-      "value": "Vlastní aplikace Silo pro iOS, Android a TV fungují hned po instalaci. Silo umí odpovídat i aplikacím vytvořeným pro Jellyfin."
+      "value": "Vlastní aplikace WeFlix pro iOS, Android a TV fungují hned po instalaci. WeFlix umí odpovídat i aplikacím vytvořeným pro Jellyfin."
     }
   ],
   "web.setup.connect.sectionCaption": [
     {
       "type": 0,
-      "value": "Infuse, Findroid, VidHub, Swiftfin a další se přihlásí a přehrávají obsah přes API kompatibility Silo."
+      "value": "Infuse, Findroid, VidHub, Swiftfin a další se přihlásí a přehrávají obsah přes API kompatibility WeFlix."
     }
   ],
   "web.setup.connect.sectionTitle": [
@@ -181054,7 +181054,7 @@
   "web.setup.connect.summarySiloOnly": [
     {
       "type": 0,
-      "value": "Jen aplikace Silo"
+      "value": "Jen aplikace WeFlix"
     }
   ],
   "web.setup.connect.title": [
@@ -181072,7 +181072,7 @@
   "web.setup.done.ledeEmpty": [
     {
       "type": 0,
-      "value": "Až budete připraveni, přidejte knihovnu ve správě a Silo začne s prohledáváním."
+      "value": "Až budete připraveni, přidejte knihovnu ve správě a WeFlix začne s prohledáváním."
     }
   ],
   "web.setup.done.ledeLibraries": [
@@ -181108,7 +181108,7 @@
   "web.setup.done.start": [
     {
       "type": 0,
-      "value": "Začít používat Silo"
+      "value": "Začít používat WeFlix"
     }
   ],
   "web.setup.done.starting": [
@@ -181120,7 +181120,7 @@
   "web.setup.done.title": [
     {
       "type": 0,
-      "value": "Silo je připraveno"
+      "value": "WeFlix je připraveno"
     }
   ],
   "web.setup.features.downloads": [
@@ -181186,13 +181186,13 @@
   "web.setup.features.onlineMarkersDescription": [
     {
       "type": 0,
-      "value": "TheIntroDB a služba značek Silo najdou úvody, závěrečné titulky, rekapitulace a další úseky, které můžete přeskočit. TheIntroDB je nainstalováno ve výchozím stavu. Online značky mají přednost před místní detekcí."
+      "value": "TheIntroDB a služba značek WeFlix najdou úvody, závěrečné titulky, rekapitulace a další úseky, které můžete přeskočit. TheIntroDB je nainstalováno ve výchozím stavu. Online značky mají přednost před místní detekcí."
     }
   ],
   "web.setup.features.onlineMarkersLabel": [
     {
       "type": 0,
-      "value": "Značky přeskočení z TheIntroDB a Silo"
+      "value": "Značky přeskočení z TheIntroDB a WeFlix"
     }
   ],
   "web.setup.features.providerTitle": [
@@ -181204,7 +181204,7 @@
   "web.setup.features.pushDescription": [
     {
       "type": 0,
-      "value": "Doručuje oznámení do aplikací pro iOS a Android přes open-source přenosový server Silo. Ve výchozím stavu zapnuto."
+      "value": "Doručuje oznámení do aplikací pro iOS a Android přes open-source přenosový server WeFlix. Ve výchozím stavu zapnuto."
     }
   ],
   "web.setup.features.pushDisclosureHide": [
@@ -181258,7 +181258,7 @@
   "web.setup.features.shareMarkersLabel": [
     {
       "type": 0,
-      "value": "Sdílet značky se Silo"
+      "value": "Sdílet značky se WeFlix"
     }
   ],
   "web.setup.features.storageLabel": [
@@ -181288,7 +181288,7 @@
   "web.setup.features.storageStoredDescription": [
     {
       "type": 0,
-      "value": "Silo ukládá značky od zapnutých poskytovatelů, například TheIntroDB. Úloha „Synchronizovat online značky“ ve výchozím stavu denně ve 03:00 (čas serveru) načte chybějící značky a obnoví uložené."
+      "value": "WeFlix ukládá značky od zapnutých poskytovatelů, například TheIntroDB. Úloha „Synchronizovat online značky“ ve výchozím stavu denně ve 03:00 (čas serveru) načte chybějící značky a obnoví uložené."
     }
   ],
   "web.setup.features.summaryNone": [
@@ -181354,7 +181354,7 @@
   "web.setup.library.deleteDescription": [
     {
       "type": 0,
-      "value": "Odebere knihovnu a vše, co o ní Silo zjistilo. Vašich souborů na disku se to nedotkne."
+      "value": "Odebere knihovnu a vše, co o ní WeFlix zjistilo. Vašich souborů na disku se to nedotkne."
     }
   ],
   "web.setup.library.deleteLabel": [
@@ -181418,7 +181418,7 @@
   "web.setup.library.lede": [
     {
       "type": 0,
-      "value": "Nasměrujte Silo na složky, ve kterých máte soubory. Každá knihovna obsahuje jeden druh médií a prohledává se podle vlastního plánu."
+      "value": "Nasměrujte WeFlix na složky, ve kterých máte soubory. Každá knihovna obsahuje jeden druh médií a prohledává se podle vlastního plánu."
     }
   ],
   "web.setup.library.listTitle": [
@@ -181624,7 +181624,7 @@
   "web.setup.playback.lede": [
     {
       "type": 0,
-      "value": "Když zařízení nedokáže přehrát soubor tak, jak je, Silo ho převede za běhu. S GPU je to nenáročné, bez ní převod běží na CPU."
+      "value": "Když zařízení nedokáže přehrát soubor tak, jak je, WeFlix ho převede za běhu. S GPU je to nenáročné, bez ní převod běží na CPU."
     }
   ],
   "web.setup.playback.pathsTitle": [
@@ -181660,7 +181660,7 @@
   "web.setup.playback.toneMapCaption": [
     {
       "type": 0,
-      "value": "Převádí HDR video na SDR pro obrazovky, které HDR zobrazit neumí. Každou cestu je nutné povolit, než ji Silo začne používat."
+      "value": "Převádí HDR video na SDR pro obrazovky, které HDR zobrazit neumí. Každou cestu je nutné povolit, než ji WeFlix začne používat."
     }
   ],
   "web.setup.playback.toneMapTitle": [
@@ -181692,7 +181692,7 @@
   "web.setup.playback.transcodingDescription": [
     {
       "type": 0,
-      "value": "Při vypnutí se video nikdy znovu nekóduje. Silo i tak přebaluje soubory a převádí zvuk pro zařízení, která to potřebují."
+      "value": "Při vypnutí se video nikdy znovu nekóduje. WeFlix i tak přebaluje soubory a převádí zvuk pro zařízení, která to potřebují."
     }
   ],
   "web.setup.playback.transcodingLabel": [
@@ -181818,7 +181818,7 @@
   "web.setup.server.trustedProxiesDescription": [
     {
       "type": 0,
-      "value": "Silo čte skutečnou adresu klienta z těchto rozsahů proxy. Ponechte prázdné, chcete-li důvěřovat jen soukromým sítím."
+      "value": "WeFlix čte skutečnou adresu klienta z těchto rozsahů proxy. Ponechte prázdné, chcete-li důvěřovat jen soukromým sítím."
     }
   ],
   "web.setup.server.trustedProxiesLabel": [
@@ -181836,7 +181836,7 @@
   "web.setup.storage.applyingBody": [
     {
       "type": 0,
-      "value": "Silo se restartuje, aby začalo používat nové úložiště. Nastavení bude pokračovat, jakmile bude Silo znovu dostupné."
+      "value": "WeFlix se restartuje, aby začalo používat nové úložiště. Nastavení bude pokračovat, jakmile bude WeFlix znovu dostupné."
     }
   ],
   "web.setup.storage.applyingTitle": [
@@ -181872,7 +181872,7 @@
   "web.setup.storage.backendDescription": [
     {
       "type": 0,
-      "value": "Kam Silo ukládá obrázky, titulky a další soubory knihovny."
+      "value": "Kam WeFlix ukládá obrázky, titulky a další soubory knihovny."
     }
   ],
   "web.setup.storage.backendLabel": [
@@ -182028,7 +182028,7 @@
   "web.setup.storage.privateLocked": [
     {
       "type": 0,
-      "value": "Uzamčeno: Silo při spuštění zaznamená nakonfigurovaný soukromý bucket, i když je prázdný. Toto umístění uzamykají také uložené soubory knihovny. Změňte ho v části Správa › Server › Úložiště."
+      "value": "Uzamčeno: WeFlix při spuštění zaznamená nakonfigurovaný soukromý bucket, i když je prázdný. Toto umístění uzamykají také uložené soubory knihovny. Změňte ho v části Správa › Server › Úložiště."
     }
   ],
   "web.setup.storage.privateTitle": [
@@ -182124,13 +182124,13 @@
   "web.setup.storage.restartSlowBody": [
     {
       "type": 0,
-      "value": "Silo se samo znovu spustí, jen pokud je v Dockeru, Kubernetes nebo systemd nastavený jeho restart. Jinak Silo spusťte znovu ručně. Nastavení bude pokračovat, jakmile bude Silo znovu dostupné."
+      "value": "WeFlix se samo znovu spustí, jen pokud je v Dockeru, Kubernetes nebo systemd nastavený jeho restart. Jinak WeFlix spusťte znovu ručně. Nastavení bude pokračovat, jakmile bude WeFlix znovu dostupné."
     }
   ],
   "web.setup.storage.restartSlowTitle": [
     {
       "type": 0,
-      "value": "Silo se zatím nerestartovalo"
+      "value": "WeFlix se zatím nerestartovalo"
     }
   ],
   "web.setup.storage.saveFailed": [
@@ -182254,7 +182254,7 @@
   "web.setup.subtitles.lede": [
     {
       "type": 0,
-      "value": "Když soubor nemá titulky v požadovaném jazyce, Silo je může stáhnout. Každý zdroj potřebuje vlastní bezplatný účet nebo klíč API."
+      "value": "Když soubor nemá titulky v požadovaném jazyce, WeFlix je může stáhnout. Každý zdroj potřebuje vlastní bezplatný účet nebo klíč API."
     }
   ],
   "web.setup.subtitles.listLoadFailed": [
@@ -183320,7 +183320,7 @@
   "web.subtitles.sync.failure.noAudio": [
     {
       "type": 0,
-      "value": "Toto video nemá zvuk, který by Silo dokázalo přečíst."
+      "value": "Toto video nemá zvuk, který by WeFlix dokázalo přečíst."
     }
   ],
   "web.subtitles.sync.failure.subtitleChanged": [
@@ -186018,7 +186018,7 @@
   "web.watchTogether.invite.body": [
     {
       "type": 0,
-      "value": "Otevřete tuto pozvánku v aplikaci Silo, nebo pokračujte v prohlížeči."
+      "value": "Otevřete tuto pozvánku v aplikaci WeFlix, nebo pokračujte v prohlížeči."
     }
   ],
   "web.watchTogether.invite.continueBrowser": [
@@ -186042,7 +186042,7 @@
   "web.watchTogether.invite.openApp": [
     {
       "type": 0,
-      "value": "Otevřít v aplikaci Silo"
+      "value": "Otevřít v aplikaci WeFlix"
     }
   ],
   "web.watchTogether.invite.title": [

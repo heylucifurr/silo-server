@@ -94,7 +94,7 @@ function makeConnectInfo(
 
 const LOCAL_PROVIDER: AuthProviderOption = {
   id: "local",
-  display_name: "Silo account",
+  display_name: "WeFlix account",
   mode: "credentials",
   default: true,
 };
@@ -214,7 +214,7 @@ describe("ConnectAppsSettings", () => {
     vi.restoreAllMocks();
   });
 
-  // The page opens on the Silo tab; most cases here are about the Jellyfin one.
+  // The page opens on the WeFlix tab; most cases here are about the Jellyfin one.
   function render(tab: "silo" | "jellyfin" = "jellyfin") {
     act(() => {
       root.render(<ConnectAppsSettings />);
@@ -319,7 +319,7 @@ describe("ConnectAppsSettings", () => {
 
     expect(container.textContent).not.toContain("This account can't sign in to a Jellyfin app");
     expect(container.textContent).toContain("j.doe#Doe Household");
-    // The directory password signs in, not the account's Silo one.
+    // The directory password signs in, not the account's WeFlix one.
     expect(container.textContent).toContain("Your Office Directory password");
     expect(container.textContent).not.toContain("just your account password");
     expect(container.textContent).not.toContain("johndoe#");
@@ -351,7 +351,7 @@ describe("ConnectAppsSettings", () => {
     ).toBeUndefined();
   });
 
-  it("tells an OIDC-only account to sign in through its provider on the Silo tab", () => {
+  it("tells an OIDC-only account to sign in through its provider on the WeFlix tab", () => {
     signInWithOIDCOnly();
     // A configured public address leads both the Server row and the TV-code
     // activation link, which a phone user reads.
@@ -396,7 +396,7 @@ describe("ConnectAppsSettings", () => {
 
   // Opened over a LAN address, the page must still hand phones the address
   // the server publishes. The recovery links stay on the page address.
-  it("shows and copies the public address in the Silo Server field", async () => {
+  it("shows and copies the public address in the WeFlix Server field", async () => {
     const publicURL = "https://silo.example.test";
     expect(window.location.origin).not.toBe(publicURL);
     mocks.usePublicServerURL.mockReturnValue({ data: publicURL, isLoading: false });
@@ -435,7 +435,7 @@ describe("ConnectAppsSettings", () => {
     expect(container.textContent).not.toContain("Your account password");
   });
 
-  it("withholds Silo sign-in details when the sign-in options fail to load", () => {
+  it("withholds WeFlix sign-in details when the sign-in options fail to load", () => {
     mocks.useAuthProviders.mockReturnValue({ data: undefined, isLoading: false, isError: true });
 
     render("silo");
@@ -458,7 +458,7 @@ describe("ConnectAppsSettings", () => {
     render("silo");
 
     expect(container.textContent).toContain(
-      "Silo's phone apps don't offer this account a way to sign in",
+      "WeFlix's phone apps don't offer this account a way to sign in",
     );
     expect(container.textContent).toContain(`${window.location.origin}/login?local=1`);
     expect(container.textContent).not.toContain("Your account password");

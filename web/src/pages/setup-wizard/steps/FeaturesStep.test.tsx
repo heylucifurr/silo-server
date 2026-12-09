@@ -92,7 +92,7 @@ describe("FeaturesStep keeps unsaved edits in view", () => {
 
   it("saves nothing after online markers are turned on and off again", async () => {
     render(<FeaturesStep />);
-    const online = screen.getByRole("switch", { name: "Skip markers from TheIntroDB and Silo" });
+    const online = screen.getByRole("switch", { name: "Skip markers from TheIntroDB and WeFlix" });
     await userEvent.click(online);
     await userEvent.click(screen.getByRole("combobox", { name: "Save online markers" }));
     await userEvent.click(screen.getByRole("option", { name: "Fetch when needed" }));
@@ -109,7 +109,7 @@ describe("FeaturesStep keeps unsaved edits in view", () => {
     // it on while every source is off.
     settings.current["markers.lazy_playback"] = "false";
     render(<FeaturesStep />);
-    const online = screen.getByRole("switch", { name: "Skip markers from TheIntroDB and Silo" });
+    const online = screen.getByRole("switch", { name: "Skip markers from TheIntroDB and WeFlix" });
     await userEvent.click(online);
     await userEvent.click(screen.getByRole("combobox", { name: "Save online markers" }));
     await userEvent.click(screen.getByRole("option", { name: "Fetch when needed" }));
@@ -125,7 +125,7 @@ describe("FeaturesStep keeps unsaved edits in view", () => {
   it("stages lazy playback from the standing edits, not from the order they were made", async () => {
     settings.current["markers.mode"] = "local";
     render(<FeaturesStep />);
-    const online = screen.getByRole("switch", { name: "Skip markers from TheIntroDB and Silo" });
+    const online = screen.getByRole("switch", { name: "Skip markers from TheIntroDB and WeFlix" });
     const local = screen.getByRole("switch", { name: "Detect markers on this server" });
     await userEvent.click(online);
     await userEvent.click(screen.getByRole("combobox", { name: "Save online markers" }));
@@ -163,7 +163,7 @@ describe("FeaturesStep keeps unsaved edits in view", () => {
     };
     render(<FeaturesStep />);
     await userEvent.click(
-      screen.getByRole("switch", { name: "Skip markers from TheIntroDB and Silo" }),
+      screen.getByRole("switch", { name: "Skip markers from TheIntroDB and WeFlix" }),
     );
     await continueStep();
 
@@ -178,7 +178,7 @@ describe("FeaturesStep keeps unsaved edits in view", () => {
     };
     render(<FeaturesStep />);
     await userEvent.click(
-      screen.getByRole("switch", { name: "Skip markers from TheIntroDB and Silo" }),
+      screen.getByRole("switch", { name: "Skip markers from TheIntroDB and WeFlix" }),
     );
     await userEvent.click(screen.getByRole("combobox", { name: "Save online markers" }));
     await userEvent.click(screen.getByRole("option", { name: "Fetch when needed" }));

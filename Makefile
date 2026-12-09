@@ -151,6 +151,17 @@ WEBTEST_ARGS ?=
 test-web:
 	cd web && pnpm exec vitest run $(WEBTEST_KNOWN_FAILURES) $(WEBTEST_ARGS)
 
+# Brand the WeFlix product name in the generated web catalogs.
+#
+# scripts/sync-translations installs the platform's catalogs verbatim, so run
+# this after every sync and commit web/src/locales/. check-brand-translations
+# fails when a catalog still names the product "Silo".
+brand-translations:
+	node scripts/brand-translations.mjs
+
+check-brand-translations:
+	node scripts/brand-translations.mjs --check
+
 # Regenerate the settings-contract bindings for every language.
 #
 # The client repos are siblings of this one (see CLAUDE.md); a missing checkout

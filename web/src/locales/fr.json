@@ -2283,7 +2283,7 @@
   "settingsManifest.catalog.metadata_language.description": [
     {
       "type": 0,
-      "value": "Langue de repli que Silo privilégie pour les titres, les descriptions et les visuels."
+      "value": "Langue de repli que WeFlix privilégie pour les titres, les descriptions et les visuels."
     }
   ],
   "settingsManifest.catalog.metadata_language.label": [
@@ -2445,7 +2445,7 @@
   "settingsManifest.playback.audio_language.description": [
     {
       "type": 0,
-      "value": "Choisissez la langue parlée que Silo doit privilégier en premier."
+      "value": "Choisissez la langue parlée que WeFlix doit privilégier en premier."
     }
   ],
   "settingsManifest.playback.audio_language.label": [
@@ -2499,7 +2499,7 @@
   "settingsManifest.playback.auto_skip_intro.description": [
     {
       "type": 0,
-      "value": "Passe automatiquement les intros quand Silo peut les détecter."
+      "value": "Passe automatiquement les intros quand WeFlix peut les détecter."
     }
   ],
   "settingsManifest.playback.auto_skip_intro.label": [
@@ -2511,7 +2511,7 @@
   "settingsManifest.playback.auto_skip_recap.description": [
     {
       "type": 0,
-      "value": "Passe automatiquement les récapitulatifs « Précédemment dans… » quand Silo peut les détecter."
+      "value": "Passe automatiquement les récapitulatifs « Précédemment dans… » quand WeFlix peut les détecter."
     }
   ],
   "settingsManifest.playback.auto_skip_recap.label": [
@@ -2523,7 +2523,7 @@
   "settingsManifest.playback.buffering_quality_mode.description": [
     {
       "type": 0,
-      "value": "Ce que fait Silo en qualité Auto quand la lecture se met sans cesse en mémoire tampon. Silo demande toujours avant de baisser une qualité que vous avez choisie."
+      "value": "Ce que fait WeFlix en qualité Auto quand la lecture se met sans cesse en mémoire tampon. WeFlix demande toujours avant de baisser une qualité que vous avez choisie."
     }
   ],
   "settingsManifest.playback.buffering_quality_mode.label": [
@@ -2631,7 +2631,7 @@
   "settingsManifest.playback.intro_skip_mode.description": [
     {
       "type": 0,
-      "value": "Ce que fait Silo au début d’une intro : ne rien faire, proposer un bouton « Passer l’intro », ou la passer et proposer d’annuler."
+      "value": "Ce que fait WeFlix au début d’une intro : ne rien faire, proposer un bouton « Passer l’intro », ou la passer et proposer d’annuler."
     }
   ],
   "settingsManifest.playback.intro_skip_mode.label": [
@@ -2661,7 +2661,7 @@
   "settingsManifest.playback.max_bitrate_kbps.description": [
     {
       "type": 0,
-      "value": "Limite la bande passante que la lecture peut utiliser. Sans limite, Silo choisit selon la résolution sélectionnée."
+      "value": "Limite la bande passante que la lecture peut utiliser. Sans limite, WeFlix choisit selon la résolution sélectionnée."
     }
   ],
   "settingsManifest.playback.max_bitrate_kbps.label": [
@@ -2685,7 +2685,7 @@
   "settingsManifest.playback.preferred_quality.description": [
     {
       "type": 0,
-      "value": "Choisissez la qualité que Silo doit privilégier."
+      "value": "Choisissez la qualité que WeFlix doit privilégier."
     }
   ],
   "settingsManifest.playback.preferred_quality.label": [
@@ -2757,7 +2757,7 @@
   "settingsManifest.playback.show_marker_source.description": [
     {
       "type": 0,
-      "value": "Affiche au-dessus du bouton « Passer l’intro » l’origine du passage : la détection de Silo, une personne ou le fournisseur du marqueur."
+      "value": "Affiche au-dessus du bouton « Passer l’intro » l’origine du passage : la détection de WeFlix, une personne ou le fournisseur du marqueur."
     }
   ],
   "settingsManifest.playback.show_marker_source.label": [
@@ -2793,7 +2793,7 @@
   "settingsManifest.playback.subtitle_language.description": [
     {
       "type": 0,
-      "value": "Choisissez la langue de sous-titres que Silo doit privilégier en premier."
+      "value": "Choisissez la langue de sous-titres que WeFlix doit privilégier en premier."
     }
   ],
   "settingsManifest.playback.subtitle_language.label": [
@@ -2811,7 +2811,7 @@
   "settingsManifest.playback.subtitle_mode.description": [
     {
       "type": 0,
-      "value": "Quand Silo doit activer les sous-titres."
+      "value": "Quand WeFlix doit activer les sous-titres."
     }
   ],
   "settingsManifest.playback.subtitle_mode.label": [
@@ -3033,7 +3033,7 @@
   "settingsManifest.player.passout_threshold.description": [
     {
       "type": 0,
-      "value": "Nombre d’épisodes lus automatiquement avant que Silo vous demande si vous regardez toujours. Avec 0, Silo ne demande jamais."
+      "value": "Nombre d’épisodes lus automatiquement avant que WeFlix vous demande si vous regardez toujours. Avec 0, WeFlix ne demande jamais."
     }
   ],
   "settingsManifest.player.passout_threshold.label": [
@@ -3297,7 +3297,7 @@
   "settingsManifest.subtitle.matches_device.description": [
     {
       "type": 0,
-      "value": "Utiliser le style de sous-titres du système d’exploitation au lieu de celui de Silo."
+      "value": "Utiliser le style de sous-titres du système d’exploitation au lieu de celui de WeFlix."
     }
   ],
   "settingsManifest.subtitle.matches_device.label": [
@@ -3609,7 +3609,7 @@
   "settingsManifest.ui.theme.description": [
     {
       "type": 0,
-      "value": "Thème de couleurs de l’interface Silo."
+      "value": "Thème de couleurs de l’interface WeFlix."
     }
   ],
   "settingsManifest.ui.theme.label": [
@@ -5473,7 +5473,7 @@
   "web.admin.access.policy.baseline.intro": [
     {
       "type": 0,
-      "value": "Ces règles sont fournies avec chaque version de Silo et s’appliquent toujours — mettre à jour Silo les actualise sans toucher à vos remplacements. Résumés ci-dessous ; le code source Rego sous chaque carte fait foi."
+      "value": "Ces règles sont fournies avec chaque version de WeFlix et s’appliquent toujours — mettre à jour WeFlix les actualise sans toucher à vos remplacements. Résumés ci-dessous ; le code source Rego sous chaque carte fait foi."
     }
   ],
   "web.admin.access.policy.baseline.loadFailed": [
@@ -6013,7 +6013,7 @@
   "web.admin.access.policy.editor.disabledNote": [
     {
       "type": 0,
-      "value": "Cette dérogation est désactivée : les règles de base de Silo s’appliquent sans modification jusqu’à sa réactivation depuis la liste des dérogations."
+      "value": "Cette dérogation est désactivée : les règles de base de WeFlix s’appliquent sans modification jusqu’à sa réactivation depuis la liste des dérogations."
     }
   ],
   "web.admin.access.policy.editor.editsNotSaved": [
@@ -6611,7 +6611,7 @@
   "web.admin.access.policy.pipeline.baseline.title": [
     {
       "type": 0,
-      "value": "Silo définit la base de référence"
+      "value": "WeFlix définit la base de référence"
     }
   ],
   "web.admin.access.policy.pipeline.log.detail": [
@@ -6883,7 +6883,7 @@
   "web.admin.access.policy.subtitle": [
     {
       "type": 0,
-      "value": "Règles d’accès du foyer : ce que Silo autorise par défaut, et où vous le restreignez."
+      "value": "Règles d’accès du foyer : ce que WeFlix autorise par défaut, et où vous le restreignez."
     }
   ],
   "web.admin.access.policy.tab.baseline": [
@@ -9891,7 +9891,7 @@
   "web.admin.autoscan.activity.reason.noLibraryMatch": [
     {
       "type": 0,
-      "value": "Aucun dossier de bibliothèque Silo ne contient ce chemin. Ajoutez une correspondance de chemin pour cette source ou vérifiez les dossiers de la bibliothèque."
+      "value": "Aucun dossier de bibliothèque WeFlix ne contient ce chemin. Ajoutez une correspondance de chemin pour cette source ou vérifiez les dossiers de la bibliothèque."
     }
   ],
   "web.admin.autoscan.activity.reason.pathAmbiguous": [
@@ -9915,7 +9915,7 @@
   "web.admin.autoscan.activity.reason.pathNotInspectable": [
     {
       "type": 0,
-      "value": "Silo n’a pas pu inspecter ce chemin."
+      "value": "WeFlix n’a pas pu inspecter ce chemin."
     }
   ],
   "web.admin.autoscan.activity.reason.pathOutsideLibrary": [
@@ -9927,7 +9927,7 @@
   "web.admin.autoscan.activity.reason.pathPermissionDenied": [
     {
       "type": 0,
-      "value": "Silo n’est pas autorisé à lire ce chemin."
+      "value": "WeFlix n’est pas autorisé à lire ce chemin."
     }
   ],
   "web.admin.autoscan.activity.reason.pathRequired": [
@@ -10869,7 +10869,7 @@
   "web.admin.autoscan.connections.picker.reuseHelp": [
     {
       "type": 0,
-      "value": "Silo dispose déjà de ces identifiants — inutile de les saisir à nouveau."
+      "value": "WeFlix dispose déjà de ces identifiants — inutile de les saisir à nouveau."
     }
   ],
   "web.admin.autoscan.connections.picker.reuseOption": [
@@ -10921,7 +10921,7 @@
   "web.admin.autoscan.page.subtitle": [
     {
       "type": 0,
-      "value": "Silo réanalyse une bibliothèque dès qu’un changement survient, sans attendre la prochaine analyse planifiée. Ajoutez une source pour chaque élément à surveiller."
+      "value": "WeFlix réanalyse une bibliothèque dès qu’un changement survient, sans attendre la prochaine analyse planifiée. Ajoutez une source pour chaque élément à surveiller."
     }
   ],
   "web.admin.autoscan.page.switchLabel": [
@@ -10957,7 +10957,7 @@
   "web.admin.autoscan.pathMapping.poll.description": [
     {
       "type": 0,
-      "value": "Nécessaire uniquement si cette source signale des chemins différents de ceux que voit Silo, par exemple quand Sonarr s’exécute dans un autre conteneur. Laissez vide si les deux côtés correspondent."
+      "value": "Nécessaire uniquement si cette source signale des chemins différents de ceux que voit WeFlix, par exemple quand Sonarr s’exécute dans un autre conteneur. Laissez vide si les deux côtés correspondent."
     }
   ],
   "web.admin.autoscan.pathMapping.poll.empty": [
@@ -11046,7 +11046,7 @@
   "web.admin.autoscan.pathMapping.toLabel": [
     {
       "type": 0,
-      "value": "Chemin utilisé par Silo"
+      "value": "Chemin utilisé par WeFlix"
     }
   ],
   "web.admin.autoscan.pathMapping.webhook.description": [
@@ -11066,7 +11066,7 @@
     },
     {
       "type": 0,
-      "value": " — leur dossier racine, pas le répertoire de travail du client de téléchargement. Si ce dossier racine diffère du chemin que voit Silo, définissez la correspondance ici. Même chemin des deux côtés ? Saisissez-le deux fois."
+      "value": " — leur dossier racine, pas le répertoire de travail du client de téléchargement. Si ce dossier racine diffère du chemin que voit WeFlix, définissez la correspondance ici. Même chemin des deux côtés ? Saisissez-le deux fois."
     }
   ],
   "web.admin.autoscan.pathMapping.webhook.empty": [
@@ -11215,7 +11215,7 @@
   "web.admin.autoscan.rewrites.unmatched": [
     {
       "type": 0,
-      "value": "Aucune correspondance Silo ("
+      "value": "Aucune correspondance WeFlix ("
     },
     {
       "type": 1,
@@ -11235,7 +11235,7 @@
   "web.admin.autoscan.sourceDialog.addDescription": [
     {
       "type": 0,
-      "value": "Choisissez ce que Silo doit surveiller. Chaque source ne demande que ce dont elle a réellement besoin."
+      "value": "Choisissez ce que WeFlix doit surveiller. Chaque source ne demande que ce dont elle a réellement besoin."
     }
   ],
   "web.admin.autoscan.sourceDialog.addSource": [
@@ -11283,13 +11283,13 @@
   "web.admin.autoscan.sourceDialog.delivery.pollDescription": [
     {
       "type": 0,
-      "value": "Silo interroge le service selon une planification. Fonctionne sans rien modifier en amont."
+      "value": "WeFlix interroge le service selon une planification. Fonctionne sans rien modifier en amont."
     }
   ],
   "web.admin.autoscan.sourceDialog.delivery.pollTitle": [
     {
       "type": 0,
-      "value": "Silo interroge le service"
+      "value": "WeFlix interroge le service"
     }
   ],
   "web.admin.autoscan.sourceDialog.delivery.webhookDescription": [
@@ -11301,13 +11301,13 @@
   "web.admin.autoscan.sourceDialog.delivery.webhookTitle": [
     {
       "type": 0,
-      "value": "Le service prévient Silo"
+      "value": "Le service prévient WeFlix"
     }
   ],
   "web.admin.autoscan.sourceDialog.deliveryLabel": [
     {
       "type": 0,
-      "value": "Comment Silo doit-il être informé des changements ?"
+      "value": "Comment WeFlix doit-il être informé des changements ?"
     }
   ],
   "web.admin.autoscan.sourceDialog.editTitle": [
@@ -11479,7 +11479,7 @@
   "web.admin.autoscan.sourceDialog.pluginLabel": [
     {
       "type": 0,
-      "value": "Que doit surveiller Silo ?"
+      "value": "Que doit surveiller WeFlix ?"
     }
   ],
   "web.admin.autoscan.sourceDialog.problem.chooseServer": [
@@ -12289,7 +12289,7 @@
   "web.admin.autoscan.webhook.instructions.otherTriggers": [
     {
       "type": 0,
-      "value": "Laissez tous les autres déclencheurs décochés — Silo les ignore."
+      "value": "Laissez tous les autres déclencheurs décochés — WeFlix les ignore."
     }
   ],
   "web.admin.autoscan.webhook.instructions.pasteURL": [
@@ -12349,7 +12349,7 @@
     },
     {
       "type": 0,
-      "value": " — Silo accepte les données de test et affichera la livraison sur cette source."
+      "value": " — WeFlix accepte les données de test et affichera la livraison sur cette source."
     }
   ],
   "web.admin.autoscan.webhook.instructions.triggersStep": [
@@ -12411,19 +12411,19 @@
   "web.admin.autoscan.webhook.trigger.anyFileDelete": [
     {
       "type": 0,
-      "value": "Celui que propose votre service — permet à Silo de retirer les fichiers que vous avez supprimés."
+      "value": "Celui que propose votre service — permet à WeFlix de retirer les fichiers que vous avez supprimés."
     }
   ],
   "web.admin.autoscan.webhook.trigger.anyTitleDelete": [
     {
       "type": 0,
-      "value": "Celui que propose votre service — permet à Silo de retirer les titres que vous avez supprimés avec leurs fichiers."
+      "value": "Celui que propose votre service — permet à WeFlix de retirer les titres que vous avez supprimés avec leurs fichiers."
     }
   ],
   "web.admin.autoscan.webhook.trigger.episodeFileDelete": [
     {
       "type": 0,
-      "value": "Permet à Silo de retirer les épisodes que vous avez supprimés, au lieu de laisser des entrées orphelines."
+      "value": "Permet à WeFlix de retirer les épisodes que vous avez supprimés, au lieu de laisser des entrées orphelines."
     }
   ],
   "web.admin.autoscan.webhook.trigger.fileImport": [
@@ -12441,25 +12441,25 @@
   "web.admin.autoscan.webhook.trigger.movieDelete": [
     {
       "type": 0,
-      "value": "Permet à Silo de retirer un film que vous avez supprimé avec ses fichiers."
+      "value": "Permet à WeFlix de retirer un film que vous avez supprimé avec ses fichiers."
     }
   ],
   "web.admin.autoscan.webhook.trigger.movieFileDelete": [
     {
       "type": 0,
-      "value": "Permet à Silo de retirer les films que vous avez supprimés, au lieu de laisser des entrées orphelines."
+      "value": "Permet à WeFlix de retirer les films que vous avez supprimés, au lieu de laisser des entrées orphelines."
     }
   ],
   "web.admin.autoscan.webhook.trigger.rename": [
     {
       "type": 0,
-      "value": "Se déclenche quand des fichiers sont renommés, pour que Silo ne les perde pas de vue."
+      "value": "Se déclenche quand des fichiers sont renommés, pour que WeFlix ne les perde pas de vue."
     }
   ],
   "web.admin.autoscan.webhook.trigger.seriesDelete": [
     {
       "type": 0,
-      "value": "Permet à Silo de retirer une série que vous avez supprimée avec ses fichiers."
+      "value": "Permet à WeFlix de retirer une série que vous avez supprimée avec ses fichiers."
     }
   ],
   "web.admin.autoscan.webhook.triggerHint.listAnd": [
@@ -12609,7 +12609,7 @@
   "web.admin.backups.command.groupDescription": [
     {
       "type": 0,
-      "value": "Remplace toute la base de données ; arrêtez donc Silo avant d’exécuter cette commande."
+      "value": "Remplace toute la base de données ; arrêtez donc WeFlix avant d’exécuter cette commande."
     }
   ],
   "web.admin.backups.command.hintBucket": [
@@ -12687,7 +12687,7 @@
   "web.admin.backups.content.introDescription": [
     {
       "type": 0,
-      "value": "Augmente la taille de chaque copie. Sans elles, Silo analyse de nouveau une saison à l’arrivée de son prochain épisode."
+      "value": "Augmente la taille de chaque copie. Sans elles, WeFlix analyse de nouveau une saison à l’arrivée de son prochain épisode."
     }
   ],
   "web.admin.backups.content.subtitles": [
@@ -13271,7 +13271,7 @@
   "web.admin.backups.error.noAnswer": [
     {
       "type": 0,
-      "value": "Le serveur n’a pas répondu. Vérifiez que Silo est en cours d’exécution, puis réessayez."
+      "value": "Le serveur n’a pas répondu. Vérifiez que WeFlix est en cours d’exécution, puis réessayez."
     }
   ],
   "web.admin.backups.error.notFound": [
@@ -13283,7 +13283,7 @@
   "web.admin.backups.header.subtitle": [
     {
       "type": 0,
-      "value": "Chaque nuit, Silo sauvegarde sa base de données et les fichiers importés."
+      "value": "Chaque nuit, WeFlix sauvegarde sa base de données et les fichiers importés."
     }
   ],
   "web.admin.backups.header.title": [
@@ -13363,7 +13363,7 @@
   "web.admin.backups.key.explanation": [
     {
       "type": 0,
-      "value": "Pour en restaurer une, il faut la SECRET_KEY de ce serveur. Silo n’affiche jamais la clé et n’en conserve aucune copie ailleurs. Si la clé n’existe que dans le fichier .env de ce serveur et que le disque tombe en panne, ces sauvegardes ne pourront pas être restaurées, et personne ne pourra les récupérer."
+      "value": "Pour en restaurer une, il faut la SECRET_KEY de ce serveur. WeFlix n’affiche jamais la clé et n’en conserve aucune copie ailleurs. Si la clé n’existe que dans le fichier .env de ce serveur et que le disque tombe en panne, ces sauvegardes ne pourront pas être restaurées, et personne ne pourra les récupérer."
     }
   ],
   "web.admin.backups.key.heading": [
@@ -13821,7 +13821,7 @@
   "web.admin.backups.location.bucketDescription": [
     {
       "type": 0,
-      "value": "Utilise le bucket S3 privé de Silo (partagé avec les avatars et les paquets de diagnostic) ; les sauvegardes sont chiffrées avec votre SECRET_KEY."
+      "value": "Utilise le bucket S3 privé de WeFlix (partagé avec les avatars et les paquets de diagnostic) ; les sauvegardes sont chiffrées avec votre SECRET_KEY."
     }
   ],
   "web.admin.backups.location.change": [
@@ -13839,7 +13839,7 @@
   "web.admin.backups.location.localDescription": [
     {
       "type": 0,
-      "value": "Dans le dossier de données de Silo, sur le même disque que la base de données. Protège contre les mises à jour ratées et les erreurs, pas contre une panne de disque."
+      "value": "Dans le dossier de données de WeFlix, sur le même disque que la base de données. Protège contre les mises à jour ratées et les erreurs, pas contre une panne de disque."
     }
   ],
   "web.admin.backups.location.noneDescription": [
@@ -16199,7 +16199,7 @@
   "web.admin.backups.restore.choose.recoveryPoint": [
     {
       "type": 0,
-      "value": "Avant toute modification, Silo enregistre une sauvegarde de ce serveur dans son état actuel. Cette copie sert de point de récupération pour une restauration complète."
+      "value": "Avant toute modification, WeFlix enregistre une sauvegarde de ce serveur dans son état actuel. Cette copie sert de point de récupération pour une restauration complète."
     }
   ],
   "web.admin.backups.restore.choose.review": [
@@ -16295,7 +16295,7 @@
   "web.admin.backups.restore.choose.summaryHeading": [
     {
       "type": 0,
-      "value": "Silo va"
+      "value": "WeFlix va"
     }
   ],
   "web.admin.backups.restore.counts.blockedLong": [
@@ -16817,7 +16817,7 @@
   "web.admin.backups.restore.heading.withVersion": [
     {
       "type": 0,
-      "value": "avec Silo "
+      "value": "avec WeFlix "
     },
     {
       "type": 1,
@@ -18853,19 +18853,19 @@
   "web.admin.backups.restore.reason.ambiguousAccount": [
     {
       "type": 0,
-      "value": "Plusieurs comptes de ce serveur correspondent à son nom d’utilisateur ou à son e-mail : Silo ne peut pas savoir lequel est le bon."
+      "value": "Plusieurs comptes de ce serveur correspondent à son nom d’utilisateur ou à son e-mail : WeFlix ne peut pas savoir lequel est le bon."
     }
   ],
   "web.admin.backups.restore.reason.ambiguousName": [
     {
       "type": 0,
-      "value": "Plusieurs collections de ce serveur portent ce nom : Silo ne peut pas savoir à laquelle ajouter les éléments."
+      "value": "Plusieurs collections de ce serveur portent ce nom : WeFlix ne peut pas savoir à laquelle ajouter les éléments."
     }
   ],
   "web.admin.backups.restore.reason.ambiguousProfile": [
     {
       "type": 0,
-      "value": "Plusieurs profils du compte sur ce serveur portent ce nom : Silo ne peut pas savoir lequel est le bon."
+      "value": "Plusieurs profils du compte sur ce serveur portent ce nom : WeFlix ne peut pas savoir lequel est le bon."
     }
   ],
   "web.admin.backups.restore.reason.changedSincePreview": [
@@ -19239,7 +19239,7 @@
   "web.admin.backups.restore.reportError.beforeRestoreBackupFailed": [
     {
       "type": 0,
-      "value": "Silo n’a pas pu sauvegarder d’abord ce serveur ; rien n’a donc été restauré."
+      "value": "WeFlix n’a pas pu sauvegarder d’abord ce serveur ; rien n’a donc été restauré."
     }
   ],
   "web.admin.backups.restore.reportError.busy": [
@@ -19299,7 +19299,7 @@
   "web.admin.backups.restore.review.duration": [
     {
       "type": 0,
-      "value": "Environ une minute. Silo sauvegarde d’abord ce serveur."
+      "value": "Environ une minute. WeFlix sauvegarde d’abord ce serveur."
     }
   ],
   "web.admin.backups.restore.review.leftOut": [
@@ -19323,7 +19323,7 @@
   "web.admin.backups.restore.review.refused": [
     {
       "type": 0,
-      "value": "Silo n’a pas lancé la restauration. "
+      "value": "WeFlix n’a pas lancé la restauration. "
     },
     {
       "type": 1,
@@ -19351,7 +19351,7 @@
   "web.admin.backups.restore.review.unauthenticated": [
     {
       "type": 0,
-      "value": "Silo ne peut pas confirmer que cette sauvegarde n’a pas été modifiée : elle a été écrite avec une autre SECRET_KEY, donc toute personne ayant pu écrire dans son stockage a pu la modifier."
+      "value": "WeFlix ne peut pas confirmer que cette sauvegarde n’a pas été modifiée : elle a été écrite avec une autre SECRET_KEY, donc toute personne ayant pu écrire dans son stockage a pu la modifier."
     }
   ],
   "web.admin.backups.restore.row.collectionAdds": [
@@ -19827,7 +19827,7 @@
   "web.admin.backups.restore.run.backsUpFirst": [
     {
       "type": 0,
-      "value": "Silo sauvegarde d’abord ce serveur."
+      "value": "WeFlix sauvegarde d’abord ce serveur."
     }
   ],
   "web.admin.backups.restore.run.canceled": [
@@ -20171,7 +20171,7 @@
   "web.admin.backups.restore.run.stopDescription": [
     {
       "type": 0,
-      "value": "Silo s’arrête après l’élément en cours. Les éléments déjà restaurés le restent, et le rapport les liste. Vous pourrez relancer la même restauration plus tard sans risque."
+      "value": "WeFlix s’arrête après l’élément en cours. Les éléments déjà restaurés le restent, et le rapport les liste. Vous pourrez relancer la même restauration plus tard sans risque."
     }
   ],
   "web.admin.backups.restore.run.stopTitle": [
@@ -20441,7 +20441,7 @@
   "web.admin.backups.restore.unverifiedBody": [
     {
       "type": 0,
-      "value": "Elle a été importée, ou écrite avec une autre SECRET_KEY, ou par une version de Silo qui n’enregistrait pas les informations nécessaires à sa vérification. Toute personne ayant pu modifier le fichier a pu modifier ce qu’elle restaure. Ne l’ouvrez que si vous faites confiance à sa provenance. Les paramètres de connexion aux services externes et les paramètres des extensions n’en sont jamais restaurés."
+      "value": "Elle a été importée, ou écrite avec une autre SECRET_KEY, ou par une version de WeFlix qui n’enregistrait pas les informations nécessaires à sa vérification. Toute personne ayant pu modifier le fichier a pu modifier ce qu’elle restaure. Ne l’ouvrez que si vous faites confiance à sa provenance. Les paramètres de connexion aux services externes et les paramètres des extensions n’en sont jamais restaurés."
     }
   ],
   "web.admin.backups.restore.unverifiedTitle": [
@@ -20757,7 +20757,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo conserve la copie la plus récente."
+              "value": "WeFlix conserve la copie la plus récente."
             }
           ]
         },
@@ -20765,7 +20765,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo conserve les "
+              "value": "WeFlix conserve les "
             },
             {
               "type": 1,
@@ -20781,7 +20781,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo conserve les "
+              "value": "WeFlix conserve les "
             },
             {
               "type": 1,
@@ -21543,7 +21543,7 @@
   "web.admin.backups.settings.loadFailed": [
     {
       "type": 0,
-      "value": "Impossible de lire les paramètres de sauvegarde. Vérifiez que Silo est en cours d’exécution, puis réessayez."
+      "value": "Impossible de lire les paramètres de sauvegarde. Vérifiez que WeFlix est en cours d’exécution, puis réessayez."
     }
   ],
   "web.admin.backups.settings.loading": [
@@ -21789,7 +21789,7 @@
   "web.admin.backups.table.siloVersion": [
     {
       "type": 0,
-      "value": "Version de Silo"
+      "value": "Version de WeFlix"
     }
   ],
   "web.admin.backups.table.size": [
@@ -21921,7 +21921,7 @@
   "web.admin.backups.upload.description": [
     {
       "type": 0,
-      "value": "Utilisez un fichier d’ensemble de restauration. Vous pouvez en obtenir un avec Télécharger sur la page Sauvegardes de n’importe quel serveur Silo."
+      "value": "Utilisez un fichier d’ensemble de restauration. Vous pouvez en obtenir un avec Télécharger sur la page Sauvegardes de n’importe quel serveur WeFlix."
     }
   ],
   "web.admin.backups.upload.drop": [
@@ -22123,7 +22123,7 @@
   "web.admin.backups.upload.noAnswer": [
     {
       "type": 0,
-      "value": "Le serveur n’a pas répondu. Vérifiez que Silo est en cours d’exécution."
+      "value": "Le serveur n’a pas répondu. Vérifiez que WeFlix est en cours d’exécution."
     }
   ],
   "web.admin.backups.upload.noAnswerShort": [
@@ -22179,7 +22179,7 @@
     },
     {
       "type": 0,
-      "value": ", Silo "
+      "value": ", WeFlix "
     },
     {
       "type": 1,
@@ -22251,13 +22251,13 @@
   "web.admin.backups.upload.rejected.newerSiloTitle": [
     {
       "type": 0,
-      "value": "Cette sauvegarde provient d’une version plus récente de Silo"
+      "value": "Cette sauvegarde provient d’une version plus récente de WeFlix"
     }
   ],
   "web.admin.backups.upload.rejected.notRestoreSetBody": [
     {
       "type": 0,
-      "value": "Utilisez le fichier restore-set.tar obtenu avec Télécharger sur la page Sauvegardes d’un serveur Silo."
+      "value": "Utilisez le fichier restore-set.tar obtenu avec Télécharger sur la page Sauvegardes d’un serveur WeFlix."
     }
   ],
   "web.admin.backups.upload.rejected.notRestoreSetTitle": [
@@ -22431,7 +22431,7 @@
   "web.admin.backups.uploads.siloVersion": [
     {
       "type": 0,
-      "value": "Silo "
+      "value": "WeFlix "
     },
     {
       "type": 1,
@@ -24139,7 +24139,7 @@
   "web.admin.catalogMaintenance.import.exportJobHelp": [
     {
       "type": 0,
-      "value": "Silo chargera le seed sélectionné directement depuis le bucket S3 opérationnel configuré."
+      "value": "WeFlix chargera le seed sélectionné directement depuis le bucket S3 opérationnel configuré."
     }
   ],
   "web.admin.catalogMaintenance.import.filePathHelp": [
@@ -24229,7 +24229,7 @@
     },
     {
       "type": 0,
-      "value": ". Silo le téléchargera côté serveur avant l’importation."
+      "value": ". WeFlix le téléchargera côté serveur avant l’importation."
     }
   ],
   "web.admin.catalogMaintenance.import.remoteUrlLabel": [
@@ -25629,7 +25629,7 @@
             },
             {
               "type": 0,
-              "value": " se connectera avec ce compte du fournisseur. En tant que compte de secours, ce compte conserve son mot de passe Silo."
+              "value": " se connectera avec ce compte du fournisseur. En tant que compte de secours, ce compte conserve son mot de passe WeFlix."
             }
           ]
         },
@@ -25641,7 +25641,7 @@
             },
             {
               "type": 0,
-              "value": " se connectera avec ce compte du fournisseur. Ce compte conserve aussi son mot de passe Silo."
+              "value": " se connectera avec ce compte du fournisseur. Ce compte conserve aussi son mot de passe WeFlix."
             }
           ]
         },
@@ -25747,7 +25747,7 @@
   "web.admin.common.adminUserSignIn.link.subjectHint": [
     {
       "type": 0,
-      "value": "L’ID exact de la personne chez le fournisseur, tel que Silo le stocke. OpenID Connect : l’émetteur et le sujet joints par | (Entra ID : ID de locataire et ID d’objet). LDAP : l’ID unique de l’annuaire, comme entryUUID ou objectGUID. Silo ne fait jamais de correspondance sur un nom ou un e-mail."
+      "value": "L’ID exact de la personne chez le fournisseur, tel que WeFlix le stocke. OpenID Connect : l’émetteur et le sujet joints par | (Entra ID : ID de locataire et ID d’objet). LDAP : l’ID unique de l’annuaire, comme entryUUID ou objectGUID. WeFlix ne fait jamais de correspondance sur un nom ou un e-mail."
     }
   ],
   "web.admin.common.adminUserSignIn.link.subjectPlaceholder": [
@@ -25785,7 +25785,7 @@
     },
     {
       "type": 0,
-      "value": " ne peut pas se connecter avec un mot de passe Silo."
+      "value": " ne peut pas se connecter avec un mot de passe WeFlix."
     }
   ],
   "web.admin.common.adminUserSignIn.password.on": [
@@ -25799,7 +25799,7 @@
     },
     {
       "type": 0,
-      "value": " peut se connecter avec un mot de passe Silo."
+      "value": " peut se connecter avec un mot de passe WeFlix."
     }
   ],
   "web.admin.common.adminUserSignIn.password.set": [
@@ -25851,7 +25851,7 @@
     },
     {
       "type": 0,
-      "value": " ne peut donc pas se connecter avec un mot de passe Silo tant qu’elle n’est pas réactivée."
+      "value": " ne peut donc pas se connecter avec un mot de passe WeFlix tant qu’elle n’est pas réactivée."
     }
   ],
   "web.admin.common.adminUserSignIn.provider.notEnabled": [
@@ -25953,7 +25953,7 @@
           "value": [
             {
               "type": 0,
-              "value": " Les clés de l’application Silo de "
+              "value": " Les clés de l’application WeFlix de "
             },
             {
               "type": 1,
@@ -25969,7 +25969,7 @@
           "value": [
             {
               "type": 0,
-              "value": " Les éventuelles clés de l’application Silo de "
+              "value": " Les éventuelles clés de l’application WeFlix de "
             },
             {
               "type": 1,
@@ -26422,7 +26422,7 @@
     },
     {
       "type": 0,
-      "value": " dimensions ; Silo en stocke de 1 à "
+      "value": " dimensions ; WeFlix en stocke de 1 à "
     },
     {
       "type": 1,
@@ -26508,7 +26508,7 @@
     },
     {
       "type": 0,
-      "value": " dimensions ; Silo en stocke au plus "
+      "value": " dimensions ; WeFlix en stocke au plus "
     },
     {
       "type": 1,
@@ -26576,7 +26576,7 @@
   "web.admin.common.connectionCheck.result.speechNoTimestamps": [
     {
       "type": 0,
-      "value": "Le modèle de transcription vocale ne renvoie pas de segments horodatés, dont Silo a besoin pour créer des sous-titres. Choisissez un modèle qui prend en charge l’horodatage des segments, comme whisper-1 chez OpenAI."
+      "value": "Le modèle de transcription vocale ne renvoie pas de segments horodatés, dont WeFlix a besoin pour créer des sous-titres. Choisissez un modèle qui prend en charge l’horodatage des segments, comme whisper-1 chez OpenAI."
     }
   ],
   "web.admin.common.connectionCheck.result.speechNotFound": [
@@ -26704,13 +26704,13 @@
   "web.admin.common.connectionCheck.result.textAIUnreachable": [
     {
       "type": 0,
-      "value": "Silo n’a pas pu joindre le fournisseur d’IA textuelle. Vérifiez l’URL de base du fournisseur et que ce serveur peut s’y connecter."
+      "value": "WeFlix n’a pas pu joindre le fournisseur d’IA textuelle. Vérifiez l’URL de base du fournisseur et que ce serveur peut s’y connecter."
     }
   ],
   "web.admin.common.connectionCheck.result.textAIUnusableResponse": [
     {
       "type": 0,
-      "value": "Le modèle de texte a renvoyé une réponse que Silo ne peut pas utiliser. Choisissez un autre modèle."
+      "value": "Le modèle de texte a renvoyé une réponse que WeFlix ne peut pas utiliser. Choisissez un autre modèle."
     }
   ],
   "web.admin.common.deviceConnections.bufferingAction.accepted": [
@@ -28496,7 +28496,7 @@
   "web.admin.common.libraryEditor.boxSets.lookupNote": [
     {
       "type": 0,
-      "value": "Les sagas apparaissent une fois que Silo a recherché les collections de vos films, ce qui se fait en arrière-plan après l’enregistrement."
+      "value": "Les sagas apparaissent une fois que WeFlix a recherché les collections de vos films, ce qui se fait en arrière-plan après l’enregistrement."
     }
   ],
   "web.admin.common.libraryEditor.boxSets.minMovies": [
@@ -28924,7 +28924,7 @@
     },
     {
       "type": 0,
-      "value": " n’a aucun épisode pour une série, Silo utilise plutôt l’ordre de "
+      "value": " n’a aucun épisode pour une série, WeFlix utilise plutôt l’ordre de "
     },
     {
       "type": 1,
@@ -29434,7 +29434,7 @@
   "web.admin.common.libraryEditor.section.foldersDescription": [
     {
       "type": 0,
-      "value": "Silo analyse ces dossiers à la recherche de médias et y surveille les modifications."
+      "value": "WeFlix analyse ces dossiers à la recherche de médias et y surveille les modifications."
     }
   ],
   "web.admin.common.libraryEditor.section.general": [
@@ -31024,7 +31024,7 @@
   "web.admin.common.restartServer.confirmDescription": [
     {
       "type": 0,
-      "value": "Silo va s’arrêter. Il ne redémarrera de lui-même que si un gestionnaire de services comme Docker ou systemd le relance ; sinon, relancez-le vous-même. Les flux actifs seront interrompus."
+      "value": "WeFlix va s’arrêter. Il ne redémarrera de lui-même que si un gestionnaire de services comme Docker ou systemd le relance ; sinon, relancez-le vous-même. Les flux actifs seront interrompus."
     }
   ],
   "web.admin.common.restartServer.confirmTitle": [
@@ -31042,7 +31042,7 @@
   "web.admin.common.restartServer.shuttingDown": [
     {
       "type": 0,
-      "value": "Silo s’arrête pour redémarrer."
+      "value": "WeFlix s’arrête pour redémarrer."
     }
   ],
   "web.admin.common.scans.entireLibrary": [
@@ -37580,7 +37580,7 @@
   "web.admin.dashboard.widgets.serverResources.siloProcess": [
     {
       "type": 0,
-      "value": "Processus Silo"
+      "value": "Processus WeFlix"
     }
   ],
   "web.admin.dashboard.widgets.serverResources.title": [
@@ -41407,7 +41407,7 @@
           "value": [
             {
               "type": 0,
-              "value": "L’app Silo sur "
+              "value": "L’app WeFlix sur "
             },
             {
               "type": 1,
@@ -41423,7 +41423,7 @@
           "value": [
             {
               "type": 0,
-              "value": "L’app Silo sur "
+              "value": "L’app WeFlix sur "
             },
             {
               "type": 1,
@@ -41439,7 +41439,7 @@
           "value": [
             {
               "type": 0,
-              "value": "L’app Silo sur "
+              "value": "L’app WeFlix sur "
             },
             {
               "type": 1,
@@ -41465,7 +41465,7 @@
           "value": [
             {
               "type": 0,
-              "value": "L’app Silo sur "
+              "value": "L’app WeFlix sur "
             },
             {
               "type": 1,
@@ -41489,7 +41489,7 @@
           "value": [
             {
               "type": 0,
-              "value": "L’app Silo sur "
+              "value": "L’app WeFlix sur "
             },
             {
               "type": 1,
@@ -41513,7 +41513,7 @@
           "value": [
             {
               "type": 0,
-              "value": "L’app Silo sur "
+              "value": "L’app WeFlix sur "
             },
             {
               "type": 1,
@@ -42564,7 +42564,7 @@
     },
     {
       "type": 0,
-      "value": " stockés actuellement. Au-delà du budget, Silo supprime plus tôt les fichiers en cache, en commençant par les moins récemment utilisés. Les fichiers qu’un appareil attend encore sont conservés."
+      "value": " stockés actuellement. Au-delà du budget, WeFlix supprime plus tôt les fichiers en cache, en commençant par les moins récemment utilisés. Les fichiers qu’un appareil attend encore sont conservés."
     }
   ],
   "web.admin.downloads.location.budgetInput": [
@@ -46335,7 +46335,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Un appareil attend encore ce fichier. Si vous le supprimez, Silo le prépare de nouveau pour ces appareils. Pour libérer l’espace définitivement, révoquez plutôt les téléchargements dans l’onglet Copies sur les appareils."
+              "value": "Un appareil attend encore ce fichier. Si vous le supprimez, WeFlix le prépare de nouveau pour ces appareils. Pour libérer l’espace définitivement, révoquez plutôt les téléchargements dans l’onglet Copies sur les appareils."
             }
           ]
         },
@@ -46343,7 +46343,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Des appareils attendent encore ces fichiers. Si vous les supprimez, Silo les prépare de nouveau pour ces appareils. Pour libérer l’espace définitivement, révoquez plutôt les téléchargements dans l’onglet Copies sur les appareils."
+              "value": "Des appareils attendent encore ces fichiers. Si vous les supprimez, WeFlix les prépare de nouveau pour ces appareils. Pour libérer l’espace définitivement, révoquez plutôt les téléchargements dans l’onglet Copies sur les appareils."
             }
           ]
         },
@@ -46351,7 +46351,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Des appareils attendent encore ces fichiers. Si vous les supprimez, Silo les prépare de nouveau pour ces appareils. Pour libérer l’espace définitivement, révoquez plutôt les téléchargements dans l’onglet Copies sur les appareils."
+              "value": "Des appareils attendent encore ces fichiers. Si vous les supprimez, WeFlix les prépare de nouveau pour ces appareils. Pour libérer l’espace définitivement, révoquez plutôt les téléchargements dans l’onglet Copies sur les appareils."
             }
           ]
         }
@@ -47819,7 +47819,7 @@
   "web.admin.downloads.presentation.warning.untracked.body": [
     {
       "type": 0,
-      "value": "Silo n’a aucune trace de ces fichiers ; le nettoyage ne les supprime donc jamais."
+      "value": "WeFlix n’a aucune trace de ces fichiers ; le nettoyage ne les supprime donc jamais."
     }
   ],
   "web.admin.downloads.presentation.warning.untracked.title": [
@@ -48051,7 +48051,7 @@
   "web.admin.downloads.storage.card.recordsDrift": [
     {
       "type": 0,
-      "value": "Les données de Silo indiquent "
+      "value": "Les données de WeFlix indiquent "
     },
     {
       "type": 1,
@@ -48073,13 +48073,13 @@
   "web.admin.downloads.storage.card.recordsMatch": [
     {
       "type": 0,
-      "value": "Le contenu du disque correspond aux données de Silo"
+      "value": "Le contenu du disque correspond aux données de WeFlix"
     }
   ],
   "web.admin.downloads.storage.card.recordsMatchMeasured": [
     {
       "type": 0,
-      "value": "Le contenu du disque correspond aux données de Silo · mesuré "
+      "value": "Le contenu du disque correspond aux données de WeFlix · mesuré "
     },
     {
       "type": 1,
@@ -48089,7 +48089,7 @@
   "web.admin.downloads.storage.card.recordsUntracked": [
     {
       "type": 0,
-      "value": "Les données de Silo indiquent "
+      "value": "Les données de WeFlix indiquent "
     },
     {
       "type": 1,
@@ -48547,7 +48547,7 @@
   "web.admin.downloads.storage.stats.untrackedDetail": [
     {
       "type": 0,
-      "value": "absents des données de Silo"
+      "value": "absents des données de WeFlix"
     }
   ],
   "web.admin.downloads.storage.status.disabled": [
@@ -48595,7 +48595,7 @@
             },
             {
               "type": 0,
-              "value": " fichier lors de la dernière vérification. Silo liste d’abord de nouveau le répertoire et ne supprime que les fichiers qu’aucun enregistrement de fichier préparé ne justifie et dans lesquels rien n’a écrit depuis une heure."
+              "value": " fichier lors de la dernière vérification. WeFlix liste d’abord de nouveau le répertoire et ne supprime que les fichiers qu’aucun enregistrement de fichier préparé ne justifie et dans lesquels rien n’a écrit depuis une heure."
             }
           ]
         },
@@ -48615,7 +48615,7 @@
             },
             {
               "type": 0,
-              "value": " fichiers lors de la dernière vérification. Silo liste d’abord de nouveau le répertoire et ne supprime que les fichiers qu’aucun enregistrement de fichier préparé ne justifie et dans lesquels rien n’a écrit depuis une heure."
+              "value": " fichiers lors de la dernière vérification. WeFlix liste d’abord de nouveau le répertoire et ne supprime que les fichiers qu’aucun enregistrement de fichier préparé ne justifie et dans lesquels rien n’a écrit depuis une heure."
             }
           ]
         },
@@ -48635,7 +48635,7 @@
             },
             {
               "type": 0,
-              "value": " fichiers lors de la dernière vérification. Silo liste d’abord de nouveau le répertoire et ne supprime que les fichiers qu’aucun enregistrement de fichier préparé ne justifie et dans lesquels rien n’a écrit depuis une heure."
+              "value": " fichiers lors de la dernière vérification. WeFlix liste d’abord de nouveau le répertoire et ne supprime que les fichiers qu’aucun enregistrement de fichier préparé ne justifie et dans lesquels rien n’a écrit depuis une heure."
             }
           ]
         }
@@ -50499,7 +50499,7 @@
     },
     {
       "type": 0,
-      "value": " à un utilisateur et un profil Silo :"
+      "value": " à un utilisateur et un profil WeFlix :"
     }
   ],
   "web.admin.historyImport.discover.noMatches": [
@@ -50561,7 +50561,7 @@
   "web.admin.historyImport.discover.siloUser": [
     {
       "type": 0,
-      "value": "Utilisateur Silo"
+      "value": "Utilisateur WeFlix"
     }
   ],
   "web.admin.historyImport.discover.start": [
@@ -50741,7 +50741,7 @@
   "web.admin.historyImport.mappings.column.siloUser": [
     {
       "type": 0,
-      "value": "Utilisateur Silo"
+      "value": "Utilisateur WeFlix"
     }
   ],
   "web.admin.historyImport.mappings.column.sourceUser": [
@@ -50897,7 +50897,7 @@
   "web.admin.historyImport.page.subtitle": [
     {
       "type": 0,
-      "value": "Importez l’historique de visionnage de serveurs externes dans les profils des utilisateurs Silo."
+      "value": "Importez l’historique de visionnage de serveurs externes dans les profils des utilisateurs WeFlix."
     }
   ],
   "web.admin.historyImport.page.title": [
@@ -50915,7 +50915,7 @@
   "web.admin.historyImport.plexLimits.intro": [
     {
       "type": 0,
-      "value": "Silo lit l’historique de lecture de ce serveur, qui enregistre chaque titre qu’une personne a regardé jusqu’au bout, et à quel moment. Il ne voit rien d’autre ; ces éléments ne sont donc pas importés :"
+      "value": "WeFlix lit l’historique de lecture de ce serveur, qui enregistre chaque titre qu’une personne a regardé jusqu’au bout, et à quel moment. Il ne voit rien d’autre ; ces éléments ne sont donc pas importés :"
     }
   ],
   "web.admin.historyImport.plexLimits.markedWatched": [
@@ -51857,7 +51857,7 @@
   "web.admin.historyImport.tokenDialog.apiKeyIntro": [
     {
       "type": 0,
-      "value": "Cette clé sert à découvrir les utilisateurs du serveur et à importer leur historique de visionnage dans Silo."
+      "value": "Cette clé sert à découvrir les utilisateurs du serveur et à importer leur historique de visionnage dans WeFlix."
     }
   ],
   "web.admin.historyImport.tokenDialog.email": [
@@ -52099,7 +52099,7 @@
   "web.admin.homeRows.more.restoreHelp": [
     {
       "type": 0,
-      "value": "Remettre sur cette page les rangées d’origine de Silo."
+      "value": "Remettre sur cette page les rangées d’origine de WeFlix."
     }
   ],
   "web.admin.homeRows.more.select": [
@@ -52519,7 +52519,7 @@
     },
     {
       "type": 0,
-      "value": " : la page a peut-être été restaurée, mais Silo n’a pas pu le confirmer. Rechargez-la pour vérifier."
+      "value": " : la page a peut-être été restaurée, mais WeFlix n’a pas pu le confirmer. Rechargez-la pour vérifier."
     }
   ],
   "web.admin.homeRows.row.cantCopyToLibraries": [
@@ -54680,19 +54680,19 @@
   "web.admin.insights.devices.protocol.silo": [
     {
       "type": 0,
-      "value": "Applications Silo"
+      "value": "Applications WeFlix"
     }
   ],
   "web.admin.insights.devices.protocol.subtitle": [
     {
       "type": 0,
-      "value": "Sessions issues des applications de Silo et des applications qui se connectent via la compatibilité Jellyfin"
+      "value": "Sessions issues des applications de WeFlix et des applications qui se connectent via la compatibilité Jellyfin"
     }
   ],
   "web.admin.insights.devices.protocol.title": [
     {
       "type": 0,
-      "value": "Applications Silo et applications Jellyfin"
+      "value": "Applications WeFlix et applications Jellyfin"
     }
   ],
   "web.admin.insights.devices.protocol.total": [
@@ -56834,7 +56834,7 @@
   "web.admin.issues.settings.general.destinationDescription": [
     {
       "type": 0,
-      "value": "Silo conserve toujours chaque problème. Un outil de suivi connecté en reçoit aussi une copie et synchronise les changements de statut."
+      "value": "WeFlix conserve toujours chaque problème. Un outil de suivi connecté en reçoit aussi une copie et synchronise les changements de statut."
     }
   ],
   "web.admin.issues.settings.general.enabled": [
@@ -56858,7 +56858,7 @@
   "web.admin.issues.settings.general.siloOnly": [
     {
       "type": 0,
-      "value": "Silo uniquement"
+      "value": "WeFlix uniquement"
     }
   ],
   "web.admin.issues.settings.loadFailed": [
@@ -57711,7 +57711,7 @@
     },
     {
       "type": 0,
-      "value": " ne seront plus synchronisés avec lui. Les signalements existants restent dans Silo et dans l’outil de suivi."
+      "value": " ne seront plus synchronisés avec lui. Les signalements existants restent dans WeFlix et dans l’outil de suivi."
     }
   ],
   "web.admin.issues.trackers.deleteConfirm.title": [
@@ -57919,7 +57919,7 @@
   "web.admin.issues.trackers.empty": [
     {
       "type": 0,
-      "value": "Aucun outil de suivi pour l’instant. Les signalements restent dans Silo."
+      "value": "Aucun outil de suivi pour l’instant. Les signalements restent dans WeFlix."
     }
   ],
   "web.admin.issues.trackers.label": [
@@ -59790,7 +59790,7 @@
   "web.admin.libraries.toast.ignoredDescription": [
     {
       "type": 0,
-      "value": "Silo n’essaiera plus de le faire correspondre. Vous pouvez le restaurer depuis la vue Ignorés."
+      "value": "WeFlix n’essaiera plus de le faire correspondre. Vous pouvez le restaurer depuis la vue Ignorés."
     }
   ],
   "web.admin.libraries.toast.importFailed": [
@@ -60030,7 +60030,7 @@
   "web.admin.libraries.toast.restoredDescription": [
     {
       "type": 0,
-      "value": "Il est de retour dans la liste des éléments sans correspondance, et Silo va de nouveau essayer de le faire correspondre."
+      "value": "Il est de retour dans la liste des éléments sans correspondance, et WeFlix va de nouveau essayer de le faire correspondre."
     }
   ],
   "web.admin.libraries.toast.rootOverrideRemoveFailed": [
@@ -60136,7 +60136,7 @@
   "web.admin.libraries.unmatched.ignoreTitle": [
     {
       "type": 0,
-      "value": "Marquer cet élément comme volontairement sans correspondance : Silo cesse d’essayer de le faire correspondre et le déplace dans la vue Ignorés"
+      "value": "Marquer cet élément comme volontairement sans correspondance : WeFlix cesse d’essayer de le faire correspondre et le déplace dans la vue Ignorés"
     }
   ],
   "web.admin.libraries.unmatched.restore": [
@@ -60158,7 +60158,7 @@
   "web.admin.libraries.unmatched.restoreTitle": [
     {
       "type": 0,
-      "value": "Remettre cet élément dans la liste des éléments sans correspondance pour que Silo essaie de nouveau de le faire correspondre"
+      "value": "Remettre cet élément dans la liste des éléments sans correspondance pour que WeFlix essaie de nouveau de le faire correspondre"
     }
   ],
   "web.admin.libraries.unmatched.searchAwaiting": [
@@ -63791,13 +63791,13 @@
   "web.admin.nodes.process.residentLabel": [
     {
       "type": 0,
-      "value": "RAM du processus Silo"
+      "value": "RAM du processus WeFlix"
     }
   ],
   "web.admin.nodes.process.residentTitle": [
     {
       "type": 0,
-      "value": "Mémoire résidente de ce processus Silo, allocations natives et mappages partagés compris. La mémoire des processus enfants est comptée à part ; soustraire le tas Go ne donne pas exactement la mémoire native."
+      "value": "Mémoire résidente de ce processus WeFlix, allocations natives et mappages partagés compris. La mémoire des processus enfants est comptée à part ; soustraire le tas Go ne donne pas exactement la mémoire native."
     }
   ],
   "web.admin.nodes.process.unmeasured": [
@@ -64598,7 +64598,7 @@
   "web.admin.plugins.catalog.groupSilo": [
     {
       "type": 0,
-      "value": "Conçues par Silo"
+      "value": "Conçues par WeFlix"
     }
   ],
   "web.admin.plugins.catalog.noMatches": [
@@ -64616,7 +64616,7 @@
   "web.admin.plugins.communityCatalog.description": [
     {
       "type": 0,
-      "value": "Vérifiées par l’équipe de maintenance de Silo pour fonctionner comme indiqué et être sûres dans leur usage documenté. Ces extensions restent maintenues et prises en charge par des membres de la communauté."
+      "value": "Vérifiées par l’équipe de maintenance de WeFlix pour fonctionner comme indiqué et être sûres dans leur usage documenté. Ces extensions restent maintenues et prises en charge par des membres de la communauté."
     }
   ],
   "web.admin.plugins.communityCatalog.hideConfirm": [
@@ -64839,7 +64839,7 @@
   "web.admin.plugins.detail.catalogErrorDescription": [
     {
       "type": 0,
-      "value": "Cette extension n’est pas installée et Silo n’a pas pu lire le catalogue pour la rechercher."
+      "value": "Cette extension n’est pas installée et WeFlix n’a pas pu lire le catalogue pour la rechercher."
     }
   ],
   "web.admin.plugins.detail.catalogErrorTitle": [
@@ -64863,7 +64863,7 @@
   "web.admin.plugins.detail.installationsErrorDescription": [
     {
       "type": 0,
-      "value": "Silo n’a pas pu lire les extensions installées. Réessayez dans un instant."
+      "value": "WeFlix n’a pas pu lire les extensions installées. Réessayez dans un instant."
     }
   ],
   "web.admin.plugins.detail.installationsErrorTitle": [
@@ -64953,7 +64953,7 @@
   "web.admin.plugins.detail.notFoundDescription": [
     {
       "type": 0,
-      "value": "Cette extension n’est pas installée et ne figure dans aucun catalogue visible par Silo."
+      "value": "Cette extension n’est pas installée et ne figure dans aucun catalogue visible par WeFlix."
     }
   ],
   "web.admin.plugins.detail.notFoundTitle": [
@@ -64993,7 +64993,7 @@
     },
     {
       "type": 0,
-      "value": " Les extensions communautaires approuvées sont désactivées, donc Silo ne recherche pas de nouvelles versions de "
+      "value": " Les extensions communautaires approuvées sont désactivées, donc WeFlix ne recherche pas de nouvelles versions de "
     },
     {
       "type": 1,
@@ -65073,7 +65073,7 @@
     },
     {
       "type": 0,
-      "value": ", est désactivé, donc Silo ne recherche pas de nouvelles versions de "
+      "value": ", est désactivé, donc WeFlix ne recherche pas de nouvelles versions de "
     },
     {
       "type": 1,
@@ -65145,7 +65145,7 @@
     },
     {
       "type": 0,
-      "value": " Son dépôt est désactivé, donc Silo ne recherche pas de nouvelles versions de "
+      "value": " Son dépôt est désactivé, donc WeFlix ne recherche pas de nouvelles versions de "
     },
     {
       "type": 1,
@@ -65263,7 +65263,7 @@
             },
             {
               "type": 0,
-              "value": " Silo a effectué "
+              "value": " WeFlix a effectué "
             },
             {
               "type": 1,
@@ -65293,7 +65293,7 @@
             },
             {
               "type": 0,
-              "value": " Silo a effectué "
+              "value": " WeFlix a effectué "
             },
             {
               "type": 1,
@@ -65323,7 +65323,7 @@
             },
             {
               "type": 0,
-              "value": " Silo a effectué "
+              "value": " WeFlix a effectué "
             },
             {
               "type": 1,
@@ -65363,7 +65363,7 @@
             },
             {
               "type": 0,
-              "value": " Silo a effectué "
+              "value": " WeFlix a effectué "
             },
             {
               "type": 1,
@@ -65401,7 +65401,7 @@
             },
             {
               "type": 0,
-              "value": " Silo a effectué "
+              "value": " WeFlix a effectué "
             },
             {
               "type": 1,
@@ -65439,7 +65439,7 @@
             },
             {
               "type": 0,
-              "value": " Silo a effectué "
+              "value": " WeFlix a effectué "
             },
             {
               "type": 1,
@@ -65487,7 +65487,7 @@
             },
             {
               "type": 0,
-              "value": " Silo a effectué "
+              "value": " WeFlix a effectué "
             },
             {
               "type": 1,
@@ -65517,7 +65517,7 @@
             },
             {
               "type": 0,
-              "value": " Silo a effectué "
+              "value": " WeFlix a effectué "
             },
             {
               "type": 1,
@@ -65547,7 +65547,7 @@
             },
             {
               "type": 0,
-              "value": " Silo a effectué "
+              "value": " WeFlix a effectué "
             },
             {
               "type": 1,
@@ -65585,7 +65585,7 @@
     },
     {
       "type": 0,
-      "value": " Silo réessaiera la prochaine fois qu’il aura besoin de l’extension."
+      "value": " WeFlix réessaiera la prochaine fois qu’il aura besoin de l’extension."
     }
   ],
   "web.admin.plugins.detail.tierNotice": [
@@ -65621,7 +65621,7 @@
   "web.admin.plugins.detail.uninstallDescription": [
     {
       "type": 0,
-      "value": "Silo arrêtera l’extension, puis supprimera son installation, sa configuration et ses fichiers installés. Cette action est irréversible."
+      "value": "WeFlix arrêtera l’extension, puis supprimera son installation, sa configuration et ses fichiers installés. Cette action est irréversible."
     }
   ],
   "web.admin.plugins.detail.uninstallMenu": [
@@ -65657,7 +65657,7 @@
       "children": [
         {
           "type": 0,
-          "value": "Silo n’a pas pu mettre à jour "
+          "value": "WeFlix n’a pas pu mettre à jour "
         },
         {
           "type": 1,
@@ -66237,7 +66237,7 @@
   "web.admin.plugins.page.subtitle": [
     {
       "type": 0,
-      "value": "Ajoutez à Silo des sources de métadonnées, des marqueurs de lecture, le routage des demandes et la synchronisation du visionnage."
+      "value": "Ajoutez à WeFlix des sources de métadonnées, des marqueurs de lecture, le routage des demandes et la synchronisation du visionnage."
     }
   ],
   "web.admin.plugins.page.title": [
@@ -66551,13 +66551,13 @@
   "web.admin.plugins.repositories.description": [
     {
       "type": 0,
-      "value": "Où Silo trouve les extensions."
+      "value": "Où WeFlix trouve les extensions."
     }
   ],
   "web.admin.plugins.repositories.dialogDescription": [
     {
       "type": 0,
-      "value": "Ajoutez l’URL d’un index de catalogue Silo ou un dépôt d’extension GitHub, GitLab, Forgejo ou Gitea direct pour les mises à jour automatiques."
+      "value": "Ajoutez l’URL d’un index de catalogue WeFlix ou un dépôt d’extension GitHub, GitLab, Forgejo ou Gitea direct pour les mises à jour automatiques."
     }
   ],
   "web.admin.plugins.repositories.disable": [
@@ -66603,7 +66603,7 @@
   "web.admin.plugins.repositories.forgeHint": [
     {
       "type": 0,
-      "value": "Silo lit les versions publiées contenant les binaires par plateforme (par exemple plugin-linux-amd64), checksums.txt et manifest.json (joint à la version ou présent dans le dépôt au tag de la version)."
+      "value": "WeFlix lit les versions publiées contenant les binaires par plateforme (par exemple plugin-linux-amd64), checksums.txt et manifest.json (joint à la version ou présent dans le dépôt au tag de la version)."
     }
   ],
   "web.admin.plugins.repositories.heading": [
@@ -66621,7 +66621,7 @@
   "web.admin.plugins.repositories.managed": [
     {
       "type": 0,
-      "value": "Géré par Silo"
+      "value": "Géré par WeFlix"
     }
   ],
   "web.admin.plugins.repositories.name": [
@@ -66899,7 +66899,7 @@
   "web.admin.plugins.source.approvedCommunityNotice": [
     {
       "type": 0,
-      "value": "Vérifiée par les mainteneurs de Silo pour fonctionner comme décrit et être sûre dans le cadre de son usage documenté. C’est son auteur qui la maintient et en assure l’assistance, pas le projet Silo."
+      "value": "Vérifiée par les mainteneurs de WeFlix pour fonctionner comme décrit et être sûre dans le cadre de son usage documenté. C’est son auteur qui la maintient et en assure l’assistance, pas le projet WeFlix."
     }
   ],
   "web.admin.plugins.source.external": [
@@ -66911,13 +66911,13 @@
   "web.admin.plugins.source.externalNotice": [
     {
       "type": 0,
-      "value": "Silo n’a pas vérifié cette extension. Elle provient d’un dépôt que vous avez ajouté : ne l’exécutez que si vous faites confiance à sa source."
+      "value": "WeFlix n’a pas vérifié cette extension. Elle provient d’un dépôt que vous avez ajouté : ne l’exécutez que si vous faites confiance à sa source."
     }
   ],
   "web.admin.plugins.source.silo": [
     {
       "type": 0,
-      "value": "Maintenue par Silo"
+      "value": "Maintenue par WeFlix"
     }
   ],
   "web.admin.plugins.source.unverified": [
@@ -66929,7 +66929,7 @@
   "web.admin.plugins.source.unverifiedNotice": [
     {
       "type": 0,
-      "value": "Elle n’est liée à aucun de vos catalogues : Silo ne peut donc ni la vérifier ni rechercher ses mises à jour. Ne l’exécutez que si vous faites confiance à sa source. Pour la mettre à jour, importez la nouvelle version."
+      "value": "Elle n’est liée à aucun de vos catalogues : WeFlix ne peut donc ni la vérifier ni rechercher ses mises à jour. Ne l’exécutez que si vous faites confiance à sa source. Pour la mettre à jour, importez la nouvelle version."
     }
   ],
   "web.admin.plugins.status.missing": [
@@ -67403,7 +67403,7 @@
   "web.admin.recommendations.external.skipNoLock": [
     {
       "type": 0,
-      "value": "Exécutez d’abord le travail Embeddings afin que Silo dispose de vecteurs de la bibliothèque pour la comparaison."
+      "value": "Exécutez d’abord le travail Embeddings afin que WeFlix dispose de vecteurs de la bibliothèque pour la comparaison."
     }
   ],
   "web.admin.recommendations.external.skipNoProvider": [
@@ -67861,7 +67861,7 @@
   "web.admin.recommendations.lock.body": [
     {
       "type": 0,
-      "value": "Silo se verrouille sur le premier modèle d’embedding qu’il utilise afin que tous les embeddings stockés restent compatibles."
+      "value": "WeFlix se verrouille sur le premier modèle d’embedding qu’il utilise afin que tous les embeddings stockés restent compatibles."
     }
   ],
   "web.admin.recommendations.lock.model": [
@@ -70036,7 +70036,7 @@
   "web.admin.requests.discoverPage.notice.default": [
     {
       "type": 0,
-      "value": "Il s’agit de la disposition par défaut, qui suit les valeurs par défaut de Silo jusqu’à ce que vous la modifiiez."
+      "value": "Il s’agit de la disposition par défaut, qui suit les valeurs par défaut de WeFlix jusqu’à ce que vous la modifiiez."
     }
   ],
   "web.admin.requests.discoverPage.notice.full": [
@@ -70133,13 +70133,13 @@
   "web.admin.requests.discoverPage.restore.description": [
     {
       "type": 0,
-      "value": "La page Découvrir de tout le monde revient aux rangées d’origine de Silo."
+      "value": "La page Découvrir de tout le monde revient aux rangées d’origine de WeFlix."
     }
   ],
   "web.admin.requests.discoverPage.restore.followsDefaults": [
     {
       "type": 0,
-      "value": "La page suit de nouveau les valeurs par défaut de Silo jusqu’à ce que vous la modifiiez."
+      "value": "La page suit de nouveau les valeurs par défaut de WeFlix jusqu’à ce que vous la modifiiez."
     }
   ],
   "web.admin.requests.discoverPage.restore.title": [
@@ -71366,7 +71366,7 @@
   "web.admin.requests.rowDialog.tmdbListLinkHelp": [
     {
       "type": 0,
-      "value": "Collez une liste publique de themoviedb.org. Silo la relit environ toutes les 12 heures."
+      "value": "Collez une liste publique de themoviedb.org. WeFlix la relit environ toutes les 12 heures."
     }
   ],
   "web.admin.requests.target.failed": [
@@ -72192,7 +72192,7 @@
   "web.admin.sessions.playback.toast.pauseFallback": [
     {
       "type": 0,
-      "value": "La commande « Mettre en pause » n’a pas pu atteindre directement le lecteur. Silo va plutôt mettre fin à la session sous peu."
+      "value": "La commande « Mettre en pause » n’a pas pu atteindre directement le lecteur. WeFlix va plutôt mettre fin à la session sous peu."
     }
   ],
   "web.admin.sessions.playback.toast.pauseSent": [
@@ -72242,7 +72242,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Votre demande de pause précédente a déjà été acceptée. Silo n’a pas pu atteindre le lecteur et a planifié la fin de la session. Choisissez de nouveau « Mettre en pause » pour envoyer une nouvelle commande."
+              "value": "Votre demande de pause précédente a déjà été acceptée. WeFlix n’a pas pu atteindre le lecteur et a planifié la fin de la session. Choisissez de nouveau « Mettre en pause » pour envoyer une nouvelle commande."
             }
           ]
         },
@@ -72250,7 +72250,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Votre demande de reprise précédente a déjà été acceptée. Silo n’a pas pu atteindre le lecteur et a planifié la fin de la session. Choisissez de nouveau « Reprendre » pour envoyer une nouvelle commande."
+              "value": "Votre demande de reprise précédente a déjà été acceptée. WeFlix n’a pas pu atteindre le lecteur et a planifié la fin de la session. Choisissez de nouveau « Reprendre » pour envoyer une nouvelle commande."
             }
           ]
         },
@@ -72258,7 +72258,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Votre demande d’arrêt précédente a déjà été acceptée. Silo n’a pas pu atteindre le lecteur et a planifié la fin de la session. Choisissez de nouveau « Arrêter » pour envoyer une nouvelle commande."
+              "value": "Votre demande d’arrêt précédente a déjà été acceptée. WeFlix n’a pas pu atteindre le lecteur et a planifié la fin de la session. Choisissez de nouveau « Arrêter » pour envoyer une nouvelle commande."
             }
           ]
         }
@@ -72268,7 +72268,7 @@
   "web.admin.sessions.playback.toast.resumeFallback": [
     {
       "type": 0,
-      "value": "La commande « Reprendre » n’a pas pu atteindre directement le lecteur. Silo va plutôt mettre fin à la session sous peu."
+      "value": "La commande « Reprendre » n’a pas pu atteindre directement le lecteur. WeFlix va plutôt mettre fin à la session sous peu."
     }
   ],
   "web.admin.sessions.playback.toast.resumeSent": [
@@ -72280,7 +72280,7 @@
   "web.admin.sessions.playback.toast.stopFallback": [
     {
       "type": 0,
-      "value": "La commande « Arrêter » n’a pas pu atteindre directement le lecteur. Silo va plutôt mettre fin à la session sous peu."
+      "value": "La commande « Arrêter » n’a pas pu atteindre directement le lecteur. WeFlix va plutôt mettre fin à la session sous peu."
     }
   ],
   "web.admin.sessions.playback.toast.stopSent": [
@@ -72292,7 +72292,7 @@
   "web.admin.sessions.playback.toast.terminateFallback": [
     {
       "type": 0,
-      "value": "La commande « Terminer » n’a pas pu atteindre directement le lecteur. Silo va plutôt mettre fin à la session sous peu."
+      "value": "La commande « Terminer » n’a pas pu atteindre directement le lecteur. WeFlix va plutôt mettre fin à la session sous peu."
     }
   ],
   "web.admin.sessions.playback.toast.terminateReceipt": [
@@ -72534,7 +72534,7 @@
   "web.admin.settings.ai.chatgptConnection.deadline": [
     {
       "type": 0,
-      "value": "Terminez dans les dix minutes. Silo stocke de manière sécurisée les identifiants du compte connecté sur votre serveur."
+      "value": "Terminez dans les dix minutes. WeFlix stocke de manière sécurisée les identifiants du compte connecté sur votre serveur."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.dialogDescription": [
@@ -72590,7 +72590,7 @@
   "web.admin.settings.ai.chatgptConnection.disconnectedLocally": [
     {
       "type": 0,
-      "value": "Retiré de Silo, mais ChatGPT n’a pas pu confirmer la déconnexion. Vérifiez les paramètres d’utilisation de ChatGPT pour y révoquer l’accès."
+      "value": "Retiré de WeFlix, mais ChatGPT n’a pas pu confirmer la déconnexion. Vérifiez les paramètres d’utilisation de ChatGPT pour y révoquer l’accès."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.gotIt": [
@@ -72682,7 +72682,7 @@
   "web.admin.settings.ai.chatgptConnection.step1": [
     {
       "type": 0,
-      "value": "Ouvrez ChatGPT et autorisez Silo à utiliser votre forfait."
+      "value": "Ouvrez ChatGPT et autorisez WeFlix à utiliser votre forfait."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.step2": [
@@ -72722,7 +72722,7 @@
   "web.admin.settings.ai.chatgptConnection.welcomeDescription": [
     {
       "type": 0,
-      "value": "Les demandes d’IA textuelle éligibles dans Silo utilisent votre forfait ChatGPT. Vous pouvez gérer l’accès de Silo et les limites d’utilisation dans les paramètres de ChatGPT."
+      "value": "Les demandes d’IA textuelle éligibles dans WeFlix utilisent votre forfait ChatGPT. Vous pouvez gérer l’accès de WeFlix et les limites d’utilisation dans les paramètres de ChatGPT."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.welcomeTitle": [
@@ -73150,7 +73150,7 @@
   "web.admin.settings.ai.providers.baseUrlLocal": [
     {
       "type": 0,
-      "value": "Utilisez une URL que Silo peut joindre. Dans Docker, localhost désigne le conteneur Silo lui-même."
+      "value": "Utilisez une URL que WeFlix peut joindre. Dans Docker, localhost désigne le conteneur WeFlix lui-même."
     }
   ],
   "web.admin.settings.ai.providers.baseUrlProxy": [
@@ -74265,7 +74265,7 @@
   "web.admin.settings.appearance.restoreDialog.description": [
     {
       "type": 0,
-      "value": "Réinitialise les valeurs par défaut des badges pour tout le serveur selon les paramètres intégrés de Silo. Votre option principale d’activation des badges reste inchangée, et rien ne s’applique tant que vous n’enregistrez pas."
+      "value": "Réinitialise les valeurs par défaut des badges pour tout le serveur selon les paramètres intégrés de WeFlix. Votre option principale d’activation des badges reste inchangée, et rien ne s’applique tant que vous n’enregistrez pas."
     }
   ],
   "web.admin.settings.appearance.restoreDialog.title": [
@@ -74463,7 +74463,7 @@
   "web.admin.settings.compatibilityProxies.advanced.webDirDescription": [
     {
       "type": 0,
-      "value": "Par défaut, il s’agit du dossier géré par Silo."
+      "value": "Par défaut, il s’agit du dossier géré par WeFlix."
     }
   ],
   "web.admin.settings.compatibilityProxies.advanced.webVersion": [
@@ -75077,7 +75077,7 @@
   "web.admin.settings.email.mailServerDescription": [
     {
       "type": 0,
-      "value": "Silo l’utilise pour envoyer les invitations, les réinitialisations de mot de passe et les e-mails de notification."
+      "value": "WeFlix l’utilise pour envoyer les invitations, les réinitialisations de mot de passe et les e-mails de notification."
     }
   ],
   "web.admin.settings.email.password": [
@@ -75245,7 +75245,7 @@
   "web.admin.settings.general.network.lanDiscovery.description": [
     {
       "type": 0,
-      "value": "Permet aux applications Silo sur le même réseau de trouver automatiquement ce serveur. Nécessite un réseau multicast (utilisez le mode host dans Docker, et non le mode bridge par défaut)."
+      "value": "Permet aux applications WeFlix sur le même réseau de trouver automatiquement ce serveur. Nécessite un réseau multicast (utilisez le mode host dans Docker, et non le mode bridge par défaut)."
     }
   ],
   "web.admin.settings.general.network.lanDiscovery.label": [
@@ -75269,7 +75269,7 @@
   "web.admin.settings.general.network.publicUrl.description": [
     {
       "type": 0,
-      "value": "L’adresse HTTPS utilisée pour accéder à Silo. Nécessaire pour les connexions WebSocket, les redirections de connexion et les liens dans les e-mails."
+      "value": "L’adresse HTTPS utilisée pour accéder à WeFlix. Nécessaire pour les connexions WebSocket, les redirections de connexion et les liens dans les e-mails."
     }
   ],
   "web.admin.settings.general.network.publicUrl.label": [
@@ -75843,7 +75843,7 @@
   "web.admin.settings.invitations.create.emailOptionBody": [
     {
       "type": 0,
-      "value": "Silo envoie le lien par e-mail. Vous pouvez aussi le copier."
+      "value": "WeFlix envoie le lien par e-mail. Vous pouvez aussi le copier."
     }
   ],
   "web.admin.settings.invitations.create.emailOptionUnavailable": [
@@ -76807,7 +76807,7 @@
   "web.admin.settings.lib.externalSignIn.checkStatus.unavailable": [
     {
       "type": 0,
-      "value": "Impossible de joindre le fournisseur ; Silo réessaiera à la prochaine actualisation"
+      "value": "Impossible de joindre le fournisseur ; WeFlix réessaiera à la prochaine actualisation"
     }
   ],
   "web.admin.settings.lib.externalSignIn.checkStatus.unsupported": [
@@ -76855,7 +76855,7 @@
   "web.admin.settings.lib.externalSignIn.problem.identityLinkedElsewhere": [
     {
       "type": 0,
-      "value": "Ce compte du fournisseur est déjà connecté à un autre compte Silo. Dissociez-le d’abord de ce compte."
+      "value": "Ce compte du fournisseur est déjà connecté à un autre compte WeFlix. Dissociez-le d’abord de ce compte."
     }
   ],
   "web.admin.settings.lib.externalSignIn.problem.lastSignInMethod": [
@@ -76997,7 +76997,7 @@
   "web.admin.settings.libraryMetadata.scanning.imageWorkers.description": [
     {
       "type": 0,
-      "value": "Nombre d’illustrations que Silo encode simultanément. 0 utilise un worker par cœur de processeur."
+      "value": "Nombre d’illustrations que WeFlix encode simultanément. 0 utilise un worker par cœur de processeur."
     }
   ],
   "web.admin.settings.libraryMetadata.scanning.imageWorkers.label": [
@@ -77021,7 +77021,7 @@
   "web.admin.settings.libraryMetadata.scanning.matcherWorkers.description": [
     {
       "type": 0,
-      "value": "Nombre d’éléments que Silo met en correspondance simultanément avec les fournisseurs de métadonnées."
+      "value": "Nombre d’éléments que WeFlix met en correspondance simultanément avec les fournisseurs de métadonnées."
     }
   ],
   "web.admin.settings.libraryMetadata.scanning.matcherWorkers.label": [
@@ -77063,7 +77063,7 @@
   "web.admin.settings.libraryMetadata.scanning.scannerWorkers.description": [
     {
       "type": 0,
-      "value": "Nombre de fichiers que Silo lit simultanément."
+      "value": "Nombre de fichiers que WeFlix lit simultanément."
     }
   ],
   "web.admin.settings.libraryMetadata.scanning.scannerWorkers.label": [
@@ -77403,7 +77403,7 @@
   "web.admin.settings.markers.provider.priorityDescription": [
     {
       "type": 0,
-      "value": "Silo utilise le marqueur dont la confiance est la plus élevée. Lorsque deux fournisseurs ont la même confiance, il privilégie le numéro le plus bas."
+      "value": "WeFlix utilise le marqueur dont la confiance est la plus élevée. Lorsque deux fournisseurs ont la même confiance, il privilégie le numéro le plus bas."
     }
   ],
   "web.admin.settings.markers.provider.priorityInvalid": [
@@ -78641,7 +78641,7 @@
   "web.admin.settings.network.direct.stunServers.description": [
     {
       "type": 0,
-      "value": "Jusqu’à 8 serveurs qui indiquent à Silo son adresse publique ; s’il n’y en a aucun, Silo utilise ses valeurs par défaut."
+      "value": "Jusqu’à 8 serveurs qui indiquent à WeFlix son adresse publique ; s’il n’y en a aucun, WeFlix utilise ses valeurs par défaut."
     }
   ],
   "web.admin.settings.network.direct.stunServers.label": [
@@ -78869,7 +78869,7 @@
   "web.admin.settings.network.provider.description": [
     {
       "type": 0,
-      "value": "Accédez à Silo via votre réseau "
+      "value": "Accédez à WeFlix via votre réseau "
     },
     {
       "type": 1,
@@ -79093,7 +79093,7 @@
   "web.admin.settings.nodeRouting.presets.standard": [
     {
       "type": 0,
-      "value": "Valeurs par défaut de Silo"
+      "value": "Valeurs par défaut de WeFlix"
     }
   ],
   "web.admin.settings.nodeRouting.preview.apiOnly": [
@@ -79197,7 +79197,7 @@
   "web.admin.settings.notifications.deliveryDescription": [
     {
       "type": 0,
-      "value": "Choisissez où Silo envoie les notifications. Vous pouvez configurer n’importe quel canal avant de l’activer."
+      "value": "Choisissez où WeFlix envoie les notifications. Vous pouvez configurer n’importe quel canal avant de l’activer."
     }
   ],
   "web.admin.settings.notifications.digestHour": [
@@ -79403,7 +79403,7 @@
     },
     {
       "type": 0,
-      "value": " — Silo ne se connecte jamais à la passerelle ; il envoie uniquement des messages privés."
+      "value": " — WeFlix ne se connecte jamais à la passerelle ; il envoie uniquement des messages privés."
     }
   ],
   "web.admin.settings.notifications.discord.guideCreate": [
@@ -79743,7 +79743,7 @@
   "web.admin.settings.notifications.email.mailMissingStatus": [
     {
       "type": 0,
-      "value": "Aucun serveur de messagerie n’est encore configuré. Silo ne peut pas envoyer d’e-mails tant que vous n’en avez pas configuré un dans les "
+      "value": "Aucun serveur de messagerie n’est encore configuré. WeFlix ne peut pas envoyer d’e-mails tant que vous n’en avez pas configuré un dans les "
     },
     {
       "type": 8,
@@ -79939,19 +79939,19 @@
   "web.admin.settings.notifications.relay.description": [
     {
       "type": 0,
-      "value": "Notifications push vers les applications iOS et Android via le relais de Silo (APNs et FCM)."
+      "value": "Notifications push vers les applications iOS et Android via le relais de WeFlix (APNs et FCM)."
     }
   ],
   "web.admin.settings.notifications.relay.expirationUnknown": [
     {
       "type": 0,
-      "value": "Expiration de l’identifiant inconnue. Silo l’actualise automatiquement."
+      "value": "Expiration de l’identifiant inconnue. WeFlix l’actualise automatiquement."
     }
   ],
   "web.admin.settings.notifications.relay.expired": [
     {
       "type": 0,
-      "value": "Identifiant expiré. Silo le renouvelle avant la prochaine notification push."
+      "value": "Identifiant expiré. WeFlix le renouvelle avant la prochaine notification push."
     }
   ],
   "web.admin.settings.notifications.relay.expires": [
@@ -79965,7 +79965,7 @@
     },
     {
       "type": 0,
-      "value": ". Silo le renouvelle automatiquement."
+      "value": ". WeFlix le renouvelle automatiquement."
     }
   ],
   "web.admin.settings.notifications.relay.noCredential": [
@@ -79977,7 +79977,7 @@
   "web.admin.settings.notifications.relay.notRegistered": [
     {
       "type": 0,
-      "value": "Pas encore inscrit. Silo s’inscrit automatiquement lors de la première notification push."
+      "value": "Pas encore inscrit. WeFlix s’inscrit automatiquement lors de la première notification push."
     }
   ],
   "web.admin.settings.notifications.relay.ready": [
@@ -80191,7 +80191,7 @@
   "web.admin.settings.notifications.serverChannels.deleteDescription": [
     {
       "type": 0,
-      "value": "Silo cessera de publier les événements du serveur sur ce canal. Cette action est irréversible."
+      "value": "WeFlix cessera de publier les événements du serveur sur ce canal. Cette action est irréversible."
     }
   ],
   "web.admin.settings.notifications.serverChannels.deleteTitle": [
@@ -80931,7 +80931,7 @@
   "web.admin.settings.notifications.serverChannelsCard.mentionRequesterDescription": [
     {
       "type": 0,
-      "value": "Les comptes non associés affichent leur nom d’utilisateur Silo à la place."
+      "value": "Les comptes non associés affichent leur nom d’utilisateur WeFlix à la place."
     }
   ],
   "web.admin.settings.notifications.serverChannelsCard.title": [
@@ -81153,7 +81153,7 @@
   "web.admin.settings.playback.hwAccel.description": [
     {
       "type": 0,
-      "value": "Le mode Auto choisit le meilleur appareil. Si le transcodage GPU ne démarre pas, Silo tente le décodage CPU avec encodage GPU avant de basculer sur le transcodage logiciel."
+      "value": "Le mode Auto choisit le meilleur appareil. Si le transcodage GPU ne démarre pas, WeFlix tente le décodage CPU avec encodage GPU avant de basculer sur le transcodage logiciel."
     }
   ],
   "web.admin.settings.playback.hwAccel.detected": [
@@ -81227,7 +81227,7 @@
     },
     {
       "type": 0,
-      "value": " nécessite que Silo s’exécute nativement sous macOS, et non dans Docker"
+      "value": " nécessite que WeFlix s’exécute nativement sous macOS, et non dans Docker"
     }
   ],
   "web.admin.settings.playback.hwAccel.needsNativeMacNode": [
@@ -81407,7 +81407,7 @@
   "web.admin.settings.playback.markers.modeDescription": [
     {
       "type": 0,
-      "value": "Les marqueurs en ligne sont prioritaires : Silo ignore la détection locale lorsqu’un marqueur d’intro ou de générique en ligne est déjà enregistré. La détection locale utilise le CPU."
+      "value": "Les marqueurs en ligne sont prioritaires : WeFlix ignore la détection locale lorsqu’un marqueur d’intro ou de générique en ligne est déjà enregistré. La détection locale utilise le CPU."
     }
   ],
   "web.admin.settings.playback.markers.modeLocal": [
@@ -81443,7 +81443,7 @@
   "web.admin.settings.playback.markers.onlineStorageStored": [
     {
       "type": 0,
-      "value": "Silo enregistre les marqueurs des fournisseurs activés, comme TheIntroDB. Par défaut, la tâche Synchroniser les marqueurs en ligne récupère les marqueurs manquants et actualise les marqueurs enregistrés chaque jour à 03:00 (heure du serveur)."
+      "value": "WeFlix enregistre les marqueurs des fournisseurs activés, comme TheIntroDB. Par défaut, la tâche Synchroniser les marqueurs en ligne récupère les marqueurs manquants et actualise les marqueurs enregistrés chaque jour à 03:00 (heure du serveur)."
     }
   ],
   "web.admin.settings.playback.markers.providersLink": [
@@ -81479,7 +81479,7 @@
   "web.admin.settings.playback.pausedPlayback.timeoutDescription": [
     {
       "type": 0,
-      "value": "Termine les sessions vidéo en pause dans les applications Silo pour libérer les flux et les transcodages ; la lecture reprend au même endroit. Ne concerne pas Regarder ensemble, la diffusion sur un autre appareil ni les livres audio. 0–1440 (0 désactive cette option)."
+      "value": "Termine les sessions vidéo en pause dans les applications WeFlix pour libérer les flux et les transcodages ; la lecture reprend au même endroit. Ne concerne pas Regarder ensemble, la diffusion sur un autre appareil ni les livres audio. 0–1440 (0 désactive cette option)."
     }
   ],
   "web.admin.settings.playback.previews.chapterExecution": [
@@ -81915,7 +81915,7 @@
   "web.admin.settings.playback.transcoding.enabledDescription": [
     {
       "type": 0,
-      "value": "Lorsque cette option est désactivée, Silo ne réencode jamais la vidéo. Il continue de réempaqueter les fichiers et de convertir l’audio lorsqu’un appareil en a besoin."
+      "value": "Lorsque cette option est désactivée, WeFlix ne réencode jamais la vidéo. Il continue de réempaqueter les fichiers et de convertir l’audio lorsqu’un appareil en a besoin."
     }
   ],
   "web.admin.settings.playback.transcoding.ffmpegPath": [
@@ -82269,7 +82269,7 @@
     },
     {
       "type": 0,
-      "value": " et retire ses identifiants enregistrés. Après l’enregistrement, Silo indique si ce serveur a appliqué la modification ; d’autres serveurs peuvent encore utiliser les anciens paramètres."
+      "value": " et retire ses identifiants enregistrés. Après l’enregistrement, WeFlix indique si ce serveur a appliqué la modification ; d’autres serveurs peuvent encore utiliser les anciens paramètres."
     }
   ],
   "web.admin.settings.providers.subtitles.clearTitle": [
@@ -82637,7 +82637,7 @@
   "web.admin.settings.redis.db.description": [
     {
       "type": 0,
-      "value": "Remplace le numéro de base de données indiqué dans l’URL. Chaque serveur Silo partageant Redis doit avoir le sien."
+      "value": "Remplace le numéro de base de données indiqué dans l’URL. Chaque serveur WeFlix partageant Redis doit avoir le sien."
     }
   ],
   "web.admin.settings.redis.db.label": [
@@ -85628,7 +85628,7 @@
   "web.admin.settings.requests.routing.standardDescription": [
     {
       "type": 0,
-      "value": "Choisissez comment Silo sélectionne le serveur de chaque demande. Les modifications sont enregistrées immédiatement."
+      "value": "Choisissez comment WeFlix sélectionne le serveur de chaque demande. Les modifications sont enregistrées immédiatement."
     }
   ],
   "web.admin.settings.requests.routingMode.advanced": [
@@ -85764,7 +85764,7 @@
     },
     {
       "type": 0,
-      "value": " Silo utilise vos règles du mode Avancé jusqu’à ce que vous passiez à Avancé ou supprimiez un serveur."
+      "value": " WeFlix utilise vos règles du mode Avancé jusqu’à ce que vous passiez à Avancé ou supprimiez un serveur."
     }
   ],
   "web.admin.settings.requests.routingMode.standardDescription": [
@@ -85936,7 +85936,7 @@
   "web.admin.settings.requests.serverEditor.deleteDescription": [
     {
       "type": 0,
-      "value": "Silo n’enverra plus de demandes à ce serveur, et toutes les connexions Autoscan qui le partagent perdront leurs informations de connexion."
+      "value": "WeFlix n’enverra plus de demandes à ce serveur, et toutes les connexions Autoscan qui le partagent perdront leurs informations de connexion."
     }
   ],
   "web.admin.settings.requests.serverEditor.deleteDescriptionClearsFallback": [
@@ -85948,7 +85948,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo n’enverra plus de demandes à ce serveur, et les connexions Autoscan partagées perdront leurs informations de connexion. Cela efface également « Tout le reste » pour les séries ; les demandes ne correspondant à aucune règle ne seront donc plus acheminées tant que vous n’aurez pas ajouté un autre serveur."
+              "value": "WeFlix n’enverra plus de demandes à ce serveur, et les connexions Autoscan partagées perdront leurs informations de connexion. Cela efface également « Tout le reste » pour les séries ; les demandes ne correspondant à aucune règle ne seront donc plus acheminées tant que vous n’aurez pas ajouté un autre serveur."
             }
           ]
         },
@@ -85956,7 +85956,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo n’enverra plus de demandes à ce serveur, et les connexions Autoscan partagées perdront leurs informations de connexion. Cela efface également « Tout le reste » pour les films ; les demandes ne correspondant à aucune règle ne seront donc plus acheminées tant que vous n’aurez pas ajouté un autre serveur."
+              "value": "WeFlix n’enverra plus de demandes à ce serveur, et les connexions Autoscan partagées perdront leurs informations de connexion. Cela efface également « Tout le reste » pour les films ; les demandes ne correspondant à aucune règle ne seront donc plus acheminées tant que vous n’aurez pas ajouté un autre serveur."
             }
           ]
         }
@@ -85992,7 +85992,7 @@
   "web.admin.settings.requests.serverEditor.description": [
     {
       "type": 0,
-      "value": "Silo envoie ici les demandes approuvées selon vos paramètres de routage."
+      "value": "WeFlix envoie ici les demandes approuvées selon vos paramètres de routage."
     }
   ],
   "web.admin.settings.requests.serverEditor.detected": [
@@ -87382,7 +87382,7 @@
   "web.admin.settings.search.general.setting.siloPublicUrl": [
     {
       "type": 0,
-      "value": "URL publique de Silo"
+      "value": "URL publique de WeFlix"
     }
   ],
   "web.admin.settings.search.general.setting.trustedProxies": [
@@ -87616,7 +87616,7 @@
   "web.admin.settings.search.meili.index.description": [
     {
       "type": 0,
-      "value": "Nécessaire uniquement lorsque des serveurs Silo partagent une même instance Meilisearch."
+      "value": "Nécessaire uniquement lorsque des serveurs WeFlix partagent une même instance Meilisearch."
     }
   ],
   "web.admin.settings.search.meili.index.label": [
@@ -87664,7 +87664,7 @@
   "web.admin.settings.search.meili.semantic.enablingWarning": [
     {
       "type": 0,
-      "value": "L’activation de cette option modifie le format de l’index. Après l’enregistrement et le redémarrage, Silo reconstruit l’index automatiquement. La recherche par mots-clés reste disponible pendant la reconstruction."
+      "value": "L’activation de cette option modifie le format de l’index. Après l’enregistrement et le redémarrage, WeFlix reconstruit l’index automatiquement. La recherche par mots-clés reste disponible pendant la reconstruction."
     }
   ],
   "web.admin.settings.search.meili.semantic.label": [
@@ -87856,7 +87856,7 @@
   "web.admin.settings.search.notifications.setting.siloPushRelay": [
     {
       "type": 0,
-      "value": "Relais push Silo"
+      "value": "Relais push WeFlix"
     }
   ],
   "web.admin.settings.search.notifications.setting.webPush": [
@@ -88554,7 +88554,7 @@
   "web.admin.settings.search.signIn.description": [
     {
       "type": 0,
-      "value": "Mots de passe Silo et inscriptions, authentification unique et connexion réseau."
+      "value": "Mots de passe WeFlix et inscriptions, authentification unique et connexion réseau."
     }
   ],
   "web.admin.settings.search.signIn.label": [
@@ -88668,7 +88668,7 @@
   "web.admin.settings.search.signIn.setting.siloPasswords": [
     {
       "type": 0,
-      "value": "Mots de passe Silo"
+      "value": "Mots de passe WeFlix"
     }
   ],
   "web.admin.settings.search.signIn.setting.singleSignOn": [
@@ -89845,7 +89845,7 @@
   "web.admin.settings.signIn.groupMapping.fallbackDescription": [
     {
       "type": 0,
-      "value": "Pour les personnes qui n’appartiennent à aucun des groupes ci-dessous, et pour toute personne dont Silo n’a pas pu confirmer les groupes pendant la durée de vie du jeton d’actualisation."
+      "value": "Pour les personnes qui n’appartiennent à aucun des groupes ci-dessous, et pour toute personne dont WeFlix n’a pas pu confirmer les groupes pendant la durée de vie du jeton d’actualisation."
     }
   ],
   "web.admin.settings.signIn.groupMapping.fallbackLabel": [
@@ -90203,7 +90203,7 @@
     },
     {
       "type": 0,
-      "value": " obtiennent un compte Silo à leur première connexion."
+      "value": " obtiennent un compte WeFlix à leur première connexion."
     }
   ],
   "web.admin.settings.signIn.network.changeFailed": [
@@ -90287,7 +90287,7 @@
     },
     {
       "type": 0,
-      "value": " pour un administrateur Silo, "
+      "value": " pour un administrateur WeFlix, "
     },
     {
       "type": 8,
@@ -90301,7 +90301,7 @@
     },
     {
       "type": 0,
-      "value": " pour un utilisateur standard. Toute personne pouvant modifier la stratégie peut se faire administrateur Silo. Retirer une autorisation laisse les rôles inchangés ; accordez "
+      "value": " pour un utilisateur standard. Toute personne pouvant modifier la stratégie peut se faire administrateur WeFlix. Retirer une autorisation laisse les rôles inchangés ; accordez "
     },
     {
       "type": 8,
@@ -90507,7 +90507,7 @@
   "web.admin.settings.signIn.page.demoAccountDescription": [
     {
       "type": 0,
-      "value": "Le compte auquel se connecte chaque personne qui visite une démo publique. Tant que le mode démo est activé, les échecs de connexion avec les noms de ce compte et son mot de passe Silo ne comptent pas dans la limite par nom, que toutes les personnes qui visitent la démo partageraient sinon. Les limites de demandes par adresse restent inchangées. Laissez vide pour n’en désigner aucun."
+      "value": "Le compte auquel se connecte chaque personne qui visite une démo publique. Tant que le mode démo est activé, les échecs de connexion avec les noms de ce compte et son mot de passe WeFlix ne comptent pas dans la limite par nom, que toutes les personnes qui visitent la démo partageraient sinon. Les limites de demandes par adresse restent inchangées. Laissez vide pour n’en désigner aucun."
     }
   ],
   "web.admin.settings.signIn.page.demoAccountLabel": [
@@ -90539,7 +90539,7 @@
   "web.admin.settings.signIn.page.emailMatchDescription": [
     {
       "type": 0,
-      "value": "Lors de la première connexion, associe au compte Silo existant ayant la même adresse e-mail lorsque le fournisseur l’indique comme vérifiée. Les comptes administrateur, propriétaire et de secours ne sont jamais associés."
+      "value": "Lors de la première connexion, associe au compte WeFlix existant ayant la même adresse e-mail lorsque le fournisseur l’indique comme vérifiée. Les comptes administrateur, propriétaire et de secours ne sont jamais associés."
     }
   ],
   "web.admin.settings.signIn.page.emailMatchLabel": [
@@ -90551,13 +90551,13 @@
   "web.admin.settings.signIn.page.emailMatchWarning": [
     {
       "type": 0,
-      "value": "Quiconque contrôle une adresse e-mail chez votre fournisseur peut prendre le contrôle du compte Silo qui l’a enregistrée ou définie en premier (Silo ne vérifie pas les adresses e-mail). L’association déconnecte ce compte partout et supprime ses clés API. N’activez cette option que si votre fournisseur vérifie chaque adresse e-mail et que les personnes ne peuvent pas modifier la leur."
+      "value": "Quiconque contrôle une adresse e-mail chez votre fournisseur peut prendre le contrôle du compte WeFlix qui l’a enregistrée ou définie en premier (WeFlix ne vérifie pas les adresses e-mail). L’association déconnecte ce compte partout et supprime ses clés API. N’activez cette option que si votre fournisseur vérifie chaque adresse e-mail et que les personnes ne peuvent pas modifier la leur."
     }
   ],
   "web.admin.settings.signIn.page.externalUnavailable": [
     {
       "type": 0,
-      "value": "La connexion externe n’est pas disponible sur ce serveur. Les personnes peuvent uniquement se connecter avec des mots de passe Silo."
+      "value": "La connexion externe n’est pas disponible sur ce serveur. Les personnes peuvent uniquement se connecter avec des mots de passe WeFlix."
     }
   ],
   "web.admin.settings.signIn.page.loading": [
@@ -90703,7 +90703,7 @@
   "web.admin.settings.signIn.page.passwordsGroup": [
     {
       "type": 0,
-      "value": "Mots de passe Silo"
+      "value": "Mots de passe WeFlix"
     }
   ],
   "web.admin.settings.signIn.page.publicSignupsDescription": [
@@ -90858,7 +90858,7 @@
     },
     {
       "type": 0,
-      "value": " confirme l’une de ces adresses e-mail à la connexion, Silo relie cette personne à son compte."
+      "value": " confirme l’une de ces adresses e-mail à la connexion, WeFlix relie cette personne à son compte."
     }
   ],
   "web.admin.settings.signIn.passwordsOff.matchHeading": [
@@ -91042,7 +91042,7 @@
   "web.admin.settings.signIn.provider.autoProvision.description": [
     {
       "type": 0,
-      "value": "Crée automatiquement un compte Silo la première fois que quelqu’un se connecte via votre fournisseur. Si l’option est désactivée, seuls les comptes Silo déjà connectés peuvent se connecter."
+      "value": "Crée automatiquement un compte WeFlix la première fois que quelqu’un se connecte via votre fournisseur. Si l’option est désactivée, seuls les comptes WeFlix déjà connectés peuvent se connecter."
     }
   ],
   "web.admin.settings.signIn.provider.autoProvision.label": [
@@ -91104,7 +91104,7 @@
     },
     {
       "type": 0,
-      "value": " ne pourront plus se connecter tant que vous ne l’aurez pas réactivé. Leurs comptes Silo et leurs connexions à "
+      "value": " ne pourront plus se connecter tant que vous ne l’aurez pas réactivé. Leurs comptes WeFlix et leurs connexions à "
     },
     {
       "type": 1,
@@ -91126,7 +91126,7 @@
     },
     {
       "type": 0,
-      "value": " n’est pas réactivé. Les comptes Silo et leurs connexions à "
+      "value": " n’est pas réactivé. Les comptes WeFlix et leurs connexions à "
     },
     {
       "type": 1,
@@ -91158,7 +91158,7 @@
     },
     {
       "type": 0,
-      "value": " est désactivé. Les personnes peuvent uniquement se connecter avec des mots de passe Silo."
+      "value": " est désactivé. Les personnes peuvent uniquement se connecter avec des mots de passe WeFlix."
     }
   ],
   "web.admin.settings.signIn.provider.binding.turnedOffBreakGlass": [
@@ -91380,13 +91380,13 @@
     },
     {
       "type": 0,
-      "value": " est activé. Désactivez-le pour vous connecter uniquement avec les mots de passe Silo."
+      "value": " est activé. Désactivez-le pour vous connecter uniquement avec les mots de passe WeFlix."
     }
   ],
   "web.admin.settings.signIn.provider.none.description": [
     {
       "type": 0,
-      "value": "Aucun fournisseur de connexion n’est activé : les personnes se connectent avec les mots de passe Silo. Choisissez un fournisseur ci-dessus pour le configurer."
+      "value": "Aucun fournisseur de connexion n’est activé : les personnes se connectent avec les mots de passe WeFlix. Choisissez un fournisseur ci-dessus pour le configurer."
     }
   ],
   "web.admin.settings.signIn.provider.none.turnOffActive": [
@@ -91402,7 +91402,7 @@
   "web.admin.settings.signIn.provider.register.description": [
     {
       "type": 0,
-      "value": "Créez un client confidentiel pour Silo et ajoutez-y cette URI de redirection."
+      "value": "Créez un client confidentiel pour WeFlix et ajoutez-y cette URI de redirection."
     }
   ],
   "web.admin.settings.signIn.provider.register.postLogoutUri": [
@@ -91464,7 +91464,7 @@
   "web.admin.settings.signIn.provider.register.title": [
     {
       "type": 0,
-      "value": "Enregistrez Silo auprès de votre fournisseur"
+      "value": "Enregistrez WeFlix auprès de votre fournisseur"
     }
   ],
   "web.admin.settings.signIn.provider.slot.groupLabel": [
@@ -91524,7 +91524,7 @@
   "web.admin.settings.signIn.provider.slot.noneDetail": [
     {
       "type": 0,
-      "value": "Mots de passe Silo uniquement."
+      "value": "Mots de passe WeFlix uniquement."
     }
   ],
   "web.admin.settings.signIn.provider.slot.noneTitle": [
@@ -91646,7 +91646,7 @@
   "web.admin.settings.signIn.provider.test.lookUpNote": [
     {
       "type": 0,
-      "value": "Saisissez un nom d’utilisateur pour prévisualiser les groupes et le rôle Silo de cette personne. Aucun mot de passe n’est requis."
+      "value": "Saisissez un nom d’utilisateur pour prévisualiser les groupes et le rôle WeFlix de cette personne. Aucun mot de passe n’est requis."
     }
   ],
   "web.admin.settings.signIn.provider.test.run": [
@@ -91861,7 +91861,7 @@
   "web.admin.settings.storage.backendDescription": [
     {
       "type": 0,
-      "value": "Emplacement où Silo stocke les illustrations, les sous-titres et les autres fichiers de bibliothèque."
+      "value": "Emplacement où WeFlix stocke les illustrations, les sous-titres et les autres fichiers de bibliothèque."
     }
   ],
   "web.admin.settings.storage.backendLocal": [
@@ -91921,7 +91921,7 @@
   "web.admin.settings.storage.dialog.description": [
     {
       "type": 0,
-      "value": "Silo vérifie et copie les fichiers sélectionnés avant de basculer. Si le stockage public change, les liens des illustrations de la bibliothèque sont mis à jour en arrière-plan après le redémarrage. Votre ancien stockage n’est jamais supprimé automatiquement."
+      "value": "WeFlix vérifie et copie les fichiers sélectionnés avant de basculer. Si le stockage public change, les liens des illustrations de la bibliothèque sont mis à jour en arrière-plan après le redémarrage. Votre ancien stockage n’est jamais supprimé automatiquement."
     }
   ],
   "web.admin.settings.storage.dialog.localPath": [
@@ -92153,7 +92153,7 @@
   "web.admin.settings.storage.manualRestart.body": [
     {
       "type": 0,
-      "value": "Vos nouveaux paramètres de stockage sont enregistrés, mais Silo n’a pas pu redémarrer automatiquement. Redémarrez le serveur pour utiliser le nouveau stockage."
+      "value": "Vos nouveaux paramètres de stockage sont enregistrés, mais WeFlix n’a pas pu redémarrer automatiquement. Redémarrez le serveur pour utiliser le nouveau stockage."
     }
   ],
   "web.admin.settings.storage.manualRestart.title": [
@@ -92531,25 +92531,25 @@
   "web.admin.settings.storage.s3.locationChangePrivate": [
     {
       "type": 0,
-      "value": "L’enregistrement ouvre une migration de stockage. Vous pouvez repartir de zéro ou copier les avatars de profil, les paquets de diagnostic et les fichiers des travaux du catalogue ; Silo vérifie les deux emplacements avant de basculer."
+      "value": "L’enregistrement ouvre une migration de stockage. Vous pouvez repartir de zéro ou copier les avatars de profil, les paquets de diagnostic et les fichiers des travaux du catalogue ; WeFlix vérifie les deux emplacements avant de basculer."
     }
   ],
   "web.admin.settings.storage.s3.locationChangeS3": [
     {
       "type": 0,
-      "value": "L’enregistrement ouvre une migration de stockage. Vous pouvez repartir de zéro ou copier les fichiers depuis votre emplacement S3 actuel ; Silo vérifie les deux emplacements avant de basculer."
+      "value": "L’enregistrement ouvre une migration de stockage. Vous pouvez repartir de zéro ou copier les fichiers depuis votre emplacement S3 actuel ; WeFlix vérifie les deux emplacements avant de basculer."
     }
   ],
   "web.admin.settings.storage.s3.locationUnlockedPrivate": [
     {
       "type": 0,
-      "value": "Silo verrouille un bucket privé configuré au démarrage. Choisissez-le avant de stocker des avatars de profil, des paquets de diagnostic ou des fichiers des travaux du catalogue ; le modifier par la suite nécessite une migration de stockage."
+      "value": "WeFlix verrouille un bucket privé configuré au démarrage. Choisissez-le avant de stocker des avatars de profil, des paquets de diagnostic ou des fichiers des travaux du catalogue ; le modifier par la suite nécessite une migration de stockage."
     }
   ],
   "web.admin.settings.storage.s3.locationUnlockedPublic": [
     {
       "type": 0,
-      "value": "Cet emplacement est verrouillé dès que Silo stocke sa première illustration. Les affiches envoyées, les illustrations de collection et les images de marque ne peuvent pas être téléchargées à nouveau ; choisissez donc votre bucket avant l’analyse."
+      "value": "Cet emplacement est verrouillé dès que WeFlix stocke sa première illustration. Les affiches envoyées, les illustrations de collection et les images de marque ne peuvent pas être téléchargées à nouveau ; choisissez donc votre bucket avant l’analyse."
     }
   ],
   "web.admin.settings.storage.s3.pathStyle": [
@@ -94875,7 +94875,7 @@
   "web.admin.tasks.task.backfill_attachment_bitrate.description": [
     {
       "type": 0,
-      "value": "Relit l’en-tête des fichiers MKV avec sous-titres ASS analysés avant que Silo n’exclue les polices intégrées du débit, afin qu’ils ne soient pas transcodés pour un débit qu’ils ne diffusent pas."
+      "value": "Relit l’en-tête des fichiers MKV avec sous-titres ASS analysés avant que WeFlix n’exclue les polices intégrées du débit, afin qu’ils ne soient pas transcodés pour un débit qu’ils ne diffusent pas."
     }
   ],
   "web.admin.tasks.task.backfill_attachment_bitrate.name": [
@@ -94899,7 +94899,7 @@
   "web.admin.tasks.task.backfill_hdr10_plus.description": [
     {
       "type": 0,
-      "value": "Lit la première image des vidéos HDR analysées avant que Silo ne détecte le HDR10+, une fois par fichier, afin que les fichiers HDR10+ soient étiquetés HDR10+ et non HDR10."
+      "value": "Lit la première image des vidéos HDR analysées avant que WeFlix ne détecte le HDR10+, une fois par fichier, afin que les fichiers HDR10+ soient étiquetés HDR10+ et non HDR10."
     }
   ],
   "web.admin.tasks.task.backfill_hdr10_plus.name": [
@@ -94911,7 +94911,7 @@
   "web.admin.tasks.task.backfill_matroska_track_numbers.description": [
     {
       "type": 0,
-      "value": "Lit la liste des pistes des fichiers MKV avec sous-titres texte analysés avant que Silo n’enregistre les numéros de piste de sous-titres, une fois par fichier, afin que les applications puissent afficher les sous-titres intégrés sans extraction par le serveur."
+      "value": "Lit la liste des pistes des fichiers MKV avec sous-titres texte analysés avant que WeFlix n’enregistre les numéros de piste de sous-titres, une fois par fichier, afin que les applications puissent afficher les sous-titres intégrés sans extraction par le serveur."
     }
   ],
   "web.admin.tasks.task.backfill_matroska_track_numbers.name": [
@@ -95331,7 +95331,7 @@
   "web.admin.tasks.task.reconcile_requests.description": [
     {
       "type": 0,
-      "value": "Vérifie les demandes de contenu approuvées et actives auprès de Radarr, de Sonarr et du catalogue Silo"
+      "value": "Vérifie les demandes de contenu approuvées et actives auprès de Radarr, de Sonarr et du catalogue WeFlix"
     }
   ],
   "web.admin.tasks.task.reconcile_requests.name": [
@@ -98564,7 +98564,7 @@
     },
     {
       "type": 0,
-      "value": ". S’il s’agissait de son appareil, cette personne pourra l’ajouter de nouveau dans l’application Silo."
+      "value": ". S’il s’agissait de son appareil, cette personne pourra l’ajouter de nouveau dans l’application WeFlix."
     }
   ],
   "web.admin.users.detail.appKeys.confirm.personKey": [
@@ -98576,7 +98576,7 @@
   "web.admin.users.detail.appKeys.confirm.personKeyDescription": [
     {
       "type": 0,
-      "value": "Les appareils déjà connectés continuent de fonctionner jusqu’à ce que vous les retiriez. Aucun nouvel appareil ne pourra être ajouté avec cette clé, et les appareils en attente qu’elle a ajoutés seront refusés. L’application Silo de "
+      "value": "Les appareils déjà connectés continuent de fonctionner jusqu’à ce que vous les retiriez. Aucun nouvel appareil ne pourra être ajouté avec cette clé, et les appareils en attente qu’elle a ajoutés seront refusés. L’application WeFlix de "
     },
     {
       "type": 1,
@@ -98628,7 +98628,7 @@
     },
     {
       "type": 0,
-      "value": " devra l’ajouter à nouveau dans l’application Silo."
+      "value": " devra l’ajouter à nouveau dans l’application WeFlix."
     }
   ],
   "web.admin.users.detail.appKeys.confirm.withdrawDescription": [
@@ -98660,13 +98660,13 @@
     },
     {
       "type": 0,
-      "value": " avec l’application Silo, sans mot de passe."
+      "value": " avec l’application WeFlix, sans mot de passe."
     }
   ],
   "web.admin.users.detail.appKeys.empty": [
     {
       "type": 0,
-      "value": "Aucun appareil n’utilise l’application Silo sur ce compte."
+      "value": "Aucun appareil n’utilise l’application WeFlix sur ce compte."
     }
   ],
   "web.admin.users.detail.appKeys.loadFailed": [
@@ -98678,7 +98678,7 @@
   "web.admin.users.detail.appKeys.off": [
     {
       "type": 0,
-      "value": "La connexion avec l’application Silo est désactivée sur ce serveur ; ces appareils ne peuvent donc pas se connecter. Vous pouvez toujours les retirer."
+      "value": "La connexion avec l’application WeFlix est désactivée sur ce serveur ; ces appareils ne peuvent donc pas se connecter. Vous pouvez toujours les retirer."
     }
   ],
   "web.admin.users.detail.appKeys.ownerOnly": [
@@ -98690,7 +98690,7 @@
   "web.admin.users.detail.appKeys.personKey.description": [
     {
       "type": 0,
-      "value": "L’application Silo utilise cette clé pour ajouter les nouveaux appareils de "
+      "value": "L’application WeFlix utilise cette clé pour ajouter les nouveaux appareils de "
     },
     {
       "type": 1,
@@ -98712,7 +98712,7 @@
   "web.admin.users.detail.appKeys.personKey.none": [
     {
       "type": 0,
-      "value": "Aucune clé de compte. L’application Silo de "
+      "value": "Aucune clé de compte. L’application WeFlix de "
     },
     {
       "type": 1,
@@ -104046,7 +104046,7 @@
   "web.admin.users.list.subtitle": [
     {
       "type": 0,
-      "value": "Gérez l’accès, les valeurs par défaut et les invitations des personnes qui utilisent Silo."
+      "value": "Gérez l’accès, les valeurs par défaut et les invitations des personnes qui utilisent WeFlix."
     }
   ],
   "web.admin.users.list.tab.invitations": [
@@ -104410,7 +104410,7 @@
   "web.admin.users.passwordResetDialog.linkHintNoUrl": [
     {
       "type": 0,
-      "value": "Définissez l’URL publique de Silo pour créer des liens de réinitialisation. "
+      "value": "Définissez l’URL publique de WeFlix pour créer des liens de réinitialisation. "
     },
     {
       "type": 8,
@@ -104560,7 +104560,7 @@
     },
     {
       "type": 0,
-      "value": " ne peut pas se connecter avec un mot de passe Silo pour le moment. En définir un réactive la connexion par mot de passe pour ce compte. Un fournisseur de connexion associé continue de fonctionner."
+      "value": " ne peut pas se connecter avec un mot de passe WeFlix pour le moment. En définir un réactive la connexion par mot de passe pour ce compte. Un fournisseur de connexion associé continue de fonctionner."
     }
   ],
   "web.admin.users.setPasswordDialog.descriptionServerOff": [
@@ -104570,7 +104570,7 @@
     },
     {
       "type": 0,
-      "value": " ne peut pas se connecter avec un mot de passe Silo pour le moment. En définir un réactive la connexion par mot de passe pour ce compte. Un fournisseur de connexion associé continue de fonctionner. La connexion par mot de passe est désactivée pour le serveur : le mot de passe ne fonctionnera qu’une fois celle-ci réactivée dans Paramètres → Connexion."
+      "value": " ne peut pas se connecter avec un mot de passe WeFlix pour le moment. En définir un réactive la connexion par mot de passe pour ce compte. Un fournisseur de connexion associé continue de fonctionner. La connexion par mot de passe est désactivée pour le serveur : le mot de passe ne fonctionnera qu’une fois celle-ci réactivée dans Paramètres → Connexion."
     }
   ],
   "web.admin.users.setPasswordDialog.done": [
@@ -104708,7 +104708,7 @@
     },
     {
       "type": 0,
-      "value": " si cette personne a perdu tous ses appareils. Il ouvre une page qui lui fournit un code pour l’application Silo, ou lui permet de choisir un mot de passe. Il est valable 24 heures, et un nouveau lien remplace le précédent."
+      "value": " si cette personne a perdu tous ses appareils. Il ouvre une page qui lui fournit un code pour l’application WeFlix, ou lui permet de choisir un mot de passe. Il est valable 24 heures, et un nouveau lien remplace le précédent."
     }
   ],
   "web.admin.users.signInLinkDialog.emailAction": [
@@ -104810,7 +104810,7 @@
     },
     {
       "type": 0,
-      "value": " de se connecter avec le fournisseur sur le site de ce serveur, puis d’utiliser Ouvrir dans Silo dans les paramètres de son compte."
+      "value": " de se connecter avec le fournisseur sur le site de ce serveur, puis d’utiliser Ouvrir dans WeFlix dans les paramètres de son compte."
     }
   ],
   "web.admin.users.signInLinkDialog.title": [
@@ -105987,7 +105987,7 @@
   "web.audiobooks.player.intervalsShared": [
     {
       "type": 0,
-      "value": "Enregistré dans votre profil pour toutes les applis Silo"
+      "value": "Enregistré dans votre profil pour toutes les applis WeFlix"
     }
   ],
   "web.audiobooks.player.narratedBy": [
@@ -106609,7 +106609,7 @@
   "web.auth.activate.remotePlaybackApproveInApp": [
     {
       "type": 0,
-      "value": "Cette demande provient de l’application Silo qui a envoyé la lecture sur cette TV. Approuvez-la dans cette application."
+      "value": "Cette demande provient de l’application WeFlix qui a envoyé la lecture sur cette TV. Approuvez-la dans cette application."
     }
   ],
   "web.auth.activate.remotePlaybackCantApprove": [
@@ -106747,13 +106747,13 @@
   "web.auth.activate.result.remoteApproved": [
     {
       "type": 0,
-      "value": "Cette demande a été approuvée dans l’application Silo."
+      "value": "Cette demande a été approuvée dans l’application WeFlix."
     }
   ],
   "web.auth.activate.result.remoteCanceled": [
     {
       "type": 0,
-      "value": "La TV a cessé d’attendre. Renvoyez la lecture depuis l’application Silo."
+      "value": "La TV a cessé d’attendre. Renvoyez la lecture depuis l’application WeFlix."
     }
   ],
   "web.auth.activate.result.remoteDeclined": [
@@ -106765,7 +106765,7 @@
   "web.auth.activate.result.remoteExpired": [
     {
       "type": 0,
-      "value": "Cette demande a expiré. Renvoyez la lecture depuis l’application Silo."
+      "value": "Cette demande a expiré. Renvoyez la lecture depuis l’application WeFlix."
     }
   ],
   "web.auth.activate.result.tvAlreadySignedIn": [
@@ -106909,25 +106909,25 @@
   "web.auth.appCode.failed": [
     {
       "type": 0,
-      "value": "Silo n’a pas pu générer de code. Réessayez."
+      "value": "WeFlix n’a pas pu générer de code. Réessayez."
     }
   ],
   "web.auth.appCode.instructions": [
     {
       "type": 0,
-      "value": "Appuyez sur Ouvrir Silo pour continuer dans l’application Silo sur cet appareil. Si l’application n’est pas installée, installez-la, revenez à cet onglet et appuyez à nouveau sur Ouvrir Silo."
+      "value": "Appuyez sur Ouvrir WeFlix pour continuer dans l’application WeFlix sur cet appareil. Si l’application n’est pas installée, installez-la, revenez à cet onglet et appuyez à nouveau sur Ouvrir WeFlix."
     }
   ],
   "web.auth.appCode.noScanCode": [
     {
       "type": 0,
-      "value": "L’adresse de ce serveur est trop longue pour un code à scanner. Saisissez l’adresse du serveur et le code dans l’application Silo, ou copiez le code et collez-le dans l’application."
+      "value": "L’adresse de ce serveur est trop longue pour un code à scanner. Saisissez l’adresse du serveur et le code dans l’application WeFlix, ou copiez le code et collez-le dans l’application."
     }
   ],
   "web.auth.appCode.open": [
     {
       "type": 0,
-      "value": "Ouvrir Silo"
+      "value": "Ouvrir WeFlix"
     }
   ],
   "web.auth.appCode.renew": [
@@ -106939,19 +106939,19 @@
   "web.auth.appCode.scanCodeLabel": [
     {
       "type": 0,
-      "value": "Code à scanner pour l’application Silo"
+      "value": "Code à scanner pour l’application WeFlix"
     }
   ],
   "web.auth.appCode.scanCodeUnavailable": [
     {
       "type": 0,
-      "value": "Impossible d’afficher un code à scanner pour ce serveur. Saisissez l’adresse du serveur et le code dans l’application Silo, ou copiez le code et collez-le dans l’application."
+      "value": "Impossible d’afficher un code à scanner pour ce serveur. Saisissez l’adresse du serveur et le code dans l’application WeFlix, ou copiez le code et collez-le dans l’application."
     }
   ],
   "web.auth.appCode.scanHint": [
     {
       "type": 0,
-      "value": "Scannez ce code avec le scanner de l’application Silo, ou saisissez ou copiez l’adresse du serveur et le code ci-dessous."
+      "value": "Scannez ce code avec le scanner de l’application WeFlix, ou saisissez ou copiez l’adresse du serveur et le code ci-dessous."
     }
   ],
   "web.auth.appCode.serverAddress": [
@@ -106969,13 +106969,13 @@
   "web.auth.appCode.title": [
     {
       "type": 0,
-      "value": "Ouvrir Silo"
+      "value": "Ouvrir WeFlix"
     }
   ],
   "web.auth.appCode.typeInstructions": [
     {
       "type": 0,
-      "value": "Dans l’application Silo sur votre téléphone ou votre tablette, ajoutez ce serveur à l’aide de son adresse et saisissez ce code pour créer votre compte. Toute personne disposant du code peut s’inscrire à votre place : ne le partagez pas."
+      "value": "Dans l’application WeFlix sur votre téléphone ou votre tablette, ajoutez ce serveur à l’aide de son adresse et saisissez ce code pour créer votre compte. Toute personne disposant du code peut s’inscrire à votre place : ne le partagez pas."
     }
   ],
   "web.auth.appCode.typeTitle": [
@@ -107231,7 +107231,7 @@
     },
     {
       "type": 0,
-      "value": " ajoute des personnes via son fournisseur de connexion. Connectez-vous avec celui-ci sur ce site, puis ouvrez Silo depuis les paramètres de votre compte."
+      "value": " ajoute des personnes via son fournisseur de connexion. Connectez-vous avec celui-ci sur ce site, puis ouvrez WeFlix depuis les paramètres de votre compte."
     }
   ],
   "web.auth.invite.created": [
@@ -107263,7 +107263,7 @@
   "web.auth.invite.descriptionWithApp": [
     {
       "type": 0,
-      "value": "Rejoignez le serveur avec l’application Silo sur votre téléphone ou votre tablette, ou choisissez un mot de passe pour vous connecter."
+      "value": "Rejoignez le serveur avec l’application WeFlix sur votre téléphone ou votre tablette, ou choisissez un mot de passe pour vous connecter."
     }
   ],
   "web.auth.invite.emailOptional": [
@@ -107297,13 +107297,13 @@
   "web.auth.invite.joinWithApp": [
     {
       "type": 0,
-      "value": "Rejoindre avec l’application Silo"
+      "value": "Rejoindre avec l’application WeFlix"
     }
   ],
   "web.auth.invite.joinWithAppInstead": [
     {
       "type": 0,
-      "value": "Rejoindre plutôt avec l’application Silo"
+      "value": "Rejoindre plutôt avec l’application WeFlix"
     }
   ],
   "web.auth.invite.loadFailed": [
@@ -107675,7 +107675,7 @@
   "web.auth.login.providerAutomaticHint": [
     {
       "type": 0,
-      "value": "Automatique : les comptes disposant d’un mot de passe Silo se connectent avec celui-ci, les autres avec l’annuaire."
+      "value": "Automatique : les comptes disposant d’un mot de passe WeFlix se connectent avec celui-ci, les autres avec l’annuaire."
     }
   ],
   "web.auth.login.providerLabel": [
@@ -108041,7 +108041,7 @@
   "web.auth.openInApp": [
     {
       "type": 0,
-      "value": "Ouvrir dans l’application Silo"
+      "value": "Ouvrir dans l’application WeFlix"
     }
   ],
   "web.auth.password": [
@@ -108457,19 +108457,19 @@
   "web.auth.signInLink.failed": [
     {
       "type": 0,
-      "value": "Silo n’a pas pu ouvrir ce lien. Réessayez."
+      "value": "WeFlix n’a pas pu ouvrir ce lien. Réessayez."
     }
   ],
   "web.auth.signInLink.installFirst": [
     {
       "type": 0,
-      "value": "Le lien ne fonctionne qu’une fois et le code reste valable quelques minutes. Installez d’abord l’application Silo sur votre téléphone ou votre tablette, puis appuyez sur Continuer."
+      "value": "Le lien ne fonctionne qu’une fois et le code reste valable quelques minutes. Installez d’abord l’application WeFlix sur votre téléphone ou votre tablette, puis appuyez sur Continuer."
     }
   ],
   "web.auth.signInLink.intro": [
     {
       "type": 0,
-      "value": "L’administration de ce serveur vous a envoyé ce lien pour que vous puissiez vous reconnecter. Continuez pour obtenir un code pour l’application Silo ou pour choisir un mot de passe."
+      "value": "L’administration de ce serveur vous a envoyé ce lien pour que vous puissiez vous reconnecter. Continuez pour obtenir un code pour l’application WeFlix ou pour choisir un mot de passe."
     }
   ],
   "web.auth.signInLink.keepOpen": [
@@ -108487,7 +108487,7 @@
   "web.auth.signInLink.leaveDescription": [
     {
       "type": 0,
-      "value": "Le lien a été utilisé. Si vous quittez la page, le code pour l’application Silo et la possibilité de définir un mot de passe seront perdus, et il vous faudra un nouveau lien."
+      "value": "Le lien a été utilisé. Si vous quittez la page, le code pour l’application WeFlix et la possibilité de définir un mot de passe seront perdus, et il vous faudra un nouveau lien."
     }
   ],
   "web.auth.signInLink.leaveTitle": [
@@ -108499,19 +108499,19 @@
   "web.auth.signInLink.noCodeAdministrator": [
     {
       "type": 0,
-      "value": "Ce compte est un compte d’administration : ce lien permet donc uniquement de définir un mot de passe. Définissez-en un, connectez-vous sur le site de ce serveur, puis ouvrez l’application Silo depuis les paramètres de votre compte sur ce site."
+      "value": "Ce compte est un compte d’administration : ce lien permet donc uniquement de définir un mot de passe. Définissez-en un, connectez-vous sur le site de ce serveur, puis ouvrez l’application WeFlix depuis les paramètres de votre compte sur ce site."
     }
   ],
   "web.auth.signInLink.noCodeAppKeysOff": [
     {
       "type": 0,
-      "value": "L’application Silo ne peut pas se connecter à ce serveur pour le moment : ce lien permet donc uniquement de définir un mot de passe."
+      "value": "L’application WeFlix ne peut pas se connecter à ce serveur pour le moment : ce lien permet donc uniquement de définir un mot de passe."
     }
   ],
   "web.auth.signInLink.passwordDescription": [
     {
       "type": 0,
-      "value": "L’enregistrement déconnecte ce compte sur tous les appareils. Les appareils connectés avec l’application Silo se reconnectent automatiquement."
+      "value": "L’enregistrement déconnecte ce compte sur tous les appareils. Les appareils connectés avec l’application WeFlix se reconnectent automatiquement."
     }
   ],
   "web.auth.signInLink.passwordSet": [
@@ -108523,7 +108523,7 @@
   "web.auth.signInLink.passwordSetLostDevices": [
     {
       "type": 0,
-      "value": "Les appareils perdus qui utilisaient l’application Silo peuvent toujours se connecter tant que vous ne les avez pas retirés. Après la connexion, retirez-les de la liste de vos appareils dans les paramètres de votre compte."
+      "value": "Les appareils perdus qui utilisaient l’application WeFlix peuvent toujours se connecter tant que vous ne les avez pas retirés. Après la connexion, retirez-les de la liste de vos appareils dans les paramètres de votre compte."
     }
   ],
   "web.auth.signInLink.passwordTitle": [
@@ -123563,7 +123563,7 @@
   "web.common.markers.sharingDisclosure": [
     {
       "type": 0,
-      "value": "Aidez d’autres serveurs Silo à passer les génériques de début et de fin, les résumés et les aperçus. Silo partage les identifiants des films, séries et épisodes, l’empreinte (hash), la taille et la durée de chaque fichier, ainsi que les horodatages des marqueurs qu’il détecte ou que vous modifiez, y compris les sections que vous marquez comme absentes, avec la façon dont chacun a été trouvé et son degré de fiabilité. Il ne partage jamais les noms de fichiers, les chemins ni la liste de vos bibliothèques."
+      "value": "Aidez d’autres serveurs WeFlix à passer les génériques de début et de fin, les résumés et les aperçus. WeFlix partage les identifiants des films, séries et épisodes, l’empreinte (hash), la taille et la durée de chaque fichier, ainsi que les horodatages des marqueurs qu’il détecte ou que vous modifiez, y compris les sections que vous marquez comme absentes, avec la façon dont chacun a été trouvé et son degré de fiabilité. Il ne partage jamais les noms de fichiers, les chemins ni la liste de vos bibliothèques."
     }
   ],
   "web.common.overlays.episodesLeft": [
@@ -124065,7 +124065,7 @@
   "web.common.signingSecret.description": [
     {
       "type": 0,
-      "value": "Silo signe les webhooks avec ce secret pour que votre service puisse les vérifier. Enregistrez-le maintenant — il n’est affiché qu’une seule fois, mais vous pouvez le renouveler en cas de perte."
+      "value": "WeFlix signe les webhooks avec ce secret pour que votre service puisse les vérifier. Enregistrez-le maintenant — il n’est affiché qu’une seule fois, mais vous pouvez le renouveler en cas de perte."
     }
   ],
   "web.common.signingSecret.saved": [
@@ -131791,7 +131791,7 @@
   "web.home.addRow.seasonal.sourceRecommendations": [
     {
       "type": 0,
-      "value": "Recommandations Silo"
+      "value": "Recommandations WeFlix"
     }
   ],
   "web.home.addRow.seasonal.sourceRecommendationsHint": [
@@ -132237,7 +132237,7 @@
   "web.home.layout.description": [
     {
       "type": 0,
-      "value": "Chargez une disposition exportée depuis un autre profil ou un autre serveur Silo. Vous verrez les changements avant tout enregistrement."
+      "value": "Chargez une disposition exportée depuis un autre profil ou un autre serveur WeFlix. Vous verrez les changements avant tout enregistrement."
     }
   ],
   "web.home.layout.fileLabel": [
@@ -132550,7 +132550,7 @@
   "web.home.layout.transfer.newerVersion": [
     {
       "type": 0,
-      "value": "Cet export provient d’une version plus récente de Silo."
+      "value": "Cet export provient d’une version plus récente de WeFlix."
     }
   ],
   "web.home.layout.transfer.noProfile": [
@@ -132562,7 +132562,7 @@
   "web.home.layout.transfer.notExport": [
     {
       "type": 0,
-      "value": "Ce n’est pas un export de disposition de l’Accueil Silo."
+      "value": "Ce n’est pas un export de disposition de l’Accueil WeFlix."
     }
   ],
   "web.home.layout.transfer.pageTooLarge": [
@@ -132925,7 +132925,7 @@
     },
     {
       "type": 0,
-      "value": " pour tout le monde. Si Silo a créé une collection uniquement pour cette rangée, il supprime aussi cette collection lorsque rien d’autre ne l’utilise."
+      "value": " pour tout le monde. Si WeFlix a créé une collection uniquement pour cette rangée, il supprime aussi cette collection lorsque rien d’autre ne l’utilise."
     }
   ],
   "web.home.rows.delete.reloadRow": [
@@ -133006,7 +133006,7 @@
             },
             {
               "type": 0,
-              "value": " pour tout le monde. Si Silo a créé une collection uniquement pour elle, il supprime aussi cette collection lorsque rien d’autre ne l’utilise."
+              "value": " pour tout le monde. Si WeFlix a créé une collection uniquement pour elle, il supprime aussi cette collection lorsque rien d’autre ne l’utilise."
             }
           ]
         },
@@ -133022,7 +133022,7 @@
             },
             {
               "type": 0,
-              "value": " pour tout le monde. Si Silo a créé une collection uniquement pour l’une d’elles, il supprime aussi cette collection lorsque rien d’autre ne l’utilise."
+              "value": " pour tout le monde. Si WeFlix a créé une collection uniquement pour l’une d’elles, il supprime aussi cette collection lorsque rien d’autre ne l’utilise."
             }
           ]
         },
@@ -133038,7 +133038,7 @@
             },
             {
               "type": 0,
-              "value": " pour tout le monde. Si Silo a créé une collection uniquement pour l’une d’elles, il supprime aussi cette collection lorsque rien d’autre ne l’utilise."
+              "value": " pour tout le monde. Si WeFlix a créé une collection uniquement pour l’une d’elles, il supprime aussi cette collection lorsque rien d’autre ne l’utilise."
             }
           ]
         }
@@ -136422,7 +136422,7 @@
     },
     {
       "type": 0,
-      "value": ") reviennent aussi aux rangées par défaut de Silo, et leurs rangées de collections sont supprimées."
+      "value": ") reviennent aussi aux rangées par défaut de WeFlix, et leurs rangées de collections sont supprimées."
     }
   ],
   "web.home.rows.restore.allFromLibrary": [
@@ -136436,7 +136436,7 @@
     },
     {
       "type": 0,
-      "value": ") reviennent aussi aux rangées par défaut de Silo, et leurs rangées de collections sont supprimées. L’Accueil ne change pas."
+      "value": ") reviennent aussi aux rangées par défaut de WeFlix, et leurs rangées de collections sont supprimées. L’Accueil ne change pas."
     }
   ],
   "web.home.rows.restore.alsoEveryLibrary": [
@@ -136452,7 +136452,7 @@
     },
     {
       "type": 0,
-      "value": " reviennent aussi aux rangées par défaut de Silo."
+      "value": " reviennent aussi aux rangées par défaut de WeFlix."
     }
   ],
   "web.home.rows.restore.alsoOtherLibraries": [
@@ -136510,7 +136510,7 @@
           "value": [
             {
               "type": 0,
-              "value": "L’Accueil revient aux rangées de départ de Silo."
+              "value": "L’Accueil revient aux rangées de départ de WeFlix."
             }
           ]
         },
@@ -136526,7 +136526,7 @@
             },
             {
               "type": 0,
-              "value": " revient aux rangées de départ de Silo."
+              "value": " revient aux rangées de départ de WeFlix."
             }
           ]
         },
@@ -136534,7 +136534,7 @@
           "value": [
             {
               "type": 0,
-              "value": "L’Accueil et toutes les pages de bibliothèque reviennent aux rangées de départ de Silo."
+              "value": "L’Accueil et toutes les pages de bibliothèque reviennent aux rangées de départ de WeFlix."
             }
           ]
         },
@@ -136542,7 +136542,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Toutes les pages de bibliothèque reviennent aux rangées de départ de Silo."
+              "value": "Toutes les pages de bibliothèque reviennent aux rangées de départ de WeFlix."
             }
           ]
         }
@@ -136812,7 +136812,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " rangée de l’Accueil est remplacée par les rangées par défaut de Silo."
+                      "value": " rangée de l’Accueil est remplacée par les rangées par défaut de WeFlix."
                     }
                   ]
                 },
@@ -136823,7 +136823,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " de rangées de l’Accueil sont remplacées par les rangées par défaut de Silo."
+                      "value": " de rangées de l’Accueil sont remplacées par les rangées par défaut de WeFlix."
                     }
                   ]
                 },
@@ -136838,7 +136838,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " rangées de l’Accueil sont remplacées par les rangées par défaut de Silo."
+                      "value": " rangées de l’Accueil sont remplacées par les rangées par défaut de WeFlix."
                     }
                   ]
                 }
@@ -136869,7 +136869,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " est remplacée par les rangées par défaut de Silo."
+                      "value": " est remplacée par les rangées par défaut de WeFlix."
                     }
                   ]
                 },
@@ -136888,7 +136888,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " sont remplacées par les rangées par défaut de Silo."
+                      "value": " sont remplacées par les rangées par défaut de WeFlix."
                     }
                   ]
                 },
@@ -136911,7 +136911,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " sont remplacées par les rangées par défaut de Silo."
+                      "value": " sont remplacées par les rangées par défaut de WeFlix."
                     }
                   ]
                 }
@@ -136933,7 +136933,7 @@
           "value": [
             {
               "type": 0,
-              "value": "L’Accueil reçoit les rangées par défaut de Silo."
+              "value": "L’Accueil reçoit les rangées par défaut de WeFlix."
             }
           ]
         },
@@ -136949,7 +136949,7 @@
             },
             {
               "type": 0,
-              "value": " reçoit les rangées par défaut de Silo."
+              "value": " reçoit les rangées par défaut de WeFlix."
             }
           ]
         }
@@ -138730,19 +138730,19 @@
   "web.issues.report.descriptionChannels": [
     {
       "type": 0,
-      "value": "Indiquez aux administrateurs ce qui ne va pas. Les autres personnes sur ce serveur ne le voient pas dans Silo, mais il est aussi envoyé, avec votre nom, aux canaux de notification utilisés par les administrateurs."
+      "value": "Indiquez aux administrateurs ce qui ne va pas. Les autres personnes sur ce serveur ne le voient pas dans WeFlix, mais il est aussi envoyé, avec votre nom, aux canaux de notification utilisés par les administrateurs."
     }
   ],
   "web.issues.report.descriptionTracker": [
     {
       "type": 0,
-      "value": "Dans Silo, votre signalement n’est visible que par vous et les administrateurs. Il est aussi envoyé, avec votre nom, à l’outil de suivi des problèmes utilisé par les administrateurs."
+      "value": "Dans WeFlix, votre signalement n’est visible que par vous et les administrateurs. Il est aussi envoyé, avec votre nom, à l’outil de suivi des problèmes utilisé par les administrateurs."
     }
   ],
   "web.issues.report.descriptionTrackerAndChannels": [
     {
       "type": 0,
-      "value": "Indiquez aux administrateurs ce qui ne va pas. Les autres personnes sur ce serveur ne le voient pas dans Silo, mais il est aussi envoyé, avec votre nom, à l’outil de suivi des problèmes et aux canaux de notification utilisés par les administrateurs."
+      "value": "Indiquez aux administrateurs ce qui ne va pas. Les autres personnes sur ce serveur ne le voient pas dans WeFlix, mais il est aussi envoyé, avec votre nom, à l’outil de suivi des problèmes et aux canaux de notification utilisés par les administrateurs."
     }
   ],
   "web.issues.report.error.disabled": [
@@ -140344,7 +140344,7 @@
   "web.item.episodeOrder.appliedBody": [
     {
       "type": 0,
-      "value": "Silo renumérote les épisodes. L’historique de visionnage reste associé à chaque épisode."
+      "value": "WeFlix renumérote les épisodes. L’historique de visionnage reste associé à chaque épisode."
     }
   ],
   "web.item.episodeOrder.appliedDone": [
@@ -140424,7 +140424,7 @@
   "web.item.episodeOrder.description": [
     {
       "type": 0,
-      "value": "Choisissez l’ordre du fournisseur que Silo utilise pour cette série et la disposition de ses saisons."
+      "value": "Choisissez l’ordre du fournisseur que WeFlix utilise pour cette série et la disposition de ses saisons."
     }
   ],
   "web.item.episodeOrder.discardBody": [
@@ -140466,7 +140466,7 @@
   "web.item.episodeOrder.files.help": [
     {
       "type": 0,
-      "value": "Comment Silo lit les noms de fichiers : S02E05 correspond à la saison 2, épisode 5 de cet ordre. Chaque épisode est ensuite placé là où l’ordre ci-dessus l’indique."
+      "value": "Comment WeFlix lit les noms de fichiers : S02E05 correspond à la saison 2, épisode 5 de cet ordre. Chaque épisode est ensuite placé là où l’ordre ci-dessus l’indique."
     }
   ],
   "web.item.episodeOrder.files.label": [
@@ -144562,7 +144562,7 @@
   "web.notifications.pushPrivacy.relay": [
     {
       "type": 0,
-      "value": "Lorsque les notifications push sont activées, votre serveur envoie une demande sans contenu au relais push de Silo pour une distribution via Apple Push Notification service ou Firebase Cloud Messaging. Le relais est "
+      "value": "Lorsque les notifications push sont activées, votre serveur envoie une demande sans contenu au relais push de WeFlix pour une distribution via Apple Push Notification service ou Firebase Cloud Messaging. Le relais est "
     },
     {
       "type": 8,
@@ -146104,7 +146104,7 @@
   "web.player.connection.lostDetail": [
     {
       "type": 0,
-      "value": "Silo n’a pas pu se reconnecter au serveur."
+      "value": "WeFlix n’a pas pu se reconnecter au serveur."
     }
   ],
   "web.player.connection.lostTitle": [
@@ -146464,7 +146464,7 @@
   "web.player.error.connectionLost.message": [
     {
       "type": 0,
-      "value": "Silo a perdu la connexion au serveur et n’a pas pu se reconnecter. Vérifiez votre connexion, puis réessayez pour reprendre la lecture là où elle s’était arrêtée."
+      "value": "WeFlix a perdu la connexion au serveur et n’a pas pu se reconnecter. Vérifiez votre connexion, puis réessayez pour reprendre la lecture là où elle s’était arrêtée."
     }
   ],
   "web.player.error.conversionUnavailable.message": [
@@ -146476,7 +146476,7 @@
   "web.player.error.conversionUnsupported.message": [
     {
       "type": 0,
-      "value": "Silo ne peut pas convertir ce fichier dans un format lisible par cet appareil."
+      "value": "WeFlix ne peut pas convertir ce fichier dans un format lisible par cet appareil."
     }
   ],
   "web.player.error.conversionUnsupported.title": [
@@ -146572,7 +146572,7 @@
   "web.player.error.noPlayableVersion.message": [
     {
       "type": 0,
-      "value": "Silo n’a trouvé aucun moyen de lire ce fichier sur cet appareil. Essayez une autre version si elle est disponible."
+      "value": "WeFlix n’a trouvé aucun moyen de lire ce fichier sur cet appareil. Essayez une autre version si elle est disponible."
     }
   ],
   "web.player.error.noPlayableVersion.title": [
@@ -146660,19 +146660,19 @@
   "web.player.error.serverError.start": [
     {
       "type": 0,
-      "value": "Silo n’a pas pu démarrer la lecture pour le moment. Réessayez."
+      "value": "WeFlix n’a pas pu démarrer la lecture pour le moment. Réessayez."
     }
   ],
   "web.player.error.serverError.update": [
     {
       "type": 0,
-      "value": "Silo n’a pas pu mettre à jour la lecture pour le moment. Réessayez."
+      "value": "WeFlix n’a pas pu mettre à jour la lecture pour le moment. Réessayez."
     }
   ],
   "web.player.error.serverUnreachable": [
     {
       "type": 0,
-      "value": "Silo n’a pas pu joindre le serveur. Vérifiez votre connexion, puis réessayez."
+      "value": "WeFlix n’a pas pu joindre le serveur. Vérifiez votre connexion, puis réessayez."
     }
   ],
   "web.player.error.sessionExpired.message": [
@@ -146690,7 +146690,7 @@
   "web.player.error.sourceMetadataIncomplete.message": [
     {
       "type": 0,
-      "value": "Silo ne dispose pas encore d’assez d’informations sur ce fichier pour planifier la lecture. Réessayez une fois l’analyse terminée."
+      "value": "WeFlix ne dispose pas encore d’assez d’informations sur ce fichier pour planifier la lecture. Réessayez une fois l’analyse terminée."
     }
   ],
   "web.player.error.sourceMetadataIncomplete.title": [
@@ -146714,7 +146714,7 @@
   "web.player.error.sourceUnreadable.message": [
     {
       "type": 0,
-      "value": "Silo n’a pas pu lire ce fichier. Il semble vide ou endommagé. Remplacez le fichier, puis relancez l’analyse de la bibliothèque."
+      "value": "WeFlix n’a pas pu lire ce fichier. Il semble vide ou endommagé. Remplacez le fichier, puis relancez l’analyse de la bibliothèque."
     }
   ],
   "web.player.error.sourceUnreadable.title": [
@@ -146738,7 +146738,7 @@
   "web.player.error.subtitleUnusable.message": [
     {
       "type": 0,
-      "value": "Silo n’a pas pu préparer les sous-titres sélectionnés pour cet appareil. Essayez une autre piste."
+      "value": "WeFlix n’a pas pu préparer les sous-titres sélectionnés pour cet appareil. Essayez une autre piste."
     }
   ],
   "web.player.error.transcodeLimitReached.title": [
@@ -148247,7 +148247,7 @@
   "web.player.unreadableFile.title": [
     {
       "type": 0,
-      "value": "Silo n’a pas pu lire ce fichier. Il semble vide ou endommagé."
+      "value": "WeFlix n’a pas pu lire ce fichier. Il semble vide ou endommagé."
     }
   ],
   "web.player.upNext.autoplay": [
@@ -148565,7 +148565,7 @@
   "web.player.watch.startFailed": [
     {
       "type": 0,
-      "value": "Silo n’a pas pu démarrer la lecture."
+      "value": "WeFlix n’a pas pu démarrer la lecture."
     }
   ],
   "web.player.watch.subtitleTrackUnusable": [
@@ -152193,7 +152193,7 @@
   "web.requests.hub.statusFailed": [
     {
       "type": 0,
-      "value": "Silo ou l’automatisation des téléchargements a rencontré une erreur. Vous pouvez la retirer si rien n’a été livré."
+      "value": "WeFlix ou l’automatisation des téléchargements a rencontré une erreur. Vous pouvez la retirer si rien n’a été livré."
     }
   ],
   "web.requests.hub.statusHelp": [
@@ -153932,7 +153932,7 @@
     },
     {
       "type": 0,
-      "value": ". Connectez-vous ensuite avec votre mot de passe Silo. Le serveur ne l’autorise que si votre compte peut encore se connecter autrement."
+      "value": ". Connectez-vous ensuite avec votre mot de passe WeFlix. Le serveur ne l’autorise que si votre compte peut encore se connecter autrement."
     }
   ],
   "web.settings.accountSignIn.disconnectTitle": [
@@ -154002,7 +154002,7 @@
     },
     {
       "type": 0,
-      "value": " est le seul moyen de vous connecter à votre compte, il ne peut donc pas être dissocié. Demandez d’abord à un administrateur de définir un mot de passe Silo pour vous."
+      "value": " est le seul moyen de vous connecter à votre compte, il ne peut donc pas être dissocié. Demandez d’abord à un administrateur de définir un mot de passe WeFlix pour vous."
     }
   ],
   "web.settings.accountSignIn.error.networkIdentityRequired": [
@@ -154030,7 +154030,7 @@
   "web.settings.accountSignIn.error.noLocalPassword": [
     {
       "type": 0,
-      "value": "Votre compte n’a pas de mot de passe Silo pour confirmer cette action. Demandez à un administrateur d’associer le fournisseur pour vous."
+      "value": "Votre compte n’a pas de mot de passe WeFlix pour confirmer cette action. Demandez à un administrateur d’associer le fournisseur pour vous."
     }
   ],
   "web.settings.accountSignIn.error.passwordExpired": [
@@ -154098,7 +154098,7 @@
   "web.settings.accountSignIn.error.wrongPassword": [
     {
       "type": 0,
-      "value": "Ce n’est pas votre mot de passe Silo actuel."
+      "value": "Ce n’est pas votre mot de passe WeFlix actuel."
     }
   ],
   "web.settings.accountSignIn.history.connected": [
@@ -154146,7 +154146,7 @@
   "web.settings.accountSignIn.intro.credentials": [
     {
       "type": 0,
-      "value": "Confirmez votre mot de passe Silo, puis saisissez votre nom d’utilisateur et votre mot de passe "
+      "value": "Confirmez votre mot de passe WeFlix, puis saisissez votre nom d’utilisateur et votre mot de passe "
     },
     {
       "type": 1,
@@ -154162,13 +154162,13 @@
     },
     {
       "type": 0,
-      "value": " au lieu de votre mot de passe Silo."
+      "value": " au lieu de votre mot de passe WeFlix."
     }
   ],
   "web.settings.accountSignIn.intro.network": [
     {
       "type": 0,
-      "value": "Confirmez votre mot de passe Silo pour associer le compte "
+      "value": "Confirmez votre mot de passe WeFlix pour associer le compte "
     },
     {
       "type": 1,
@@ -154184,13 +154184,13 @@
     },
     {
       "type": 0,
-      "value": " au lieu de votre mot de passe Silo."
+      "value": " au lieu de votre mot de passe WeFlix."
     }
   ],
   "web.settings.accountSignIn.intro.networkOwner": [
     {
       "type": 0,
-      "value": "Confirmez votre mot de passe Silo pour associer le compte "
+      "value": "Confirmez votre mot de passe WeFlix pour associer le compte "
     },
     {
       "type": 1,
@@ -154214,13 +154214,13 @@
     },
     {
       "type": 0,
-      "value": " au lieu de votre mot de passe Silo."
+      "value": " au lieu de votre mot de passe WeFlix."
     }
   ],
   "web.settings.accountSignIn.intro.oauth": [
     {
       "type": 0,
-      "value": "Confirmez votre mot de passe Silo, puis connectez-vous sur "
+      "value": "Confirmez votre mot de passe WeFlix, puis connectez-vous sur "
     },
     {
       "type": 1,
@@ -154236,7 +154236,7 @@
     },
     {
       "type": 0,
-      "value": " au lieu de votre mot de passe Silo."
+      "value": " au lieu de votre mot de passe WeFlix."
     }
   ],
   "web.settings.accountSignIn.linked": [
@@ -154292,7 +154292,7 @@
   "web.settings.accountSignIn.siloPassword": [
     {
       "type": 0,
-      "value": "Mot de passe Silo"
+      "value": "Mot de passe WeFlix"
     }
   ],
   "web.settings.accountSignIn.title": [
@@ -154638,7 +154638,7 @@
   "web.settings.apiKeys.subtitle": [
     {
       "type": 0,
-      "value": "Les clés permettent aux scripts et aux applications de lire et de mettre à jour vos données Silo sans votre mot de passe."
+      "value": "Les clés permettent aux scripts et aux applications de lire et de mettre à jour vos données WeFlix sans votre mot de passe."
     }
   ],
   "web.settings.apiKeys.title": [
@@ -154736,7 +154736,7 @@
     },
     {
       "type": 0,
-      "value": " pourra se connecter à votre compte avec l’application Silo jusqu’à ce que vous le retiriez. Ne l’approuvez que si vous venez de le configurer."
+      "value": " pourra se connecter à votre compte avec l’application WeFlix jusqu’à ce que vous le retiriez. Ne l’approuvez que si vous venez de le configurer."
     }
   ],
   "web.settings.appKeys.confirm.approveTitle": [
@@ -154766,7 +154766,7 @@
     },
     {
       "type": 0,
-      "value": " ne pourra pas se connecter à votre compte. S’il vous appartenait, ajoutez-le de nouveau dans l’application Silo."
+      "value": " ne pourra pas se connecter à votre compte. S’il vous appartenait, ajoutez-le de nouveau dans l’application WeFlix."
     }
   ],
   "web.settings.appKeys.confirm.denyTitle": [
@@ -154800,7 +154800,7 @@
     },
     {
       "type": 0,
-      "value": " le déconnecte immédiatement et désactive sa clé : il ne pourra plus se connecter avec. Pour vous en resservir, ajoutez-le de nouveau dans l’application Silo."
+      "value": " le déconnecte immédiatement et désactive sa clé : il ne pourra plus se connecter avec. Pour vous en resservir, ajoutez-le de nouveau dans l’application WeFlix."
     }
   ],
   "web.settings.appKeys.confirm.removeTitle": [
@@ -154866,7 +154866,7 @@
   "web.settings.appKeys.description": [
     {
       "type": 0,
-      "value": "Appareils et applications qui se connectent à votre compte avec l’application Silo, sans mot de passe."
+      "value": "Appareils et applications qui se connectent à votre compte avec l’application WeFlix, sans mot de passe."
     }
   ],
   "web.settings.appKeys.devices.title": [
@@ -154878,7 +154878,7 @@
   "web.settings.appKeys.empty": [
     {
       "type": 0,
-      "value": "Aucun appareil n’utilise l’application Silo sur votre compte."
+      "value": "Aucun appareil n’utilise l’application WeFlix sur votre compte."
     }
   ],
   "web.settings.appKeys.footnote": [
@@ -154902,13 +154902,13 @@
   "web.settings.appKeys.off": [
     {
       "type": 0,
-      "value": "La connexion par l’application Silo est désactivée sur ce serveur : ces appareils ne peuvent donc pas se connecter et les appareils en attente ne peuvent pas être approuvés. Vous pouvez toujours les retirer."
+      "value": "La connexion par l’application WeFlix est désactivée sur ce serveur : ces appareils ne peuvent donc pas se connecter et les appareils en attente ne peuvent pas être approuvés. Vous pouvez toujours les retirer."
     }
   ],
   "web.settings.appKeys.personKey.description": [
     {
       "type": 0,
-      "value": "Votre application Silo utilise cette clé pour ajouter vos nouveaux appareils. Configurée : "
+      "value": "Votre application WeFlix utilise cette clé pour ajouter vos nouveaux appareils. Configurée : "
     },
     {
       "type": 1,
@@ -154922,7 +154922,7 @@
   "web.settings.appKeys.personKey.none": [
     {
       "type": 0,
-      "value": "Aucune clé de compte. Votre application Silo en configurera une la prochaine fois que vous ajouterez un appareil depuis une session connectée."
+      "value": "Aucune clé de compte. Votre application WeFlix en configurera une la prochaine fois que vous ajouterez un appareil depuis une session connectée."
     }
   ],
   "web.settings.appKeys.personKey.title": [
@@ -154958,7 +154958,7 @@
   "web.settings.appKeys.refreshLabel": [
     {
       "type": 0,
-      "value": "Actualiser les appareils de l’application Silo"
+      "value": "Actualiser les appareils de l’application WeFlix"
     }
   ],
   "web.settings.appKeys.removed": [
@@ -155038,7 +155038,7 @@
   "web.settings.appKeys.row.kindDevice": [
     {
       "type": 0,
-      "value": "Application Silo"
+      "value": "Application WeFlix"
     }
   ],
   "web.settings.appKeys.row.lastUsed": [
@@ -155098,7 +155098,7 @@
   "web.settings.appKeys.row.viaPersonKey": [
     {
       "type": 0,
-      "value": "Ajouté par l’application Silo sur un autre appareil"
+      "value": "Ajouté par l’application WeFlix sur un autre appareil"
     }
   ],
   "web.settings.appKeys.row.viaSession": [
@@ -155136,7 +155136,7 @@
   "web.settings.appKeys.signsBackIn": [
     {
       "type": 0,
-      "value": "Les appareils connectés avec l’application Silo se reconnectent d’eux-mêmes. "
+      "value": "Les appareils connectés avec l’application WeFlix se reconnectent d’eux-mêmes. "
     },
     {
       "type": 8,
@@ -155156,19 +155156,19 @@
   "web.settings.appKeys.title": [
     {
       "type": 0,
-      "value": "Appareils de l’application Silo"
+      "value": "Appareils de l’application WeFlix"
     }
   ],
   "web.settings.appKeys.unavailable": [
     {
       "type": 0,
-      "value": "La connexion par l’application Silo n’est pas disponible sur ce serveur : ces appareils ne peuvent donc pas se connecter. Vous pouvez toujours les retirer."
+      "value": "La connexion par l’application WeFlix n’est pas disponible sur ce serveur : ces appareils ne peuvent donc pas se connecter. Vous pouvez toujours les retirer."
     }
   ],
   "web.settings.appKeys.waiting.description": [
     {
       "type": 0,
-      "value": "Un nouvel appareil a demandé à se connecter à votre compte avec l’application Silo. Ne l’approuvez que si vous venez de le configurer."
+      "value": "Un nouvel appareil a demandé à se connecter à votre compte avec l’application WeFlix. Ne l’approuvez que si vous venez de le configurer."
     }
   ],
   "web.settings.appKeys.waiting.title": [
@@ -155384,7 +155384,7 @@
   "web.settings.connectApps.appType.silo": [
     {
       "type": 0,
-      "value": "Application ou site web Silo"
+      "value": "Application ou site web WeFlix"
     }
   ],
   "web.settings.connectApps.appTypeLabel": [
@@ -155478,7 +155478,7 @@
   "web.settings.connectApps.jellyfinFormatNote": [
     {
       "type": 0,
-      "value": "Les applications Jellyfin ne proposent que deux champs et ne demandent jamais de profil ; le nom du profil et le PIN sont donc ajoutés ici. Ce format est refusé sur un écran de connexion Silo."
+      "value": "Les applications Jellyfin ne proposent que deux champs et ne demandent jamais de profil ; le nom du profil et le PIN sont donc ajoutés ici. Ce format est refusé sur un écran de connexion WeFlix."
     }
   ],
   "web.settings.connectApps.loadFailed.body": [
@@ -155512,19 +155512,19 @@
     },
     {
       "type": 0,
-      "value": " et choisissez « Continuer en tant que » sur l’écran de connexion. Aucun mot de passe Silo à saisir."
+      "value": " et choisissez « Continuer en tant que » sur l’écran de connexion. Aucun mot de passe WeFlix à saisir."
     }
   ],
   "web.settings.connectApps.noJellyfinSignIn.externalProvider": [
     {
       "type": 0,
-      "value": "Ce compte se connecte via un fournisseur externe et non avec un mot de passe Silo, or l’API de compatibilité n’accepte que les mots de passe Silo. Utilisez une application Silo, ou demandez à un administrateur un compte avec connexion par mot de passe."
+      "value": "Ce compte se connecte via un fournisseur externe et non avec un mot de passe WeFlix, or l’API de compatibilité n’accepte que les mots de passe WeFlix. Utilisez une application WeFlix, ou demandez à un administrateur un compte avec connexion par mot de passe."
     }
   ],
   "web.settings.connectApps.noJellyfinSignIn.passwordSignInOff": [
     {
       "type": 0,
-      "value": "Un administrateur a désactivé la connexion par mot de passe sur ce serveur, et l’API de compatibilité n’accepte que les mots de passe Silo. Utilisez plutôt une application Silo."
+      "value": "Un administrateur a désactivé la connexion par mot de passe sur ce serveur, et l’API de compatibilité n’accepte que les mots de passe WeFlix. Utilisez plutôt une application WeFlix."
     }
   ],
   "web.settings.connectApps.noJellyfinSignIn.title": [
@@ -155536,13 +155536,13 @@
   "web.settings.connectApps.noSiloSignIn.body": [
     {
       "type": 0,
-      "value": "Les écrans de connexion de Silo ne proposent aucune connexion par mot de passe utilisable par ce compte, et il n’est associé à aucun fournisseur de connexion. Connectez-en un dans Paramètres → Compte, ou demandez à un administrateur."
+      "value": "Les écrans de connexion de WeFlix ne proposent aucune connexion par mot de passe utilisable par ce compte, et il n’est associé à aucun fournisseur de connexion. Connectez-en un dans Paramètres → Compte, ou demandez à un administrateur."
     }
   ],
   "web.settings.connectApps.noSiloSignIn.recoveryBody": [
     {
       "type": 0,
-      "value": "La connexion par mot de passe est désactivée sur ce serveur : les applications et TV Silo masquent donc le formulaire de mot de passe. En tant que compte de récupération, celui-ci peut toujours utiliser son mot de passe sur ce site web à l’adresse "
+      "value": "La connexion par mot de passe est désactivée sur ce serveur : les applications et TV WeFlix masquent donc le formulaire de mot de passe. En tant que compte de récupération, celui-ci peut toujours utiliser son mot de passe sur ce site web à l’adresse "
     },
     {
       "type": 8,
@@ -155576,7 +155576,7 @@
   "web.settings.connectApps.noSiloSignIn.recoveryTitle": [
     {
       "type": 0,
-      "value": "Les applications Silo pour téléphone ne proposent aucun moyen de connexion à ce compte"
+      "value": "Les applications WeFlix pour téléphone ne proposent aucun moyen de connexion à ce compte"
     }
   ],
   "web.settings.connectApps.noSiloSignIn.title": [
@@ -155596,7 +155596,7 @@
     },
     {
       "type": 0,
-      "value": ", pas un mot de passe Silo. Le PIN du profil est demandé séparément, dans l’application."
+      "value": ", pas un mot de passe WeFlix. Le PIN du profil est demandé séparément, dans l’application."
     }
   ],
   "web.settings.connectApps.password.pin": [
@@ -155666,7 +155666,7 @@
     },
     {
       "type": 0,
-      "value": " sur l’écran de connexion et connectez-vous. Aucun mot de passe Silo à saisir."
+      "value": " sur l’écran de connexion et connectez-vous. Aucun mot de passe WeFlix à saisir."
     }
   ],
   "web.settings.connectApps.provider.noPublicAddress": [
@@ -155706,7 +155706,7 @@
   "web.settings.connectApps.scope.jellyfinBody": [
     {
       "type": 0,
-      "value": "Infuse, Swiftfin, JellyCon, Findroid, Jellyfin Media Player. Ces identifiants ne fonctionnent pas sur un écran de connexion Silo."
+      "value": "Infuse, Swiftfin, JellyCon, Findroid, Jellyfin Media Player. Ces identifiants ne fonctionnent pas sur un écran de connexion WeFlix."
     }
   ],
   "web.settings.connectApps.scope.jellyfinTitle": [
@@ -155718,19 +155718,19 @@
   "web.settings.connectApps.scope.siloBody": [
     {
       "type": 0,
-      "value": "Silo pour iPhone, Apple TV, Android, Android TV et ce site web."
+      "value": "WeFlix pour iPhone, Apple TV, Android, Android TV et ce site web."
     }
   ],
   "web.settings.connectApps.scope.siloBodyTyped": [
     {
       "type": 0,
-      "value": "Silo pour iPhone, Apple TV, Android, Android TV et ce site web. N’ajoutez pas de # dans ces champs."
+      "value": "WeFlix pour iPhone, Apple TV, Android, Android TV et ce site web. N’ajoutez pas de # dans ces champs."
     }
   ],
   "web.settings.connectApps.scope.siloTitle": [
     {
       "type": 0,
-      "value": "Pour les applications Silo"
+      "value": "Pour les applications WeFlix"
     }
   ],
   "web.settings.connectApps.server.compatHint": [
@@ -155778,7 +155778,7 @@
   "web.settings.connectApps.troubleshooting.hashPasswordAnswer": [
     {
       "type": 0,
-      "value": "Saisissez-le en entier et ajoutez quand même #PIN. Silo ne coupe qu’au dernier #."
+      "value": "Saisissez-le en entier et ajoutez quand même #PIN. WeFlix ne coupe qu’au dernier #."
     }
   ],
   "web.settings.connectApps.troubleshooting.hashPasswordQuestion": [
@@ -155840,7 +155840,7 @@
   "web.settings.connectApps.troubleshooting.siloAddressQuestion": [
     {
       "type": 0,
-      "value": "Vous avez utilisé l’adresse de l’application Silo"
+      "value": "Vous avez utilisé l’adresse de l’application WeFlix"
     }
   ],
   "web.settings.connectApps.troubleshooting.title": [
@@ -155948,7 +155948,7 @@
   "web.settings.device.capabilitiesFailed.body": [
     {
       "type": 0,
-      "value": "Les commandes de l’appareil restent indisponibles tant que Silo n’a pas confirmé les paramètres pris en charge par ce serveur."
+      "value": "Les commandes de l’appareil restent indisponibles tant que WeFlix n’a pas confirmé les paramètres pris en charge par ce serveur."
     }
   ],
   "web.settings.device.capabilitiesFailed.checking": [
@@ -156154,7 +156154,7 @@
     },
     {
       "type": 0,
-      "value": " Cette page montre comment Silo est configuré sur chaque appareil — pas ce que chacun a regardé. L’historique de visionnage reste privé pour chaque profil."
+      "value": " Cette page montre comment WeFlix est configuré sur chaque appareil — pas ce que chacun a regardé. L’historique de visionnage reste privé pour chaque profil."
     }
   ],
   "web.settings.device.rename": [
@@ -157862,7 +157862,7 @@
   "web.settings.historyImport.subtitle": [
     {
       "type": 0,
-      "value": "Importez l’historique de visionnage d’un serveur multimédia externe dans un profil Silo."
+      "value": "Importez l’historique de visionnage d’un serveur multimédia externe dans un profil WeFlix."
     }
   ],
   "web.settings.historyImport.summary.empty": [
@@ -158192,7 +158192,7 @@
   "web.settings.interface.menuDescription": [
     {
       "type": 0,
-      "value": "Les liens en haut de Silo dans vos navigateurs web. La recherche et votre profil y figurent toujours."
+      "value": "Les liens en haut de WeFlix dans vos navigateurs web. La recherche et votre profil y figurent toujours."
     }
   ],
   "web.settings.interface.menuDeviceOverride": [
@@ -158410,7 +158410,7 @@
   "web.settings.interface.unsupportedDescription": [
     {
       "type": 0,
-      "value": "La taille des affiches et le menu pourront être modifiés une fois que votre serveur exécutera une version plus récente de Silo."
+      "value": "La taille des affiches et le menu pourront être modifiés une fois que votre serveur exécutera une version plus récente de WeFlix."
     }
   ],
   "web.settings.interface.unsupportedTitle": [
@@ -158464,7 +158464,7 @@
   "web.settings.layout.subtitle": [
     {
       "type": 0,
-      "value": "Adaptez Silo à vos préférences."
+      "value": "Adaptez WeFlix à vos préférences."
     }
   ],
   "web.settings.layout.title": [
@@ -158880,7 +158880,7 @@
   "web.settings.nav.connectApps.description": [
     {
       "type": 0,
-      "value": "Informations de connexion pour Silo et les applications compatibles Jellyfin."
+      "value": "Informations de connexion pour WeFlix et les applications compatibles Jellyfin."
     }
   ],
   "web.settings.nav.devices.description": [
@@ -159524,7 +159524,7 @@
   "web.settings.notifications.discord.description": [
     {
       "type": 0,
-      "value": "Pour tout le compte : le bot Silo envoie des messages privés couvrant tous les profils de ce compte. Vous devez partager un serveur Discord avec le bot."
+      "value": "Pour tout le compte : le bot WeFlix envoie des messages privés couvrant tous les profils de ce compte. Vous devez partager un serveur Discord avec le bot."
     }
   ],
   "web.settings.notifications.discord.enableHint": [
@@ -159868,7 +159868,7 @@
   "web.settings.notifications.push.description": [
     {
       "type": 0,
-      "value": "Recevez des notifications même quand Silo est fermé. Les notifications sont chiffrées de bout en bout — le service push de l’éditeur du navigateur n’en voit jamais le contenu."
+      "value": "Recevez des notifications même quand WeFlix est fermé. Les notifications sont chiffrées de bout en bout — le service push de l’éditeur du navigateur n’en voit jamais le contenu."
     }
   ],
   "web.settings.notifications.push.disable": [
@@ -160502,49 +160502,49 @@
   "web.settings.openInSilo.action": [
     {
       "type": 0,
-      "value": "Obtenir un code pour l’application Silo"
+      "value": "Obtenir un code pour l’application WeFlix"
     }
   ],
   "web.settings.openInSilo.codeInstructions": [
     {
       "type": 0,
-      "value": "Dans l’application Silo de votre téléphone ou tablette, ajoutez ce serveur par son adresse et saisissez ce code. Toute personne qui a ce code peut se connecter à ce compte : ne le partagez pas."
+      "value": "Dans l’application WeFlix de votre téléphone ou tablette, ajoutez ce serveur par son adresse et saisissez ce code. Toute personne qui a ce code peut se connecter à ce compte : ne le partagez pas."
     }
   ],
   "web.settings.openInSilo.codeTitle": [
     {
       "type": 0,
-      "value": "Code pour l’application Silo"
+      "value": "Code pour l’application WeFlix"
     }
   ],
   "web.settings.openInSilo.description": [
     {
       "type": 0,
-      "value": "Connectez l’application Silo de votre téléphone ou tablette à ce compte, sans mot de passe."
+      "value": "Connectez l’application WeFlix de votre téléphone ou tablette à ce compte, sans mot de passe."
     }
   ],
   "web.settings.openInSilo.loadFailed": [
     {
       "type": 0,
-      "value": "Impossible de vérifier si ce navigateur peut obtenir un code pour l’application Silo."
+      "value": "Impossible de vérifier si ce navigateur peut obtenir un code pour l’application WeFlix."
     }
   ],
   "web.settings.openInSilo.mainProfileOnly": [
     {
       "type": 0,
-      "value": "Seul le profil principal du foyer peut obtenir un code pour l’application Silo. Basculez vers celui-ci et réessayez."
+      "value": "Seul le profil principal du foyer peut obtenir un code pour l’application WeFlix. Basculez vers celui-ci et réessayez."
     }
   ],
   "web.settings.openInSilo.pinDescription": [
     {
       "type": 0,
-      "value": "Saisissez le PIN du profil principal pour obtenir un code pour l’application Silo."
+      "value": "Saisissez le PIN du profil principal pour obtenir un code pour l’application WeFlix."
     }
   ],
   "web.settings.openInSilo.title": [
     {
       "type": 0,
-      "value": "Application Silo"
+      "value": "Application WeFlix"
     }
   ],
   "web.settings.overlays.accent.amber": [
@@ -161936,7 +161936,7 @@
   "web.settings.playback.maxBitrate.description": [
     {
       "type": 0,
-      "value": "Limite la bande passante que la lecture peut utiliser. Avec « Aucune limite », Silo choisit en fonction de la résolution sélectionnée."
+      "value": "Limite la bande passante que la lecture peut utiliser. Avec « Aucune limite », WeFlix choisit en fonction de la résolution sélectionnée."
     }
   ],
   "web.settings.playback.maxBitrate.saveFailed": [
@@ -162050,7 +162050,7 @@
   "web.settings.playback.seek.description": [
     {
       "type": 0,
-      "value": "Durée des sauts en arrière et en avant. Ces valeurs appartiennent au profil actif et le suivent dans les applications Silo compatibles."
+      "value": "Durée des sauts en arrière et en avant. Ces valeurs appartiennent au profil actif et le suivent dans les applications WeFlix compatibles."
     }
   ],
   "web.settings.playback.seek.discoveryFailed": [
@@ -162192,13 +162192,13 @@
   "web.settings.playback.skipping.introModeUnknown": [
     {
       "type": 0,
-      "value": "Disponible une fois que Silo aura vérifié ce que ce serveur prend en charge."
+      "value": "Disponible une fois que WeFlix aura vérifié ce que ce serveur prend en charge."
     }
   ],
   "web.settings.playback.skipping.recapDescription": [
     {
       "type": 0,
-      "value": "Passe automatiquement les récapitulatifs « Précédemment… » quand Silo peut les détecter."
+      "value": "Passe automatiquement les récapitulatifs « Précédemment… » quand WeFlix peut les détecter."
     }
   ],
   "web.settings.playback.skipping.title": [
@@ -163779,7 +163779,7 @@
   "web.settings.signInAgain.useApp": [
     {
       "type": 0,
-      "value": "Gérez vos appareils dans l’application Silo."
+      "value": "Gérez vos appareils dans l’application WeFlix."
     }
   ],
   "web.settings.signedInSessions.loadFailed": [
@@ -164025,7 +164025,7 @@
   "web.settings.subtitleAppearance.subtitles.description": [
     {
       "type": 0,
-      "value": "Les sous-titres que Silo choisit pour ce profil."
+      "value": "Les sous-titres que WeFlix choisit pour ce profil."
     }
   ],
   "web.settings.subtitleAppearance.subtitles.forcedDescription": [
@@ -165607,7 +165607,7 @@
   "web.settings.watchProviders.toggle.watchlistOrder.description": [
     {
       "type": 0,
-      "value": "Trier votre liste à voir Silo selon l’ordre de tri de "
+      "value": "Trier votre liste à voir WeFlix selon l’ordre de tri de "
     },
     {
       "type": 1,
@@ -165669,7 +165669,7 @@
   "web.settings.webhooks.add.description": [
     {
       "type": 0,
-      "value": "Créez un point de terminaison webhook propre au fournisseur et choisissez le profil Silo par défaut."
+      "value": "Créez un point de terminaison webhook propre au fournisseur et choisissez le profil WeFlix par défaut."
     }
   ],
   "web.settings.webhooks.add.embyNamePlaceholder": [
@@ -166169,7 +166169,7 @@
   "web.settings.webhooks.mapping.description": [
     {
       "type": 0,
-      "value": "Associez chaque utilisateur externe à un profil Silo. Les utilisateurs non associés sont ignorés."
+      "value": "Associez chaque utilisateur externe à un profil WeFlix. Les utilisateurs non associés sont ignorés."
     }
   ],
   "web.settings.webhooks.mapping.empty": [
@@ -166449,7 +166449,7 @@
   "web.settings.webhooks.setup.emby.noteFavorites": [
     {
       "type": 0,
-      "value": "Synchronise les favoris avec le profil Silo associé."
+      "value": "Synchronise les favoris avec le profil WeFlix associé."
     }
   ],
   "web.settings.webhooks.setup.emby.noteMarkPlayed": [
@@ -166461,7 +166461,7 @@
   "web.settings.webhooks.setup.emby.notePlaybackOther": [
     {
       "type": 0,
-      "value": "Silo enregistre uniquement la fin de lecture, pas l’état en cours."
+      "value": "WeFlix enregistre uniquement la fin de lecture, pas l’état en cours."
     }
   ],
   "web.settings.webhooks.setup.emby.notePlaybackStop": [
@@ -166735,7 +166735,7 @@
     },
     {
       "type": 0,
-      "value": " pour les éléments marqués comme vus ou non vus par un utilisateur. User Data Saved se déclenche aussi pendant la lecture ; Silo ignore ces envois. Laissez "
+      "value": " pour les éléments marqués comme vus ou non vus par un utilisateur. User Data Saved se déclenche aussi pendant la lecture ; WeFlix ignore ces envois. Laissez "
     },
     {
       "type": 8,
@@ -166749,7 +166749,7 @@
     },
     {
       "type": 0,
-      "value": " désactivé — Silo l’ignore et il génère un trafic important."
+      "value": " désactivé — WeFlix l’ignore et il génère un trafic important."
     }
   ],
   "web.settings.webhooks.setup.jellyfin.step5": [
@@ -166827,7 +166827,7 @@
   "web.settings.webhooks.setup.plex.step4": [
     {
       "type": 0,
-      "value": "Plex n’envoie aucun webhook lorsque quelqu’un marque manuellement un élément comme vu ou non vu ; seule la lecture parvient donc à Silo."
+      "value": "Plex n’envoie aucun webhook lorsque quelqu’un marque manuellement un élément comme vu ou non vu ; seule la lecture parvient donc à WeFlix."
     }
   ],
   "web.settings.webhooks.setup.title": [
@@ -166923,7 +166923,7 @@
   "web.settings.yourData.import.notAnExport": [
     {
       "type": 0,
-      "value": "Ce fichier n’est pas un export de profil Silo, ou il provient d’une version plus récente de Silo."
+      "value": "Ce fichier n’est pas un export de profil WeFlix, ou il provient d’une version plus récente de WeFlix."
     }
   ],
   "web.settings.yourData.import.title": [
@@ -167143,13 +167143,13 @@
   "web.setup.connect.lede": [
     {
       "type": 0,
-      "value": "Les apps Silo pour iOS, Android et TV fonctionnent immédiatement. Silo peut aussi répondre aux apps conçues pour Jellyfin."
+      "value": "Les apps WeFlix pour iOS, Android et TV fonctionnent immédiatement. WeFlix peut aussi répondre aux apps conçues pour Jellyfin."
     }
   ],
   "web.setup.connect.sectionCaption": [
     {
       "type": 0,
-      "value": "Infuse, Findroid, VidHub, Swiftfin et d’autres se connectent et lisent les médias via l’API de compatibilité de Silo."
+      "value": "Infuse, Findroid, VidHub, Swiftfin et d’autres se connectent et lisent les médias via l’API de compatibilité de WeFlix."
     }
   ],
   "web.setup.connect.sectionTitle": [
@@ -167167,7 +167167,7 @@
   "web.setup.connect.summarySiloOnly": [
     {
       "type": 0,
-      "value": "Apps Silo uniquement"
+      "value": "Apps WeFlix uniquement"
     }
   ],
   "web.setup.connect.title": [
@@ -167185,7 +167185,7 @@
   "web.setup.done.ledeEmpty": [
     {
       "type": 0,
-      "value": "Ajoutez une bibliothèque depuis l’espace d’administration quand vous le souhaitez, et Silo lancera l’analyse."
+      "value": "Ajoutez une bibliothèque depuis l’espace d’administration quand vous le souhaitez, et WeFlix lancera l’analyse."
     }
   ],
   "web.setup.done.ledeLibraries": [
@@ -167221,7 +167221,7 @@
   "web.setup.done.start": [
     {
       "type": 0,
-      "value": "Commencer à utiliser Silo"
+      "value": "Commencer à utiliser WeFlix"
     }
   ],
   "web.setup.done.starting": [
@@ -167233,7 +167233,7 @@
   "web.setup.done.title": [
     {
       "type": 0,
-      "value": "Silo est prêt"
+      "value": "WeFlix est prêt"
     }
   ],
   "web.setup.features.downloads": [
@@ -167299,13 +167299,13 @@
   "web.setup.features.onlineMarkersDescription": [
     {
       "type": 0,
-      "value": "TheIntroDB et le service de marqueurs de Silo repèrent les génériques de début et de fin, les récapitulatifs et d’autres segments que vous pouvez passer. TheIntroDB est installé par défaut. Les marqueurs en ligne sont privilégiés par rapport à la détection locale."
+      "value": "TheIntroDB et le service de marqueurs de WeFlix repèrent les génériques de début et de fin, les récapitulatifs et d’autres segments que vous pouvez passer. TheIntroDB est installé par défaut. Les marqueurs en ligne sont privilégiés par rapport à la détection locale."
     }
   ],
   "web.setup.features.onlineMarkersLabel": [
     {
       "type": 0,
-      "value": "Marqueurs de saut de TheIntroDB et Silo"
+      "value": "Marqueurs de saut de TheIntroDB et WeFlix"
     }
   ],
   "web.setup.features.providerTitle": [
@@ -167317,7 +167317,7 @@
   "web.setup.features.pushDescription": [
     {
       "type": 0,
-      "value": "Envoie les notifications aux apps iOS et Android via le relais open source de Silo. Activé par défaut."
+      "value": "Envoie les notifications aux apps iOS et Android via le relais open source de WeFlix. Activé par défaut."
     }
   ],
   "web.setup.features.pushDisclosureHide": [
@@ -167371,7 +167371,7 @@
   "web.setup.features.shareMarkersLabel": [
     {
       "type": 0,
-      "value": "Partager les marqueurs avec Silo"
+      "value": "Partager les marqueurs avec WeFlix"
     }
   ],
   "web.setup.features.storageLabel": [
@@ -167401,7 +167401,7 @@
   "web.setup.features.storageStoredDescription": [
     {
       "type": 0,
-      "value": "Silo enregistre les marqueurs des fournisseurs activés, comme TheIntroDB. Par défaut, la tâche « Synchroniser les marqueurs en ligne » récupère les marqueurs manquants et actualise les marqueurs enregistrés chaque jour à 03:00 (heure du serveur)."
+      "value": "WeFlix enregistre les marqueurs des fournisseurs activés, comme TheIntroDB. Par défaut, la tâche « Synchroniser les marqueurs en ligne » récupère les marqueurs manquants et actualise les marqueurs enregistrés chaque jour à 03:00 (heure du serveur)."
     }
   ],
   "web.setup.features.summaryNone": [
@@ -167467,7 +167467,7 @@
   "web.setup.library.deleteDescription": [
     {
       "type": 0,
-      "value": "Supprime la bibliothèque et tout ce que Silo a appris à son sujet. Vos fichiers sur le disque ne sont pas modifiés."
+      "value": "Supprime la bibliothèque et tout ce que WeFlix a appris à son sujet. Vos fichiers sur le disque ne sont pas modifiés."
     }
   ],
   "web.setup.library.deleteLabel": [
@@ -167531,7 +167531,7 @@
   "web.setup.library.lede": [
     {
       "type": 0,
-      "value": "Indiquez à Silo les dossiers où se trouvent vos fichiers. Chaque bibliothèque contient un seul type de média et est analysée selon sa propre planification."
+      "value": "Indiquez à WeFlix les dossiers où se trouvent vos fichiers. Chaque bibliothèque contient un seul type de média et est analysée selon sa propre planification."
     }
   ],
   "web.setup.library.listTitle": [
@@ -167725,7 +167725,7 @@
   "web.setup.playback.lede": [
     {
       "type": 0,
-      "value": "Quand un appareil ne peut pas lire un fichier tel quel, Silo le convertit à la volée. Un GPU rend cette opération peu coûteuse ; sans GPU, elle s’exécute sur le CPU."
+      "value": "Quand un appareil ne peut pas lire un fichier tel quel, WeFlix le convertit à la volée. Un GPU rend cette opération peu coûteuse ; sans GPU, elle s’exécute sur le CPU."
     }
   ],
   "web.setup.playback.pathsTitle": [
@@ -167761,7 +167761,7 @@
   "web.setup.playback.toneMapCaption": [
     {
       "type": 0,
-      "value": "Convertit la vidéo HDR en SDR pour les écrans qui ne peuvent pas afficher le HDR. Chaque méthode doit être autorisée avant que Silo ne l’utilise."
+      "value": "Convertit la vidéo HDR en SDR pour les écrans qui ne peuvent pas afficher le HDR. Chaque méthode doit être autorisée avant que WeFlix ne l’utilise."
     }
   ],
   "web.setup.playback.toneMapTitle": [
@@ -167793,7 +167793,7 @@
   "web.setup.playback.transcodingDescription": [
     {
       "type": 0,
-      "value": "Désactivé, la vidéo n’est jamais réencodée. Silo continue de reconditionner les fichiers et de convertir l’audio pour les appareils qui en ont besoin."
+      "value": "Désactivé, la vidéo n’est jamais réencodée. WeFlix continue de reconditionner les fichiers et de convertir l’audio pour les appareils qui en ont besoin."
     }
   ],
   "web.setup.playback.transcodingLabel": [
@@ -167919,7 +167919,7 @@
   "web.setup.server.trustedProxiesDescription": [
     {
       "type": 0,
-      "value": "Silo lit l’adresse réelle du client à partir de ces plages de proxys. Laissez vide pour ne faire confiance qu’aux réseaux privés."
+      "value": "WeFlix lit l’adresse réelle du client à partir de ces plages de proxys. Laissez vide pour ne faire confiance qu’aux réseaux privés."
     }
   ],
   "web.setup.server.trustedProxiesLabel": [
@@ -167937,7 +167937,7 @@
   "web.setup.storage.applyingBody": [
     {
       "type": 0,
-      "value": "Silo redémarre pour utiliser le nouveau stockage. La configuration reprendra à son retour."
+      "value": "WeFlix redémarre pour utiliser le nouveau stockage. La configuration reprendra à son retour."
     }
   ],
   "web.setup.storage.applyingTitle": [
@@ -167973,7 +167973,7 @@
   "web.setup.storage.backendDescription": [
     {
       "type": 0,
-      "value": "Emplacement où Silo conserve les illustrations, les sous-titres et les autres ressources de bibliothèque."
+      "value": "Emplacement où WeFlix conserve les illustrations, les sous-titres et les autres ressources de bibliothèque."
     }
   ],
   "web.setup.storage.backendLabel": [
@@ -168129,7 +168129,7 @@
   "web.setup.storage.privateLocked": [
     {
       "type": 0,
-      "value": "Verrouillé : Silo enregistre au démarrage tout bucket privé configuré, même vide. Les ressources de bibliothèque stockées verrouillent aussi cet emplacement. Modifiez-le depuis Administration › Serveur › Stockage."
+      "value": "Verrouillé : WeFlix enregistre au démarrage tout bucket privé configuré, même vide. Les ressources de bibliothèque stockées verrouillent aussi cet emplacement. Modifiez-le depuis Administration › Serveur › Stockage."
     }
   ],
   "web.setup.storage.privateTitle": [
@@ -168225,13 +168225,13 @@
   "web.setup.storage.restartSlowBody": [
     {
       "type": 0,
-      "value": "Silo ne redémarre de lui-même que si Docker, Kubernetes ou systemd est configuré pour le relancer. Sinon, relancez Silo vous-même. La configuration reprendra à son retour."
+      "value": "WeFlix ne redémarre de lui-même que si Docker, Kubernetes ou systemd est configuré pour le relancer. Sinon, relancez WeFlix vous-même. La configuration reprendra à son retour."
     }
   ],
   "web.setup.storage.restartSlowTitle": [
     {
       "type": 0,
-      "value": "Silo n’a pas encore redémarré"
+      "value": "WeFlix n’a pas encore redémarré"
     }
   ],
   "web.setup.storage.saveFailed": [
@@ -168355,7 +168355,7 @@
   "web.setup.subtitles.lede": [
     {
       "type": 0,
-      "value": "Quand un fichier n’a pas de sous-titres dans la langue souhaitée, Silo peut les récupérer. Chaque source nécessite son propre compte gratuit ou sa propre clé d’API."
+      "value": "Quand un fichier n’a pas de sous-titres dans la langue souhaitée, WeFlix peut les récupérer. Chaque source nécessite son propre compte gratuit ou sa propre clé d’API."
     }
   ],
   "web.setup.subtitles.listLoadFailed": [
@@ -169364,7 +169364,7 @@
   "web.subtitles.sync.failure.noAudio": [
     {
       "type": 0,
-      "value": "Cette vidéo n’a aucune piste audio lisible par Silo."
+      "value": "Cette vidéo n’a aucune piste audio lisible par WeFlix."
     }
   ],
   "web.subtitles.sync.failure.subtitleChanged": [
@@ -171900,7 +171900,7 @@
   "web.watchTogether.invite.body": [
     {
       "type": 0,
-      "value": "Ouvrez cette invitation dans l’app Silo, ou continuez dans le navigateur."
+      "value": "Ouvrez cette invitation dans l’app WeFlix, ou continuez dans le navigateur."
     }
   ],
   "web.watchTogether.invite.continueBrowser": [
@@ -171924,7 +171924,7 @@
   "web.watchTogether.invite.openApp": [
     {
       "type": 0,
-      "value": "Ouvrir dans l’app Silo"
+      "value": "Ouvrir dans l’app WeFlix"
     }
   ],
   "web.watchTogether.invite.title": [

@@ -83,7 +83,7 @@ describe("DeleteRequestDialog", () => {
     expect(onConfirm).toHaveBeenCalledWith({ removeMedia: true, siloOnly: false });
   });
 
-  it("closes the Silo record only when the download-server box is cleared", () => {
+  it("closes the WeFlix record only when the download-server box is cleared", () => {
     const onConfirm = vi.fn();
     openDialog(onConfirm);
 

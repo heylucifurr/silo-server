@@ -2270,7 +2270,7 @@
   "settingsManifest.catalog.metadata_language.description": [
     {
       "type": 0,
-      "value": "Silo’nun başlıklar, açıklamalar ve görseller için tercih ettiği yedek dil."
+      "value": "WeFlix’nun başlıklar, açıklamalar ve görseller için tercih ettiği yedek dil."
     }
   ],
   "settingsManifest.catalog.metadata_language.label": [
@@ -2432,7 +2432,7 @@
   "settingsManifest.playback.audio_language.description": [
     {
       "type": 0,
-      "value": "Silo’nun öncelikle tercih edeceği konuşma dilini seçin."
+      "value": "WeFlix’nun öncelikle tercih edeceği konuşma dilini seçin."
     }
   ],
   "settingsManifest.playback.audio_language.label": [
@@ -2486,7 +2486,7 @@
   "settingsManifest.playback.auto_skip_intro.description": [
     {
       "type": 0,
-      "value": "Silo algılayabildiğinde girişleri otomatik olarak atlar."
+      "value": "WeFlix algılayabildiğinde girişleri otomatik olarak atlar."
     }
   ],
   "settingsManifest.playback.auto_skip_intro.label": [
@@ -2498,7 +2498,7 @@
   "settingsManifest.playback.auto_skip_recap.description": [
     {
       "type": 0,
-      "value": "Silo algılayabildiğinde “önceki bölümlerde” özetlerini otomatik olarak atlar."
+      "value": "WeFlix algılayabildiğinde “önceki bölümlerde” özetlerini otomatik olarak atlar."
     }
   ],
   "settingsManifest.playback.auto_skip_recap.label": [
@@ -2510,7 +2510,7 @@
   "settingsManifest.playback.buffering_quality_mode.description": [
     {
       "type": 0,
-      "value": "Oynatma “Otomatik” kalitede sürekli arabelleğe alındığında Silo’nun ne yapacağı. Silo, sizin seçtiğiniz bir kaliteyi düşürmeden önce her zaman sorar."
+      "value": "Oynatma “Otomatik” kalitede sürekli arabelleğe alındığında WeFlix’nun ne yapacağı. WeFlix, sizin seçtiğiniz bir kaliteyi düşürmeden önce her zaman sorar."
     }
   ],
   "settingsManifest.playback.buffering_quality_mode.label": [
@@ -2618,7 +2618,7 @@
   "settingsManifest.playback.intro_skip_mode.description": [
     {
       "type": 0,
-      "value": "Bir giriş başladığında Silo’nun ne yapacağı: dokunmamak, Girişi Atla düğmesi sunmak veya girişi atlayıp geri alma seçeneği sunmak."
+      "value": "Bir giriş başladığında WeFlix’nun ne yapacağı: dokunmamak, Girişi Atla düğmesi sunmak veya girişi atlayıp geri alma seçeneği sunmak."
     }
   ],
   "settingsManifest.playback.intro_skip_mode.label": [
@@ -2648,7 +2648,7 @@
   "settingsManifest.playback.max_bitrate_kbps.description": [
     {
       "type": 0,
-      "value": "Oynatmanın kullanabileceği bant genişliğini sınırlar. Sınır yoksa Silo, seçilen çözünürlüğe göre belirler."
+      "value": "Oynatmanın kullanabileceği bant genişliğini sınırlar. Sınır yoksa WeFlix, seçilen çözünürlüğe göre belirler."
     }
   ],
   "settingsManifest.playback.max_bitrate_kbps.label": [
@@ -2672,7 +2672,7 @@
   "settingsManifest.playback.preferred_quality.description": [
     {
       "type": 0,
-      "value": "Silo’nun tercih edeceği kaliteyi seçin."
+      "value": "WeFlix’nun tercih edeceği kaliteyi seçin."
     }
   ],
   "settingsManifest.playback.preferred_quality.label": [
@@ -2744,7 +2744,7 @@
   "settingsManifest.playback.show_marker_source.description": [
     {
       "type": 0,
-      "value": "Atlamanın nereden geldiğini Girişi Atla düğmesinin üzerinde gösterir: Silo’nun kendi algılaması, bir kişi veya işaretçiyi sağlayan sağlayıcı."
+      "value": "Atlamanın nereden geldiğini Girişi Atla düğmesinin üzerinde gösterir: WeFlix’nun kendi algılaması, bir kişi veya işaretçiyi sağlayan sağlayıcı."
     }
   ],
   "settingsManifest.playback.show_marker_source.label": [
@@ -2780,7 +2780,7 @@
   "settingsManifest.playback.subtitle_language.description": [
     {
       "type": 0,
-      "value": "Silo’nun öncelikle tercih edeceği altyazı dilini seçin."
+      "value": "WeFlix’nun öncelikle tercih edeceği altyazı dilini seçin."
     }
   ],
   "settingsManifest.playback.subtitle_language.label": [
@@ -2798,7 +2798,7 @@
   "settingsManifest.playback.subtitle_mode.description": [
     {
       "type": 0,
-      "value": "Silo’nun altyazıları ne zaman açacağı."
+      "value": "WeFlix’nun altyazıları ne zaman açacağı."
     }
   ],
   "settingsManifest.playback.subtitle_mode.label": [
@@ -3020,7 +3020,7 @@
   "settingsManifest.player.passout_threshold.description": [
     {
       "type": 0,
-      "value": "Silo’nun hâlâ izleyip izlemediğinizi sormadan önce otomatik oynatılacak bölüm sayısı. 0 olursa hiç sormaz."
+      "value": "WeFlix’nun hâlâ izleyip izlemediğinizi sormadan önce otomatik oynatılacak bölüm sayısı. 0 olursa hiç sormaz."
     }
   ],
   "settingsManifest.player.passout_threshold.label": [
@@ -3284,7 +3284,7 @@
   "settingsManifest.subtitle.matches_device.description": [
     {
       "type": 0,
-      "value": "Silo’nun altyazı stili yerine işletim sisteminin altyazı stilini kullanır."
+      "value": "WeFlix’nun altyazı stili yerine işletim sisteminin altyazı stilini kullanır."
     }
   ],
   "settingsManifest.subtitle.matches_device.label": [
@@ -3596,7 +3596,7 @@
   "settingsManifest.ui.theme.description": [
     {
       "type": 0,
-      "value": "Silo arayüzünün renk teması."
+      "value": "WeFlix arayüzünün renk teması."
     }
   ],
   "settingsManifest.ui.theme.label": [
@@ -5372,7 +5372,7 @@
   "web.admin.access.policy.baseline.intro": [
     {
       "type": 0,
-      "value": "Bu kurallar her Silo sürümüyle birlikte gelir ve her zaman geçerlidir — Silo’yu yükseltmek, geçersiz kılmalarınıza dokunmadan bunları günceller. Aşağıda özetler yer alır; her kartın altındaki Rego kaynağı esas alınan sürümdür."
+      "value": "Bu kurallar her WeFlix sürümüyle birlikte gelir ve her zaman geçerlidir — WeFlix’yu yükseltmek, geçersiz kılmalarınıza dokunmadan bunları günceller. Aşağıda özetler yer alır; her kartın altındaki Rego kaynağı esas alınan sürümdür."
     }
   ],
   "web.admin.access.policy.baseline.loadFailed": [
@@ -5916,7 +5916,7 @@
   "web.admin.access.policy.editor.disabledNote": [
     {
       "type": 0,
-      "value": "Bu geçersiz kılma devre dışı: geçersiz kılmalar listesinden yeniden etkinleştirilene kadar Silo temel kuralları değişmeden uygulanır."
+      "value": "Bu geçersiz kılma devre dışı: geçersiz kılmalar listesinden yeniden etkinleştirilene kadar WeFlix temel kuralları değişmeden uygulanır."
     }
   ],
   "web.admin.access.policy.editor.editsNotSaved": [
@@ -6514,7 +6514,7 @@
   "web.admin.access.policy.pipeline.baseline.title": [
     {
       "type": 0,
-      "value": "Temeli Silo belirler"
+      "value": "Temeli WeFlix belirler"
     }
   ],
   "web.admin.access.policy.pipeline.log.detail": [
@@ -6786,7 +6786,7 @@
   "web.admin.access.policy.subtitle": [
     {
       "type": 0,
-      "value": "Hane erişim kuralları: Silo’nun varsayılan olarak izin verdikleri ve bunları nerede sıkılaştırdığınız."
+      "value": "Hane erişim kuralları: WeFlix’nun varsayılan olarak izin verdikleri ve bunları nerede sıkılaştırdığınız."
     }
   ],
   "web.admin.access.policy.tab.baseline": [
@@ -9566,7 +9566,7 @@
   "web.admin.autoscan.activity.reason.noLibraryMatch": [
     {
       "type": 0,
-      "value": "Bu yolu içeren bir Silo kitaplık klasörü yok. Bu kaynak için bir yol eşlemesi ekleyin veya kitaplık klasörlerini kontrol edin."
+      "value": "Bu yolu içeren bir WeFlix kitaplık klasörü yok. Bu kaynak için bir yol eşlemesi ekleyin veya kitaplık klasörlerini kontrol edin."
     }
   ],
   "web.admin.autoscan.activity.reason.pathAmbiguous": [
@@ -9590,7 +9590,7 @@
   "web.admin.autoscan.activity.reason.pathNotInspectable": [
     {
       "type": 0,
-      "value": "Silo bu yolu inceleyemedi."
+      "value": "WeFlix bu yolu inceleyemedi."
     }
   ],
   "web.admin.autoscan.activity.reason.pathOutsideLibrary": [
@@ -9602,7 +9602,7 @@
   "web.admin.autoscan.activity.reason.pathPermissionDenied": [
     {
       "type": 0,
-      "value": "Silo’nun bu yolu okuma izni yok."
+      "value": "WeFlix’nun bu yolu okuma izni yok."
     }
   ],
   "web.admin.autoscan.activity.reason.pathRequired": [
@@ -10432,7 +10432,7 @@
   "web.admin.autoscan.connections.picker.reuseHelp": [
     {
       "type": 0,
-      "value": "Silo bu kimlik bilgilerine zaten sahip — yeniden girmenize gerek yok."
+      "value": "WeFlix bu kimlik bilgilerine zaten sahip — yeniden girmenize gerek yok."
     }
   ],
   "web.admin.autoscan.connections.picker.reuseOption": [
@@ -10484,7 +10484,7 @@
   "web.admin.autoscan.page.subtitle": [
     {
       "type": 0,
-      "value": "Silo, bir sonraki zamanlanmış taramayı beklemek yerine bir şey değiştiği anda kitaplığı yeniden tarar. İzlenmesini istediğiniz her şey için bir kaynak ekleyin."
+      "value": "WeFlix, bir sonraki zamanlanmış taramayı beklemek yerine bir şey değiştiği anda kitaplığı yeniden tarar. İzlenmesini istediğiniz her şey için bir kaynak ekleyin."
     }
   ],
   "web.admin.autoscan.page.switchLabel": [
@@ -10520,7 +10520,7 @@
   "web.admin.autoscan.pathMapping.poll.description": [
     {
       "type": 0,
-      "value": "Yalnızca bu kaynak, Silo’nun gördüğü yollardan farklı yollar bildirdiğinde gerekir; örneğin Sonarr başka bir kapsayıcıda çalıştığında. İki taraf eşleşiyorsa boş bırakın."
+      "value": "Yalnızca bu kaynak, WeFlix’nun gördüğü yollardan farklı yollar bildirdiğinde gerekir; örneğin Sonarr başka bir kapsayıcıda çalıştığında. İki taraf eşleşiyorsa boş bırakın."
     }
   ],
   "web.admin.autoscan.pathMapping.poll.empty": [
@@ -10594,7 +10594,7 @@
   "web.admin.autoscan.pathMapping.toLabel": [
     {
       "type": 0,
-      "value": "Silo’nun kullandığı yol"
+      "value": "WeFlix’nun kullandığı yol"
     }
   ],
   "web.admin.autoscan.pathMapping.webhook.description": [
@@ -10614,7 +10614,7 @@
     },
     {
       "type": 0,
-      "value": " yolunu bildirir: indirme istemcisinin çalışma dizinini değil, kendi kök klasörünü. Bu kök, Silo’nun gördüğü yoldan farklıysa burada eşleyin. İki tarafta da yol aynı mı? İki kez girin."
+      "value": " yolunu bildirir: indirme istemcisinin çalışma dizinini değil, kendi kök klasörünü. Bu kök, WeFlix’nun gördüğü yoldan farklıysa burada eşleyin. İki tarafta da yol aynı mı? İki kez girin."
     }
   ],
   "web.admin.autoscan.pathMapping.webhook.empty": [
@@ -10752,7 +10752,7 @@
   "web.admin.autoscan.rewrites.unmatched": [
     {
       "type": 0,
-      "value": "Silo eşleşmesi yok ("
+      "value": "WeFlix eşleşmesi yok ("
     },
     {
       "type": 1,
@@ -10772,7 +10772,7 @@
   "web.admin.autoscan.sourceDialog.addDescription": [
     {
       "type": 0,
-      "value": "Silo’nun neyi izlemesini istediğinizi seçin. Her kaynak yalnızca gerçekten ihtiyaç duyduğu bilgileri ister."
+      "value": "WeFlix’nun neyi izlemesini istediğinizi seçin. Her kaynak yalnızca gerçekten ihtiyaç duyduğu bilgileri ister."
     }
   ],
   "web.admin.autoscan.sourceDialog.addSource": [
@@ -10820,13 +10820,13 @@
   "web.admin.autoscan.sourceDialog.delivery.pollDescription": [
     {
       "type": 0,
-      "value": "Silo belirli aralıklarla sorar. Karşı tarafta hiçbir şeyi değiştirmeden çalışır."
+      "value": "WeFlix belirli aralıklarla sorar. Karşı tarafta hiçbir şeyi değiştirmeden çalışır."
     }
   ],
   "web.admin.autoscan.sourceDialog.delivery.pollTitle": [
     {
       "type": 0,
-      "value": "Silo hizmeti denetler"
+      "value": "WeFlix hizmeti denetler"
     }
   ],
   "web.admin.autoscan.sourceDialog.delivery.webhookDescription": [
@@ -10838,13 +10838,13 @@
   "web.admin.autoscan.sourceDialog.delivery.webhookTitle": [
     {
       "type": 0,
-      "value": "Hizmet Silo’ya bildirir"
+      "value": "Hizmet WeFlix’ya bildirir"
     }
   ],
   "web.admin.autoscan.sourceDialog.deliveryLabel": [
     {
       "type": 0,
-      "value": "Silo değişikliklerden nasıl haberdar olsun?"
+      "value": "WeFlix değişikliklerden nasıl haberdar olsun?"
     }
   ],
   "web.admin.autoscan.sourceDialog.editTitle": [
@@ -11016,7 +11016,7 @@
   "web.admin.autoscan.sourceDialog.pluginLabel": [
     {
       "type": 0,
-      "value": "Silo neyi izlesin?"
+      "value": "WeFlix neyi izlesin?"
     }
   ],
   "web.admin.autoscan.sourceDialog.problem.chooseServer": [
@@ -11810,7 +11810,7 @@
   "web.admin.autoscan.webhook.instructions.otherTriggers": [
     {
       "type": 0,
-      "value": "Diğer tüm tetikleyicileri işaretlemeden bırakın — Silo bunları yok sayar."
+      "value": "Diğer tüm tetikleyicileri işaretlemeden bırakın — WeFlix bunları yok sayar."
     }
   ],
   "web.admin.autoscan.webhook.instructions.pasteURL": [
@@ -11870,7 +11870,7 @@
     },
     {
       "type": 0,
-      "value": " düğmesini kullanabilirsiniz — Silo test yüklerini kabul eder ve teslimi bu kaynakta gösterir."
+      "value": " düğmesini kullanabilirsiniz — WeFlix test yüklerini kabul eder ve teslimi bu kaynakta gösterir."
     }
   ],
   "web.admin.autoscan.webhook.instructions.triggersStep": [
@@ -11928,19 +11928,19 @@
   "web.admin.autoscan.webhook.trigger.anyFileDelete": [
     {
       "type": 0,
-      "value": "Hizmetiniz hangisini sunuyorsa — Silo’nun kaldırdığınız dosyaları çıkarmasını sağlar."
+      "value": "Hizmetiniz hangisini sunuyorsa — WeFlix’nun kaldırdığınız dosyaları çıkarmasını sağlar."
     }
   ],
   "web.admin.autoscan.webhook.trigger.anyTitleDelete": [
     {
       "type": 0,
-      "value": "Hizmetiniz hangisini sunuyorsa — Silo’nun dosyalarıyla birlikte sildiğiniz içerikleri çıkarmasını sağlar."
+      "value": "Hizmetiniz hangisini sunuyorsa — WeFlix’nun dosyalarıyla birlikte sildiğiniz içerikleri çıkarmasını sağlar."
     }
   ],
   "web.admin.autoscan.webhook.trigger.episodeFileDelete": [
     {
       "type": 0,
-      "value": "Silo’nun, geçersiz kayıtlar bırakmak yerine kaldırdığınız bölümleri çıkarmasını sağlar."
+      "value": "WeFlix’nun, geçersiz kayıtlar bırakmak yerine kaldırdığınız bölümleri çıkarmasını sağlar."
     }
   ],
   "web.admin.autoscan.webhook.trigger.fileImport": [
@@ -11958,25 +11958,25 @@
   "web.admin.autoscan.webhook.trigger.movieDelete": [
     {
       "type": 0,
-      "value": "Silo’nun, dosyalarıyla birlikte sildiğiniz bir filmi çıkarmasını sağlar."
+      "value": "WeFlix’nun, dosyalarıyla birlikte sildiğiniz bir filmi çıkarmasını sağlar."
     }
   ],
   "web.admin.autoscan.webhook.trigger.movieFileDelete": [
     {
       "type": 0,
-      "value": "Silo’nun, geçersiz kayıtlar bırakmak yerine kaldırdığınız filmleri çıkarmasını sağlar."
+      "value": "WeFlix’nun, geçersiz kayıtlar bırakmak yerine kaldırdığınız filmleri çıkarmasını sağlar."
     }
   ],
   "web.admin.autoscan.webhook.trigger.rename": [
     {
       "type": 0,
-      "value": "Dosyalar yeniden adlandırıldığında çalışır, böylece Silo onların izini kaybetmez."
+      "value": "Dosyalar yeniden adlandırıldığında çalışır, böylece WeFlix onların izini kaybetmez."
     }
   ],
   "web.admin.autoscan.webhook.trigger.seriesDelete": [
     {
       "type": 0,
-      "value": "Silo’nun, dosyalarıyla birlikte sildiğiniz bir diziyi çıkarmasını sağlar."
+      "value": "WeFlix’nun, dosyalarıyla birlikte sildiğiniz bir diziyi çıkarmasını sağlar."
     }
   ],
   "web.admin.autoscan.webhook.triggerHint.listAnd": [
@@ -12126,7 +12126,7 @@
   "web.admin.backups.command.groupDescription": [
     {
       "type": 0,
-      "value": "Veritabanının tamamını değiştirir; bu nedenle bu komutu çalıştırmadan önce Silo’yu durdurun."
+      "value": "Veritabanının tamamını değiştirir; bu nedenle bu komutu çalıştırmadan önce WeFlix’yu durdurun."
     }
   ],
   "web.admin.backups.command.hintBucket": [
@@ -12204,7 +12204,7 @@
   "web.admin.backups.content.introDescription": [
     {
       "type": 0,
-      "value": "Her kopyayı büyütür. Bu veriler olmadan Silo, bir sezonun sonraki bölümü geldiğinde o sezonu yeniden analiz eder."
+      "value": "Her kopyayı büyütür. Bu veriler olmadan WeFlix, bir sezonun sonraki bölümü geldiğinde o sezonu yeniden analiz eder."
     }
   ],
   "web.admin.backups.content.subtitles": [
@@ -12708,7 +12708,7 @@
   "web.admin.backups.error.noAnswer": [
     {
       "type": 0,
-      "value": "Sunucu yanıt vermedi. Silo’nun çalıştığından emin olun, ardından tekrar deneyin."
+      "value": "Sunucu yanıt vermedi. WeFlix’nun çalıştığından emin olun, ardından tekrar deneyin."
     }
   ],
   "web.admin.backups.error.notFound": [
@@ -12720,7 +12720,7 @@
   "web.admin.backups.header.subtitle": [
     {
       "type": 0,
-      "value": "Silo her gece veritabanını ve kullanıcıların yüklediği dosyaları kaydeder."
+      "value": "WeFlix her gece veritabanını ve kullanıcıların yüklediği dosyaları kaydeder."
     }
   ],
   "web.admin.backups.header.title": [
@@ -12800,7 +12800,7 @@
   "web.admin.backups.key.explanation": [
     {
       "type": 0,
-      "value": "Bir yedeği geri yüklemek için bu sunucunun SECRET_KEY anahtarı gerekir. Silo anahtarı hiçbir zaman göstermez ve başka bir yerde kopyasını tutmaz. Anahtar yalnızca bu sunucunun .env dosyasında bulunuyorsa ve disk arızalanırsa bu yedekler geri yüklenemez ve kimse bunları kurtaramaz."
+      "value": "Bir yedeği geri yüklemek için bu sunucunun SECRET_KEY anahtarı gerekir. WeFlix anahtarı hiçbir zaman göstermez ve başka bir yerde kopyasını tutmaz. Anahtar yalnızca bu sunucunun .env dosyasında bulunuyorsa ve disk arızalanırsa bu yedekler geri yüklenemez ve kimse bunları kurtaramaz."
     }
   ],
   "web.admin.backups.key.heading": [
@@ -13226,7 +13226,7 @@
   "web.admin.backups.location.bucketDescription": [
     {
       "type": 0,
-      "value": "Silo’nun özel S3 bucket’ını (avatarlar ve tanılama paketleriyle ortak) kullanır; SECRET_KEY anahtarınızla şifrelenir."
+      "value": "WeFlix’nun özel S3 bucket’ını (avatarlar ve tanılama paketleriyle ortak) kullanır; SECRET_KEY anahtarınızla şifrelenir."
     }
   ],
   "web.admin.backups.location.change": [
@@ -13244,7 +13244,7 @@
   "web.admin.backups.location.localDescription": [
     {
       "type": 0,
-      "value": "Silo’nun veri klasöründe, veritabanıyla aynı diskte. Hatalı yükseltmelere ve yanlışlıklara karşı korur, disk arızasına karşı korumaz."
+      "value": "WeFlix’nun veri klasöründe, veritabanıyla aynı diskte. Hatalı yükseltmelere ve yanlışlıklara karşı korur, disk arızasına karşı korumaz."
     }
   ],
   "web.admin.backups.location.noneDescription": [
@@ -15108,7 +15108,7 @@
   "web.admin.backups.restore.choose.recoveryPoint": [
     {
       "type": 0,
-      "value": "Silo, herhangi bir şeyi değiştirmeden önce bu sunucunun şu anki hâlinin bir yedeğini alır. Bu kopya, tam geri yükleme için bir kurtarma noktasıdır."
+      "value": "WeFlix, herhangi bir şeyi değiştirmeden önce bu sunucunun şu anki hâlinin bir yedeğini alır. Bu kopya, tam geri yükleme için bir kurtarma noktasıdır."
     }
   ],
   "web.admin.backups.restore.choose.review": [
@@ -15192,7 +15192,7 @@
   "web.admin.backups.restore.choose.summaryHeading": [
     {
       "type": 0,
-      "value": "Silo şunları yapacak"
+      "value": "WeFlix şunları yapacak"
     }
   ],
   "web.admin.backups.restore.counts.blockedLong": [
@@ -15626,7 +15626,7 @@
   "web.admin.backups.restore.heading.withVersion": [
     {
       "type": 0,
-      "value": "Silo "
+      "value": "WeFlix "
     },
     {
       "type": 1,
@@ -17286,19 +17286,19 @@
   "web.admin.backups.restore.reason.ambiguousAccount": [
     {
       "type": 0,
-      "value": "Buradaki birden fazla hesap bunun kullanıcı adı veya e-postasıyla eşleştiği için Silo hangisi olduğunu belirleyemiyor."
+      "value": "Buradaki birden fazla hesap bunun kullanıcı adı veya e-postasıyla eşleştiği için WeFlix hangisi olduğunu belirleyemiyor."
     }
   ],
   "web.admin.backups.restore.reason.ambiguousName": [
     {
       "type": 0,
-      "value": "Burada bu ada sahip birden fazla koleksiyon olduğundan Silo hangisine ekleme yapacağını belirleyemiyor."
+      "value": "Burada bu ada sahip birden fazla koleksiyon olduğundan WeFlix hangisine ekleme yapacağını belirleyemiyor."
     }
   ],
   "web.admin.backups.restore.reason.ambiguousProfile": [
     {
       "type": 0,
-      "value": "Buradaki hesapta bu ada sahip birden fazla profil olduğundan Silo hangisi olduğunu belirleyemiyor."
+      "value": "Buradaki hesapta bu ada sahip birden fazla profil olduğundan WeFlix hangisi olduğunu belirleyemiyor."
     }
   ],
   "web.admin.backups.restore.reason.changedSincePreview": [
@@ -17624,7 +17624,7 @@
   "web.admin.backups.restore.reportError.beforeRestoreBackupFailed": [
     {
       "type": 0,
-      "value": "Silo önce bu sunucunun yedeğini kaydedemedi, bu yüzden hiçbir şey geri yüklenmedi."
+      "value": "WeFlix önce bu sunucunun yedeğini kaydedemedi, bu yüzden hiçbir şey geri yüklenmedi."
     }
   ],
   "web.admin.backups.restore.reportError.busy": [
@@ -17684,7 +17684,7 @@
   "web.admin.backups.restore.review.duration": [
     {
       "type": 0,
-      "value": "Yaklaşık bir dakika sürer. Silo önce bu sunucuyu yedekler."
+      "value": "Yaklaşık bir dakika sürer. WeFlix önce bu sunucuyu yedekler."
     }
   ],
   "web.admin.backups.restore.review.leftOut": [
@@ -17708,7 +17708,7 @@
   "web.admin.backups.restore.review.refused": [
     {
       "type": 0,
-      "value": "Silo geri yüklemeyi başlatmadı. "
+      "value": "WeFlix geri yüklemeyi başlatmadı. "
     },
     {
       "type": 1,
@@ -17736,7 +17736,7 @@
   "web.admin.backups.restore.review.unauthenticated": [
     {
       "type": 0,
-      "value": "Silo bu yedeğin değişmediğini doğrulayamıyor: farklı bir SECRET_KEY ile yazılmış, bu nedenle depolama alanına yazabilen herkes onu değiştirmiş olabilir."
+      "value": "WeFlix bu yedeğin değişmediğini doğrulayamıyor: farklı bir SECRET_KEY ile yazılmış, bu nedenle depolama alanına yazabilen herkes onu değiştirmiş olabilir."
     }
   ],
   "web.admin.backups.restore.row.collectionAdds": [
@@ -18148,7 +18148,7 @@
   "web.admin.backups.restore.run.backsUpFirst": [
     {
       "type": 0,
-      "value": "Silo önce bu sunucuyu yedekler."
+      "value": "WeFlix önce bu sunucuyu yedekler."
     }
   ],
   "web.admin.backups.restore.run.canceled": [
@@ -18456,7 +18456,7 @@
   "web.admin.backups.restore.run.stopDescription": [
     {
       "type": 0,
-      "value": "Silo üzerinde çalıştığı öğeden sonra durur. Geri yüklenmiş öğeler öyle kalır ve rapor bunları listeler. Aynı geri yüklemeyi daha sonra yeniden çalıştırmak güvenlidir."
+      "value": "WeFlix üzerinde çalıştığı öğeden sonra durur. Geri yüklenmiş öğeler öyle kalır ve rapor bunları listeler. Aynı geri yüklemeyi daha sonra yeniden çalıştırmak güvenlidir."
     }
   ],
   "web.admin.backups.restore.run.stopTitle": [
@@ -18726,7 +18726,7 @@
   "web.admin.backups.restore.unverifiedBody": [
     {
       "type": 0,
-      "value": "Bu yedek yüklenmiş, farklı bir SECRET_KEY ile yazılmış ya da denetimi için gerekenleri kaydetmeyen bir Silo sürümü tarafından yazılmış olabilir. Dosyayı değiştirebilen herkes, geri yüklediği içeriği de değiştirmiş olabilir. Yalnızca nereden geldiğine güveniyorsanız açın. Dış hizmetlere bağlanan ayarlar ve eklenti ayarları bu yedekten hiçbir zaman geri yüklenmez."
+      "value": "Bu yedek yüklenmiş, farklı bir SECRET_KEY ile yazılmış ya da denetimi için gerekenleri kaydetmeyen bir WeFlix sürümü tarafından yazılmış olabilir. Dosyayı değiştirebilen herkes, geri yüklediği içeriği de değiştirmiş olabilir. Yalnızca nereden geldiğine güveniyorsanız açın. Dış hizmetlere bağlanan ayarlar ve eklenti ayarları bu yedekten hiçbir zaman geri yüklenmez."
     }
   ],
   "web.admin.backups.restore.unverifiedTitle": [
@@ -19010,7 +19010,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo en yeni kopyayı saklar."
+              "value": "WeFlix en yeni kopyayı saklar."
             }
           ]
         },
@@ -19018,7 +19018,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo en yeni "
+              "value": "WeFlix en yeni "
             },
             {
               "type": 1,
@@ -19706,7 +19706,7 @@
   "web.admin.backups.settings.loadFailed": [
     {
       "type": 0,
-      "value": "Yedekleme ayarları okunamadı. Silo’nun çalıştığından emin olun, ardından tekrar deneyin."
+      "value": "Yedekleme ayarları okunamadı. WeFlix’nun çalıştığından emin olun, ardından tekrar deneyin."
     }
   ],
   "web.admin.backups.settings.loading": [
@@ -19940,7 +19940,7 @@
   "web.admin.backups.table.siloVersion": [
     {
       "type": 0,
-      "value": "Silo sürümü"
+      "value": "WeFlix sürümü"
     }
   ],
   "web.admin.backups.table.size": [
@@ -20068,7 +20068,7 @@
   "web.admin.backups.upload.description": [
     {
       "type": 0,
-      "value": "Bir geri yükleme seti dosyası kullanın. Bu dosyayı herhangi bir Silo sunucusunun Yedekler sayfasındaki İndir seçeneğinden edinebilirsiniz."
+      "value": "Bir geri yükleme seti dosyası kullanın. Bu dosyayı herhangi bir WeFlix sunucusunun Yedekler sayfasındaki İndir seçeneğinden edinebilirsiniz."
     }
   ],
   "web.admin.backups.upload.drop": [
@@ -20242,7 +20242,7 @@
   "web.admin.backups.upload.noAnswer": [
     {
       "type": 0,
-      "value": "Sunucu yanıt vermedi. Silo’nun çalıştığından emin olun."
+      "value": "Sunucu yanıt vermedi. WeFlix’nun çalıştığından emin olun."
     }
   ],
   "web.admin.backups.upload.noAnswerShort": [
@@ -20298,7 +20298,7 @@
     },
     {
       "type": 0,
-      "value": ", Silo "
+      "value": ", WeFlix "
     },
     {
       "type": 1,
@@ -20370,13 +20370,13 @@
   "web.admin.backups.upload.rejected.newerSiloTitle": [
     {
       "type": 0,
-      "value": "Bu yedek daha yeni bir Silo sürümüne ait"
+      "value": "Bu yedek daha yeni bir WeFlix sürümüne ait"
     }
   ],
   "web.admin.backups.upload.rejected.notRestoreSetBody": [
     {
       "type": 0,
-      "value": "Bir Silo sunucusunun Yedekler sayfasındaki İndir seçeneğinden alınan restore-set.tar dosyasını kullanın."
+      "value": "Bir WeFlix sunucusunun Yedekler sayfasındaki İndir seçeneğinden alınan restore-set.tar dosyasını kullanın."
     }
   ],
   "web.admin.backups.upload.rejected.notRestoreSetTitle": [
@@ -20546,7 +20546,7 @@
   "web.admin.backups.uploads.siloVersion": [
     {
       "type": 0,
-      "value": "Silo "
+      "value": "WeFlix "
     },
     {
       "type": 1,
@@ -21954,7 +21954,7 @@
   "web.admin.catalogMaintenance.import.exportJobHelp": [
     {
       "type": 0,
-      "value": "Silo, seçilen seed dosyasını doğrudan yapılandırılmış operasyonel S3 bucket’ından yükler."
+      "value": "WeFlix, seçilen seed dosyasını doğrudan yapılandırılmış operasyonel S3 bucket’ından yükler."
     }
   ],
   "web.admin.catalogMaintenance.import.filePathHelp": [
@@ -22044,7 +22044,7 @@
     },
     {
       "type": 0,
-      "value": " katalog seed URL’si yapıştırın. Silo, içe aktarmadan önce dosyayı sunucu tarafında indirir."
+      "value": " katalog seed URL’si yapıştırın. WeFlix, içe aktarmadan önce dosyayı sunucu tarafında indirir."
     }
   ],
   "web.admin.catalogMaintenance.import.remoteUrlLabel": [
@@ -23296,7 +23296,7 @@
             },
             {
               "type": 0,
-              "value": " kullanıcısı bu sağlayıcı hesabıyla oturum açacak. Acil erişim hesabı olduğu için Silo parolasını korur."
+              "value": " kullanıcısı bu sağlayıcı hesabıyla oturum açacak. Acil erişim hesabı olduğu için WeFlix parolasını korur."
             }
           ]
         },
@@ -23308,7 +23308,7 @@
             },
             {
               "type": 0,
-              "value": " kullanıcısı bu sağlayıcı hesabıyla oturum açacak. Silo parolasını da korur."
+              "value": " kullanıcısı bu sağlayıcı hesabıyla oturum açacak. WeFlix parolasını da korur."
             }
           ]
         },
@@ -23414,7 +23414,7 @@
   "web.admin.common.adminUserSignIn.link.subjectHint": [
     {
       "type": 0,
-      "value": "Sağlayıcının kişi için kullandığı, Silo’nun sakladığı biçimdeki tam kimlik. OpenID Connect: | ile birleştirilmiş issuer ve subject (Entra ID: kiracı kimliği ve nesne kimliği). LDAP: dizinin benzersiz kimliği, örneğin entryUUID veya objectGUID. Silo hiçbir zaman ad veya e-posta ile eşleştirme yapmaz."
+      "value": "Sağlayıcının kişi için kullandığı, WeFlix’nun sakladığı biçimdeki tam kimlik. OpenID Connect: | ile birleştirilmiş issuer ve subject (Entra ID: kiracı kimliği ve nesne kimliği). LDAP: dizinin benzersiz kimliği, örneğin entryUUID veya objectGUID. WeFlix hiçbir zaman ad veya e-posta ile eşleştirme yapmaz."
     }
   ],
   "web.admin.common.adminUserSignIn.link.subjectPlaceholder": [
@@ -23452,7 +23452,7 @@
     },
     {
       "type": 0,
-      "value": " kullanıcısı Silo parolasıyla oturum açamaz."
+      "value": " kullanıcısı WeFlix parolasıyla oturum açamaz."
     }
   ],
   "web.admin.common.adminUserSignIn.password.on": [
@@ -23466,7 +23466,7 @@
     },
     {
       "type": 0,
-      "value": " kullanıcısı Silo parolasıyla oturum açabilir."
+      "value": " kullanıcısı WeFlix parolasıyla oturum açabilir."
     }
   ],
   "web.admin.common.adminUserSignIn.password.set": [
@@ -23514,7 +23514,7 @@
     },
     {
       "type": 0,
-      "value": " kullanıcısı, bu ayar yeniden açılana kadar Silo parolasıyla oturum açamaz."
+      "value": " kullanıcısı, bu ayar yeniden açılana kadar WeFlix parolasıyla oturum açamaz."
     }
   ],
   "web.admin.common.adminUserSignIn.provider.notEnabled": [
@@ -23624,7 +23624,7 @@
             },
             {
               "type": 0,
-              "value": " kullanıcısının bu sağlayıcı hesabına bağlı Silo uygulaması anahtarları kaldırılır ve o cihazlarda oturum kapatılır."
+              "value": " kullanıcısının bu sağlayıcı hesabına bağlı WeFlix uygulaması anahtarları kaldırılır ve o cihazlarda oturum kapatılır."
             }
           ]
         },
@@ -23640,7 +23640,7 @@
             },
             {
               "type": 0,
-              "value": " kullanıcısının bu sağlayıcı hesabına bağlı Silo uygulaması anahtarları varsa kaldırılır ve o cihazlarda oturum kapatılır."
+              "value": " kullanıcısının bu sağlayıcı hesabına bağlı WeFlix uygulaması anahtarları varsa kaldırılır ve o cihazlarda oturum kapatılır."
             }
           ]
         },
@@ -24069,7 +24069,7 @@
     },
     {
       "type": 0,
-      "value": " boyutlu vektörleri kaydediyor; Silo 1 ile "
+      "value": " boyutlu vektörleri kaydediyor; WeFlix 1 ile "
     },
     {
       "type": 1,
@@ -24155,7 +24155,7 @@
     },
     {
       "type": 0,
-      "value": " boyut döndürüyor; Silo en fazla "
+      "value": " boyut döndürüyor; WeFlix en fazla "
     },
     {
       "type": 1,
@@ -24223,7 +24223,7 @@
   "web.admin.common.connectionCheck.result.speechNoTimestamps": [
     {
       "type": 0,
-      "value": "Konuşmayı metne dönüştürme modeli zaman damgalı kesitler döndürmüyor; Silo’nun altyazı oluşturmak için bunlara ihtiyacı var. Kesit zaman damgalarını destekleyen bir model seçin, örneğin OpenAI’daki whisper-1."
+      "value": "Konuşmayı metne dönüştürme modeli zaman damgalı kesitler döndürmüyor; WeFlix’nun altyazı oluşturmak için bunlara ihtiyacı var. Kesit zaman damgalarını destekleyen bir model seçin, örneğin OpenAI’daki whisper-1."
     }
   ],
   "web.admin.common.connectionCheck.result.speechNotFound": [
@@ -24351,13 +24351,13 @@
   "web.admin.common.connectionCheck.result.textAIUnreachable": [
     {
       "type": 0,
-      "value": "Silo, metin yapay zekâsı sağlayıcısına ulaşamadı. Sağlayıcının temel URL’sini ve bu sunucunun sağlayıcıya bağlanabildiğini kontrol edin."
+      "value": "WeFlix, metin yapay zekâsı sağlayıcısına ulaşamadı. Sağlayıcının temel URL’sini ve bu sunucunun sağlayıcıya bağlanabildiğini kontrol edin."
     }
   ],
   "web.admin.common.connectionCheck.result.textAIUnusableResponse": [
     {
       "type": 0,
-      "value": "Metin modeli Silo’nun kullanamayacağı bir yanıt döndürdü. Başka bir model seçin."
+      "value": "Metin modeli WeFlix’nun kullanamayacağı bir yanıt döndürdü. Başka bir model seçin."
     }
   ],
   "web.admin.common.deviceConnections.bufferingAction.accepted": [
@@ -25933,7 +25933,7 @@
   "web.admin.common.libraryEditor.boxSets.lookupNote": [
     {
       "type": 0,
-      "value": "Film serileri, Silo filmlerinizin koleksiyonlarını aradıktan sonra görünür; bu işlem kaydettikten sonra arka planda çalışır."
+      "value": "Film serileri, WeFlix filmlerinizin koleksiyonlarını aradıktan sonra görünür; bu işlem kaydettikten sonra arka planda çalışır."
     }
   ],
   "web.admin.common.libraryEditor.boxSets.minMovies": [
@@ -26357,7 +26357,7 @@
     },
     {
       "type": 0,
-      "value": " sağlayıcısında bir dizinin bölümleri yoksa Silo bunun yerine "
+      "value": " sağlayıcısında bir dizinin bölümleri yoksa WeFlix bunun yerine "
     },
     {
       "type": 1,
@@ -26807,7 +26807,7 @@
   "web.admin.common.libraryEditor.section.foldersDescription": [
     {
       "type": 0,
-      "value": "Silo bu klasörlerde medya arar ve klasörlerdeki değişiklikleri izler."
+      "value": "WeFlix bu klasörlerde medya arar ve klasörlerdeki değişiklikleri izler."
     }
   ],
   "web.admin.common.libraryEditor.section.general": [
@@ -28185,7 +28185,7 @@
   "web.admin.common.restartServer.confirmDescription": [
     {
       "type": 0,
-      "value": "Silo kapanacak. Yalnızca Docker veya systemd gibi bir hizmet yöneticisi yeniden başlatırsa kendiliğinden geri gelir; aksi takdirde kendiniz yeniden başlatın. Etkin akışlar kesintiye uğrar."
+      "value": "WeFlix kapanacak. Yalnızca Docker veya systemd gibi bir hizmet yöneticisi yeniden başlatırsa kendiliğinden geri gelir; aksi takdirde kendiniz yeniden başlatın. Etkin akışlar kesintiye uğrar."
     }
   ],
   "web.admin.common.restartServer.confirmTitle": [
@@ -28203,7 +28203,7 @@
   "web.admin.common.restartServer.shuttingDown": [
     {
       "type": 0,
-      "value": "Silo yeniden başlamak için kapanıyor."
+      "value": "WeFlix yeniden başlamak için kapanıyor."
     }
   ],
   "web.admin.common.scans.entireLibrary": [
@@ -34003,7 +34003,7 @@
   "web.admin.dashboard.widgets.serverResources.siloProcess": [
     {
       "type": 0,
-      "value": "Silo işlemi"
+      "value": "WeFlix işlemi"
     }
   ],
   "web.admin.dashboard.widgets.serverResources.title": [
@@ -37295,7 +37295,7 @@
             },
             {
               "type": 0,
-              "value": " üzerindeki Silo uygulaması, bir sonraki bağlanışında indirmeyi siler."
+              "value": " üzerindeki WeFlix uygulaması, bir sonraki bağlanışında indirmeyi siler."
             }
           ]
         },
@@ -37307,7 +37307,7 @@
             },
             {
               "type": 0,
-              "value": " üzerindeki Silo uygulaması, bir sonraki bağlanışında indirmeleri siler."
+              "value": " üzerindeki WeFlix uygulaması, bir sonraki bağlanışında indirmeleri siler."
             }
           ]
         }
@@ -37337,7 +37337,7 @@
             },
             {
               "type": 0,
-              "value": " üzerindeki Silo uygulaması, bir sonraki bağlanışında indirmeyi siler."
+              "value": " üzerindeki WeFlix uygulaması, bir sonraki bağlanışında indirmeyi siler."
             }
           ]
         },
@@ -37357,7 +37357,7 @@
             },
             {
               "type": 0,
-              "value": " üzerindeki Silo uygulaması, bir sonraki bağlanışında indirmeleri siler."
+              "value": " üzerindeki WeFlix uygulaması, bir sonraki bağlanışında indirmeleri siler."
             }
           ]
         }
@@ -38214,7 +38214,7 @@
     },
     {
       "type": 0,
-      "value": ". Bütçe aşılırsa Silo, önbellekteki dosyaları en uzun süredir kullanılmayandan başlayarak erken siler. Bir cihazın hâlâ beklediği dosyalar kalır."
+      "value": ". Bütçe aşılırsa WeFlix, önbellekteki dosyaları en uzun süredir kullanılmayandan başlayarak erken siler. Bir cihazın hâlâ beklediği dosyalar kalır."
     }
   ],
   "web.admin.downloads.location.budgetInput": [
@@ -41292,7 +41292,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Bir cihaz hâlâ bu dosyayı bekliyor. Silerseniz Silo dosyayı bu cihazlar için yeniden hazırlar. Alanı kalıcı olarak boşaltmak için bunun yerine Cihaz kopyaları sekmesinde indirmeleri iptal edin."
+              "value": "Bir cihaz hâlâ bu dosyayı bekliyor. Silerseniz WeFlix dosyayı bu cihazlar için yeniden hazırlar. Alanı kalıcı olarak boşaltmak için bunun yerine Cihaz kopyaları sekmesinde indirmeleri iptal edin."
             }
           ]
         },
@@ -41300,7 +41300,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Cihazlar hâlâ bu dosyaları bekliyor. Silerseniz Silo dosyaları bu cihazlar için yeniden hazırlar. Alanı kalıcı olarak boşaltmak için bunun yerine Cihaz kopyaları sekmesinde indirmeleri iptal edin."
+              "value": "Cihazlar hâlâ bu dosyaları bekliyor. Silerseniz WeFlix dosyaları bu cihazlar için yeniden hazırlar. Alanı kalıcı olarak boşaltmak için bunun yerine Cihaz kopyaları sekmesinde indirmeleri iptal edin."
             }
           ]
         }
@@ -42468,7 +42468,7 @@
   "web.admin.downloads.presentation.warning.untracked.body": [
     {
       "type": 0,
-      "value": "Silo’da bu dosyalara ait kayıt yok, bu nedenle temizleme bunları asla kaldırmaz."
+      "value": "WeFlix’da bu dosyalara ait kayıt yok, bu nedenle temizleme bunları asla kaldırmaz."
     }
   ],
   "web.admin.downloads.presentation.warning.untracked.title": [
@@ -42688,7 +42688,7 @@
   "web.admin.downloads.storage.card.recordsDrift": [
     {
       "type": 0,
-      "value": "Silo kayıtlarında "
+      "value": "WeFlix kayıtlarında "
     },
     {
       "type": 1,
@@ -42710,13 +42710,13 @@
   "web.admin.downloads.storage.card.recordsMatch": [
     {
       "type": 0,
-      "value": "Diskteki veriler Silo kayıtlarıyla eşleşiyor"
+      "value": "Diskteki veriler WeFlix kayıtlarıyla eşleşiyor"
     }
   ],
   "web.admin.downloads.storage.card.recordsMatchMeasured": [
     {
       "type": 0,
-      "value": "Diskteki veriler Silo kayıtlarıyla eşleşiyor · ölçüm: "
+      "value": "Diskteki veriler WeFlix kayıtlarıyla eşleşiyor · ölçüm: "
     },
     {
       "type": 1,
@@ -42726,7 +42726,7 @@
   "web.admin.downloads.storage.card.recordsUntracked": [
     {
       "type": 0,
-      "value": "Silo kayıtlarında "
+      "value": "WeFlix kayıtlarında "
     },
     {
       "type": 1,
@@ -43132,7 +43132,7 @@
   "web.admin.downloads.storage.stats.untrackedDetail": [
     {
       "type": 0,
-      "value": "Silo kayıtlarında yok"
+      "value": "WeFlix kayıtlarında yok"
     }
   ],
   "web.admin.downloads.storage.status.disabled": [
@@ -43184,7 +43184,7 @@
             },
             {
               "type": 0,
-              "value": ". Silo önce dizini yeniden listeler ve yalnızca hiçbir hazırlanmış dosya kaydına karşılık gelmeyen ve bir saattir hiçbir şeyin yazmadığı dosyaları siler."
+              "value": ". WeFlix önce dizini yeniden listeler ve yalnızca hiçbir hazırlanmış dosya kaydına karşılık gelmeyen ve bir saattir hiçbir şeyin yazmadığı dosyaları siler."
             }
           ]
         },
@@ -43208,7 +43208,7 @@
             },
             {
               "type": 0,
-              "value": ". Silo önce dizini yeniden listeler ve yalnızca hiçbir hazırlanmış dosya kaydına karşılık gelmeyen ve bir saattir hiçbir şeyin yazmadığı dosyaları siler."
+              "value": ". WeFlix önce dizini yeniden listeler ve yalnızca hiçbir hazırlanmış dosya kaydına karşılık gelmeyen ve bir saattir hiçbir şeyin yazmadığı dosyaları siler."
             }
           ]
         }
@@ -44898,7 +44898,7 @@
     },
     {
       "type": 0,
-      "value": " kullanıcısını bir Silo kullanıcısı ve profiliyle eşleyin:"
+      "value": " kullanıcısını bir WeFlix kullanıcısı ve profiliyle eşleyin:"
     }
   ],
   "web.admin.historyImport.discover.noMatches": [
@@ -44960,7 +44960,7 @@
   "web.admin.historyImport.discover.siloUser": [
     {
       "type": 0,
-      "value": "Silo kullanıcısı"
+      "value": "WeFlix kullanıcısı"
     }
   ],
   "web.admin.historyImport.discover.start": [
@@ -45128,7 +45128,7 @@
   "web.admin.historyImport.mappings.column.siloUser": [
     {
       "type": 0,
-      "value": "Silo kullanıcısı"
+      "value": "WeFlix kullanıcısı"
     }
   ],
   "web.admin.historyImport.mappings.column.sourceUser": [
@@ -45284,7 +45284,7 @@
   "web.admin.historyImport.page.subtitle": [
     {
       "type": 0,
-      "value": "Harici sunuculardaki izleme geçmişini Silo kullanıcı profillerine aktarın."
+      "value": "Harici sunuculardaki izleme geçmişini WeFlix kullanıcı profillerine aktarın."
     }
   ],
   "web.admin.historyImport.page.title": [
@@ -45302,7 +45302,7 @@
   "web.admin.historyImport.plexLimits.intro": [
     {
       "type": 0,
-      "value": "Silo bu sunucunun oynatma geçmişini okur; bu geçmiş, her kişinin sonuna kadar oynattığı her içeriği ve ne zaman oynattığını kaydeder. Silo başka hiçbir şeyi göremez, bu nedenle şunlar içe aktarılmaz:"
+      "value": "WeFlix bu sunucunun oynatma geçmişini okur; bu geçmiş, her kişinin sonuna kadar oynattığı her içeriği ve ne zaman oynattığını kaydeder. WeFlix başka hiçbir şeyi göremez, bu nedenle şunlar içe aktarılmaz:"
     }
   ],
   "web.admin.historyImport.plexLimits.markedWatched": [
@@ -46180,7 +46180,7 @@
   "web.admin.historyImport.tokenDialog.apiKeyIntro": [
     {
       "type": 0,
-      "value": "Bu anahtar, sunucudaki kullanıcıları keşfetmek ve izleme geçmişlerini Silo’ya aktarmak için kullanılır."
+      "value": "Bu anahtar, sunucudaki kullanıcıları keşfetmek ve izleme geçmişlerini WeFlix’ya aktarmak için kullanılır."
     }
   ],
   "web.admin.historyImport.tokenDialog.email": [
@@ -46396,7 +46396,7 @@
   "web.admin.homeRows.more.restoreHelp": [
     {
       "type": 0,
-      "value": "Bu sayfada Silo’nun başlangıçtaki satırlarını geri getirin."
+      "value": "Bu sayfada WeFlix’nun başlangıçtaki satırlarını geri getirin."
     }
   ],
   "web.admin.homeRows.more.select": [
@@ -46726,7 +46726,7 @@
     },
     {
       "type": 0,
-      "value": ": geri yüklenmiş olabilir, ancak Silo bunu doğrulayamadı. Kontrol etmek için sayfayı yeniden yükleyin."
+      "value": ": geri yüklenmiş olabilir, ancak WeFlix bunu doğrulayamadı. Kontrol etmek için sayfayı yeniden yükleyin."
     }
   ],
   "web.admin.homeRows.row.cantCopyToLibraries": [
@@ -48570,19 +48570,19 @@
   "web.admin.insights.devices.protocol.silo": [
     {
       "type": 0,
-      "value": "Silo uygulamaları"
+      "value": "WeFlix uygulamaları"
     }
   ],
   "web.admin.insights.devices.protocol.subtitle": [
     {
       "type": 0,
-      "value": "Silo’nun kendi uygulamalarından ve Jellyfin uyumluluğu üzerinden bağlanan uygulamalardan gelen oturumlar"
+      "value": "WeFlix’nun kendi uygulamalarından ve Jellyfin uyumluluğu üzerinden bağlanan uygulamalardan gelen oturumlar"
     }
   ],
   "web.admin.insights.devices.protocol.title": [
     {
       "type": 0,
-      "value": "Silo uygulamaları ve Jellyfin uygulamaları"
+      "value": "WeFlix uygulamaları ve Jellyfin uygulamaları"
     }
   ],
   "web.admin.insights.devices.protocol.total": [
@@ -50566,7 +50566,7 @@
   "web.admin.issues.settings.general.destinationDescription": [
     {
       "type": 0,
-      "value": "Silo her sorunu her zaman saklar. Bağlı bir takip sistemi de bir kopya alır ve durum değişikliklerini eşitler."
+      "value": "WeFlix her sorunu her zaman saklar. Bağlı bir takip sistemi de bir kopya alır ve durum değişikliklerini eşitler."
     }
   ],
   "web.admin.issues.settings.general.enabled": [
@@ -50590,7 +50590,7 @@
   "web.admin.issues.settings.general.siloOnly": [
     {
       "type": 0,
-      "value": "Yalnızca Silo"
+      "value": "Yalnızca WeFlix"
     }
   ],
   "web.admin.issues.settings.loadFailed": [
@@ -51384,7 +51384,7 @@
     },
     {
       "type": 0,
-      "value": " sistemine gönderilen sorunların eşitlemesi durur. Mevcut sorunlar Silo’da ve takip sisteminde kalır."
+      "value": " sistemine gönderilen sorunların eşitlemesi durur. Mevcut sorunlar WeFlix’da ve takip sisteminde kalır."
     }
   ],
   "web.admin.issues.trackers.deleteConfirm.title": [
@@ -51588,7 +51588,7 @@
   "web.admin.issues.trackers.empty": [
     {
       "type": 0,
-      "value": "Henüz takip sistemi yok. Sorunlar Silo’da kalır."
+      "value": "Henüz takip sistemi yok. Sorunlar WeFlix’da kalır."
     }
   ],
   "web.admin.issues.trackers.label": [
@@ -53242,7 +53242,7 @@
   "web.admin.libraries.toast.ignoredDescription": [
     {
       "type": 0,
-      "value": "Silo bu öğeyi tekrar eşleştirmeye çalışmayacak. “Yok sayılanlar” görünümünden geri yükleyebilirsiniz."
+      "value": "WeFlix bu öğeyi tekrar eşleştirmeye çalışmayacak. “Yok sayılanlar” görünümünden geri yükleyebilirsiniz."
     }
   ],
   "web.admin.libraries.toast.importFailed": [
@@ -53458,7 +53458,7 @@
   "web.admin.libraries.toast.restoredDescription": [
     {
       "type": 0,
-      "value": "Öğe yeniden eşleşmemiş öğeler listesinde ve Silo onu tekrar eşleştirmeye çalışacak."
+      "value": "Öğe yeniden eşleşmemiş öğeler listesinde ve WeFlix onu tekrar eşleştirmeye çalışacak."
     }
   ],
   "web.admin.libraries.toast.rootOverrideRemoveFailed": [
@@ -53564,7 +53564,7 @@
   "web.admin.libraries.unmatched.ignoreTitle": [
     {
       "type": 0,
-      "value": "Bu öğeyi bilerek eşleştirilmemiş olarak işaretle: Silo eşleştirmeyi denemeyi bırakır ve öğeyi “Yok sayılanlar” görünümüne taşır"
+      "value": "Bu öğeyi bilerek eşleştirilmemiş olarak işaretle: WeFlix eşleştirmeyi denemeyi bırakır ve öğeyi “Yok sayılanlar” görünümüne taşır"
     }
   ],
   "web.admin.libraries.unmatched.restore": [
@@ -53586,7 +53586,7 @@
   "web.admin.libraries.unmatched.restoreTitle": [
     {
       "type": 0,
-      "value": "Silo’nun tekrar eşleştirmeyi denemesi için bu öğeyi eşleşmemiş öğeler listesine geri koy"
+      "value": "WeFlix’nun tekrar eşleştirmeyi denemesi için bu öğeyi eşleşmemiş öğeler listesine geri koy"
     }
   ],
   "web.admin.libraries.unmatched.searchAwaiting": [
@@ -57050,13 +57050,13 @@
   "web.admin.nodes.process.residentLabel": [
     {
       "type": 0,
-      "value": "Silo süreci RAM"
+      "value": "WeFlix süreci RAM"
     }
   ],
   "web.admin.nodes.process.residentTitle": [
     {
       "type": 0,
-      "value": "Bu Silo işleminin yerleşik belleği; yerel ayırmalar ve paylaşılan eşlemeler dahildir. Alt işlem belleği ayrıdır; Go yığınını çıkarmak tam yerel belleği vermez."
+      "value": "Bu WeFlix işleminin yerleşik belleği; yerel ayırmalar ve paylaşılan eşlemeler dahildir. Alt işlem belleği ayrıdır; Go yığınını çıkarmak tam yerel belleği vermez."
     }
   ],
   "web.admin.nodes.process.unmeasured": [
@@ -57850,7 +57850,7 @@
   "web.admin.plugins.catalog.groupSilo": [
     {
       "type": 0,
-      "value": "Silo yapımı"
+      "value": "WeFlix yapımı"
     }
   ],
   "web.admin.plugins.catalog.noMatches": [
@@ -57868,7 +57868,7 @@
   "web.admin.plugins.communityCatalog.description": [
     {
       "type": 0,
-      "value": "Silo bakımcıları tarafından, açıklandığı gibi çalışması ve belgelenen kullanımları için güvenli olması açısından incelenmiştir. Bu eklentilerin bakımını ve desteğini topluluk katkıcıları sağlamaya devam eder."
+      "value": "WeFlix bakımcıları tarafından, açıklandığı gibi çalışması ve belgelenen kullanımları için güvenli olması açısından incelenmiştir. Bu eklentilerin bakımını ve desteğini topluluk katkıcıları sağlamaya devam eder."
     }
   ],
   "web.admin.plugins.communityCatalog.hideConfirm": [
@@ -58067,7 +58067,7 @@
   "web.admin.plugins.detail.catalogErrorDescription": [
     {
       "type": 0,
-      "value": "Bu eklenti yüklü değil ve Silo, eklentiyi aramak için kataloğu okuyamadı."
+      "value": "Bu eklenti yüklü değil ve WeFlix, eklentiyi aramak için kataloğu okuyamadı."
     }
   ],
   "web.admin.plugins.detail.catalogErrorTitle": [
@@ -58091,7 +58091,7 @@
   "web.admin.plugins.detail.installationsErrorDescription": [
     {
       "type": 0,
-      "value": "Silo yüklü eklentileri okuyamadı. Birazdan tekrar deneyin."
+      "value": "WeFlix yüklü eklentileri okuyamadı. Birazdan tekrar deneyin."
     }
   ],
   "web.admin.plugins.detail.installationsErrorTitle": [
@@ -58177,7 +58177,7 @@
   "web.admin.plugins.detail.notFoundDescription": [
     {
       "type": 0,
-      "value": "Bu eklenti yüklü değil ve Silo’nun görebildiği hiçbir katalogda yok."
+      "value": "Bu eklenti yüklü değil ve WeFlix’nun görebildiği hiçbir katalogda yok."
     }
   ],
   "web.admin.plugins.detail.notFoundTitle": [
@@ -58217,7 +58217,7 @@
     },
     {
       "type": 0,
-      "value": " Onaylı topluluk eklentileri kapalı olduğundan Silo, "
+      "value": " Onaylı topluluk eklentileri kapalı olduğundan WeFlix, "
     },
     {
       "type": 1,
@@ -58297,7 +58297,7 @@
     },
     {
       "type": 0,
-      "value": " deposu devre dışı olduğundan Silo, "
+      "value": " deposu devre dışı olduğundan WeFlix, "
     },
     {
       "type": 1,
@@ -58369,7 +58369,7 @@
     },
     {
       "type": 0,
-      "value": " Eklentinin deposu devre dışı olduğundan Silo, "
+      "value": " Eklentinin deposu devre dışı olduğundan WeFlix, "
     },
     {
       "type": 1,
@@ -58487,7 +58487,7 @@
             },
             {
               "type": 0,
-              "value": " Silo eklentiyi "
+              "value": " WeFlix eklentiyi "
             },
             {
               "type": 1,
@@ -58517,7 +58517,7 @@
             },
             {
               "type": 0,
-              "value": " Silo eklentiyi "
+              "value": " WeFlix eklentiyi "
             },
             {
               "type": 1,
@@ -58557,7 +58557,7 @@
             },
             {
               "type": 0,
-              "value": " Silo eklentiyi "
+              "value": " WeFlix eklentiyi "
             },
             {
               "type": 1,
@@ -58595,7 +58595,7 @@
             },
             {
               "type": 0,
-              "value": " Silo eklentiyi "
+              "value": " WeFlix eklentiyi "
             },
             {
               "type": 1,
@@ -58643,7 +58643,7 @@
             },
             {
               "type": 0,
-              "value": " Silo eklentiyi "
+              "value": " WeFlix eklentiyi "
             },
             {
               "type": 1,
@@ -58673,7 +58673,7 @@
             },
             {
               "type": 0,
-              "value": " Silo eklentiyi "
+              "value": " WeFlix eklentiyi "
             },
             {
               "type": 1,
@@ -58707,7 +58707,7 @@
     },
     {
       "type": 0,
-      "value": " Silo, eklentiye bir sonraki ihtiyaç duyduğunda tekrar deneyecek."
+      "value": " WeFlix, eklentiye bir sonraki ihtiyaç duyduğunda tekrar deneyecek."
     }
   ],
   "web.admin.plugins.detail.tierNotice": [
@@ -58743,7 +58743,7 @@
   "web.admin.plugins.detail.uninstallDescription": [
     {
       "type": 0,
-      "value": "Silo eklentiyi durduracak, ardından kurulumunu, yapılandırmasını ve yüklü dosyalarını kaldıracak. Bu işlem geri alınamaz."
+      "value": "WeFlix eklentiyi durduracak, ardından kurulumunu, yapılandırmasını ve yüklü dosyalarını kaldıracak. Bu işlem geri alınamaz."
     }
   ],
   "web.admin.plugins.detail.uninstallMenu": [
@@ -58775,7 +58775,7 @@
       "children": [
         {
           "type": 0,
-          "value": "Silo, "
+          "value": "WeFlix, "
         },
         {
           "type": 1,
@@ -59323,7 +59323,7 @@
   "web.admin.plugins.page.subtitle": [
     {
       "type": 0,
-      "value": "Silo’ya meta veri kaynakları, oynatma işaretçileri, istek yönlendirme ve izleme eşitlemesi ekleyin."
+      "value": "WeFlix’ya meta veri kaynakları, oynatma işaretçileri, istek yönlendirme ve izleme eşitlemesi ekleyin."
     }
   ],
   "web.admin.plugins.page.title": [
@@ -59637,13 +59637,13 @@
   "web.admin.plugins.repositories.description": [
     {
       "type": 0,
-      "value": "Silo’nun eklentileri bulduğu yer."
+      "value": "WeFlix’nun eklentileri bulduğu yer."
     }
   ],
   "web.admin.plugins.repositories.dialogDescription": [
     {
       "type": 0,
-      "value": "Otomatik güncellemeler için bir Silo katalog dizini URL’si veya doğrudan bir GitHub, GitLab, Forgejo ya da Gitea eklenti deposu ekleyin."
+      "value": "Otomatik güncellemeler için bir WeFlix katalog dizini URL’si veya doğrudan bir GitHub, GitLab, Forgejo ya da Gitea eklenti deposu ekleyin."
     }
   ],
   "web.admin.plugins.repositories.disable": [
@@ -59689,7 +59689,7 @@
   "web.admin.plugins.repositories.forgeHint": [
     {
       "type": 0,
-      "value": "Silo; platform ikili dosyalarını (örneğin plugin-linux-amd64), checksums.txt dosyasını ve manifest.json dosyasını (sürüme ekli ya da depoda sürüm etiketinde) içeren sürümleri okur."
+      "value": "WeFlix; platform ikili dosyalarını (örneğin plugin-linux-amd64), checksums.txt dosyasını ve manifest.json dosyasını (sürüme ekli ya da depoda sürüm etiketinde) içeren sürümleri okur."
     }
   ],
   "web.admin.plugins.repositories.heading": [
@@ -59707,7 +59707,7 @@
   "web.admin.plugins.repositories.managed": [
     {
       "type": 0,
-      "value": "Silo tarafından yönetiliyor"
+      "value": "WeFlix tarafından yönetiliyor"
     }
   ],
   "web.admin.plugins.repositories.name": [
@@ -59977,7 +59977,7 @@
   "web.admin.plugins.source.approvedCommunityNotice": [
     {
       "type": 0,
-      "value": "Silo bakımcıları tarafından açıklandığı gibi çalıştığı ve belgelenen kullanım için güvenli olduğu doğrulanmak üzere incelendi. Eklentinin bakımını ve desteğini Silo projesi değil, geliştiricisi sağlar."
+      "value": "WeFlix bakımcıları tarafından açıklandığı gibi çalıştığı ve belgelenen kullanım için güvenli olduğu doğrulanmak üzere incelendi. Eklentinin bakımını ve desteğini WeFlix projesi değil, geliştiricisi sağlar."
     }
   ],
   "web.admin.plugins.source.external": [
@@ -59989,13 +59989,13 @@
   "web.admin.plugins.source.externalNotice": [
     {
       "type": 0,
-      "value": "Silo bu eklentiyi incelemedi. Eklenti, sizin eklediğiniz bir depodan geliyor; bu yüzden yalnızca kaynağına güveniyorsanız çalıştırın."
+      "value": "WeFlix bu eklentiyi incelemedi. Eklenti, sizin eklediğiniz bir depodan geliyor; bu yüzden yalnızca kaynağına güveniyorsanız çalıştırın."
     }
   ],
   "web.admin.plugins.source.silo": [
     {
       "type": 0,
-      "value": "Silo bakımında"
+      "value": "WeFlix bakımında"
     }
   ],
   "web.admin.plugins.source.unverified": [
@@ -60007,7 +60007,7 @@
   "web.admin.plugins.source.unverifiedNotice": [
     {
       "type": 0,
-      "value": "Kataloglarınızın hiçbirine bağlı olmadığı için Silo bu eklentiyi doğrulayamaz veya güncellemelerini denetleyemez. Yalnızca kaynağına güveniyorsanız çalıştırın. Güncellemek için yeni sürümü yükleyin."
+      "value": "Kataloglarınızın hiçbirine bağlı olmadığı için WeFlix bu eklentiyi doğrulayamaz veya güncellemelerini denetleyemez. Yalnızca kaynağına güveniyorsanız çalıştırın. Güncellemek için yeni sürümü yükleyin."
     }
   ],
   "web.admin.plugins.status.missing": [
@@ -60461,7 +60461,7 @@
   "web.admin.recommendations.external.skipNoLock": [
     {
       "type": 0,
-      "value": "Silo’nun karşılaştırma yapacağı kitaplık vektörleri olması için önce “Gömmeler” işini çalıştırın."
+      "value": "WeFlix’nun karşılaştırma yapacağı kitaplık vektörleri olması için önce “Gömmeler” işini çalıştırın."
     }
   ],
   "web.admin.recommendations.external.skipNoProvider": [
@@ -60903,7 +60903,7 @@
   "web.admin.recommendations.lock.body": [
     {
       "type": 0,
-      "value": "Silo, depolanan tüm gömmelerin uyumlu kalması için kullandığı ilk gömme modeline kilitlenir."
+      "value": "WeFlix, depolanan tüm gömmelerin uyumlu kalması için kullandığı ilk gömme modeline kilitlenir."
     }
   ],
   "web.admin.recommendations.lock.model": [
@@ -62711,7 +62711,7 @@
   "web.admin.requests.discoverPage.notice.default": [
     {
       "type": 0,
-      "value": "Bu, varsayılan düzendir; siz değiştirene kadar Silo’nun varsayılanlarını izler."
+      "value": "Bu, varsayılan düzendir; siz değiştirene kadar WeFlix’nun varsayılanlarını izler."
     }
   ],
   "web.admin.requests.discoverPage.notice.full": [
@@ -62793,13 +62793,13 @@
   "web.admin.requests.discoverPage.restore.description": [
     {
       "type": 0,
-      "value": "Herkesin Keşfet sayfası, Silo’nun başlangıçtaki satırlarına geri döner."
+      "value": "Herkesin Keşfet sayfası, WeFlix’nun başlangıçtaki satırlarına geri döner."
     }
   ],
   "web.admin.requests.discoverPage.restore.followsDefaults": [
     {
       "type": 0,
-      "value": "Siz değiştirene kadar sayfa yeniden Silo’nun varsayılanlarını izler."
+      "value": "Siz değiştirene kadar sayfa yeniden WeFlix’nun varsayılanlarını izler."
     }
   ],
   "web.admin.requests.discoverPage.restore.title": [
@@ -63971,7 +63971,7 @@
   "web.admin.requests.rowDialog.tmdbListLinkHelp": [
     {
       "type": 0,
-      "value": "themoviedb.org sitesinden herkese açık bir liste yapıştırın. Silo listeyi yaklaşık 12 saatte bir yeniden okur."
+      "value": "themoviedb.org sitesinden herkese açık bir liste yapıştırın. WeFlix listeyi yaklaşık 12 saatte bir yeniden okur."
     }
   ],
   "web.admin.requests.target.failed": [
@@ -64705,7 +64705,7 @@
   "web.admin.sessions.playback.toast.pauseFallback": [
     {
       "type": 0,
-      "value": "Duraklatma komutu oynatıcıya doğrudan ulaşamadı. Bunun yerine Silo oturumu kısa süre içinde sonlandıracak."
+      "value": "Duraklatma komutu oynatıcıya doğrudan ulaşamadı. Bunun yerine WeFlix oturumu kısa süre içinde sonlandıracak."
     }
   ],
   "web.admin.sessions.playback.toast.pauseSent": [
@@ -64755,7 +64755,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Önceki duraklatma isteğiniz zaten kabul edildi. Silo oynatıcıya ulaşamadı ve oturumu sonlandırmak üzere zamanladı. Yeni bir komut göndermek için tekrar Duraklat’ı seçin."
+              "value": "Önceki duraklatma isteğiniz zaten kabul edildi. WeFlix oynatıcıya ulaşamadı ve oturumu sonlandırmak üzere zamanladı. Yeni bir komut göndermek için tekrar Duraklat’ı seçin."
             }
           ]
         },
@@ -64763,7 +64763,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Önceki sürdürme isteğiniz zaten kabul edildi. Silo oynatıcıya ulaşamadı ve oturumu sonlandırmak üzere zamanladı. Yeni bir komut göndermek için tekrar Sürdür’ü seçin."
+              "value": "Önceki sürdürme isteğiniz zaten kabul edildi. WeFlix oynatıcıya ulaşamadı ve oturumu sonlandırmak üzere zamanladı. Yeni bir komut göndermek için tekrar Sürdür’ü seçin."
             }
           ]
         },
@@ -64771,7 +64771,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Önceki durdurma isteğiniz zaten kabul edildi. Silo oynatıcıya ulaşamadı ve oturumu sonlandırmak üzere zamanladı. Yeni bir komut göndermek için tekrar Durdur’u seçin."
+              "value": "Önceki durdurma isteğiniz zaten kabul edildi. WeFlix oynatıcıya ulaşamadı ve oturumu sonlandırmak üzere zamanladı. Yeni bir komut göndermek için tekrar Durdur’u seçin."
             }
           ]
         }
@@ -64781,7 +64781,7 @@
   "web.admin.sessions.playback.toast.resumeFallback": [
     {
       "type": 0,
-      "value": "Sürdürme komutu oynatıcıya doğrudan ulaşamadı. Bunun yerine Silo oturumu kısa süre içinde sonlandıracak."
+      "value": "Sürdürme komutu oynatıcıya doğrudan ulaşamadı. Bunun yerine WeFlix oturumu kısa süre içinde sonlandıracak."
     }
   ],
   "web.admin.sessions.playback.toast.resumeSent": [
@@ -64793,7 +64793,7 @@
   "web.admin.sessions.playback.toast.stopFallback": [
     {
       "type": 0,
-      "value": "Durdurma komutu oynatıcıya doğrudan ulaşamadı. Bunun yerine Silo oturumu kısa süre içinde sonlandıracak."
+      "value": "Durdurma komutu oynatıcıya doğrudan ulaşamadı. Bunun yerine WeFlix oturumu kısa süre içinde sonlandıracak."
     }
   ],
   "web.admin.sessions.playback.toast.stopSent": [
@@ -64805,7 +64805,7 @@
   "web.admin.sessions.playback.toast.terminateFallback": [
     {
       "type": 0,
-      "value": "Sonlandırma komutu oynatıcıya doğrudan ulaşamadı. Bunun yerine Silo oturumu kısa süre içinde sonlandıracak."
+      "value": "Sonlandırma komutu oynatıcıya doğrudan ulaşamadı. Bunun yerine WeFlix oturumu kısa süre içinde sonlandıracak."
     }
   ],
   "web.admin.sessions.playback.toast.terminateReceipt": [
@@ -65047,7 +65047,7 @@
   "web.admin.settings.ai.chatgptConnection.deadline": [
     {
       "type": 0,
-      "value": "On dakika içinde tamamlayın. Silo, bağlanan hesabın kimlik bilgilerini sunucunuzda güvenli bir şekilde saklar."
+      "value": "On dakika içinde tamamlayın. WeFlix, bağlanan hesabın kimlik bilgilerini sunucunuzda güvenli bir şekilde saklar."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.dialogDescription": [
@@ -65103,7 +65103,7 @@
   "web.admin.settings.ai.chatgptConnection.disconnectedLocally": [
     {
       "type": 0,
-      "value": "Silo’dan kaldırıldı ancak ChatGPT bağlantının kesildiğini doğrulayamadı. Erişimi oradan kaldırmak için ChatGPT kullanım ayarlarını kontrol edin."
+      "value": "WeFlix’dan kaldırıldı ancak ChatGPT bağlantının kesildiğini doğrulayamadı. Erişimi oradan kaldırmak için ChatGPT kullanım ayarlarını kontrol edin."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.gotIt": [
@@ -65195,7 +65195,7 @@
   "web.admin.settings.ai.chatgptConnection.step1": [
     {
       "type": 0,
-      "value": "ChatGPT’yi açın ve Silo’nun planınızı kullanmasına izin verin."
+      "value": "ChatGPT’yi açın ve WeFlix’nun planınızı kullanmasına izin verin."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.step2": [
@@ -65235,7 +65235,7 @@
   "web.admin.settings.ai.chatgptConnection.welcomeDescription": [
     {
       "type": 0,
-      "value": "Silo’daki uygun metin yapay zekâ istekleri ChatGPT planınızı kullanır. Silo’nun erişimini ve kullanım sınırlarını ChatGPT ayarlarından yönetebilirsiniz."
+      "value": "WeFlix’daki uygun metin yapay zekâ istekleri ChatGPT planınızı kullanır. WeFlix’nun erişimini ve kullanım sınırlarını ChatGPT ayarlarından yönetebilirsiniz."
     }
   ],
   "web.admin.settings.ai.chatgptConnection.welcomeTitle": [
@@ -65659,7 +65659,7 @@
   "web.admin.settings.ai.providers.baseUrlLocal": [
     {
       "type": 0,
-      "value": "Silo’nun erişebileceği bir URL kullanın. Docker’da localhost, Silo kapsayıcısının kendisini ifade eder."
+      "value": "WeFlix’nun erişebileceği bir URL kullanın. Docker’da localhost, WeFlix kapsayıcısının kendisini ifade eder."
     }
   ],
   "web.admin.settings.ai.providers.baseUrlProxy": [
@@ -66715,7 +66715,7 @@
   "web.admin.settings.appearance.restoreDialog.description": [
     {
       "type": 0,
-      "value": "Sunucu genelindeki rozet varsayılanlarını Silo’nun yerleşik ayarlarına sıfırlar. Ana rozet anahtarınız değişmeden kalır ve siz kaydedene kadar hiçbir şey uygulanmaz."
+      "value": "Sunucu genelindeki rozet varsayılanlarını WeFlix’nun yerleşik ayarlarına sıfırlar. Ana rozet anahtarınız değişmeden kalır ve siz kaydedene kadar hiçbir şey uygulanmaz."
     }
   ],
   "web.admin.settings.appearance.restoreDialog.title": [
@@ -66913,7 +66913,7 @@
   "web.admin.settings.compatibilityProxies.advanced.webDirDescription": [
     {
       "type": 0,
-      "value": "Varsayılan, Silo’nun yönettiği klasördür."
+      "value": "Varsayılan, WeFlix’nun yönettiği klasördür."
     }
   ],
   "web.admin.settings.compatibilityProxies.advanced.webVersion": [
@@ -67523,7 +67523,7 @@
   "web.admin.settings.email.mailServerDescription": [
     {
       "type": 0,
-      "value": "Silo davetleri, parola sıfırlamalarını ve bildirim e-postalarını bu sunucu üzerinden gönderir."
+      "value": "WeFlix davetleri, parola sıfırlamalarını ve bildirim e-postalarını bu sunucu üzerinden gönderir."
     }
   ],
   "web.admin.settings.email.password": [
@@ -67691,7 +67691,7 @@
   "web.admin.settings.general.network.lanDiscovery.description": [
     {
       "type": 0,
-      "value": "Aynı ağdaki Silo uygulamalarının bu sunucuyu otomatik olarak bulmasını sağlar. Multicast ağı gerektirir (Docker’da varsayılan bridge yerine host modunu kullanın)."
+      "value": "Aynı ağdaki WeFlix uygulamalarının bu sunucuyu otomatik olarak bulmasını sağlar. Multicast ağı gerektirir (Docker’da varsayılan bridge yerine host modunu kullanın)."
     }
   ],
   "web.admin.settings.general.network.lanDiscovery.label": [
@@ -67715,7 +67715,7 @@
   "web.admin.settings.general.network.publicUrl.description": [
     {
       "type": 0,
-      "value": "Silo’ya erişmek için kullanılan HTTPS adresi. WebSocket bağlantıları, oturum açma yönlendirmeleri ve e-posta bağlantıları için gereklidir."
+      "value": "WeFlix’ya erişmek için kullanılan HTTPS adresi. WebSocket bağlantıları, oturum açma yönlendirmeleri ve e-posta bağlantıları için gereklidir."
     }
   ],
   "web.admin.settings.general.network.publicUrl.label": [
@@ -68285,7 +68285,7 @@
   "web.admin.settings.invitations.create.emailOptionBody": [
     {
       "type": 0,
-      "value": "Silo bağlantıyı e-postayla gönderir. Siz de kopyalayabilirsiniz."
+      "value": "WeFlix bağlantıyı e-postayla gönderir. Siz de kopyalayabilirsiniz."
     }
   ],
   "web.admin.settings.invitations.create.emailOptionUnavailable": [
@@ -69237,7 +69237,7 @@
   "web.admin.settings.lib.externalSignIn.checkStatus.unavailable": [
     {
       "type": 0,
-      "value": "Sağlayıcıya ulaşılamadı; Silo bir sonraki yenilemede tekrar deneyecek"
+      "value": "Sağlayıcıya ulaşılamadı; WeFlix bir sonraki yenilemede tekrar deneyecek"
     }
   ],
   "web.admin.settings.lib.externalSignIn.checkStatus.unsupported": [
@@ -69285,7 +69285,7 @@
   "web.admin.settings.lib.externalSignIn.problem.identityLinkedElsewhere": [
     {
       "type": 0,
-      "value": "Bu sağlayıcı hesabı zaten başka bir Silo hesabına bağlı. Önce oradaki bağlantıyı kaldırın."
+      "value": "Bu sağlayıcı hesabı zaten başka bir WeFlix hesabına bağlı. Önce oradaki bağlantıyı kaldırın."
     }
   ],
   "web.admin.settings.lib.externalSignIn.problem.lastSignInMethod": [
@@ -69427,7 +69427,7 @@
   "web.admin.settings.libraryMetadata.scanning.imageWorkers.description": [
     {
       "type": 0,
-      "value": "Silo’nun aynı anda kaç kapak görselini kodladığı. 0, CPU çekirdeği başına bir tane kullanır."
+      "value": "WeFlix’nun aynı anda kaç kapak görselini kodladığı. 0, CPU çekirdeği başına bir tane kullanır."
     }
   ],
   "web.admin.settings.libraryMetadata.scanning.imageWorkers.label": [
@@ -69451,7 +69451,7 @@
   "web.admin.settings.libraryMetadata.scanning.matcherWorkers.description": [
     {
       "type": 0,
-      "value": "Silo’nun aynı anda meta veri sağlayıcılarıyla eşleştirdiği öğe sayısı."
+      "value": "WeFlix’nun aynı anda meta veri sağlayıcılarıyla eşleştirdiği öğe sayısı."
     }
   ],
   "web.admin.settings.libraryMetadata.scanning.matcherWorkers.label": [
@@ -69493,7 +69493,7 @@
   "web.admin.settings.libraryMetadata.scanning.scannerWorkers.description": [
     {
       "type": 0,
-      "value": "Silo’nun aynı anda kaç dosya okuduğu."
+      "value": "WeFlix’nun aynı anda kaç dosya okuduğu."
     }
   ],
   "web.admin.settings.libraryMetadata.scanning.scannerWorkers.label": [
@@ -69833,7 +69833,7 @@
   "web.admin.settings.markers.provider.priorityDescription": [
     {
       "type": 0,
-      "value": "Silo en yüksek güvene sahip işaretçiyi kullanır. İki sağlayıcı eşit güvene sahipse daha düşük numarayı tercih eder."
+      "value": "WeFlix en yüksek güvene sahip işaretçiyi kullanır. İki sağlayıcı eşit güvene sahipse daha düşük numarayı tercih eder."
     }
   ],
   "web.admin.settings.markers.provider.priorityInvalid": [
@@ -71003,7 +71003,7 @@
   "web.admin.settings.network.direct.stunServers.description": [
     {
       "type": 0,
-      "value": "Silo’ya genel adresini bildiren en fazla 8 sunucu; hiç sunucu yoksa Silo varsayılanlarını kullanır."
+      "value": "WeFlix’ya genel adresini bildiren en fazla 8 sunucu; hiç sunucu yoksa WeFlix varsayılanlarını kullanır."
     }
   ],
   "web.admin.settings.network.direct.stunServers.label": [
@@ -71227,7 +71227,7 @@
     },
     {
       "type": 0,
-      "value": " ağınız üzerinden Silo’ya erişin."
+      "value": " ağınız üzerinden WeFlix’ya erişin."
     }
   ],
   "web.admin.settings.network.provider.noHosts": [
@@ -71443,7 +71443,7 @@
   "web.admin.settings.nodeRouting.presets.standard": [
     {
       "type": 0,
-      "value": "Silo varsayılanları"
+      "value": "WeFlix varsayılanları"
     }
   ],
   "web.admin.settings.nodeRouting.preview.apiOnly": [
@@ -71547,7 +71547,7 @@
   "web.admin.settings.notifications.deliveryDescription": [
     {
       "type": 0,
-      "value": "Silo’nun bildirimleri nereye göndereceğini seçin. Herhangi bir kanalı açmadan önce yapılandırabilirsiniz."
+      "value": "WeFlix’nun bildirimleri nereye göndereceğini seçin. Herhangi bir kanalı açmadan önce yapılandırabilirsiniz."
     }
   ],
   "web.admin.settings.notifications.digestHour": [
@@ -71749,7 +71749,7 @@
     },
     {
       "type": 0,
-      "value": " bırakın — Silo hiçbir zaman gateway sunucusuna bağlanmaz; yalnızca DM gönderir."
+      "value": " bırakın — WeFlix hiçbir zaman gateway sunucusuna bağlanmaz; yalnızca DM gönderir."
     }
   ],
   "web.admin.settings.notifications.discord.guideCreate": [
@@ -72099,7 +72099,7 @@
     },
     {
       "type": 0,
-      "value": " sayfasında kurulum yapana kadar Silo e-posta gönderemez."
+      "value": " sayfasında kurulum yapana kadar WeFlix e-posta gönderemez."
     }
   ],
   "web.admin.settings.notifications.email.mailReady": [
@@ -72281,19 +72281,19 @@
   "web.admin.settings.notifications.relay.description": [
     {
       "type": 0,
-      "value": "Silo’nun aktarıcısı üzerinden iOS ve Android uygulamalarına anlık bildirimler (APNs ve FCM)."
+      "value": "WeFlix’nun aktarıcısı üzerinden iOS ve Android uygulamalarına anlık bildirimler (APNs ve FCM)."
     }
   ],
   "web.admin.settings.notifications.relay.expirationUnknown": [
     {
       "type": 0,
-      "value": "Kimlik bilgisinin geçerlilik süresi bilinmiyor. Silo otomatik olarak yeniler."
+      "value": "Kimlik bilgisinin geçerlilik süresi bilinmiyor. WeFlix otomatik olarak yeniler."
     }
   ],
   "web.admin.settings.notifications.relay.expired": [
     {
       "type": 0,
-      "value": "Kimlik bilgisinin süresi doldu. Silo bir sonraki anlık bildirimden önce yeniler."
+      "value": "Kimlik bilgisinin süresi doldu. WeFlix bir sonraki anlık bildirimden önce yeniler."
     }
   ],
   "web.admin.settings.notifications.relay.expires": [
@@ -72307,7 +72307,7 @@
     },
     {
       "type": 0,
-      "value": ". Silo otomatik olarak yeniler."
+      "value": ". WeFlix otomatik olarak yeniler."
     }
   ],
   "web.admin.settings.notifications.relay.noCredential": [
@@ -72319,7 +72319,7 @@
   "web.admin.settings.notifications.relay.notRegistered": [
     {
       "type": 0,
-      "value": "Henüz kayıtlı değil. Silo ilk anlık bildirimde otomatik olarak kaydolur."
+      "value": "Henüz kayıtlı değil. WeFlix ilk anlık bildirimde otomatik olarak kaydolur."
     }
   ],
   "web.admin.settings.notifications.relay.ready": [
@@ -72533,7 +72533,7 @@
   "web.admin.settings.notifications.serverChannels.deleteDescription": [
     {
       "type": 0,
-      "value": "Silo artık bu kanala sunucu olayları göndermeyecek. Bu işlem geri alınamaz."
+      "value": "WeFlix artık bu kanala sunucu olayları göndermeyecek. Bu işlem geri alınamaz."
     }
   ],
   "web.admin.settings.notifications.serverChannels.deleteTitle": [
@@ -73249,7 +73249,7 @@
   "web.admin.settings.notifications.serverChannelsCard.mentionRequesterDescription": [
     {
       "type": 0,
-      "value": "Bağlı olmayan hesaplarda bunun yerine Silo kullanıcı adı gösterilir."
+      "value": "Bağlı olmayan hesaplarda bunun yerine WeFlix kullanıcı adı gösterilir."
     }
   ],
   "web.admin.settings.notifications.serverChannelsCard.title": [
@@ -73467,7 +73467,7 @@
   "web.admin.settings.playback.hwAccel.description": [
     {
       "type": 0,
-      "value": "“Otomatik” en iyi cihazı seçer. GPU kod dönüştürme başlatılamazsa Silo, yazılıma geri dönmeden önce CPU kod çözmeyle GPU kodlamayı dener."
+      "value": "“Otomatik” en iyi cihazı seçer. GPU kod dönüştürme başlatılamazsa WeFlix, yazılıma geri dönmeden önce CPU kod çözmeyle GPU kodlamayı dener."
     }
   ],
   "web.admin.settings.playback.hwAccel.detected": [
@@ -73549,7 +73549,7 @@
     },
     {
       "type": 0,
-      "value": " için Silo’nun Docker’da değil, doğrudan macOS’ta çalışması gerekir"
+      "value": " için WeFlix’nun Docker’da değil, doğrudan macOS’ta çalışması gerekir"
     }
   ],
   "web.admin.settings.playback.hwAccel.needsNativeMacNode": [
@@ -73729,7 +73729,7 @@
   "web.admin.settings.playback.markers.modeDescription": [
     {
       "type": 0,
-      "value": "Çevrimiçi işaretçiler önceliklidir — çevrimiçi bir giriş veya jenerik işaretçisi zaten kayıtlıysa Silo yerel algılamayı atlar. Yerel algılama CPU kullanır."
+      "value": "Çevrimiçi işaretçiler önceliklidir — çevrimiçi bir giriş veya jenerik işaretçisi zaten kayıtlıysa WeFlix yerel algılamayı atlar. Yerel algılama CPU kullanır."
     }
   ],
   "web.admin.settings.playback.markers.modeLocal": [
@@ -73765,7 +73765,7 @@
   "web.admin.settings.playback.markers.onlineStorageStored": [
     {
       "type": 0,
-      "value": "Silo, TheIntroDB gibi etkin sağlayıcılardan gelen işaretçileri kaydeder. “Çevrimiçi işaretçileri eşitle” görevi, varsayılan olarak her gün 03:00’te (sunucu saati) eksik işaretçileri alır ve kayıtlı işaretçileri yeniler."
+      "value": "WeFlix, TheIntroDB gibi etkin sağlayıcılardan gelen işaretçileri kaydeder. “Çevrimiçi işaretçileri eşitle” görevi, varsayılan olarak her gün 03:00’te (sunucu saati) eksik işaretçileri alır ve kayıtlı işaretçileri yeniler."
     }
   ],
   "web.admin.settings.playback.markers.providersLink": [
@@ -73801,7 +73801,7 @@
   "web.admin.settings.playback.pausedPlayback.timeoutDescription": [
     {
       "type": 0,
-      "value": "Akışları ve kod dönüştürme işlemlerini serbest bırakmak için Silo uygulamalarında duraklatılan video oturumlarını sonlandırır; oynatma aynı yerden devam eder. Birlikte izle, yayınlama veya sesli kitapları etkilemez. 0–1440 (0 bu ayarı kapatır)."
+      "value": "Akışları ve kod dönüştürme işlemlerini serbest bırakmak için WeFlix uygulamalarında duraklatılan video oturumlarını sonlandırır; oynatma aynı yerden devam eder. Birlikte izle, yayınlama veya sesli kitapları etkilemez. 0–1440 (0 bu ayarı kapatır)."
     }
   ],
   "web.admin.settings.playback.previews.chapterExecution": [
@@ -74197,7 +74197,7 @@
   "web.admin.settings.playback.transcoding.enabledDescription": [
     {
       "type": 0,
-      "value": "Kapalıyken Silo videoyu hiçbir zaman yeniden kodlamaz. Bir cihaz gerektirdiğinde dosyaları yine de yeniden paketler ve sesi dönüştürür."
+      "value": "Kapalıyken WeFlix videoyu hiçbir zaman yeniden kodlamaz. Bir cihaz gerektirdiğinde dosyaları yine de yeniden paketler ve sesi dönüştürür."
     }
   ],
   "web.admin.settings.playback.transcoding.ffmpegPath": [
@@ -74547,7 +74547,7 @@
     },
     {
       "type": 0,
-      "value": " sağlayıcısını kapatır ve kayıtlı kimlik bilgilerini kaldırır. Kaydettikten sonra Silo bu sunucunun değişikliği uygulayıp uygulamadığını gösterir; diğer sunucular hâlâ eski ayarları kullanıyor olabilir."
+      "value": " sağlayıcısını kapatır ve kayıtlı kimlik bilgilerini kaldırır. Kaydettikten sonra WeFlix bu sunucunun değişikliği uygulayıp uygulamadığını gösterir; diğer sunucular hâlâ eski ayarları kullanıyor olabilir."
     }
   ],
   "web.admin.settings.providers.subtitles.clearTitle": [
@@ -74911,7 +74911,7 @@
   "web.admin.settings.redis.db.description": [
     {
       "type": 0,
-      "value": "URL’deki veritabanı numarasının yerine geçer. Redis’i paylaşan her Silo sunucusunun kendi numarası olmalıdır."
+      "value": "URL’deki veritabanı numarasının yerine geçer. Redis’i paylaşan her WeFlix sunucusunun kendi numarası olmalıdır."
     }
   ],
   "web.admin.settings.redis.db.label": [
@@ -77899,7 +77899,7 @@
   "web.admin.settings.requests.routing.standardDescription": [
     {
       "type": 0,
-      "value": "Silo’nun her istek için sunucuyu nasıl seçeceğini belirleyin. Değişiklikler hemen kaydedilir."
+      "value": "WeFlix’nun her istek için sunucuyu nasıl seçeceğini belirleyin. Değişiklikler hemen kaydedilir."
     }
   ],
   "web.admin.settings.requests.routingMode.advanced": [
@@ -78023,7 +78023,7 @@
     },
     {
       "type": 0,
-      "value": " Gelişmiş’e geçene veya bir sunucuyu kaldırana kadar Silo, Gelişmiş kurallarınızı kullanır."
+      "value": " Gelişmiş’e geçene veya bir sunucuyu kaldırana kadar WeFlix, Gelişmiş kurallarınızı kullanır."
     }
   ],
   "web.admin.settings.requests.routingMode.standardDescription": [
@@ -78191,7 +78191,7 @@
   "web.admin.settings.requests.serverEditor.deleteDescription": [
     {
       "type": 0,
-      "value": "Silo bu sunucuya istek göndermeyi bırakır ve bunu paylaşan Autoscan bağlantıları bağlantı bilgilerini kaybeder."
+      "value": "WeFlix bu sunucuya istek göndermeyi bırakır ve bunu paylaşan Autoscan bağlantıları bağlantı bilgilerini kaybeder."
     }
   ],
   "web.admin.settings.requests.serverEditor.deleteDescriptionClearsFallback": [
@@ -78203,7 +78203,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo bu sunucuya istek göndermeyi bırakır ve paylaşılan Autoscan bağlantıları bağlantı bilgilerini kaybeder. Bu işlem diziler için “Diğer her şey” yolunu da temizler; başka bir sunucu ekleyene kadar eşleşmeyen istekler yönlendirilmez."
+              "value": "WeFlix bu sunucuya istek göndermeyi bırakır ve paylaşılan Autoscan bağlantıları bağlantı bilgilerini kaybeder. Bu işlem diziler için “Diğer her şey” yolunu da temizler; başka bir sunucu ekleyene kadar eşleşmeyen istekler yönlendirilmez."
             }
           ]
         },
@@ -78211,7 +78211,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Silo bu sunucuya istek göndermeyi bırakır ve paylaşılan Autoscan bağlantıları bağlantı bilgilerini kaybeder. Bu işlem filmler için “Diğer her şey” yolunu da temizler; başka bir sunucu ekleyene kadar eşleşmeyen istekler yönlendirilmez."
+              "value": "WeFlix bu sunucuya istek göndermeyi bırakır ve paylaşılan Autoscan bağlantıları bağlantı bilgilerini kaybeder. Bu işlem filmler için “Diğer her şey” yolunu da temizler; başka bir sunucu ekleyene kadar eşleşmeyen istekler yönlendirilmez."
             }
           ]
         }
@@ -78243,7 +78243,7 @@
   "web.admin.settings.requests.serverEditor.description": [
     {
       "type": 0,
-      "value": "Silo, yönlendirme ayarlarınıza göre onaylanan istekleri buraya gönderir."
+      "value": "WeFlix, yönlendirme ayarlarınıza göre onaylanan istekleri buraya gönderir."
     }
   ],
   "web.admin.settings.requests.serverEditor.detected": [
@@ -79613,7 +79613,7 @@
   "web.admin.settings.search.general.setting.siloPublicUrl": [
     {
       "type": 0,
-      "value": "Silo genel URL’si"
+      "value": "WeFlix genel URL’si"
     }
   ],
   "web.admin.settings.search.general.setting.trustedProxies": [
@@ -79847,7 +79847,7 @@
   "web.admin.settings.search.meili.index.description": [
     {
       "type": 0,
-      "value": "Yalnızca Silo sunucuları tek bir Meilisearch örneğini paylaştığında gerekir."
+      "value": "Yalnızca WeFlix sunucuları tek bir Meilisearch örneğini paylaştığında gerekir."
     }
   ],
   "web.admin.settings.search.meili.index.label": [
@@ -79895,7 +79895,7 @@
   "web.admin.settings.search.meili.semantic.enablingWarning": [
     {
       "type": 0,
-      "value": "Bunu etkinleştirmek dizin biçimini değiştirir. Kaydedip yeniden başlattıktan sonra Silo dizini otomatik olarak yeniden oluşturur. Yeniden oluşturma sırasında anahtar kelime araması kullanılabilir kalır."
+      "value": "Bunu etkinleştirmek dizin biçimini değiştirir. Kaydedip yeniden başlattıktan sonra WeFlix dizini otomatik olarak yeniden oluşturur. Yeniden oluşturma sırasında anahtar kelime araması kullanılabilir kalır."
     }
   ],
   "web.admin.settings.search.meili.semantic.label": [
@@ -80087,7 +80087,7 @@
   "web.admin.settings.search.notifications.setting.siloPushRelay": [
     {
       "type": 0,
-      "value": "Silo Push Relay"
+      "value": "WeFlix Push Relay"
     }
   ],
   "web.admin.settings.search.notifications.setting.webPush": [
@@ -80785,7 +80785,7 @@
   "web.admin.settings.search.signIn.description": [
     {
       "type": 0,
-      "value": "Silo parolaları ve kayıtlar, çoklu oturum açma ve ağ üzerinden oturum açma."
+      "value": "WeFlix parolaları ve kayıtlar, çoklu oturum açma ve ağ üzerinden oturum açma."
     }
   ],
   "web.admin.settings.search.signIn.label": [
@@ -80899,7 +80899,7 @@
   "web.admin.settings.search.signIn.setting.siloPasswords": [
     {
       "type": 0,
-      "value": "Silo parolaları"
+      "value": "WeFlix parolaları"
     }
   ],
   "web.admin.settings.search.signIn.setting.singleSignOn": [
@@ -82007,7 +82007,7 @@
   "web.admin.settings.signIn.groupMapping.fallbackDescription": [
     {
       "type": 0,
-      "value": "Aşağıdaki grupların hiçbirinde olmayan kişiler ve grupları yenileme token’ının geçerlilik süresi içinde Silo tarafından doğrulanamayan herkes için."
+      "value": "Aşağıdaki grupların hiçbirinde olmayan kişiler ve grupları yenileme token’ının geçerlilik süresi içinde WeFlix tarafından doğrulanamayan herkes için."
     }
   ],
   "web.admin.settings.signIn.groupMapping.fallbackLabel": [
@@ -82335,7 +82335,7 @@
     },
     {
       "type": 0,
-      "value": " kullanıcıları ilk oturum açışlarında bir Silo hesabı alır."
+      "value": " kullanıcıları ilk oturum açışlarında bir WeFlix hesabı alır."
     }
   ],
   "web.admin.settings.signIn.network.changeFailed": [
@@ -82397,7 +82397,7 @@
     },
     {
       "type": 0,
-      "value": " izinleriyle rol atayın: Silo yöneticisi için "
+      "value": " izinleriyle rol atayın: WeFlix yöneticisi için "
     },
     {
       "type": 8,
@@ -82425,7 +82425,7 @@
     },
     {
       "type": 0,
-      "value": ". Politikayı düzenleyebilen herkes kendini Silo yöneticisi yapabilir. Bir izni kaldırmak rolleri değiştirmez; bir yöneticinin rolünü düşürmek için "
+      "value": ". Politikayı düzenleyebilen herkes kendini WeFlix yöneticisi yapabilir. Bir izni kaldırmak rolleri değiştirmez; bir yöneticinin rolünü düşürmek için "
     },
     {
       "type": 8,
@@ -82611,7 +82611,7 @@
   "web.admin.settings.signIn.page.demoAccountDescription": [
     {
       "type": 0,
-      "value": "Herkese açık bir demoda tüm ziyaretçilerin oturum açtığı hesap. Demo modu açıkken bu hesabın adları ve Silo parolasıyla yapılan başarısız oturum açma denemeleri, aksi takdirde tüm ziyaretçilerin paylaşacağı ad başına sınıra dahil edilmez. Adres başına istek sınırları değişmez. Hiçbir hesap belirtmemek için boş bırakın."
+      "value": "Herkese açık bir demoda tüm ziyaretçilerin oturum açtığı hesap. Demo modu açıkken bu hesabın adları ve WeFlix parolasıyla yapılan başarısız oturum açma denemeleri, aksi takdirde tüm ziyaretçilerin paylaşacağı ad başına sınıra dahil edilmez. Adres başına istek sınırları değişmez. Hiçbir hesap belirtmemek için boş bırakın."
     }
   ],
   "web.admin.settings.signIn.page.demoAccountLabel": [
@@ -82643,7 +82643,7 @@
   "web.admin.settings.signIn.page.emailMatchDescription": [
     {
       "type": 0,
-      "value": "İlk oturum açmada, sağlayıcı e-postayı doğrulanmış olarak işaretlediğinde aynı e-postaya sahip mevcut Silo hesabına bağlanır. Yönetici, sahip ve acil durum hesapları hiçbir zaman eşleştirilmez."
+      "value": "İlk oturum açmada, sağlayıcı e-postayı doğrulanmış olarak işaretlediğinde aynı e-postaya sahip mevcut WeFlix hesabına bağlanır. Yönetici, sahip ve acil durum hesapları hiçbir zaman eşleştirilmez."
     }
   ],
   "web.admin.settings.signIn.page.emailMatchLabel": [
@@ -82655,13 +82655,13 @@
   "web.admin.settings.signIn.page.emailMatchWarning": [
     {
       "type": 0,
-      "value": "Sağlayıcınızda bir e-postayı kontrol eden herkes, o adresi ilk kaydeden veya ayarlayan Silo hesabını devralabilir (Silo e-postaları doğrulamaz). Eşleştirme, o hesabın her yerdeki oturumunu kapatır ve API anahtarlarını siler. Bunu yalnızca sağlayıcınız her e-postayı doğruluyorsa ve kişiler kendi e-postalarını değiştiremiyorsa açın."
+      "value": "Sağlayıcınızda bir e-postayı kontrol eden herkes, o adresi ilk kaydeden veya ayarlayan WeFlix hesabını devralabilir (WeFlix e-postaları doğrulamaz). Eşleştirme, o hesabın her yerdeki oturumunu kapatır ve API anahtarlarını siler. Bunu yalnızca sağlayıcınız her e-postayı doğruluyorsa ve kişiler kendi e-postalarını değiştiremiyorsa açın."
     }
   ],
   "web.admin.settings.signIn.page.externalUnavailable": [
     {
       "type": 0,
-      "value": "Bu sunucuda harici oturum açma kullanılamıyor. Kişiler yalnızca Silo parolalarıyla oturum açabilir."
+      "value": "Bu sunucuda harici oturum açma kullanılamıyor. Kişiler yalnızca WeFlix parolalarıyla oturum açabilir."
     }
   ],
   "web.admin.settings.signIn.page.loading": [
@@ -82807,7 +82807,7 @@
   "web.admin.settings.signIn.page.passwordsGroup": [
     {
       "type": 0,
-      "value": "Silo parolaları"
+      "value": "WeFlix parolaları"
     }
   ],
   "web.admin.settings.signIn.page.publicSignupsDescription": [
@@ -82947,7 +82947,7 @@
     },
     {
       "type": 0,
-      "value": " sağlayıcısı oturum açma sırasında bu e-posta adreslerinden birini doğruladığında Silo o kişiyi kendi hesabına bağlar."
+      "value": " sağlayıcısı oturum açma sırasında bu e-posta adreslerinden birini doğruladığında WeFlix o kişiyi kendi hesabına bağlar."
     }
   ],
   "web.admin.settings.signIn.passwordsOff.matchHeading": [
@@ -83097,7 +83097,7 @@
   "web.admin.settings.signIn.provider.autoProvision.description": [
     {
       "type": 0,
-      "value": "Bir kişi sağlayıcınız üzerinden ilk kez oturum açtığında otomatik olarak bir Silo hesabı oluşturur. Kapalıyken yalnızca zaten bağlı olan Silo hesapları oturum açabilir."
+      "value": "Bir kişi sağlayıcınız üzerinden ilk kez oturum açtığında otomatik olarak bir WeFlix hesabı oluşturur. Kapalıyken yalnızca zaten bağlı olan WeFlix hesapları oturum açabilir."
     }
   ],
   "web.admin.settings.signIn.provider.autoProvision.label": [
@@ -83151,7 +83151,7 @@
     },
     {
       "type": 0,
-      "value": " kullanan kişiler, sağlayıcıyı yeniden açana kadar oturum açamaz. Silo hesapları ve "
+      "value": " kullanan kişiler, sağlayıcıyı yeniden açana kadar oturum açamaz. WeFlix hesapları ve "
     },
     {
       "type": 1,
@@ -83173,7 +83173,7 @@
     },
     {
       "type": 0,
-      "value": " yeniden açılana kadar yalnızca acil durum yöneticileri oturum açabilir. Silo hesapları ve "
+      "value": " yeniden açılana kadar yalnızca acil durum yöneticileri oturum açabilir. WeFlix hesapları ve "
     },
     {
       "type": 1,
@@ -83201,7 +83201,7 @@
     },
     {
       "type": 0,
-      "value": " kapalı. Kişiler yalnızca Silo parolalarıyla oturum açabilir."
+      "value": " kapalı. Kişiler yalnızca WeFlix parolalarıyla oturum açabilir."
     }
   ],
   "web.admin.settings.signIn.provider.binding.turnedOffBreakGlass": [
@@ -83427,13 +83427,13 @@
     },
     {
       "type": 0,
-      "value": " açık. Yalnızca Silo parolalarıyla oturum açmak için kapatın."
+      "value": " açık. Yalnızca WeFlix parolalarıyla oturum açmak için kapatın."
     }
   ],
   "web.admin.settings.signIn.provider.none.description": [
     {
       "type": 0,
-      "value": "Hiçbir oturum açma sağlayıcısı açık değil; bu nedenle kişiler Silo parolalarıyla oturum açar. Kurmak için yukarıdan bir sağlayıcı seçin."
+      "value": "Hiçbir oturum açma sağlayıcısı açık değil; bu nedenle kişiler WeFlix parolalarıyla oturum açar. Kurmak için yukarıdan bir sağlayıcı seçin."
     }
   ],
   "web.admin.settings.signIn.provider.none.turnOffActive": [
@@ -83449,7 +83449,7 @@
   "web.admin.settings.signIn.provider.register.description": [
     {
       "type": 0,
-      "value": "Silo için gizli bir istemci oluşturun ve bu yönlendirme URI’sini istemciye ekleyin."
+      "value": "WeFlix için gizli bir istemci oluşturun ve bu yönlendirme URI’sini istemciye ekleyin."
     }
   ],
   "web.admin.settings.signIn.provider.register.postLogoutUri": [
@@ -83511,7 +83511,7 @@
   "web.admin.settings.signIn.provider.register.title": [
     {
       "type": 0,
-      "value": "Silo’yu sağlayıcınıza kaydedin"
+      "value": "WeFlix’yu sağlayıcınıza kaydedin"
     }
   ],
   "web.admin.settings.signIn.provider.slot.groupLabel": [
@@ -83571,7 +83571,7 @@
   "web.admin.settings.signIn.provider.slot.noneDetail": [
     {
       "type": 0,
-      "value": "Yalnızca Silo parolaları."
+      "value": "Yalnızca WeFlix parolaları."
     }
   ],
   "web.admin.settings.signIn.provider.slot.noneTitle": [
@@ -83693,7 +83693,7 @@
   "web.admin.settings.signIn.provider.test.lookUpNote": [
     {
       "type": 0,
-      "value": "Bir kişinin gruplarını ve Silo rolünü önizlemek için kullanıcı adını girin. Parola gerekmez."
+      "value": "Bir kişinin gruplarını ve WeFlix rolünü önizlemek için kullanıcı adını girin. Parola gerekmez."
     }
   ],
   "web.admin.settings.signIn.provider.test.run": [
@@ -83897,7 +83897,7 @@
   "web.admin.settings.storage.backendDescription": [
     {
       "type": 0,
-      "value": "Silo’nun görselleri, altyazıları ve diğer kitaplık dosyalarını sakladığı yer."
+      "value": "WeFlix’nun görselleri, altyazıları ve diğer kitaplık dosyalarını sakladığı yer."
     }
   ],
   "web.admin.settings.storage.backendLocal": [
@@ -83957,7 +83957,7 @@
   "web.admin.settings.storage.dialog.description": [
     {
       "type": 0,
-      "value": "Silo, geçiş yapmadan önce seçtiğiniz dosyaları doğrular ve kopyalar. Genel depolama değişirse kitaplık görsel bağlantıları yeniden başlatmanın ardından arka planda güncellenir. Eski depolamanız hiçbir zaman otomatik olarak silinmez."
+      "value": "WeFlix, geçiş yapmadan önce seçtiğiniz dosyaları doğrular ve kopyalar. Genel depolama değişirse kitaplık görsel bağlantıları yeniden başlatmanın ardından arka planda güncellenir. Eski depolamanız hiçbir zaman otomatik olarak silinmez."
     }
   ],
   "web.admin.settings.storage.dialog.localPath": [
@@ -84189,7 +84189,7 @@
   "web.admin.settings.storage.manualRestart.body": [
     {
       "type": 0,
-      "value": "Yeni depolama ayarlarınız kaydedildi, ancak Silo otomatik olarak yeniden başlatılamadı. Yeni depolamayı kullanmak için sunucuyu yeniden başlatın."
+      "value": "Yeni depolama ayarlarınız kaydedildi, ancak WeFlix otomatik olarak yeniden başlatılamadı. Yeni depolamayı kullanmak için sunucuyu yeniden başlatın."
     }
   ],
   "web.admin.settings.storage.manualRestart.title": [
@@ -84567,25 +84567,25 @@
   "web.admin.settings.storage.s3.locationChangePrivate": [
     {
       "type": 0,
-      "value": "Kaydettiğinizde bir depolama geçişi açılır. Sıfırdan başlayabilir veya profil avatarlarını, tanılama paketlerini ve katalog işi dosyalarını kopyalayabilirsiniz; Silo geçiş yapmadan önce her iki konumu da doğrular."
+      "value": "Kaydettiğinizde bir depolama geçişi açılır. Sıfırdan başlayabilir veya profil avatarlarını, tanılama paketlerini ve katalog işi dosyalarını kopyalayabilirsiniz; WeFlix geçiş yapmadan önce her iki konumu da doğrular."
     }
   ],
   "web.admin.settings.storage.s3.locationChangeS3": [
     {
       "type": 0,
-      "value": "Kaydettiğinizde bir depolama geçişi açılır. Sıfırdan başlayabilir veya mevcut S3 konumunuzdaki dosyaları kopyalayabilirsiniz; Silo geçiş yapmadan önce her iki konumu da doğrular."
+      "value": "Kaydettiğinizde bir depolama geçişi açılır. Sıfırdan başlayabilir veya mevcut S3 konumunuzdaki dosyaları kopyalayabilirsiniz; WeFlix geçiş yapmadan önce her iki konumu da doğrular."
     }
   ],
   "web.admin.settings.storage.s3.locationUnlockedPrivate": [
     {
       "type": 0,
-      "value": "Silo, yapılandırılmış bir özel bucket’ı başlangıçta kilitler. Profil avatarlarını, tanılama paketlerini veya katalog işi dosyalarını depolamadan önce bunu seçin; daha sonra değiştirmek bir depolama geçişi gerektirir."
+      "value": "WeFlix, yapılandırılmış bir özel bucket’ı başlangıçta kilitler. Profil avatarlarını, tanılama paketlerini veya katalog işi dosyalarını depolamadan önce bunu seçin; daha sonra değiştirmek bir depolama geçişi gerektirir."
     }
   ],
   "web.admin.settings.storage.s3.locationUnlockedPublic": [
     {
       "type": 0,
-      "value": "Silo ilk görseli depoladığında bu konum kilitlenir. Yüklenen posterler, koleksiyon görselleri ve marka görselleri yeniden indirilemez; bu nedenle taramadan önce bucket’ınızı seçin."
+      "value": "WeFlix ilk görseli depoladığında bu konum kilitlenir. Yüklenen posterler, koleksiyon görselleri ve marka görselleri yeniden indirilemez; bu nedenle taramadan önce bucket’ınızı seçin."
     }
   ],
   "web.admin.settings.storage.s3.pathStyle": [
@@ -86825,7 +86825,7 @@
   "web.admin.tasks.task.backfill_attachment_bitrate.description": [
     {
       "type": 0,
-      "value": "Silo gömülü yazı tiplerini bit hızına katmamaya başlamadan önce taranmış, ASS altyazılı MKV dosyalarının üst bilgisini yeniden okur; böylece bu dosyaların kodu, akışta kullanılmayan bir bit hızı yüzünden dönüştürülmez."
+      "value": "WeFlix gömülü yazı tiplerini bit hızına katmamaya başlamadan önce taranmış, ASS altyazılı MKV dosyalarının üst bilgisini yeniden okur; böylece bu dosyaların kodu, akışta kullanılmayan bir bit hızı yüzünden dönüştürülmez."
     }
   ],
   "web.admin.tasks.task.backfill_attachment_bitrate.name": [
@@ -86849,7 +86849,7 @@
   "web.admin.tasks.task.backfill_hdr10_plus.description": [
     {
       "type": 0,
-      "value": "Silo HDR10+ algılamaya başlamadan önce taranmış HDR videoların ilk karesini dosya başına bir kez okur; böylece HDR10+ dosyalar HDR10 yerine HDR10+ olarak etiketlenir."
+      "value": "WeFlix HDR10+ algılamaya başlamadan önce taranmış HDR videoların ilk karesini dosya başına bir kez okur; böylece HDR10+ dosyalar HDR10 yerine HDR10+ olarak etiketlenir."
     }
   ],
   "web.admin.tasks.task.backfill_hdr10_plus.name": [
@@ -86861,7 +86861,7 @@
   "web.admin.tasks.task.backfill_matroska_track_numbers.description": [
     {
       "type": 0,
-      "value": "Silo altyazı parça numaralarını kaydetmeye başlamadan önce taranmış, metin altyazılı MKV dosyalarının parça listesini dosya başına bir kez okur; böylece uygulamalar gömülü altyazıları sunucuda ayıklama yapmadan gösterebilir."
+      "value": "WeFlix altyazı parça numaralarını kaydetmeye başlamadan önce taranmış, metin altyazılı MKV dosyalarının parça listesini dosya başına bir kez okur; böylece uygulamalar gömülü altyazıları sunucuda ayıklama yapmadan gösterebilir."
     }
   ],
   "web.admin.tasks.task.backfill_matroska_track_numbers.name": [
@@ -87281,7 +87281,7 @@
   "web.admin.tasks.task.reconcile_requests.description": [
     {
       "type": 0,
-      "value": "Onaylanmış ve etkin medya isteklerini Radarr, Sonarr ve Silo kataloğuyla karşılaştırır"
+      "value": "Onaylanmış ve etkin medya isteklerini Radarr, Sonarr ve WeFlix kataloğuyla karşılaştırır"
     }
   ],
   "web.admin.tasks.task.reconcile_requests.name": [
@@ -90141,7 +90141,7 @@
     },
     {
       "type": 0,
-      "value": " kullanıcısının hesabında oturum açamayacak. Cihaz bu kişiye aitse kişi onu Silo uygulamasında yeniden ekleyebilir."
+      "value": " kullanıcısının hesabında oturum açamayacak. Cihaz bu kişiye aitse kişi onu WeFlix uygulamasında yeniden ekleyebilir."
     }
   ],
   "web.admin.users.detail.appKeys.confirm.personKey": [
@@ -90161,7 +90161,7 @@
     },
     {
       "type": 0,
-      "value": " kullanıcısının Silo uygulaması, kişi oturum açıkken bir sonraki cihaz eklediğinde yeni bir anahtar oluşturur."
+      "value": " kullanıcısının WeFlix uygulaması, kişi oturum açıkken bir sonraki cihaz eklediğinde yeni bir anahtar oluşturur."
     }
   ],
   "web.admin.users.detail.appKeys.confirm.personKeyTitle": [
@@ -90197,7 +90197,7 @@
     },
     {
       "type": 0,
-      "value": " kullanıcısı onu Silo uygulamasında yeniden ekler."
+      "value": " kullanıcısı onu WeFlix uygulamasında yeniden ekler."
     }
   ],
   "web.admin.users.detail.appKeys.confirm.withdrawDescription": [
@@ -90225,13 +90225,13 @@
     },
     {
       "type": 0,
-      "value": " kullanıcısının hesabında parola olmadan, Silo uygulamasıyla oturum açan cihazlar ve uygulamalar."
+      "value": " kullanıcısının hesabında parola olmadan, WeFlix uygulamasıyla oturum açan cihazlar ve uygulamalar."
     }
   ],
   "web.admin.users.detail.appKeys.empty": [
     {
       "type": 0,
-      "value": "Bu hesapta Silo uygulamasını kullanan cihaz yok."
+      "value": "Bu hesapta WeFlix uygulamasını kullanan cihaz yok."
     }
   ],
   "web.admin.users.detail.appKeys.loadFailed": [
@@ -90243,7 +90243,7 @@
   "web.admin.users.detail.appKeys.off": [
     {
       "type": 0,
-      "value": "Bu sunucuda Silo uygulamasıyla oturum açma kapalı, bu nedenle bu cihazlar oturum açamaz. Yine de cihazları kaldırabilirsiniz."
+      "value": "Bu sunucuda WeFlix uygulamasıyla oturum açma kapalı, bu nedenle bu cihazlar oturum açamaz. Yine de cihazları kaldırabilirsiniz."
     }
   ],
   "web.admin.users.detail.appKeys.ownerOnly": [
@@ -90255,7 +90255,7 @@
   "web.admin.users.detail.appKeys.personKey.description": [
     {
       "type": 0,
-      "value": "Silo uygulaması, "
+      "value": "WeFlix uygulaması, "
     },
     {
       "type": 1,
@@ -90285,7 +90285,7 @@
     },
     {
       "type": 0,
-      "value": " kullanıcısının Silo uygulaması, kişi oturum açıkken bir sonraki cihaz eklediğinde bir anahtar oluşturur."
+      "value": " kullanıcısının WeFlix uygulaması, kişi oturum açıkken bir sonraki cihaz eklediğinde bir anahtar oluşturur."
     }
   ],
   "web.admin.users.detail.appKeys.personKey.remove": [
@@ -95233,7 +95233,7 @@
   "web.admin.users.list.subtitle": [
     {
       "type": 0,
-      "value": "Silo’yu kullanan kişiler için erişimi, varsayılanları ve davet akışını yönetin."
+      "value": "WeFlix’yu kullanan kişiler için erişimi, varsayılanları ve davet akışını yönetin."
     }
   ],
   "web.admin.users.list.tab.invitations": [
@@ -95581,7 +95581,7 @@
   "web.admin.users.passwordResetDialog.linkHintNoUrl": [
     {
       "type": 0,
-      "value": "Sıfırlama bağlantıları oluşturmak için Silo genel URL’sini ayarlayın. "
+      "value": "Sıfırlama bağlantıları oluşturmak için WeFlix genel URL’sini ayarlayın. "
     },
     {
       "type": 8,
@@ -95731,7 +95731,7 @@
     },
     {
       "type": 0,
-      "value": " şu anda Silo parolasıyla oturum açamıyor. Parola belirlemek, bu hesap için parolayla oturum açmayı yeniden etkinleştirir. Bağlı bir oturum açma sağlayıcısı çalışmaya devam eder."
+      "value": " şu anda WeFlix parolasıyla oturum açamıyor. Parola belirlemek, bu hesap için parolayla oturum açmayı yeniden etkinleştirir. Bağlı bir oturum açma sağlayıcısı çalışmaya devam eder."
     }
   ],
   "web.admin.users.setPasswordDialog.descriptionServerOff": [
@@ -95741,7 +95741,7 @@
     },
     {
       "type": 0,
-      "value": " şu anda Silo parolasıyla oturum açamıyor. Parola belirlemek, bu hesap için parolayla oturum açmayı yeniden etkinleştirir. Bağlı bir oturum açma sağlayıcısı çalışmaya devam eder. Parolayla oturum açma sunucu genelinde kapalı olduğundan parola, yalnızca Ayarlar → Oturum açma kısmında yeniden açıldığında çalışır."
+      "value": " şu anda WeFlix parolasıyla oturum açamıyor. Parola belirlemek, bu hesap için parolayla oturum açmayı yeniden etkinleştirir. Bağlı bir oturum açma sağlayıcısı çalışmaya devam eder. Parolayla oturum açma sunucu genelinde kapalı olduğundan parola, yalnızca Ayarlar → Oturum açma kısmında yeniden açıldığında çalışır."
     }
   ],
   "web.admin.users.setPasswordDialog.done": [
@@ -95875,7 +95875,7 @@
     },
     {
       "type": 0,
-      "value": " kullanıcısı tüm cihazlarını kaybettiyse kullanabileceği tek kullanımlık bir bağlantı. Bağlantı, kişiye Silo uygulaması için bir kod veren ya da parola belirlemesini sağlayan bir sayfa açar. 24 saat geçerlidir ve yeni bir bağlantı öncekinin yerini alır."
+      "value": " kullanıcısı tüm cihazlarını kaybettiyse kullanabileceği tek kullanımlık bir bağlantı. Bağlantı, kişiye WeFlix uygulaması için bir kod veren ya da parola belirlemesini sağlayan bir sayfa açar. 24 saat geçerlidir ve yeni bir bağlantı öncekinin yerini alır."
     }
   ],
   "web.admin.users.signInLinkDialog.emailAction": [
@@ -95977,7 +95977,7 @@
     },
     {
       "type": 0,
-      "value": " kullanıcısından bu sunucunun sitesinde sağlayıcıyla oturum açmasını, ardından hesap ayarlarında “Silo’da aç” seçeneğini kullanmasını isteyin."
+      "value": " kullanıcısından bu sunucunun sitesinde sağlayıcıyla oturum açmasını, ardından hesap ayarlarında “WeFlix’da aç” seçeneğini kullanmasını isteyin."
     }
   ],
   "web.admin.users.signInLinkDialog.title": [
@@ -96983,7 +96983,7 @@
   "web.audiobooks.player.intervalsShared": [
     {
       "type": 0,
-      "value": "Tüm Silo uygulamaları için profilinize kaydedildi"
+      "value": "Tüm WeFlix uygulamaları için profilinize kaydedildi"
     }
   ],
   "web.audiobooks.player.narratedBy": [
@@ -97513,7 +97513,7 @@
   "web.auth.activate.remotePlaybackApproveInApp": [
     {
       "type": 0,
-      "value": "Bu istek, oynatmayı bu TV’ye gönderen Silo uygulamasından geliyor. İsteği o uygulamada onaylayın."
+      "value": "Bu istek, oynatmayı bu TV’ye gönderen WeFlix uygulamasından geliyor. İsteği o uygulamada onaylayın."
     }
   ],
   "web.auth.activate.remotePlaybackCantApprove": [
@@ -97651,13 +97651,13 @@
   "web.auth.activate.result.remoteApproved": [
     {
       "type": 0,
-      "value": "Bu istek Silo uygulamasında onaylandı."
+      "value": "Bu istek WeFlix uygulamasında onaylandı."
     }
   ],
   "web.auth.activate.result.remoteCanceled": [
     {
       "type": 0,
-      "value": "TV beklemeyi bıraktı. Oynatmayı Silo uygulamasından yeniden gönderin."
+      "value": "TV beklemeyi bıraktı. Oynatmayı WeFlix uygulamasından yeniden gönderin."
     }
   ],
   "web.auth.activate.result.remoteDeclined": [
@@ -97669,7 +97669,7 @@
   "web.auth.activate.result.remoteExpired": [
     {
       "type": 0,
-      "value": "Bu isteğin süresi doldu. Oynatmayı Silo uygulamasından yeniden gönderin."
+      "value": "Bu isteğin süresi doldu. Oynatmayı WeFlix uygulamasından yeniden gönderin."
     }
   ],
   "web.auth.activate.result.tvAlreadySignedIn": [
@@ -97809,25 +97809,25 @@
   "web.auth.appCode.failed": [
     {
       "type": 0,
-      "value": "Silo kod oluşturamadı. Tekrar deneyin."
+      "value": "WeFlix kod oluşturamadı. Tekrar deneyin."
     }
   ],
   "web.auth.appCode.instructions": [
     {
       "type": 0,
-      "value": "Bu cihazdaki Silo uygulamasında devam etmek için “Silo’yu aç” düğmesine basın. Uygulama yüklü değilse yükleyin, bu sekmeye geri dönün ve “Silo’yu aç” düğmesine yeniden basın."
+      "value": "Bu cihazdaki WeFlix uygulamasında devam etmek için “WeFlix’yu aç” düğmesine basın. Uygulama yüklü değilse yükleyin, bu sekmeye geri dönün ve “WeFlix’yu aç” düğmesine yeniden basın."
     }
   ],
   "web.auth.appCode.noScanCode": [
     {
       "type": 0,
-      "value": "Bu sunucunun adresi tarama kodu için çok uzun. Sunucu adresini ve kodu Silo uygulamasına yazın ya da kodu kopyalayıp oraya yapıştırın."
+      "value": "Bu sunucunun adresi tarama kodu için çok uzun. Sunucu adresini ve kodu WeFlix uygulamasına yazın ya da kodu kopyalayıp oraya yapıştırın."
     }
   ],
   "web.auth.appCode.open": [
     {
       "type": 0,
-      "value": "Silo’yu aç"
+      "value": "WeFlix’yu aç"
     }
   ],
   "web.auth.appCode.renew": [
@@ -97839,19 +97839,19 @@
   "web.auth.appCode.scanCodeLabel": [
     {
       "type": 0,
-      "value": "Silo uygulaması için tarama kodu"
+      "value": "WeFlix uygulaması için tarama kodu"
     }
   ],
   "web.auth.appCode.scanCodeUnavailable": [
     {
       "type": 0,
-      "value": "Bu sunucu için tarama kodu gösterilemiyor. Sunucu adresini ve kodu Silo uygulamasına yazın ya da kodu kopyalayıp oraya yapıştırın."
+      "value": "Bu sunucu için tarama kodu gösterilemiyor. Sunucu adresini ve kodu WeFlix uygulamasına yazın ya da kodu kopyalayıp oraya yapıştırın."
     }
   ],
   "web.auth.appCode.scanHint": [
     {
       "type": 0,
-      "value": "Bunu Silo uygulamasındaki tarayıcıyla tarayın ya da aşağıdaki sunucu adresini ve kodu yazın veya kopyalayın."
+      "value": "Bunu WeFlix uygulamasındaki tarayıcıyla tarayın ya da aşağıdaki sunucu adresini ve kodu yazın veya kopyalayın."
     }
   ],
   "web.auth.appCode.serverAddress": [
@@ -97869,13 +97869,13 @@
   "web.auth.appCode.title": [
     {
       "type": 0,
-      "value": "Silo’yu aç"
+      "value": "WeFlix’yu aç"
     }
   ],
   "web.auth.appCode.typeInstructions": [
     {
       "type": 0,
-      "value": "Telefonunuzdaki veya tabletinizdeki Silo uygulamasında bu sunucuyu adresiyle ekleyin ve hesabınızı oluşturmak için bu kodu yazın. Kodu bilen herkes sizin yerinize katılabilir, bu yüzden kodu paylaşmayın."
+      "value": "Telefonunuzdaki veya tabletinizdeki WeFlix uygulamasında bu sunucuyu adresiyle ekleyin ve hesabınızı oluşturmak için bu kodu yazın. Kodu bilen herkes sizin yerinize katılabilir, bu yüzden kodu paylaşmayın."
     }
   ],
   "web.auth.appCode.typeTitle": [
@@ -98127,7 +98127,7 @@
     },
     {
       "type": 0,
-      "value": " sunucusu kişileri kendi oturum açma sağlayıcısı üzerinden ekler. Bu sitede sağlayıcıyla oturum açın, ardından hesap ayarlarınızdan Silo’yu açın."
+      "value": " sunucusu kişileri kendi oturum açma sağlayıcısı üzerinden ekler. Bu sitede sağlayıcıyla oturum açın, ardından hesap ayarlarınızdan WeFlix’yu açın."
     }
   ],
   "web.auth.invite.created": [
@@ -98159,7 +98159,7 @@
   "web.auth.invite.descriptionWithApp": [
     {
       "type": 0,
-      "value": "Telefonunuzdaki veya tabletinizdeki Silo uygulamasıyla katılın ya da oturum açmak için bir parola seçin."
+      "value": "Telefonunuzdaki veya tabletinizdeki WeFlix uygulamasıyla katılın ya da oturum açmak için bir parola seçin."
     }
   ],
   "web.auth.invite.emailOptional": [
@@ -98193,13 +98193,13 @@
   "web.auth.invite.joinWithApp": [
     {
       "type": 0,
-      "value": "Silo uygulamasıyla katıl"
+      "value": "WeFlix uygulamasıyla katıl"
     }
   ],
   "web.auth.invite.joinWithAppInstead": [
     {
       "type": 0,
-      "value": "Bunun yerine Silo uygulamasıyla katıl"
+      "value": "Bunun yerine WeFlix uygulamasıyla katıl"
     }
   ],
   "web.auth.invite.loadFailed": [
@@ -98571,7 +98571,7 @@
   "web.auth.login.providerAutomaticHint": [
     {
       "type": 0,
-      "value": "Otomatik: Silo parolası olan hesaplar bu parolayla, diğer herkes dizinle oturum açar."
+      "value": "Otomatik: WeFlix parolası olan hesaplar bu parolayla, diğer herkes dizinle oturum açar."
     }
   ],
   "web.auth.login.providerLabel": [
@@ -98901,7 +98901,7 @@
   "web.auth.openInApp": [
     {
       "type": 0,
-      "value": "Silo uygulamasında aç"
+      "value": "WeFlix uygulamasında aç"
     }
   ],
   "web.auth.password": [
@@ -99279,19 +99279,19 @@
   "web.auth.signInLink.failed": [
     {
       "type": 0,
-      "value": "Silo bu bağlantıyı açamadı. Tekrar deneyin."
+      "value": "WeFlix bu bağlantıyı açamadı. Tekrar deneyin."
     }
   ],
   "web.auth.signInLink.installFirst": [
     {
       "type": 0,
-      "value": "Bağlantı yalnızca bir kez çalışır ve kod birkaç dakika geçerlidir. Önce telefonunuza veya tabletinize Silo uygulamasını yükleyin, ardından Devam düğmesine basın."
+      "value": "Bağlantı yalnızca bir kez çalışır ve kod birkaç dakika geçerlidir. Önce telefonunuza veya tabletinize WeFlix uygulamasını yükleyin, ardından Devam düğmesine basın."
     }
   ],
   "web.auth.signInLink.intro": [
     {
       "type": 0,
-      "value": "Yeniden oturum açabilmeniz için bir yönetici size bu bağlantıyı gönderdi. Silo uygulaması için kod almak veya parola seçmek için devam edin."
+      "value": "Yeniden oturum açabilmeniz için bir yönetici size bu bağlantıyı gönderdi. WeFlix uygulaması için kod almak veya parola seçmek için devam edin."
     }
   ],
   "web.auth.signInLink.keepOpen": [
@@ -99309,7 +99309,7 @@
   "web.auth.signInLink.leaveDescription": [
     {
       "type": 0,
-      "value": "Bağlantı kullanıldı. Ayrılırsanız Silo uygulaması için verilen kod ve parola belirleme imkânı kaybolur; yeni bir bağlantıya ihtiyacınız olur."
+      "value": "Bağlantı kullanıldı. Ayrılırsanız WeFlix uygulaması için verilen kod ve parola belirleme imkânı kaybolur; yeni bir bağlantıya ihtiyacınız olur."
     }
   ],
   "web.auth.signInLink.leaveTitle": [
@@ -99321,19 +99321,19 @@
   "web.auth.signInLink.noCodeAdministrator": [
     {
       "type": 0,
-      "value": "Bu bir yönetici hesabı olduğundan bu bağlantı yalnızca parola belirler. Bir parola belirleyin, bu sunucunun sitesinde oturum açın, ardından oradaki hesap ayarlarınızdan Silo uygulamasını açın."
+      "value": "Bu bir yönetici hesabı olduğundan bu bağlantı yalnızca parola belirler. Bir parola belirleyin, bu sunucunun sitesinde oturum açın, ardından oradaki hesap ayarlarınızdan WeFlix uygulamasını açın."
     }
   ],
   "web.auth.signInLink.noCodeAppKeysOff": [
     {
       "type": 0,
-      "value": "Silo uygulaması şu anda bu sunucuda oturum açamıyor, bu nedenle bu bağlantı yalnızca parola belirler."
+      "value": "WeFlix uygulaması şu anda bu sunucuda oturum açamıyor, bu nedenle bu bağlantı yalnızca parola belirler."
     }
   ],
   "web.auth.signInLink.passwordDescription": [
     {
       "type": 0,
-      "value": "Kaydettiğinizde bu hesabın tüm cihazlardaki oturumu kapatılır. Silo uygulamasıyla oturum açmış cihazlar kendiliğinden yeniden oturum açar."
+      "value": "Kaydettiğinizde bu hesabın tüm cihazlardaki oturumu kapatılır. WeFlix uygulamasıyla oturum açmış cihazlar kendiliğinden yeniden oturum açar."
     }
   ],
   "web.auth.signInLink.passwordSet": [
@@ -99345,7 +99345,7 @@
   "web.auth.signInLink.passwordSetLostDevices": [
     {
       "type": 0,
-      "value": "Silo uygulamasını kullanan kayıp cihazlar, siz kaldırana kadar oturum açmaya devam edebilir. Oturum açtıktan sonra bu cihazları hesap ayarlarınızdaki cihazlarınız listesinden kaldırın."
+      "value": "WeFlix uygulamasını kullanan kayıp cihazlar, siz kaldırana kadar oturum açmaya devam edebilir. Oturum açtıktan sonra bu cihazları hesap ayarlarınızdaki cihazlarınız listesinden kaldırın."
     }
   ],
   "web.auth.signInLink.passwordTitle": [
@@ -112576,7 +112576,7 @@
   "web.common.markers.sharingDisclosure": [
     {
       "type": 0,
-      "value": "Diğer Silo sunucularının girişleri, jenerikleri, özetleri ve fragmanları atlamasına yardımcı olun. Silo; film, dizi ve bölüm kimliklerini, her dosyanın karmasını, boyutunu ve süresini, bulduğu veya sizin düzenlediğiniz işaretçi zamanlarını (eksik olarak işaretlediğiniz kısımlar dahil) her birinin nasıl bulunduğu ve ne kadar kesin olduğuyla birlikte paylaşır. Dosya adlarını, yolları veya kitaplık listenizi asla paylaşmaz."
+      "value": "Diğer WeFlix sunucularının girişleri, jenerikleri, özetleri ve fragmanları atlamasına yardımcı olun. WeFlix; film, dizi ve bölüm kimliklerini, her dosyanın karmasını, boyutunu ve süresini, bulduğu veya sizin düzenlediğiniz işaretçi zamanlarını (eksik olarak işaretlediğiniz kısımlar dahil) her birinin nasıl bulunduğu ve ne kadar kesin olduğuyla birlikte paylaşır. Dosya adlarını, yolları veya kitaplık listenizi asla paylaşmaz."
     }
   ],
   "web.common.overlays.episodesLeft": [
@@ -113030,7 +113030,7 @@
   "web.common.signingSecret.description": [
     {
       "type": 0,
-      "value": "Silo, hizmetinizin doğrulayabilmesi için webhook’ları bu anahtarla imzalar. Şimdi kaydedin — yalnızca bir kez gösterilir, ancak kaybederseniz yenileyebilirsiniz."
+      "value": "WeFlix, hizmetinizin doğrulayabilmesi için webhook’ları bu anahtarla imzalar. Şimdi kaydedin — yalnızca bir kez gösterilir, ancak kaybederseniz yenileyebilirsiniz."
     }
   ],
   "web.common.signingSecret.saved": [
@@ -120142,7 +120142,7 @@
   "web.home.addRow.seasonal.sourceRecommendations": [
     {
       "type": 0,
-      "value": "Silo önerileri"
+      "value": "WeFlix önerileri"
     }
   ],
   "web.home.addRow.seasonal.sourceRecommendationsHint": [
@@ -120588,7 +120588,7 @@
   "web.home.layout.description": [
     {
       "type": 0,
-      "value": "Başka bir profilden veya başka bir Silo sunucusundan dışa aktarılmış bir düzeni yükleyin. Herhangi bir şey kaydedilmeden önce nelerin değişeceğini görürsünüz."
+      "value": "Başka bir profilden veya başka bir WeFlix sunucusundan dışa aktarılmış bir düzeni yükleyin. Herhangi bir şey kaydedilmeden önce nelerin değişeceğini görürsünüz."
     }
   ],
   "web.home.layout.fileLabel": [
@@ -120898,7 +120898,7 @@
   "web.home.layout.transfer.newerVersion": [
     {
       "type": 0,
-      "value": "Bu dışa aktarım Silo’nun daha yeni bir sürümünden geliyor."
+      "value": "Bu dışa aktarım WeFlix’nun daha yeni bir sürümünden geliyor."
     }
   ],
   "web.home.layout.transfer.noProfile": [
@@ -120910,7 +120910,7 @@
   "web.home.layout.transfer.notExport": [
     {
       "type": 0,
-      "value": "Bu bir Silo Ana sayfa düzeni dışa aktarımı değil."
+      "value": "Bu bir WeFlix Ana sayfa düzeni dışa aktarımı değil."
     }
   ],
   "web.home.layout.transfer.pageTooLarge": [
@@ -121246,7 +121246,7 @@
     },
     {
       "type": 0,
-      "value": " sayfasından herkes için kaldırılır. Silo bu satır için özel bir koleksiyon oluşturduysa ve başka hiçbir şey onu kullanmıyorsa o koleksiyonu da kaldırır."
+      "value": " sayfasından herkes için kaldırılır. WeFlix bu satır için özel bir koleksiyon oluşturduysa ve başka hiçbir şey onu kullanmıyorsa o koleksiyonu da kaldırır."
     }
   ],
   "web.home.rows.delete.reloadRow": [
@@ -121304,7 +121304,7 @@
             },
             {
               "type": 0,
-              "value": " sayfasından herkes için kaldırılır. Silo bu satır için özel bir koleksiyon oluşturduysa ve başka hiçbir şey onu kullanmıyorsa o koleksiyonu da kaldırır."
+              "value": " sayfasından herkes için kaldırılır. WeFlix bu satır için özel bir koleksiyon oluşturduysa ve başka hiçbir şey onu kullanmıyorsa o koleksiyonu da kaldırır."
             }
           ]
         },
@@ -121320,7 +121320,7 @@
             },
             {
               "type": 0,
-              "value": " sayfasından herkes için kaldırılır. Silo bunlardan biri için özel bir koleksiyon oluşturduysa ve başka hiçbir şey onu kullanmıyorsa o koleksiyonu da kaldırır."
+              "value": " sayfasından herkes için kaldırılır. WeFlix bunlardan biri için özel bir koleksiyon oluşturduysa ve başka hiçbir şey onu kullanmıyorsa o koleksiyonu da kaldırır."
             }
           ]
         }
@@ -124481,7 +124481,7 @@
     },
     {
       "type": 0,
-      "value": ") da Silo’nun varsayılan satırlarına döner ve bu sayfaların koleksiyon satırları kaldırılır."
+      "value": ") da WeFlix’nun varsayılan satırlarına döner ve bu sayfaların koleksiyon satırları kaldırılır."
     }
   ],
   "web.home.rows.restore.allFromLibrary": [
@@ -124495,7 +124495,7 @@
     },
     {
       "type": 0,
-      "value": ") da Silo’nun varsayılan satırlarına döner ve bu sayfaların koleksiyon satırları kaldırılır. Ana sayfa değişmez."
+      "value": ") da WeFlix’nun varsayılan satırlarına döner ve bu sayfaların koleksiyon satırları kaldırılır. Ana sayfa değişmez."
     }
   ],
   "web.home.rows.restore.alsoEveryLibrary": [
@@ -124507,7 +124507,7 @@
   "web.home.rows.restore.alsoHelp": [
     {
       "type": 0,
-      "value": "Şu kitaplıklar da Silo’nun varsayılan satırlarına döner: "
+      "value": "Şu kitaplıklar da WeFlix’nun varsayılan satırlarına döner: "
     },
     {
       "type": 1,
@@ -124565,7 +124565,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Ana sayfa, Silo’nun başlangıçtaki satırlarına döner."
+              "value": "Ana sayfa, WeFlix’nun başlangıçtaki satırlarına döner."
             }
           ]
         },
@@ -124577,7 +124577,7 @@
             },
             {
               "type": 0,
-              "value": " sayfası, Silo’nun başlangıçtaki satırlarına döner."
+              "value": " sayfası, WeFlix’nun başlangıçtaki satırlarına döner."
             }
           ]
         },
@@ -124585,7 +124585,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Ana sayfa ve tüm kitaplık sayfaları, Silo’nun başlangıçtaki satırlarına döner."
+              "value": "Ana sayfa ve tüm kitaplık sayfaları, WeFlix’nun başlangıçtaki satırlarına döner."
             }
           ]
         },
@@ -124593,7 +124593,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Tüm kitaplık sayfaları, Silo’nun başlangıçtaki satırlarına döner."
+              "value": "Tüm kitaplık sayfaları, WeFlix’nun başlangıçtaki satırlarına döner."
             }
           ]
         }
@@ -124856,7 +124856,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " satırın yerini Silo’nun varsayılan satırları alır."
+                      "value": " satırın yerini WeFlix’nun varsayılan satırları alır."
                     }
                   ]
                 },
@@ -124871,7 +124871,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " satırın yerini Silo’nun varsayılan satırları alır."
+                      "value": " satırın yerini WeFlix’nun varsayılan satırları alır."
                     }
                   ]
                 }
@@ -124902,7 +124902,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " satırın yerini Silo’nun varsayılan satırları alır."
+                      "value": " satırın yerini WeFlix’nun varsayılan satırları alır."
                     }
                   ]
                 },
@@ -124921,7 +124921,7 @@
                     },
                     {
                       "type": 0,
-                      "value": " satırın yerini Silo’nun varsayılan satırları alır."
+                      "value": " satırın yerini WeFlix’nun varsayılan satırları alır."
                     }
                   ]
                 }
@@ -124943,7 +124943,7 @@
           "value": [
             {
               "type": 0,
-              "value": "Ana sayfa, Silo’nun varsayılan satırlarını alır."
+              "value": "Ana sayfa, WeFlix’nun varsayılan satırlarını alır."
             }
           ]
         },
@@ -124955,7 +124955,7 @@
             },
             {
               "type": 0,
-              "value": " sayfası, Silo’nun varsayılan satırlarını alır."
+              "value": " sayfası, WeFlix’nun varsayılan satırlarını alır."
             }
           ]
         }
@@ -126629,19 +126629,19 @@
   "web.issues.report.descriptionChannels": [
     {
       "type": 0,
-      "value": "Yöneticilere sorunun ne olduğunu bildirin. Bu sunucudaki diğer kişiler bunu Silo’da görmez, ancak sorun adınızla birlikte yöneticilerin kullandığı bildirim kanallarına da gönderilir."
+      "value": "Yöneticilere sorunun ne olduğunu bildirin. Bu sunucudaki diğer kişiler bunu WeFlix’da görmez, ancak sorun adınızla birlikte yöneticilerin kullandığı bildirim kanallarına da gönderilir."
     }
   ],
   "web.issues.report.descriptionTracker": [
     {
       "type": 0,
-      "value": "Bildiriminizi Silo’da yalnızca siz ve yöneticiler görebilir. Bildiriminiz, adınızla birlikte yöneticilerin kullandığı sorun takip sistemine de gönderilir."
+      "value": "Bildiriminizi WeFlix’da yalnızca siz ve yöneticiler görebilir. Bildiriminiz, adınızla birlikte yöneticilerin kullandığı sorun takip sistemine de gönderilir."
     }
   ],
   "web.issues.report.descriptionTrackerAndChannels": [
     {
       "type": 0,
-      "value": "Yöneticilere sorunun ne olduğunu bildirin. Bu sunucudaki diğer kişiler bunu Silo’da görmez, ancak sorun adınızla birlikte yöneticilerin kullandığı sorun takip sistemine ve bildirim kanallarına da gönderilir."
+      "value": "Yöneticilere sorunun ne olduğunu bildirin. Bu sunucudaki diğer kişiler bunu WeFlix’da görmez, ancak sorun adınızla birlikte yöneticilerin kullandığı sorun takip sistemine ve bildirim kanallarına da gönderilir."
     }
   ],
   "web.issues.report.error.disabled": [
@@ -128164,7 +128164,7 @@
   "web.item.episodeOrder.appliedBody": [
     {
       "type": 0,
-      "value": "Silo bölümleri yeniden numaralandırıyor. İzleme geçmişi her bölümde kalır."
+      "value": "WeFlix bölümleri yeniden numaralandırıyor. İzleme geçmişi her bölümde kalır."
     }
   ],
   "web.item.episodeOrder.appliedDone": [
@@ -128240,7 +128240,7 @@
   "web.item.episodeOrder.description": [
     {
       "type": 0,
-      "value": "Silo’nun bu dizi için hangi sağlayıcı sırasını kullanacağını ve sezonlarının nasıl düzenleneceğini seçin."
+      "value": "WeFlix’nun bu dizi için hangi sağlayıcı sırasını kullanacağını ve sezonlarının nasıl düzenleneceğini seçin."
     }
   ],
   "web.item.episodeOrder.discardBody": [
@@ -128286,7 +128286,7 @@
   "web.item.episodeOrder.files.help": [
     {
       "type": 0,
-      "value": "Silo’nun dosya adlarını nasıl okuduğu: S02E05, bu sıranın 2. sezonu, 5. bölümüdür. Ardından her bölüm, yukarıdaki sıranın belirlediği yere yerleşir."
+      "value": "WeFlix’nun dosya adlarını nasıl okuduğu: S02E05, bu sıranın 2. sezonu, 5. bölümüdür. Ardından her bölüm, yukarıdaki sıranın belirlediği yere yerleşir."
     }
   ],
   "web.item.episodeOrder.files.label": [
@@ -132086,7 +132086,7 @@
   "web.notifications.pushPrivacy.relay": [
     {
       "type": 0,
-      "value": "Anlık bildirimler etkinleştirildiğinde sunucunuz, Apple Push Notification service veya Firebase Cloud Messaging üzerinden iletilmek üzere Silo’nun anlık bildirim aktarıcısına içerik barındırmayan bir istek gönderir. Aktarıcı "
+      "value": "Anlık bildirimler etkinleştirildiğinde sunucunuz, Apple Push Notification service veya Firebase Cloud Messaging üzerinden iletilmek üzere WeFlix’nun anlık bildirim aktarıcısına içerik barındırmayan bir istek gönderir. Aktarıcı "
     },
     {
       "type": 8,
@@ -133468,7 +133468,7 @@
   "web.player.connection.lostDetail": [
     {
       "type": 0,
-      "value": "Silo sunucuya yeniden bağlanamadı."
+      "value": "WeFlix sunucuya yeniden bağlanamadı."
     }
   ],
   "web.player.connection.lostTitle": [
@@ -133782,7 +133782,7 @@
   "web.player.error.connectionLost.message": [
     {
       "type": 0,
-      "value": "Silo’nun sunucuyla bağlantısı kesildi ve yeniden bağlanılamadı. Bağlantınızı kontrol edin, ardından kaldığınız yerden devam etmek için tekrar deneyin."
+      "value": "WeFlix’nun sunucuyla bağlantısı kesildi ve yeniden bağlanılamadı. Bağlantınızı kontrol edin, ardından kaldığınız yerden devam etmek için tekrar deneyin."
     }
   ],
   "web.player.error.conversionUnavailable.message": [
@@ -133794,7 +133794,7 @@
   "web.player.error.conversionUnsupported.message": [
     {
       "type": 0,
-      "value": "Silo bu dosyayı bu cihazın oynatabileceği bir biçime dönüştüremiyor."
+      "value": "WeFlix bu dosyayı bu cihazın oynatabileceği bir biçime dönüştüremiyor."
     }
   ],
   "web.player.error.conversionUnsupported.title": [
@@ -133890,7 +133890,7 @@
   "web.player.error.noPlayableVersion.message": [
     {
       "type": 0,
-      "value": "Silo bu dosyayı bu cihazda oynatmanın bir yolunu bulamadı. Varsa başka bir sürüm deneyin."
+      "value": "WeFlix bu dosyayı bu cihazda oynatmanın bir yolunu bulamadı. Varsa başka bir sürüm deneyin."
     }
   ],
   "web.player.error.noPlayableVersion.title": [
@@ -133978,19 +133978,19 @@
   "web.player.error.serverError.start": [
     {
       "type": 0,
-      "value": "Silo şu anda oynatmayı başlatamadı. Lütfen tekrar deneyin."
+      "value": "WeFlix şu anda oynatmayı başlatamadı. Lütfen tekrar deneyin."
     }
   ],
   "web.player.error.serverError.update": [
     {
       "type": 0,
-      "value": "Silo şu anda oynatmayı güncelleyemedi. Lütfen tekrar deneyin."
+      "value": "WeFlix şu anda oynatmayı güncelleyemedi. Lütfen tekrar deneyin."
     }
   ],
   "web.player.error.serverUnreachable": [
     {
       "type": 0,
-      "value": "Silo sunucuya ulaşamadı. Bağlantınızı kontrol edin, ardından tekrar deneyin."
+      "value": "WeFlix sunucuya ulaşamadı. Bağlantınızı kontrol edin, ardından tekrar deneyin."
     }
   ],
   "web.player.error.sessionExpired.message": [
@@ -134008,7 +134008,7 @@
   "web.player.error.sourceMetadataIncomplete.message": [
     {
       "type": 0,
-      "value": "Silo oynatmayı planlamak için bu dosya hakkında henüz yeterli bilgiye sahip değil. Tarama bittikten sonra tekrar deneyin."
+      "value": "WeFlix oynatmayı planlamak için bu dosya hakkında henüz yeterli bilgiye sahip değil. Tarama bittikten sonra tekrar deneyin."
     }
   ],
   "web.player.error.sourceMetadataIncomplete.title": [
@@ -134032,7 +134032,7 @@
   "web.player.error.sourceUnreadable.message": [
     {
       "type": 0,
-      "value": "Silo bu dosyayı okuyamadı. Dosya boş veya hasarlı görünüyor. Dosyayı değiştirin, ardından kitaplığı yeniden tarayın."
+      "value": "WeFlix bu dosyayı okuyamadı. Dosya boş veya hasarlı görünüyor. Dosyayı değiştirin, ardından kitaplığı yeniden tarayın."
     }
   ],
   "web.player.error.sourceUnreadable.title": [
@@ -134056,7 +134056,7 @@
   "web.player.error.subtitleUnusable.message": [
     {
       "type": 0,
-      "value": "Silo seçilen altyazıları bu cihaz için hazırlayamadı. Farklı bir parça deneyin."
+      "value": "WeFlix seçilen altyazıları bu cihaz için hazırlayamadı. Farklı bir parça deneyin."
     }
   ],
   "web.player.error.transcodeLimitReached.title": [
@@ -135494,7 +135494,7 @@
   "web.player.unreadableFile.title": [
     {
       "type": 0,
-      "value": "Silo bu dosyayı okuyamadı. Dosya boş ya da hasarlı görünüyor."
+      "value": "WeFlix bu dosyayı okuyamadı. Dosya boş ya da hasarlı görünüyor."
     }
   ],
   "web.player.upNext.autoplay": [
@@ -135762,7 +135762,7 @@
   "web.player.watch.startFailed": [
     {
       "type": 0,
-      "value": "Silo oynatmayı başlatamadı."
+      "value": "WeFlix oynatmayı başlatamadı."
     }
   ],
   "web.player.watch.subtitleTrackUnusable": [
@@ -139164,7 +139164,7 @@
   "web.requests.hub.statusFailed": [
     {
       "type": 0,
-      "value": "Silo’da veya indirme otomasyonunda bir hata oluştu. Hiçbir şey teslim edilmediyse kaldırabilirsiniz."
+      "value": "WeFlix’da veya indirme otomasyonunda bir hata oluştu. Hiçbir şey teslim edilmediyse kaldırabilirsiniz."
     }
   ],
   "web.requests.hub.statusHelp": [
@@ -140734,7 +140734,7 @@
     },
     {
       "type": 0,
-      "value": " ile oturum açamayacaksınız. Bundan sonra Silo parolanızla oturum açın. Sunucu buna yalnızca hesabınız başka bir yolla da oturum açabiliyorsa izin verir."
+      "value": " ile oturum açamayacaksınız. Bundan sonra WeFlix parolanızla oturum açın. Sunucu buna yalnızca hesabınız başka bir yolla da oturum açabiliyorsa izin verir."
     }
   ],
   "web.settings.accountSignIn.disconnectTitle": [
@@ -140796,7 +140796,7 @@
     },
     {
       "type": 0,
-      "value": ", hesabınızda oturum açmanın tek yolu olduğundan bağlantısı kesilemez. Önce bir yöneticiden sizin için bir Silo parolası belirlemesini isteyin."
+      "value": ", hesabınızda oturum açmanın tek yolu olduğundan bağlantısı kesilemez. Önce bir yöneticiden sizin için bir WeFlix parolası belirlemesini isteyin."
     }
   ],
   "web.settings.accountSignIn.error.networkIdentityRequired": [
@@ -140820,7 +140820,7 @@
   "web.settings.accountSignIn.error.noLocalPassword": [
     {
       "type": 0,
-      "value": "Hesabınızın bunu onaylayacak bir Silo parolası yok. Sağlayıcıyı sizin için bağlamasını bir yöneticiden isteyin."
+      "value": "Hesabınızın bunu onaylayacak bir WeFlix parolası yok. Sağlayıcıyı sizin için bağlamasını bir yöneticiden isteyin."
     }
   ],
   "web.settings.accountSignIn.error.passwordExpired": [
@@ -140876,7 +140876,7 @@
   "web.settings.accountSignIn.error.wrongPassword": [
     {
       "type": 0,
-      "value": "Bu, geçerli Silo parolanız değil."
+      "value": "Bu, geçerli WeFlix parolanız değil."
     }
   ],
   "web.settings.accountSignIn.history.connected": [
@@ -140924,7 +140924,7 @@
   "web.settings.accountSignIn.intro.credentials": [
     {
       "type": 0,
-      "value": "Silo parolanızı onaylayın, ardından "
+      "value": "WeFlix parolanızı onaylayın, ardından "
     },
     {
       "type": 1,
@@ -140932,7 +140932,7 @@
     },
     {
       "type": 0,
-      "value": " kullanıcı adınızı ve parolanızı girin. Bundan sonra Silo parolanız yerine "
+      "value": " kullanıcı adınızı ve parolanızı girin. Bundan sonra WeFlix parolanız yerine "
     },
     {
       "type": 1,
@@ -140954,7 +140954,7 @@
     },
     {
       "type": 0,
-      "value": " hesabını bağlamak için Silo parolanızı onaylayın. Bundan sonra Silo parolanız yerine "
+      "value": " hesabını bağlamak için WeFlix parolanızı onaylayın. Bundan sonra WeFlix parolanız yerine "
     },
     {
       "type": 1,
@@ -140984,7 +140984,7 @@
     },
     {
       "type": 0,
-      "value": " hesabını bağlamak için Silo parolanızı onaylayın. Bundan sonra Silo parolanız yerine "
+      "value": " hesabını bağlamak için WeFlix parolanızı onaylayın. Bundan sonra WeFlix parolanız yerine "
     },
     {
       "type": 1,
@@ -140998,7 +140998,7 @@
   "web.settings.accountSignIn.intro.oauth": [
     {
       "type": 0,
-      "value": "Silo parolanızı onaylayın, ardından "
+      "value": "WeFlix parolanızı onaylayın, ardından "
     },
     {
       "type": 1,
@@ -141006,7 +141006,7 @@
     },
     {
       "type": 0,
-      "value": " sayfasında oturum açın. Bundan sonra Silo parolanız yerine "
+      "value": " sayfasında oturum açın. Bundan sonra WeFlix parolanız yerine "
     },
     {
       "type": 1,
@@ -141070,7 +141070,7 @@
   "web.settings.accountSignIn.siloPassword": [
     {
       "type": 0,
-      "value": "Silo parolası"
+      "value": "WeFlix parolası"
     }
   ],
   "web.settings.accountSignIn.title": [
@@ -141400,7 +141400,7 @@
   "web.settings.apiKeys.subtitle": [
     {
       "type": 0,
-      "value": "Anahtarlar, betiklerin ve uygulamaların parolanız olmadan Silo verilerinizi okumasını ve güncellemesini sağlar."
+      "value": "Anahtarlar, betiklerin ve uygulamaların parolanız olmadan WeFlix verilerinizi okumasını ve güncellemesini sağlar."
     }
   ],
   "web.settings.apiKeys.title": [
@@ -141498,7 +141498,7 @@
     },
     {
       "type": 0,
-      "value": " cihazı, siz kaldırana kadar Silo uygulamasıyla hesabınızda oturum açabilecek. Yalnızca az önce kurduysanız onaylayın."
+      "value": " cihazı, siz kaldırana kadar WeFlix uygulamasıyla hesabınızda oturum açabilecek. Yalnızca az önce kurduysanız onaylayın."
     }
   ],
   "web.settings.appKeys.confirm.approveTitle": [
@@ -141524,7 +141524,7 @@
     },
     {
       "type": 0,
-      "value": " cihazı hesabınızda oturum açamayacak. Sizin cihazınızsa Silo uygulamasında yeniden ekleyin."
+      "value": " cihazı hesabınızda oturum açamayacak. Sizin cihazınızsa WeFlix uygulamasında yeniden ekleyin."
     }
   ],
   "web.settings.appKeys.confirm.denyTitle": [
@@ -141550,7 +141550,7 @@
     },
     {
       "type": 0,
-      "value": " cihazını kaldırmak, oturumunu hemen kapatır ve anahtarını devre dışı bırakır: bu anahtarla bir daha oturum açamaz. Yeniden kullanmak için Silo uygulamasında tekrar ekleyin."
+      "value": " cihazını kaldırmak, oturumunu hemen kapatır ve anahtarını devre dışı bırakır: bu anahtarla bir daha oturum açamaz. Yeniden kullanmak için WeFlix uygulamasında tekrar ekleyin."
     }
   ],
   "web.settings.appKeys.confirm.removeTitle": [
@@ -141608,7 +141608,7 @@
   "web.settings.appKeys.description": [
     {
       "type": 0,
-      "value": "Silo uygulamasıyla hesabınızda parola olmadan oturum açan cihazlar ve uygulamalar."
+      "value": "WeFlix uygulamasıyla hesabınızda parola olmadan oturum açan cihazlar ve uygulamalar."
     }
   ],
   "web.settings.appKeys.devices.title": [
@@ -141620,7 +141620,7 @@
   "web.settings.appKeys.empty": [
     {
       "type": 0,
-      "value": "Hesabınızda Silo uygulamasını kullanan cihaz yok."
+      "value": "Hesabınızda WeFlix uygulamasını kullanan cihaz yok."
     }
   ],
   "web.settings.appKeys.footnote": [
@@ -141644,13 +141644,13 @@
   "web.settings.appKeys.off": [
     {
       "type": 0,
-      "value": "Bu sunucuda Silo uygulamasıyla oturum açma kapalı; bu nedenle bu cihazlar oturum açamaz ve bekleyen cihazlar onaylanamaz. Yine de bunları kaldırabilirsiniz."
+      "value": "Bu sunucuda WeFlix uygulamasıyla oturum açma kapalı; bu nedenle bu cihazlar oturum açamaz ve bekleyen cihazlar onaylanamaz. Yine de bunları kaldırabilirsiniz."
     }
   ],
   "web.settings.appKeys.personKey.description": [
     {
       "type": 0,
-      "value": "Silo uygulamanız yeni cihazlarınızı eklemek için bu anahtarı kullanır. Kurulum: "
+      "value": "WeFlix uygulamanız yeni cihazlarınızı eklemek için bu anahtarı kullanır. Kurulum: "
     },
     {
       "type": 1,
@@ -141664,7 +141664,7 @@
   "web.settings.appKeys.personKey.none": [
     {
       "type": 0,
-      "value": "Hesap anahtarı yok. Silo uygulamanız, oturum açıkken bir sonraki cihaz eklediğinizde bir anahtar oluşturur."
+      "value": "Hesap anahtarı yok. WeFlix uygulamanız, oturum açıkken bir sonraki cihaz eklediğinizde bir anahtar oluşturur."
     }
   ],
   "web.settings.appKeys.personKey.title": [
@@ -141700,7 +141700,7 @@
   "web.settings.appKeys.refreshLabel": [
     {
       "type": 0,
-      "value": "Silo uygulaması cihazlarını yenile"
+      "value": "WeFlix uygulaması cihazlarını yenile"
     }
   ],
   "web.settings.appKeys.removed": [
@@ -141780,7 +141780,7 @@
   "web.settings.appKeys.row.kindDevice": [
     {
       "type": 0,
-      "value": "Silo uygulaması"
+      "value": "WeFlix uygulaması"
     }
   ],
   "web.settings.appKeys.row.lastUsed": [
@@ -141840,7 +141840,7 @@
   "web.settings.appKeys.row.viaPersonKey": [
     {
       "type": 0,
-      "value": "Başka bir cihazdaki Silo uygulaması tarafından eklendi"
+      "value": "Başka bir cihazdaki WeFlix uygulaması tarafından eklendi"
     }
   ],
   "web.settings.appKeys.row.viaSession": [
@@ -141878,7 +141878,7 @@
   "web.settings.appKeys.signsBackIn": [
     {
       "type": 0,
-      "value": "Silo uygulamasıyla oturum açmış cihazlar kendiliğinden yeniden oturum açar. Bunu durdurmak için "
+      "value": "WeFlix uygulamasıyla oturum açmış cihazlar kendiliğinden yeniden oturum açar. Bunu durdurmak için "
     },
     {
       "type": 8,
@@ -141898,19 +141898,19 @@
   "web.settings.appKeys.title": [
     {
       "type": 0,
-      "value": "Silo uygulaması cihazları"
+      "value": "WeFlix uygulaması cihazları"
     }
   ],
   "web.settings.appKeys.unavailable": [
     {
       "type": 0,
-      "value": "Silo uygulamasıyla oturum açma bu sunucuda kullanılamıyor; bu nedenle bu cihazlar oturum açamaz. Yine de bunları kaldırabilirsiniz."
+      "value": "WeFlix uygulamasıyla oturum açma bu sunucuda kullanılamıyor; bu nedenle bu cihazlar oturum açamaz. Yine de bunları kaldırabilirsiniz."
     }
   ],
   "web.settings.appKeys.waiting.description": [
     {
       "type": 0,
-      "value": "Yeni bir cihaz, Silo uygulamasıyla hesabınızda oturum açmak istedi. Yalnızca az önce kurduysanız onaylayın."
+      "value": "Yeni bir cihaz, WeFlix uygulamasıyla hesabınızda oturum açmak istedi. Yalnızca az önce kurduysanız onaylayın."
     }
   ],
   "web.settings.appKeys.waiting.title": [
@@ -142126,7 +142126,7 @@
   "web.settings.connectApps.appType.silo": [
     {
       "type": 0,
-      "value": "Silo uygulaması veya web sitesi"
+      "value": "WeFlix uygulaması veya web sitesi"
     }
   ],
   "web.settings.connectApps.appTypeLabel": [
@@ -142220,7 +142220,7 @@
   "web.settings.connectApps.jellyfinFormatNote": [
     {
       "type": 0,
-      "value": "Jellyfin uygulamaları yalnızca iki kutu sunar ve hiçbir zaman profil sormaz; bu nedenle profil adı ve PIN buraya eklenir. Bu biçim Silo oturum açma ekranında reddedilir."
+      "value": "Jellyfin uygulamaları yalnızca iki kutu sunar ve hiçbir zaman profil sormaz; bu nedenle profil adı ve PIN buraya eklenir. Bu biçim WeFlix oturum açma ekranında reddedilir."
     }
   ],
   "web.settings.connectApps.loadFailed.body": [
@@ -142250,19 +142250,19 @@
     },
     {
       "type": 0,
-      "value": " üzerinden açın ve oturum açma ekranında “… olarak devam et” düğmesini seçin. Yazılacak bir Silo parolası yoktur."
+      "value": " üzerinden açın ve oturum açma ekranında “… olarak devam et” düğmesini seçin. Yazılacak bir WeFlix parolası yoktur."
     }
   ],
   "web.settings.connectApps.noJellyfinSignIn.externalProvider": [
     {
       "type": 0,
-      "value": "Bu hesap Silo parolası yerine harici bir sağlayıcı üzerinden oturum açar ve uyumluluk API’si yalnızca Silo parolalarını kabul eder. Bir Silo uygulaması kullanın veya parolayla oturum açan bir hesap için bir yöneticiye danışın."
+      "value": "Bu hesap WeFlix parolası yerine harici bir sağlayıcı üzerinden oturum açar ve uyumluluk API’si yalnızca WeFlix parolalarını kabul eder. Bir WeFlix uygulaması kullanın veya parolayla oturum açan bir hesap için bir yöneticiye danışın."
     }
   ],
   "web.settings.connectApps.noJellyfinSignIn.passwordSignInOff": [
     {
       "type": 0,
-      "value": "Bir yönetici bu sunucuda parolayla oturum açmayı kapattı ve uyumluluk API’si yalnızca Silo parolalarını kabul eder. Bunun yerine bir Silo uygulaması kullanın."
+      "value": "Bir yönetici bu sunucuda parolayla oturum açmayı kapattı ve uyumluluk API’si yalnızca WeFlix parolalarını kabul eder. Bunun yerine bir WeFlix uygulaması kullanın."
     }
   ],
   "web.settings.connectApps.noJellyfinSignIn.title": [
@@ -142274,13 +142274,13 @@
   "web.settings.connectApps.noSiloSignIn.body": [
     {
       "type": 0,
-      "value": "Silo’nun oturum açma ekranları bu hesabın kullanabileceği bir parolayla oturum açma seçeneği sunmuyor ve hesap bir oturum açma sağlayıcısına bağlı değil. Ayarlar → Hesap kısmında bir sağlayıcı bağlayın veya bir yöneticiye danışın."
+      "value": "WeFlix’nun oturum açma ekranları bu hesabın kullanabileceği bir parolayla oturum açma seçeneği sunmuyor ve hesap bir oturum açma sağlayıcısına bağlı değil. Ayarlar → Hesap kısmında bir sağlayıcı bağlayın veya bir yöneticiye danışın."
     }
   ],
   "web.settings.connectApps.noSiloSignIn.recoveryBody": [
     {
       "type": 0,
-      "value": "Bu sunucuda parolayla oturum açma kapalı olduğundan Silo’nun uygulamaları ve TV’leri parola formunu gizler. Kurtarma hesabı olarak bu hesap, parolasını bu web sitesinde "
+      "value": "Bu sunucuda parolayla oturum açma kapalı olduğundan WeFlix’nun uygulamaları ve TV’leri parola formunu gizler. Kurtarma hesabı olarak bu hesap, parolasını bu web sitesinde "
     },
     {
       "type": 8,
@@ -142314,7 +142314,7 @@
   "web.settings.connectApps.noSiloSignIn.recoveryTitle": [
     {
       "type": 0,
-      "value": "Silo’nun telefon uygulamaları bu hesaba oturum açma yolu sunmuyor"
+      "value": "WeFlix’nun telefon uygulamaları bu hesaba oturum açma yolu sunmuyor"
     }
   ],
   "web.settings.connectApps.noSiloSignIn.title": [
@@ -142326,7 +142326,7 @@
   "web.settings.connectApps.password.directoryHint": [
     {
       "type": 0,
-      "value": "Silo parolanız değil, "
+      "value": "WeFlix parolanız değil, "
     },
     {
       "type": 1,
@@ -142404,7 +142404,7 @@
     },
     {
       "type": 0,
-      "value": " seçeneğini seçin ve orada oturum açın. Yazılacak bir Silo parolası yoktur."
+      "value": " seçeneğini seçin ve orada oturum açın. Yazılacak bir WeFlix parolası yoktur."
     }
   ],
   "web.settings.connectApps.provider.noPublicAddress": [
@@ -142444,7 +142444,7 @@
   "web.settings.connectApps.scope.jellyfinBody": [
     {
       "type": 0,
-      "value": "Infuse, Swiftfin, JellyCon, Findroid, Jellyfin Media Player. Bu kimlik bilgileri Silo oturum açma ekranında çalışmaz."
+      "value": "Infuse, Swiftfin, JellyCon, Findroid, Jellyfin Media Player. Bu kimlik bilgileri WeFlix oturum açma ekranında çalışmaz."
     }
   ],
   "web.settings.connectApps.scope.jellyfinTitle": [
@@ -142456,19 +142456,19 @@
   "web.settings.connectApps.scope.siloBody": [
     {
       "type": 0,
-      "value": "iPhone, Apple TV, Android ve Android TV için Silo ile bu web sitesi."
+      "value": "iPhone, Apple TV, Android ve Android TV için WeFlix ile bu web sitesi."
     }
   ],
   "web.settings.connectApps.scope.siloBodyTyped": [
     {
       "type": 0,
-      "value": "iPhone, Apple TV, Android ve Android TV için Silo ile bu web sitesi. Buradaki alanların hiçbirine # eklemeyin."
+      "value": "iPhone, Apple TV, Android ve Android TV için WeFlix ile bu web sitesi. Buradaki alanların hiçbirine # eklemeyin."
     }
   ],
   "web.settings.connectApps.scope.siloTitle": [
     {
       "type": 0,
-      "value": "Silo’nun kendi uygulamaları için"
+      "value": "WeFlix’nun kendi uygulamaları için"
     }
   ],
   "web.settings.connectApps.server.compatHint": [
@@ -142516,7 +142516,7 @@
   "web.settings.connectApps.troubleshooting.hashPasswordAnswer": [
     {
       "type": 0,
-      "value": "Parolayı eksiksiz yazın ve yine de sonuna #PIN ekleyin. Silo yalnızca son # işaretinden böler."
+      "value": "Parolayı eksiksiz yazın ve yine de sonuna #PIN ekleyin. WeFlix yalnızca son # işaretinden böler."
     }
   ],
   "web.settings.connectApps.troubleshooting.hashPasswordQuestion": [
@@ -142578,7 +142578,7 @@
   "web.settings.connectApps.troubleshooting.siloAddressQuestion": [
     {
       "type": 0,
-      "value": "Silo uygulamasının adresini kullandınız"
+      "value": "WeFlix uygulamasının adresini kullandınız"
     }
   ],
   "web.settings.connectApps.troubleshooting.title": [
@@ -142682,7 +142682,7 @@
   "web.settings.device.capabilitiesFailed.body": [
     {
       "type": 0,
-      "value": "Silo bu sunucunun hangi ayarları desteklediğini doğrulayana kadar cihaz denetimleri kullanılamaz."
+      "value": "WeFlix bu sunucunun hangi ayarları desteklediğini doğrulayana kadar cihaz denetimleri kullanılamaz."
     }
   ],
   "web.settings.device.capabilitiesFailed.checking": [
@@ -142872,7 +142872,7 @@
     },
     {
       "type": 0,
-      "value": " Bu sayfa, Silo’nun her cihazda nasıl ayarlandığını gösterir — kimin ne izlediğini değil. İzleme geçmişi her profile özel kalır."
+      "value": " Bu sayfa, WeFlix’nun her cihazda nasıl ayarlandığını gösterir — kimin ne izlediğini değil. İzleme geçmişi her profile özel kalır."
     }
   ],
   "web.settings.device.rename": [
@@ -144352,7 +144352,7 @@
   "web.settings.historyImport.subtitle": [
     {
       "type": 0,
-      "value": "Harici bir medya sunucusundaki izleme geçmişini bir Silo profiline aktarın."
+      "value": "Harici bir medya sunucusundaki izleme geçmişini bir WeFlix profiline aktarın."
     }
   ],
   "web.settings.historyImport.summary.empty": [
@@ -144678,7 +144678,7 @@
   "web.settings.interface.menuDescription": [
     {
       "type": 0,
-      "value": "Web tarayıcılarınızda Silo’nun üst kısmında yer alan bağlantılar. Arama ve profiliniz her zaman oradadır."
+      "value": "Web tarayıcılarınızda WeFlix’nun üst kısmında yer alan bağlantılar. Arama ve profiliniz her zaman oradadır."
     }
   ],
   "web.settings.interface.menuDeviceOverride": [
@@ -144896,7 +144896,7 @@
   "web.settings.interface.unsupportedDescription": [
     {
       "type": 0,
-      "value": "Sunucunuz Silo’nun daha yeni bir sürümünü çalıştırdığında poster boyutu ve menü değiştirilebilir."
+      "value": "Sunucunuz WeFlix’nun daha yeni bir sürümünü çalıştırdığında poster boyutu ve menü değiştirilebilir."
     }
   ],
   "web.settings.interface.unsupportedTitle": [
@@ -144950,7 +144950,7 @@
   "web.settings.layout.subtitle": [
     {
       "type": 0,
-      "value": "Silo’yu istediğiniz gibi çalışacak şekilde ayarlayın."
+      "value": "WeFlix’yu istediğiniz gibi çalışacak şekilde ayarlayın."
     }
   ],
   "web.settings.layout.title": [
@@ -145348,7 +145348,7 @@
   "web.settings.nav.connectApps.description": [
     {
       "type": 0,
-      "value": "Silo ve Jellyfin uyumlu uygulamalar için oturum açma bilgileri."
+      "value": "WeFlix ve Jellyfin uyumlu uygulamalar için oturum açma bilgileri."
     }
   ],
   "web.settings.nav.devices.description": [
@@ -145968,7 +145968,7 @@
   "web.settings.notifications.discord.description": [
     {
       "type": 0,
-      "value": "Hesap genelinde: Silo botu, bu hesaptaki tüm profilleri kapsayan doğrudan mesajlar gönderir. Bot ile ortak bir Discord sunucusunda olmanız gerekir."
+      "value": "Hesap genelinde: WeFlix botu, bu hesaptaki tüm profilleri kapsayan doğrudan mesajlar gönderir. Bot ile ortak bir Discord sunucusunda olmanız gerekir."
     }
   ],
   "web.settings.notifications.discord.enableHint": [
@@ -146308,7 +146308,7 @@
   "web.settings.notifications.push.description": [
     {
       "type": 0,
-      "value": "Silo kapalıyken bile bildirim alın. Bildirimler uçtan uca şifrelenir — tarayıcı sağlayıcısının push hizmeti içeriklerini asla göremez."
+      "value": "WeFlix kapalıyken bile bildirim alın. Bildirimler uçtan uca şifrelenir — tarayıcı sağlayıcısının push hizmeti içeriklerini asla göremez."
     }
   ],
   "web.settings.notifications.push.disable": [
@@ -146918,49 +146918,49 @@
   "web.settings.openInSilo.action": [
     {
       "type": 0,
-      "value": "Silo uygulaması için kod al"
+      "value": "WeFlix uygulaması için kod al"
     }
   ],
   "web.settings.openInSilo.codeInstructions": [
     {
       "type": 0,
-      "value": "Telefonunuzdaki veya tabletinizdeki Silo uygulamasında bu sunucuyu adresiyle ekleyin ve bu kodu yazın. Kodu bilen herkes bu hesapta oturum açabilir; bu yüzden kodu paylaşmayın."
+      "value": "Telefonunuzdaki veya tabletinizdeki WeFlix uygulamasında bu sunucuyu adresiyle ekleyin ve bu kodu yazın. Kodu bilen herkes bu hesapta oturum açabilir; bu yüzden kodu paylaşmayın."
     }
   ],
   "web.settings.openInSilo.codeTitle": [
     {
       "type": 0,
-      "value": "Silo uygulaması için kod"
+      "value": "WeFlix uygulaması için kod"
     }
   ],
   "web.settings.openInSilo.description": [
     {
       "type": 0,
-      "value": "Telefonunuzdaki veya tabletinizdeki Silo uygulamasında parola olmadan bu hesapla oturum açın."
+      "value": "Telefonunuzdaki veya tabletinizdeki WeFlix uygulamasında parola olmadan bu hesapla oturum açın."
     }
   ],
   "web.settings.openInSilo.loadFailed": [
     {
       "type": 0,
-      "value": "Bu tarayıcının Silo uygulaması için kod alıp alamayacağı denetlenemedi."
+      "value": "Bu tarayıcının WeFlix uygulaması için kod alıp alamayacağı denetlenemedi."
     }
   ],
   "web.settings.openInSilo.mainProfileOnly": [
     {
       "type": 0,
-      "value": "Silo uygulaması için yalnızca hanenin ana profili kod alabilir. Ana profile geçip tekrar deneyin."
+      "value": "WeFlix uygulaması için yalnızca hanenin ana profili kod alabilir. Ana profile geçip tekrar deneyin."
     }
   ],
   "web.settings.openInSilo.pinDescription": [
     {
       "type": 0,
-      "value": "Silo uygulaması için kod almak üzere ana profilin PIN’ini girin."
+      "value": "WeFlix uygulaması için kod almak üzere ana profilin PIN’ini girin."
     }
   ],
   "web.settings.openInSilo.title": [
     {
       "type": 0,
-      "value": "Silo uygulaması"
+      "value": "WeFlix uygulaması"
     }
   ],
   "web.settings.overlays.accent.amber": [
@@ -148340,7 +148340,7 @@
   "web.settings.playback.maxBitrate.description": [
     {
       "type": 0,
-      "value": "Oynatmanın kullanabileceği bant genişliğini sınırlayın. “Sınır yok” seçildiğinde Silo, seçilen çözünürlüğe göre belirler."
+      "value": "Oynatmanın kullanabileceği bant genişliğini sınırlayın. “Sınır yok” seçildiğinde WeFlix, seçilen çözünürlüğe göre belirler."
     }
   ],
   "web.settings.playback.maxBitrate.saveFailed": [
@@ -148454,7 +148454,7 @@
   "web.settings.playback.seek.description": [
     {
       "type": 0,
-      "value": "Geri ve ileri sarmanın ne kadar atlayacağı. Bu değerler etkin profile aittir ve desteklenen Silo uygulamalarında profille birlikte gelir."
+      "value": "Geri ve ileri sarmanın ne kadar atlayacağı. Bu değerler etkin profile aittir ve desteklenen WeFlix uygulamalarında profille birlikte gelir."
     }
   ],
   "web.settings.playback.seek.discoveryFailed": [
@@ -148584,13 +148584,13 @@
   "web.settings.playback.skipping.introModeUnknown": [
     {
       "type": 0,
-      "value": "Silo bu sunucunun neleri desteklediğini denetledikten sonra kullanılabilir."
+      "value": "WeFlix bu sunucunun neleri desteklediğini denetledikten sonra kullanılabilir."
     }
   ],
   "web.settings.playback.skipping.recapDescription": [
     {
       "type": 0,
-      "value": "Silo algılayabildiğinde “önceki bölümlerde…” özetlerini otomatik olarak atlar."
+      "value": "WeFlix algılayabildiğinde “önceki bölümlerde…” özetlerini otomatik olarak atlar."
     }
   ],
   "web.settings.playback.skipping.title": [
@@ -149968,7 +149968,7 @@
   "web.settings.signInAgain.useApp": [
     {
       "type": 0,
-      "value": "Cihazlarınızı Silo uygulamasında yönetin."
+      "value": "Cihazlarınızı WeFlix uygulamasında yönetin."
     }
   ],
   "web.settings.signedInSessions.loadFailed": [
@@ -150214,7 +150214,7 @@
   "web.settings.subtitleAppearance.subtitles.description": [
     {
       "type": 0,
-      "value": "Silo’nun bu profil için seçeceği altyazılar."
+      "value": "WeFlix’nun bu profil için seçeceği altyazılar."
     }
   ],
   "web.settings.subtitleAppearance.subtitles.forcedDescription": [
@@ -151728,7 +151728,7 @@
   "web.settings.watchProviders.toggle.watchlistOrder.description": [
     {
       "type": 0,
-      "value": "Silo izleme listenizi "
+      "value": "WeFlix izleme listenizi "
     },
     {
       "type": 1,
@@ -151790,7 +151790,7 @@
   "web.settings.webhooks.add.description": [
     {
       "type": 0,
-      "value": "Sağlayıcıya özel bir webhook uç noktası oluşturun ve varsayılan Silo profilini seçin."
+      "value": "Sağlayıcıya özel bir webhook uç noktası oluşturun ve varsayılan WeFlix profilini seçin."
     }
   ],
   "web.settings.webhooks.add.embyNamePlaceholder": [
@@ -152270,7 +152270,7 @@
   "web.settings.webhooks.mapping.description": [
     {
       "type": 0,
-      "value": "Her harici kullanıcıyı bir Silo profiliyle eşleyin. Eşlenmemiş kullanıcılar yok sayılır."
+      "value": "Her harici kullanıcıyı bir WeFlix profiliyle eşleyin. Eşlenmemiş kullanıcılar yok sayılır."
     }
   ],
   "web.settings.webhooks.mapping.empty": [
@@ -152518,7 +152518,7 @@
   "web.settings.webhooks.setup.emby.noteFavorites": [
     {
       "type": 0,
-      "value": "Favorileri eşlenen Silo profiliyle eşitler."
+      "value": "Favorileri eşlenen WeFlix profiliyle eşitler."
     }
   ],
   "web.settings.webhooks.setup.emby.noteMarkPlayed": [
@@ -152530,7 +152530,7 @@
   "web.settings.webhooks.setup.emby.notePlaybackOther": [
     {
       "type": 0,
-      "value": "Silo yalnızca tamamlanmayı kaydeder, devam eden durumu kaydetmez."
+      "value": "WeFlix yalnızca tamamlanmayı kaydeder, devam eden durumu kaydetmez."
     }
   ],
   "web.settings.webhooks.setup.emby.notePlaybackStop": [
@@ -152796,7 +152796,7 @@
     },
     {
       "type": 0,
-      "value": " seçeneğini etkinleştirin. User Data Saved oynatma sırasında da tetiklenir; Silo bu gönderimleri yok sayar. "
+      "value": " seçeneğini etkinleştirin. User Data Saved oynatma sırasında da tetiklenir; WeFlix bu gönderimleri yok sayar. "
     },
     {
       "type": 8,
@@ -152810,7 +152810,7 @@
     },
     {
       "type": 0,
-      "value": " seçeneğini kapalı bırakın — Silo bunu yok sayar ve yoğun trafik oluşturur."
+      "value": " seçeneğini kapalı bırakın — WeFlix bunu yok sayar ve yoğun trafik oluşturur."
     }
   ],
   "web.settings.webhooks.setup.jellyfin.step5": [
@@ -152884,7 +152884,7 @@
   "web.settings.webhooks.setup.plex.step4": [
     {
       "type": 0,
-      "value": "Biri bir öğeyi elle izlendi veya izlenmedi olarak işaretlediğinde Plex webhook göndermez; bu nedenle Silo’ya yalnızca oynatma bilgisi ulaşır."
+      "value": "Biri bir öğeyi elle izlendi veya izlenmedi olarak işaretlediğinde Plex webhook göndermez; bu nedenle WeFlix’ya yalnızca oynatma bilgisi ulaşır."
     }
   ],
   "web.settings.webhooks.setup.title": [
@@ -152980,7 +152980,7 @@
   "web.settings.yourData.import.notAnExport": [
     {
       "type": 0,
-      "value": "Bu dosya Silo’dan alınmış bir profil dışa aktarma dosyası değil veya Silo’nun daha yeni bir sürümünden alınmış."
+      "value": "Bu dosya WeFlix’dan alınmış bir profil dışa aktarma dosyası değil veya WeFlix’nun daha yeni bir sürümünden alınmış."
     }
   ],
   "web.settings.yourData.import.title": [
@@ -153200,13 +153200,13 @@
   "web.setup.connect.lede": [
     {
       "type": 0,
-      "value": "Silo’nun iOS, Android ve TV için kendi uygulamaları kutudan çıktığı gibi çalışır. Silo, Jellyfin için geliştirilmiş uygulamalara da yanıt verebilir."
+      "value": "WeFlix’nun iOS, Android ve TV için kendi uygulamaları kutudan çıktığı gibi çalışır. WeFlix, Jellyfin için geliştirilmiş uygulamalara da yanıt verebilir."
     }
   ],
   "web.setup.connect.sectionCaption": [
     {
       "type": 0,
-      "value": "Infuse, Findroid, VidHub, Swiftfin ve diğerleri Silo’nun uyumluluk API’si üzerinden oturum açar ve oynatır."
+      "value": "Infuse, Findroid, VidHub, Swiftfin ve diğerleri WeFlix’nun uyumluluk API’si üzerinden oturum açar ve oynatır."
     }
   ],
   "web.setup.connect.sectionTitle": [
@@ -153224,7 +153224,7 @@
   "web.setup.connect.summarySiloOnly": [
     {
       "type": 0,
-      "value": "Yalnızca Silo uygulamaları"
+      "value": "Yalnızca WeFlix uygulamaları"
     }
   ],
   "web.setup.connect.title": [
@@ -153242,7 +153242,7 @@
   "web.setup.done.ledeEmpty": [
     {
       "type": 0,
-      "value": "Hazır olduğunuzda yönetici alanından bir kitaplık ekleyin; Silo taramaya başlayacaktır."
+      "value": "Hazır olduğunuzda yönetici alanından bir kitaplık ekleyin; WeFlix taramaya başlayacaktır."
     }
   ],
   "web.setup.done.ledeLibraries": [
@@ -153278,7 +153278,7 @@
   "web.setup.done.start": [
     {
       "type": 0,
-      "value": "Silo’yu kullanmaya başla"
+      "value": "WeFlix’yu kullanmaya başla"
     }
   ],
   "web.setup.done.starting": [
@@ -153290,7 +153290,7 @@
   "web.setup.done.title": [
     {
       "type": 0,
-      "value": "Silo hazır"
+      "value": "WeFlix hazır"
     }
   ],
   "web.setup.features.downloads": [
@@ -153356,13 +153356,13 @@
   "web.setup.features.onlineMarkersDescription": [
     {
       "type": 0,
-      "value": "TheIntroDB ve Silo’nun işaretçi hizmeti, atlayabileceğiniz girişleri, jenerikleri, özetleri ve diğer kısımları bulur. TheIntroDB varsayılan olarak yüklüdür. Çevrimiçi işaretçiler yerel algılamaya tercih edilir."
+      "value": "TheIntroDB ve WeFlix’nun işaretçi hizmeti, atlayabileceğiniz girişleri, jenerikleri, özetleri ve diğer kısımları bulur. TheIntroDB varsayılan olarak yüklüdür. Çevrimiçi işaretçiler yerel algılamaya tercih edilir."
     }
   ],
   "web.setup.features.onlineMarkersLabel": [
     {
       "type": 0,
-      "value": "TheIntroDB ve Silo’dan atlama işaretçileri"
+      "value": "TheIntroDB ve WeFlix’dan atlama işaretçileri"
     }
   ],
   "web.setup.features.providerTitle": [
@@ -153374,7 +153374,7 @@
   "web.setup.features.pushDescription": [
     {
       "type": 0,
-      "value": "Silo’nun açık kaynaklı aktarıcısı üzerinden iOS ve Android uygulamalarına iletir. Varsayılan olarak açık."
+      "value": "WeFlix’nun açık kaynaklı aktarıcısı üzerinden iOS ve Android uygulamalarına iletir. Varsayılan olarak açık."
     }
   ],
   "web.setup.features.pushDisclosureHide": [
@@ -153428,7 +153428,7 @@
   "web.setup.features.shareMarkersLabel": [
     {
       "type": 0,
-      "value": "İşaretçileri Silo ile paylaş"
+      "value": "İşaretçileri WeFlix ile paylaş"
     }
   ],
   "web.setup.features.storageLabel": [
@@ -153458,7 +153458,7 @@
   "web.setup.features.storageStoredDescription": [
     {
       "type": 0,
-      "value": "Silo, TheIntroDB gibi etkin sağlayıcılardan gelen işaretçileri kaydeder. “Çevrimiçi işaretçileri eşitle” görevi, varsayılan olarak her gün 03:00’te (sunucu saati) eksik işaretçileri getirir ve kayıtlı işaretçileri yeniler."
+      "value": "WeFlix, TheIntroDB gibi etkin sağlayıcılardan gelen işaretçileri kaydeder. “Çevrimiçi işaretçileri eşitle” görevi, varsayılan olarak her gün 03:00’te (sunucu saati) eksik işaretçileri getirir ve kayıtlı işaretçileri yeniler."
     }
   ],
   "web.setup.features.summaryNone": [
@@ -153524,7 +153524,7 @@
   "web.setup.library.deleteDescription": [
     {
       "type": 0,
-      "value": "Kitaplığı ve Silo’nun onunla ilgili öğrendiği her şeyi kaldırır. Diskteki dosyalarınıza dokunulmaz."
+      "value": "Kitaplığı ve WeFlix’nun onunla ilgili öğrendiği her şeyi kaldırır. Diskteki dosyalarınıza dokunulmaz."
     }
   ],
   "web.setup.library.deleteLabel": [
@@ -153584,7 +153584,7 @@
   "web.setup.library.lede": [
     {
       "type": 0,
-      "value": "Silo’yu dosyalarınızın bulunduğu klasörlere yönlendirin. Her kitaplık tek bir medya türü içerir ve kendi zamanlamasıyla taranır."
+      "value": "WeFlix’yu dosyalarınızın bulunduğu klasörlere yönlendirin. Her kitaplık tek bir medya türü içerir ve kendi zamanlamasıyla taranır."
     }
   ],
   "web.setup.library.listTitle": [
@@ -153766,7 +153766,7 @@
   "web.setup.playback.lede": [
     {
       "type": 0,
-      "value": "Bir cihaz bir dosyayı olduğu gibi oynatamadığında Silo onu anında dönüştürür. GPU ile bu işlem az kaynak harcar; GPU yoksa CPU’da çalışır."
+      "value": "Bir cihaz bir dosyayı olduğu gibi oynatamadığında WeFlix onu anında dönüştürür. GPU ile bu işlem az kaynak harcar; GPU yoksa CPU’da çalışır."
     }
   ],
   "web.setup.playback.pathsTitle": [
@@ -153802,7 +153802,7 @@
   "web.setup.playback.toneMapCaption": [
     {
       "type": 0,
-      "value": "HDR videoyu HDR gösteremeyen ekranlar için SDR’ye dönüştürür. Silo’nun bir yöntemi kullanabilmesi için önce o yönteme izin verilmelidir."
+      "value": "HDR videoyu HDR gösteremeyen ekranlar için SDR’ye dönüştürür. WeFlix’nun bir yöntemi kullanabilmesi için önce o yönteme izin verilmelidir."
     }
   ],
   "web.setup.playback.toneMapTitle": [
@@ -153834,7 +153834,7 @@
   "web.setup.playback.transcodingDescription": [
     {
       "type": 0,
-      "value": "“Kapalı” seçiliyken video asla yeniden kodlanmaz. Silo, gereken cihazlar için dosyaları yine de yeniden paketler ve sesi dönüştürür."
+      "value": "“Kapalı” seçiliyken video asla yeniden kodlanmaz. WeFlix, gereken cihazlar için dosyaları yine de yeniden paketler ve sesi dönüştürür."
     }
   ],
   "web.setup.playback.transcodingLabel": [
@@ -153960,7 +153960,7 @@
   "web.setup.server.trustedProxiesDescription": [
     {
       "type": 0,
-      "value": "Silo, gerçek istemci adresini bu proxy aralıklarından okur. Yalnızca özel ağlara güvenmek için boş bırakın."
+      "value": "WeFlix, gerçek istemci adresini bu proxy aralıklarından okur. Yalnızca özel ağlara güvenmek için boş bırakın."
     }
   ],
   "web.setup.server.trustedProxiesLabel": [
@@ -153978,7 +153978,7 @@
   "web.setup.storage.applyingBody": [
     {
       "type": 0,
-      "value": "Silo, yeni depolamayı kullanmak için yeniden başlıyor. Silo yeniden açıldığında kurulum devam eder."
+      "value": "WeFlix, yeni depolamayı kullanmak için yeniden başlıyor. WeFlix yeniden açıldığında kurulum devam eder."
     }
   ],
   "web.setup.storage.applyingTitle": [
@@ -154014,7 +154014,7 @@
   "web.setup.storage.backendDescription": [
     {
       "type": 0,
-      "value": "Silo’nun görselleri, altyazıları ve diğer kitaplık varlıklarını sakladığı yer."
+      "value": "WeFlix’nun görselleri, altyazıları ve diğer kitaplık varlıklarını sakladığı yer."
     }
   ],
   "web.setup.storage.backendLabel": [
@@ -154170,7 +154170,7 @@
   "web.setup.storage.privateLocked": [
     {
       "type": 0,
-      "value": "Kilitli: Silo, yapılandırılmış bir özel bucket’ı boş olsa bile başlangıçta kaydeder. Depolanan kitaplık varlıkları da bu konumu kilitler. Bunu Yönetim › Sunucu › Depolama kısmından değiştirin."
+      "value": "Kilitli: WeFlix, yapılandırılmış bir özel bucket’ı boş olsa bile başlangıçta kaydeder. Depolanan kitaplık varlıkları da bu konumu kilitler. Bunu Yönetim › Sunucu › Depolama kısmından değiştirin."
     }
   ],
   "web.setup.storage.privateTitle": [
@@ -154266,13 +154266,13 @@
   "web.setup.storage.restartSlowBody": [
     {
       "type": 0,
-      "value": "Silo, yalnızca Docker, Kubernetes veya systemd onu yeniden başlatacak şekilde ayarlanmışsa kendiliğinden yeniden açılır. Aksi takdirde Silo’yu kendiniz yeniden başlatın. Silo yeniden açıldığında kurulum devam eder."
+      "value": "WeFlix, yalnızca Docker, Kubernetes veya systemd onu yeniden başlatacak şekilde ayarlanmışsa kendiliğinden yeniden açılır. Aksi takdirde WeFlix’yu kendiniz yeniden başlatın. WeFlix yeniden açıldığında kurulum devam eder."
     }
   ],
   "web.setup.storage.restartSlowTitle": [
     {
       "type": 0,
-      "value": "Silo henüz yeniden başlamadı"
+      "value": "WeFlix henüz yeniden başlamadı"
     }
   ],
   "web.setup.storage.saveFailed": [
@@ -154396,7 +154396,7 @@
   "web.setup.subtitles.lede": [
     {
       "type": 0,
-      "value": "Bir dosyada istenen dilde altyazı yoksa Silo altyazıyı getirebilir. Her kaynak için ayrı bir ücretsiz hesap veya API anahtarı gerekir."
+      "value": "Bir dosyada istenen dilde altyazı yoksa WeFlix altyazıyı getirebilir. Her kaynak için ayrı bir ücretsiz hesap veya API anahtarı gerekir."
     }
   ],
   "web.setup.subtitles.listLoadFailed": [
@@ -155348,7 +155348,7 @@
   "web.subtitles.sync.failure.noAudio": [
     {
       "type": 0,
-      "value": "Bu videoda Silo’nun okuyabileceği bir ses yok."
+      "value": "Bu videoda WeFlix’nun okuyabileceği bir ses yok."
     }
   ],
   "web.subtitles.sync.failure.subtitleChanged": [
@@ -157718,7 +157718,7 @@
   "web.watchTogether.invite.body": [
     {
       "type": 0,
-      "value": "Bu daveti Silo uygulamasında açın ya da tarayıcıda devam edin."
+      "value": "Bu daveti WeFlix uygulamasında açın ya da tarayıcıda devam edin."
     }
   ],
   "web.watchTogether.invite.continueBrowser": [
@@ -157742,7 +157742,7 @@
   "web.watchTogether.invite.openApp": [
     {
       "type": 0,
-      "value": "Silo uygulamasında aç"
+      "value": "WeFlix uygulamasında aç"
     }
   ],
   "web.watchTogether.invite.title": [

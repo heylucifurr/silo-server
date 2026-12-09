@@ -1127,7 +1127,7 @@ describe("StorageSettings", () => {
           id: "manual-restart",
           status: "completed",
           message:
-            "Storage transition committed; automatic restart unavailable — restart Silo manually",
+            "Storage transition committed; automatic restart unavailable — restart WeFlix manually",
           result_payload: { manual_restart_required: true },
         },
       ],
@@ -1150,7 +1150,7 @@ describe("StorageSettings", () => {
         {
           id: "restarted",
           status: "completed",
-          message: "restart Silo manually",
+          message: "restart WeFlix manually",
           result_payload: { manual_restart_required: false },
         },
       ],
