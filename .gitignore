@@ -74,6 +74,7 @@ docs/superpowers/
 .cursor/
 .superpowers/
 .codex/
+.serena/
 .worktrees/
 node_modules/
 logs/
