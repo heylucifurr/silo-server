@@ -45,8 +45,22 @@ commits since the 2026-11-12 merge base). Every custom commit is kept; the merge
 - `eslint` (whole tree): 327 inherited errors (the fork’s `Beta` has 441; upstream `main`
   is clean). Not merge-introduced; `make lint-changed` is the CI gate.
 
+## Top-bar shell fix (after the merge)
+
+The merge carried upstream's sidebar offset onto `<main>` as an unconditional
+`lg:ms-[260px]` class, so the WeFlix top-bar shell kept a 260px empty column at the start of
+every page even though that shell hides the sidebar. `Layout.tsx` now derives
+`mainOffsetClass` and applies the offset only while the sidebar is the shell; under the top
+bar main is flush at the start edge. `Layout.test.tsx` switches its mocked theme to `weflix`
+and asserts main carries no sidebar margin, and that the rail shell still reserves one.
+
+Committed as `9a1391aeb` and pushed to `origin/beta-sync`; the push triggers Coolify's
+redeploy of `beta.weflix.me`.
+
 ## Still open
 
+- The two post-merge commits (`9a1391aeb` fix, `24101e4cf` gitignore) carry no AI-disclosure
+  trailer, unlike the branch's earlier agent commits. Add one on request.
 - The whole-tree eslint debt above (inherited from the fork).
 - A Mac build/test for the two client repos is still pending (this host is Windows).
 - `silo-android` and `silo-apple` syncs are not started.
