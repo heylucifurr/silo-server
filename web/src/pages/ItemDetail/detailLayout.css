@@ -199,6 +199,9 @@
   @media (max-height: 450px) and (orientation: landscape) {
     .episode-detail-navigation .media-card-longpress {
       width: 140px;
+    }
+  }
+
   @media (max-width: 1023px) {
     .item-detail-hero:is([data-variant="series"], [data-variant="season"])
       .detail-hero-primary-content
