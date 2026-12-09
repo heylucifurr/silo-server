@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => ({
   getQueryData: vi.fn(),
   renderSurface: true,
   beginResult: undefined as boolean | undefined,
+  theme: "midnight-cinema" as "weflix" | "midnight-cinema",
   profile: {
     name: "Admin",
     avatar_url: "https://example.com/admin-avatar.webp",
@@ -49,9 +50,9 @@ vi.mock("@/hooks/useCurrentProfile", () => ({
 vi.mock("@/hooks/useIsActingAdmin", () => ({ useIsActingAdmin: () => false }));
 // Pinned to the sidebar theme: these cases describe the left-rail shell, which
 // is what Midnight Cinema still draws. The top-bar shell has its own tests in
-// TopNav.test.tsx.
+// TopNav.test.tsx, and `mocks.theme` switches this shell over to it.
 vi.mock("@/themes/appThemeContext", () => ({
-  useAppTheme: () => ({ theme: "midnight-cinema", setTheme: vi.fn() }),
+  useAppTheme: () => ({ theme: mocks.theme, setTheme: vi.fn() }),
 }));
 vi.mock("@/playback/watchPlaybackContext", () => ({
   useWatchPlaybackController: () => ({ isBackgroundBarVisible: false }),
@@ -90,6 +91,11 @@ vi.mock("@/components/AppSidebar", () => ({
         <div className="sidebar-inner" data-testid="sidebar-inner" />
       </aside>
     ) : null,
+}));
+// The shell only needs to know the top bar rendered; the bar's own behavior is
+// covered by TopNav.test.tsx.
+vi.mock("@/components/TopNav", () => ({
+  default: () => <div data-testid="top-nav" />,
 }));
 
 import Layout from "./Layout";
@@ -175,6 +181,7 @@ beforeEach(() => {
   mocks.getQueryData.mockReset();
   mocks.renderSurface = true;
   mocks.beginResult = undefined;
+  mocks.theme = "midnight-cinema";
   mocks.profile = {
     name: "Admin",
     avatar_url: "https://example.com/admin-avatar.webp",
@@ -260,6 +267,27 @@ describe("Layout sidebar collapse", () => {
     expect(screen.getByTestId("sidebar-surface")).toHaveAttribute("data-collapsed", "true");
     expect(screen.getByRole("main")).toHaveClass("lg:ms-16");
     expect(screen.getByRole("status", { name: "details-ready" })).toHaveTextContent("true");
+  });
+});
+
+describe("Layout top-bar shell", () => {
+  it("leaves no sidebar offset at the start of main", () => {
+    mocks.theme = "weflix";
+    renderLayout();
+
+    expect(screen.getByTestId("top-nav")).toBeInTheDocument();
+
+    const main = screen.getByRole("main");
+    expect(main).toHaveClass("sidebar-main-stage");
+    expect(main).not.toHaveClass("lg:ms-[260px]");
+    expect(main).not.toHaveClass("lg:ms-16");
+  });
+
+  it("keeps the rail offset while the sidebar shell draws the rail", () => {
+    renderLayout();
+
+    expect(screen.queryByTestId("top-nav")).not.toBeInTheDocument();
+    expect(screen.getByRole("main")).toHaveClass("lg:ms-[260px]");
   });
 });
 
