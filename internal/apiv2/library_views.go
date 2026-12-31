@@ -326,10 +326,11 @@ func viewerIdentity(ctx context.Context) (int, string, *Problem) {
 // cardAvailabilityWanted reports whether the acting profile draws the
 // availability poster badge. Card reads count seasons and episodes only then:
 // the badge is off by default, and the count is the one card lookup whose
-// cost grows with the number of episodes behind a page.
+// cost grows with the number of episodes behind a page. An installed WeFlix app
+// cannot read the badge, so it never gets one.
 func cardAvailabilityWanted(ctx context.Context) bool {
 	scope, ok := access.GetScope(ctx)
-	return ok && scope.CardAvailability
+	return ok && scope.CardAvailability && !readsTextAvailability(ctx)
 }
 
 // sectionViewer is what the section seams need beyond the context. The v2
@@ -394,11 +395,15 @@ func sectionLayoutOf(view handlers.SectionLayoutView) SectionLayout {
 	return out
 }
 
-func sectionOf(v handlers.SectionView, sel ratingsources.Selection) Section {
+func sectionOf(ctx context.Context, v handlers.SectionView, sel ratingsources.Selection) Section {
 	resumeRow := v.SectionType == string(sections.SectionContinueWatching) || v.SectionType == string(sections.SectionNextUp)
+	textAvailability := readsTextAvailability(ctx)
 	items := make([]CatalogItem, 0, len(v.Items))
 	for _, item := range v.Items {
 		card := catalogItemOfSection(item, sel)
+		if textAvailability {
+			withTextAvailability(&card)
+		}
 		if resumeRow {
 			withResumeEpisodeBackdrop(&card, item)
 		}
@@ -426,7 +431,7 @@ func (reg *Registry) listLibrarySections(ctx context.Context, in *LibrarySection
 	out := SectionCollection{Sections: make([]Section, 0, len(view.Sections))}
 	sel := reg.ratingSelection(ctx)
 	for _, s := range view.Sections {
-		out.Sections = append(out.Sections, sectionOf(s, sel))
+		out.Sections = append(out.Sections, sectionOf(ctx, s, sel))
 	}
 	reg.attachCustomOverlaysToSections(ctx, out.Sections)
 	return &SectionCollectionOutput{Body: out}, nil
@@ -448,7 +453,7 @@ func (reg *Registry) getLibrarySectionItems(ctx context.Context, in *LibrarySect
 	if err != nil {
 		return nil, serviceProblem(err)
 	}
-	sec := sectionOf(view, reg.ratingSelection(ctx))
+	sec := sectionOf(ctx, view, reg.ratingSelection(ctx))
 	reg.attachCustomOverlaysFromContext(ctx, catalogItemPtrs(sec.Items)...)
 	return &SectionOutput{Body: sec}, nil
 }

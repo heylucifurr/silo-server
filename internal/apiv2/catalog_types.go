@@ -100,6 +100,9 @@ type CatalogItem struct {
 type CatalogAvailability struct {
 	Have  int `json:"have" doc:"Complete seasons, or episodes in the library" example:"2"`
 	Total int `json:"total" doc:"Seasons that have aired, or known episodes" example:"3"`
+
+	// text replaces the object for an installed WeFlix app (weflix_app_compat.go).
+	text string
 }
 
 // CatalogItemOverlay is the technical summary a card overlays.

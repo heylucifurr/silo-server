@@ -495,7 +495,7 @@ func (reg *Registry) getHomeLayout(ctx context.Context, in *HomeLayoutInput) (*H
 	if len(view.IncludedSections) > 0 {
 		sel := reg.ratingSelection(ctx)
 		for _, s := range view.IncludedSections {
-			out.IncludedSections = append(out.IncludedSections, sectionOf(s, sel))
+			out.IncludedSections = append(out.IncludedSections, sectionOf(ctx, s, sel))
 		}
 		reg.attachCustomOverlaysToSections(ctx, out.IncludedSections)
 	}
@@ -517,7 +517,7 @@ func (reg *Registry) listHomeSections(ctx context.Context, in *HomeSectionsInput
 	out := SectionCollection{Sections: make([]Section, 0, len(view.Sections))}
 	sel := reg.ratingSelection(ctx)
 	for _, s := range view.Sections {
-		out.Sections = append(out.Sections, sectionOf(s, sel))
+		out.Sections = append(out.Sections, sectionOf(ctx, s, sel))
 	}
 	reg.attachCustomOverlaysToSections(ctx, out.Sections)
 	return &SectionCollectionOutput{Body: out}, nil
@@ -535,7 +535,7 @@ func (reg *Registry) getHomeSectionItems(ctx context.Context, in *HomeSectionIte
 	if err != nil {
 		return nil, serviceProblem(err)
 	}
-	sec := sectionOf(view, reg.ratingSelection(ctx))
+	sec := sectionOf(ctx, view, reg.ratingSelection(ctx))
 	reg.attachCustomOverlaysFromContext(ctx, catalogItemPtrs(sec.Items)...)
 	return &SectionOutput{Body: sec}, nil
 }

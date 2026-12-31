@@ -29,6 +29,10 @@ rebased or squashed. `git show f8975de6:checkpoints/CURRENT.md` has the previous
 - **Settings text**: `lib/settingsText.ts` changes "Silo" to "WeFlix" in the manifest's English.
 - **Requests**: `can_request_4k` has a row in `capabilityMembers`; `requested_qualities` is
   stored beside upstream's app-grant columns.
+- **Installed apps**: WeFlix apps built up to December 2026 read a card's `availability` as text,
+  the member upstream now uses for a badge object. `internal/apiv2/weflix_app_compat.go` sends
+  the old text to any client named `weflix …`. When the apps move to `anticipated_availability`,
+  give the new builds a way to be told apart before removing this.
 - **Hero clips** launch FFmpeg through `fspath.CommandContext`, which upstream now requires.
 
 ## What an upgrade does
