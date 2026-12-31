@@ -1,13 +1,6 @@
 import type { ReactNode } from "react";
 import { findLibraryType } from "@/components/admin/libraries/libraryTypes";
-import {
-  CalendarDays,
-  FolderOpen,
-  Home,
-  LayoutGrid,
-  Library,
-  Sparkles,
-} from "lucide-react";
+import { CalendarDays, FolderOpen, Home, LayoutGrid, Library, Sparkles } from "lucide-react";
 import type { UserLibrary } from "@/api/types";
 import { menuItemKey } from "@/lib/uiCustomization";
 import type { PrimaryMenuDocument } from "@/lib/uiCustomization";
@@ -93,11 +86,7 @@ export function resolvePrimaryMenuLinks(
           href:
             item.library_id === undefined
               ? buildUserCollectionCatalogHref(item.collection_id, item.label)
-              : buildLibraryCollectionCatalogHref(
-                  item.collection_id,
-                  item.label,
-                  item.library_id,
-                ),
+              : buildLibraryCollectionCatalogHref(item.collection_id, item.label, item.library_id),
           label: item.label,
           icon: <FolderOpen className="h-[18px] w-[18px] shrink-0" />,
         },

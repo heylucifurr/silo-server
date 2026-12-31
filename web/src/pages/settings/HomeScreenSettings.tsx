@@ -11,6 +11,7 @@ import { useRowDialog, useRowLinks } from "@/components/homeRows/useRowLinks";
 import { HomeLayoutImportDialog } from "@/components/sections/HomeLayoutTransfer";
 import { Button } from "@/components/ui/button";
 import { useHomeLayoutExport } from "@/hooks/queries/homeRows/useHomeLayoutExport";
+import { useOnNowProfileRows } from "@/hooks/queries/homeRows/useOnNowEditing";
 import { useProfileHomeRowsAdapter } from "@/hooks/queries/homeRows/useProfileHomeRowsAdapter";
 import { useUserLibraries } from "@/hooks/queries/libraries";
 import {
@@ -38,7 +39,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
-import { holdsCollections } from "@/lib/sectionTypes";
+import { canBeHero } from "@/lib/sectionTypes";
 
 const PROFILE_SCOPE: SettingIdentity = { scope: "profile" };
 const HOME_PREFERENCE_KEYS = [
@@ -78,7 +79,8 @@ function LoadFailedNote({
 
 export default function HomeScreenSettings() {
   const t = useT();
-  const adapter = useProfileHomeRowsAdapter();
+  // Home's On Now rows are listed among its sections and saved apart from them.
+  const { adapter, onNow } = useOnNowProfileRows(useProfileHomeRowsAdapter());
   const { data: libraries } = useUserLibraries();
   const focus = useRowFocus(adapter.rows, adapter.pending);
   const label = pageLabel(adapter.page, adapter.pages);
@@ -100,8 +102,7 @@ export default function HomeScreenSettings() {
     homePreferences.data?.[SETTING_KEYS.HOME_HIDE_WATCHED_ITEMS]?.value === true;
   const newReleasesFirst =
     homePreferences.data?.[SETTING_KEYS.UI_NEXT_UP_NEW_RELEASES_FIRST]?.value === true;
-  const heroTrailers =
-    homePreferences.data?.[SETTING_KEYS.HERO_TRAILERS_ENABLED]?.value === true;
+  const heroTrailers = homePreferences.data?.[SETTING_KEYS.HERO_TRAILERS_ENABLED]?.value === true;
   // Next up is device-overridable, so it saves through the writer that also
   // clears a device row shadowing the profile's choice.
   const nextUpWriter = useProfileDefaultWriter(homePreferences.data);
@@ -131,7 +132,7 @@ export default function HomeScreenSettings() {
   );
 
   function openRow(row: HomeRow) {
-    if (!adapter.canEdit) return;
+    if (!adapter.canEdit || !onNow.editable(row.id)) return;
     void adapter
       .openEdit(row.id)
       .then((session) => setRowDialog({ session }))
@@ -190,7 +191,8 @@ export default function HomeScreenSettings() {
         key: "edit",
         label: t("web.settings.homeScreen.editRow"),
         icon: Pencil,
-        disabled: busy,
+        // The administrator's On Now row shows what it shows; a profile only moves or hides it.
+        disabled: busy || !onNow.editable(row.id),
         onSelect: () => openRow(row),
       },
       ...(row.renamedFrom
@@ -211,7 +213,7 @@ export default function HomeScreenSettings() {
           : t("web.settings.homeScreen.useHero"),
         icon: row.hero ? StarOff : Star,
         // A row of collections has no title to show as the hero.
-        disabled: busy || (!row.hero && holdsCollections(row.sectionType)),
+        disabled: busy || (!row.hero && !canBeHero(row.sectionType)),
         onSelect: () => void adapter.setHero(row.id, !row.hero),
       },
       shared.moveToTop,

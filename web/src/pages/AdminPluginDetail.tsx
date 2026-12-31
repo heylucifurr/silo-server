@@ -539,8 +539,8 @@ function InstalledPluginPage({
             </p>
           ) : (
             <p>
-              <strong className="font-semibold">{name} failed to start.</strong> {serverName} tries again
-              the next time it needs the plugin.
+              <strong className="font-semibold">{name} failed to start.</strong> {serverName} tries
+              again the next time it needs the plugin.
             </p>
           )}
           {runtime.last_error ? (
@@ -621,7 +621,8 @@ function InstalledPluginPage({
           }
         >
           <p>
-            <strong className="font-semibold">Update checks are paused.</strong> {pausedBy}, so {serverName}
+            <strong className="font-semibold">Update checks are paused.</strong> {pausedBy}, so{" "}
+            {serverName}
             doesn't look for new versions of {name}.{" "}
             <ViewTransitionLink
               to="/admin/plugins?tab=catalog"
@@ -630,7 +631,9 @@ function InstalledPluginPage({
               {tier === "approved_community" ? "Turn them back on" : "Enable it"}
             </ViewTransitionLink>{" "}
             to resume its{" "}
-            {UPDATE_POLICY_LABELS[policy] ? `“${t(UPDATE_POLICY_LABELS[policy])}” setting` : "updates"}
+            {UPDATE_POLICY_LABELS[policy]
+              ? `“${t(UPDATE_POLICY_LABELS[policy])}” setting`
+              : "updates"}
             .
           </p>
         </Banner>
@@ -660,8 +663,8 @@ function InstalledPluginPage({
               {t("web.admin.plugins.detail.uninstallTitle", { name })}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              {serverName} will stop the plugin, then remove its installation, configuration, and installed
-              files. This cannot be undone.
+              {serverName} will stop the plugin, then remove its installation, configuration, and
+              installed files. This cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

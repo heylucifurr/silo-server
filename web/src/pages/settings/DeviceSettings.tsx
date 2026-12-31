@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { ChevronLeft, Info, Pencil, ShieldCheck, Trash2, Users } from "lucide-react";
 import { toast } from "sonner";
@@ -22,6 +23,7 @@ import {
   platformKindLabel,
 } from "@/components/admin/deviceOverrides";
 import { DeviceList, deviceSelectionKey, lastSeenLabel } from "@/components/settings/DeviceList";
+import { useNextUpChoice } from "@/components/settings/useNextUpChoice";
 import { DeviceSettingGroups } from "@/components/settings/DeviceSettingGroups";
 import { ProfileLaunchSettingsGroup } from "@/components/settings/ProfileLaunchSettingsGroup";
 import { SubtitleBrightnessDialog } from "@/components/settings/SubtitleBrightnessDialog";
@@ -48,7 +50,9 @@ import { useAutosavedDraft } from "@/hooks/useAutosavedDraft";
 import { useCurrentProfile } from "@/hooks/useCurrentProfile";
 import { useIsActingAdmin } from "@/hooks/useIsActingAdmin";
 import { deviceSettingKeysForRevision } from "@/lib/settingsDisplay";
+import { useLiveBufferDefault, useLiveTVAvailable } from "@/hooks/queries/tv";
 import { SETTING_DEFINITIONS, SETTING_KEYS, type SettingKey } from "@/lib/settingsContract";
+import { SETTING_REVEALED_EVENT } from "@/lib/settingReveal";
 import { parseSubtitleAppearance, type SubtitleAppearance } from "@/lib/subtitleAppearance";
 import { cn } from "@/lib/utils";
 
@@ -83,6 +87,18 @@ export default function DeviceSettings() {
    * ignored.
    */
   const [showDetailOnMobile, setShowDetailOnMobile] = useState(false);
+  // Below xl, browser preferences and device overrides occupy opposite panes.
+  // After the event, since React can be mid-commit; before the next frame, when
+  // the row is scrolled to and focused.
+  const detailRef = useRef<HTMLDivElement>(null);
+  const pageRef = useCallback((page: HTMLDivElement | null) => {
+    const showPane = (event: Event) => {
+      const inDetail = event.target instanceof Node && !!detailRef.current?.contains(event.target);
+      queueMicrotask(() => flushSync(() => setShowDetailOnMobile(inDetail)));
+    };
+    page?.addEventListener(SETTING_REVEALED_EVENT, showPane);
+    return () => page?.removeEventListener(SETTING_REVEALED_EVENT, showPane);
+  }, []);
   // One clock for the whole screen, taken once per mount: relative labels only
   // need to be right to the minute, and reading the clock during render is not
   // something a pure component may do.
@@ -122,7 +138,7 @@ export default function DeviceSettings() {
   }, [selected, selectedKey]);
 
   return (
-    <div className="space-y-5">
+    <div ref={pageRef} className="space-y-5">
       {/* Hidden below xl while the detail view is open: on a phone that screen
           is about one device, and its own header says which. */}
       <PageHeader
@@ -150,7 +166,9 @@ export default function DeviceSettings() {
         </div>
       ) : null}
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(230px,270px)_minmax(0,1fr)] xl:items-start">
+      {/* grid-cols-1 gives the single column below xl a minmax(0,1fr) track, so
+          a long device name truncates instead of widening the list past a phone. */}
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(230px,270px)_minmax(0,1fr)] xl:items-start">
         {isLoading ? (
           <Skeleton
             className={cn("h-64 rounded-[1.5rem]", showDetailOnMobile && "hidden xl:block")}
@@ -185,7 +203,7 @@ export default function DeviceSettings() {
             className={cn("h-96 rounded-[1.5rem]", !showDetailOnMobile && "hidden xl:block")}
           />
         ) : selected ? (
-          <div className={cn(!showDetailOnMobile && "hidden xl:block")}>
+          <div ref={detailRef} className={cn(!showDetailOnMobile && "hidden xl:block")}>
             <DeviceDetail
               key={`${selected.profile_id}:${selected.device_id}`}
               device={selected}
@@ -289,12 +307,17 @@ function DeviceDetail({
   const targetProfileId = forSomeoneElse ? device.profile_id : undefined;
 
   const capabilities = useSettingsCapabilities();
+  const hasLiveChannels = useLiveBufferDefault() !== undefined;
+  const { available: hasLiveTV } = useLiveTVAvailable();
   const supportedKeys = useMemo(
     () =>
-      deviceSettingKeysForRevision(capabilities.data?.manifest_revision).filter((key) =>
-        settingsCapabilitiesSupportKey(capabilities.data, key),
+      deviceSettingKeysForRevision(capabilities.data?.manifest_revision).filter(
+        (key) =>
+          settingsCapabilitiesSupportKey(capabilities.data, key) &&
+          (hasLiveChannels || key !== SETTING_KEYS.TV_LIVE_BUFFER_SECONDS) &&
+          (hasLiveTV || key !== SETTING_KEYS.TV_ON_SCREEN_LOGOS),
       ),
-    [capabilities.data],
+    [capabilities.data, hasLiveChannels, hasLiveTV],
   );
   const canUseDeviceSettings = supportedKeys.length > 0;
 
@@ -320,6 +343,30 @@ function DeviceDetail({
     deviceId: device.device_id,
     profileId: targetProfileId,
   };
+
+  const nextUpSupported = supportedKeys.includes(SETTING_KEYS.PLAYBACK_NEXT_UP_ENABLED);
+  const nextUp = useNextUpChoice(
+    nextUpSupported,
+    async (key, value) => {
+      await setValue.mutateAsync({ key, value, identity });
+    },
+    async (assertActive) => {
+      // Restore the time before lifting Off, so a failed reset cannot
+      // enable the card with a stale device time.
+      for (const key of [
+        SETTING_KEYS.PLAYBACK_NEXT_UP_PROMPT_SECONDS,
+        SETTING_KEYS.PLAYBACK_NEXT_UP_ENABLED,
+      ]) {
+        if (settings?.[key]?.scope !== "profile_device") continue;
+        assertActive();
+        try {
+          await clearValue.mutateAsync({ key, identity });
+        } catch (error) {
+          if (!isSettingValueMissing(error)) throw error;
+        }
+      }
+    },
+  );
 
   // While a profile value outranks the device's own (ui.title_art's "apply to
   // all devices"), the effective read answers with the profile row only. The
@@ -396,15 +443,18 @@ function DeviceDetail({
               />
             ) : (
               // Wraps rather than truncating: on a phone the name is the whole
-              // subject of the screen, and "Living Room Apple…" is not it.
-              <h3 className="text-lg leading-tight font-semibold tracking-tight">{displayName}</h3>
+              // subject of the screen, and "Living Room Apple…" is not it. A
+              // name with no spaces breaks mid-word instead of leaving the card.
+              <h3 className="text-lg leading-tight font-semibold tracking-tight break-words">
+                {displayName}
+              </h3>
             )}
             {device.custom_name &&
             device.device_name &&
             device.custom_name !== device.device_name ? (
               // The reported name still identifies the hardware, which is what
               // someone checks before forgetting a device.
-              <p className="text-muted-foreground mt-0.5 text-[0.8125rem] leading-snug">
+              <p className="text-muted-foreground mt-0.5 text-[0.8125rem] leading-snug break-words">
                 {t("web.settings.device.reportsItselfAs", { name: device.device_name })}
               </p>
             ) : null}
@@ -439,7 +489,7 @@ function DeviceDetail({
             <Button
               variant="outline"
               className="w-full max-sm:min-h-[max(2.75rem,calc(1lh+2px))] sm:h-8 sm:w-auto sm:px-3 sm:text-sm"
-              disabled={clearDevice.isPending}
+              disabled={clearDevice.isPending || nextUp.saving}
               onClick={() => {
                 if (
                   !window.confirm(
@@ -567,10 +617,11 @@ function DeviceDetail({
         <DeviceSettingGroups
           settings={settings}
           keys={supportedKeys}
+          nextUp={nextUpSupported ? nextUp : undefined}
           owner={owner}
           devicePlatform={device.device_platform}
           storedOnDevice={storedOnDevice}
-          disabled={setValue.isPending || clearValue.isPending}
+          disabled={setValue.isPending || clearValue.isPending || clearDevice.isPending}
           onChange={(key: SettingKey, value: unknown) =>
             setValue.mutate(
               { key, value, identity },
@@ -755,7 +806,7 @@ function Callout({
       >
         {icon}
       </span>
-      <p className="min-w-0">{children}</p>
+      <p className="min-w-0 break-words">{children}</p>
     </div>
   );
 }

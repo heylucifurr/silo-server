@@ -7,11 +7,12 @@ import (
 	"io"
 	"log/slog"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/Silo-Server/silo-server/internal/fspath"
 )
 
 // BlobWriter is the storage surface a clip is uploaded through. Satisfied by the
@@ -312,7 +313,7 @@ func commandOutput(ctx context.Context, name string, args ...string) ([]byte, er
 	ctx, cancel := context.WithTimeout(ctx, CommandTimeout)
 	defer cancel()
 
-	cmd := exec.CommandContext(ctx, name, args...)
+	cmd := fspath.CommandContext(ctx, name, args...)
 	var stderr strings.Builder
 	cmd.Stderr = &stderr
 

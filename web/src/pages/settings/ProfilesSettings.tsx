@@ -55,7 +55,9 @@ export default function ProfilesSettings() {
     avatarUploadEnabled,
     maxAdvisoryAgeSupported,
     requireAdvisoryAgeSupported,
+    farmAvatarsSupported,
     requestsAllowedSupported,
+    excludedTagsSupported,
     maxProfiles,
   } = useProfiles();
   const { data: libraries = [], isLoading: librariesLoading } = useAvailableUserLibraries({
@@ -178,7 +180,7 @@ export default function ProfilesSettings() {
                 key={profile.id}
                 className="border-border flex flex-col gap-4 rounded-md border px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
               >
-                <div className="min-w-0 flex-1">
+                <div data-setting-ignore="" className="min-w-0 flex-1">
                   <div className="flex items-start gap-3">
                     <Avatar className="mt-0.5 h-10 w-10">
                       {profile.avatar_url ? (
@@ -260,7 +262,9 @@ export default function ProfilesSettings() {
         avatarUploadEnabled={avatarUploadEnabled}
         advisoryAgeSupported={maxAdvisoryAgeSupported}
         requireAdvisoryAgeSupported={requireAdvisoryAgeSupported}
+        farmAvatarsSupported={farmAvatarsSupported}
         requestsAllowedSupported={requestsAllowedSupported}
+        excludedTagsSupported={excludedTagsSupported}
         onOpenChange={(open) => {
           setEditorOpen(open);
           if (!open) {

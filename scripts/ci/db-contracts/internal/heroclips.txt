@@ -1,0 +1,4 @@
+# An unowned anticipated title clip: candidates skip a ready clip, a recipe
+# change rebuilds it, a failed clip does not resolve, and a failed retry keeps a
+# ready clip.
+./internal/heroclips TestAnticipatedClipCandidatesAndPathsDB

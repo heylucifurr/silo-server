@@ -4,6 +4,7 @@ import (
 	"log/slog"
 	"net/http"
 	"os"
+	"slices"
 	"strings"
 
 	"github.com/go-chi/chi/v5"
@@ -20,6 +21,7 @@ import (
 	"github.com/Silo-Server/silo-server/internal/httpstream"
 	"github.com/Silo-Server/silo-server/internal/netaccess"
 	"github.com/Silo-Server/silo-server/internal/playback"
+	"github.com/Silo-Server/silo-server/internal/profileedits"
 	"github.com/Silo-Server/silo-server/internal/ratelimit"
 	"github.com/Silo-Server/silo-server/internal/sections"
 	"github.com/Silo-Server/silo-server/internal/subtitles"
@@ -36,7 +38,7 @@ func NewRouter(deps Dependencies) chi.Router {
 	r := chi.NewRouter()
 	r.Use(httpstream.NoSniff)
 	r.Use(stripSlashesExceptWeb)
-	r.Use(middleware.RequestID)
+	r.Use(apimw.RequestID)
 	// This Recoverer answers a panic in the recording middleware below, as the
 	// native listener's does. A handler's panic is answered by the innermost one.
 	r.Use(middleware.Recoverer)
@@ -52,6 +54,7 @@ func NewRouter(deps Dependencies) chi.Router {
 	if deps.ActivityLogWriter != nil {
 		r.Use(activitylog.NewFilteredMiddleware(deps.ActivityLogWriter, deps.NodeID, skipCompatActivityLog))
 	}
+	r.Use(profileedits.Middleware(deps.ProfileEditsWaker))
 	r.Use(cors.Handler(cors.Options{
 		AllowedOrigins: []string{"*"},
 		AllowedMethods: []string{"GET", "POST", "PUT", "DELETE", "OPTIONS", "HEAD"},
@@ -63,7 +66,17 @@ func NewRouter(deps Dependencies) chi.Router {
 		MaxAge:           86400,
 	}))
 	r.Use(normalizeCompatPathMiddleware)
-	r.Use(httpstream.CompressExcept(skipCompatMediaCompression, "application/json"))
+	r.Use(requestLoggerMiddleware)
+	// A handler's panic becomes its 500 here, inside the request metrics, the
+	// activity log and the request logger, so each records it as that 500, unless
+	// the response has started and can only be broken. chi's
+	// Recoverer writes no status for a Connection: Upgrade request, which those
+	// recorders then kept as a 200 (#5236); this one writes it for every request.
+	// Its log redacts the HLS play session ID, as the request logger does.
+	r.Use(apimw.RecovererRedactingPath(redactHLSPlaySessionID))
+	// Inside the recoverer, so a panicking handler's held response, or one the
+	// image tag rewrite below still buffers, is dropped and answered with the 500.
+	r.Use(compatCompressor())
 	if debugPath := os.Getenv("JELLYCOMPAT_DEBUG_LOG"); debugPath != "" {
 		rotator := &lumberjack.Logger{
 			Filename:   debugPath,
@@ -81,13 +94,6 @@ func NewRouter(deps Dependencies) chi.Router {
 		slog.Info("jellycompat debug logging enabled", logAttrs...)
 	}
 	r.Use(compatImageProxyTagVariantMiddleware(deps.IDCodec))
-	r.Use(requestLoggerMiddleware)
-	// A handler's panic becomes its 500 here, inside the request metrics, the
-	// activity log and the request logger, so each records it as that 500. chi's
-	// Recoverer writes no status for a Connection: Upgrade request, which those
-	// recorders then kept as a 200 (#5236); this one writes it for every request.
-	// Its log redacts the HLS play session ID, as the request logger does.
-	r.Use(apimw.RecovererRedactingPath(redactHLSPlaySessionID))
 
 	artworkHandler := deps.ArtworkHandler
 	if artworkHandler == nil {
@@ -98,6 +104,10 @@ func NewRouter(deps Dependencies) chi.Router {
 
 	systemHandler := NewSystemHandler(deps.CurrentConfig)
 	authHandler := NewAuthHandler(deps.CurrentConfig, deps.LoginResolver, deps.Authenticator).WithUserStore(deps.UserStoreProvider)
+	authHandler.adminDefaults = deps.AdminDefaults
+	if deps.AuthService != nil {
+		authHandler.passwordSignIn = deps.AuthService
+	}
 	if reader, ok := deps.SessionMgr.(playbackLimitsReader); ok {
 		authHandler.playbackLimits = reader
 	}
@@ -193,7 +203,9 @@ func NewRouter(deps Dependencies) chi.Router {
 	}
 	playbackHandler.NodePlanner = deps.NodePlanner
 	playbackHandler.JWTSecret = deps.JWTSecret
+	playbackHandler.StreamTokens = deps.StreamTokens
 	playbackHandler.NodeKeys = deps.NodeKeys
+	playbackHandler.SettingsRepo = deps.SettingsRepo
 	if deps.SourceGrants != nil {
 		playbackHandler.SourceGrants = deps.SourceGrants
 	}
@@ -212,11 +224,12 @@ func NewRouter(deps Dependencies) chi.Router {
 	if deps.RecWorker != nil {
 		playbackHandler.signalsNotifier = deps.RecWorker
 	}
+	playbackHandler.events = deps.UserStateEvents
 	playbackHandler.completionObserver = deps.WatchCompletionObserver
-	playbackHandler.SettingsRepo = deps.SettingsRepo
 	playbackHandler.ratings = shownRatings
 	playbackHandler.RecipeNodeStore = deps.RecipeNodeStore
 	playbackHandler.StreamDeny = deps.StreamDeny
+	playbackHandler.OpenStreams = deps.OpenStreams
 	itemsHandler.themeRouter = compatThemeRouter(deps, playbackHandler)
 	itemsHandler.themeFFmpegPath = func() string { return playback.ResolveFFmpegPath(playbackHandler.FFmpegPath) }
 	playbackHandler.SessionSyncer = deps.SessionSyncer
@@ -254,7 +267,7 @@ func NewRouter(deps Dependencies) chi.Router {
 	imagesHandler.artworkStore = deps.ArtworkStore
 	imagesHandler.streamStored = deps.StreamStoredArtwork
 	imagesHandler.artworkRepair = deps.ArtworkRepair
-	userAvatars := newCompatUserAvatars(deps.SessionStore, deps.UserStoreProvider, deps.AvatarStore)
+	userAvatars := newCompatUserAvatars(deps.SessionStore, deps.UserStoreProvider, deps.AvatarStore, deps.FrontendFS)
 	imagesHandler.userAvatars = userAvatars
 	authHandler.avatars = userAvatars
 	displayPrefsHandler := NewDisplayPreferencesHandler(deps.UserStoreProvider)
@@ -271,7 +284,7 @@ func NewRouter(deps Dependencies) chi.Router {
 	r.Get("/Branding/Css.css", systemHandler.HandleBrandingCSS)
 	r.Get("/Users/Public", authHandler.HandlePublicUsers)
 	r.With(compatAuthEndpointRateLimit(deps.RateLimit, compatLoginRateLimitBucket)).
-		Post("/Users/AuthenticateByName", authHandler.HandleAuthenticateByName)
+		Post(authenticateByNamePath, authHandler.HandleAuthenticateByName)
 	registerQuickConnectRoutes(r, deps, authHandler)
 	r.Get(compatItemImageRoute, imagesHandler.HandleItemImage)
 	r.Get(compatItemImageIndexRoute, imagesHandler.HandleItemImage)
@@ -289,12 +302,16 @@ func NewRouter(deps Dependencies) chi.Router {
 	userImage.Get(compatUserImageQueryRoute, imagesHandler.HandleUserImage)
 	userImage.Method(http.MethodHead, compatUserImageQueryRoute, http.HandlerFunc(imagesHandler.HandleUserImage))
 	webHandler := http.StripPrefix("/web", newDynamicCompatWebHandler(deps))
-	r.Get("/", func(w http.ResponseWriter, r *http.Request) {
+	// Jellyfin redirects HEAD here as well as GET. The Jellyfin Xbox app sends
+	// HEAD to the address a person typed and takes the API base from where the
+	// redirect ends, so a plain 200 makes it reject the server.
+	redirectToWeb := func(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/web/", http.StatusFound)
-	})
-	r.Get("/web", func(w http.ResponseWriter, r *http.Request) {
-		http.Redirect(w, r, "/web/", http.StatusFound)
-	})
+	}
+	for _, path := range []string{"/", "/web"} {
+		r.Get(path, redirectToWeb)
+		r.Head(path, redirectToWeb)
+	}
 	r.Handle(compatWebAssetsRoute, webHandler)
 
 	if deps.Authenticator != nil {
@@ -350,7 +367,7 @@ func NewRouter(deps Dependencies) chi.Router {
 			r.Get("/Shows/NextUp", itemsHandler.HandleNextUp)
 			r.Get("/Shows/Upcoming", itemsHandler.HandleUpcoming)
 			r.Get("/MediaSegments/{id}", itemsHandler.HandleMediaSegments)
-			r.Get(compatTrickplayPlaylistRoute, playbackHandler.HandleTrickplayPlaylist)
+			r.With(compatMediaCacheControl).Get(compatTrickplayPlaylistRoute, playbackHandler.HandleTrickplayPlaylist)
 			r.Get("/Episode/{id}/Timestamps", itemsHandler.HandleItemStub)
 			r.Get("/Episode/{id}/IntroTimestamps", itemsHandler.HandleItemStub)
 			r.Get("/UserItems/Resume", itemsHandler.HandleResume)
@@ -392,7 +409,7 @@ func NewRouter(deps Dependencies) chi.Router {
 			r.Post("/Sessions/Playing/Ping", playbackHandler.HandleSessionPlayingPing)
 			r.Post("/Sessions/Capabilities", playbackHandler.HandleCapabilitiesFull)
 			r.Post("/Sessions/Capabilities/Full", playbackHandler.HandleCapabilitiesFull)
-			r.Get("/Playback/BitrateTest", observeCompat(deps.StreamTelemetry, http.MethodGet, "/Playback/BitrateTest", playbackHandler.HandleBitrateTest))
+			r.With(compatMediaCacheControl).Get("/Playback/BitrateTest", observeCompat(deps.StreamTelemetry, http.MethodGet, "/Playback/BitrateTest", playbackHandler.HandleBitrateTest))
 			r.Get("/Items/{id}/PlaybackInfo", playbackHandler.HandlePlaybackInfo)
 			r.Post("/Items/{id}/PlaybackInfo", playbackHandler.HandlePlaybackInfo)
 			r.Get("/Users/{userId}/Items/{id}/PlaybackInfo", playbackHandler.HandlePlaybackInfo)
@@ -409,6 +426,7 @@ func NewRouter(deps Dependencies) chi.Router {
 
 	// Media requests require a token or a PlaySessionId scoped to the negotiated source.
 	r.Group(func(r chi.Router) {
+		r.Use(compatMediaCacheControl)
 		r.Use(PlaybackSessionAuth(deps.SessionStore, deps.PlaybackStore, adminAPIKeyAuth, deps.SettingsRepo))
 		r.Use(rateLimit)
 		r.Method(http.MethodHead, "/Items/{id}/Download", observeCompat(deps.StreamTelemetry, http.MethodHead, "/Items/{id}/Download", playbackHandler.HandleDownload))
@@ -454,6 +472,7 @@ func NewRouter(deps Dependencies) chi.Router {
 		r.Get("/Videos/{routeItemId}/{routeMediaSourceId}/Subtitles/{routeIndex}/stream.{routeFormat}", observeCompat(deps.StreamTelemetry, http.MethodGet, "/Videos/{routeItemId}/{routeMediaSourceId}/Subtitles/{routeIndex}/stream.{routeFormat}", playbackHandler.HandleSubtitleStream))
 		// Sheet URLs in a trickplay playlist carry a PlaySessionId, not a token.
 		r.Get(compatTrickplaySheetRoute, playbackHandler.HandleTrickplaySheet)
+		r.Head(compatTrickplaySheetRoute, playbackHandler.HandleTrickplaySheet)
 		r.Get("/Videos/{id}/{routeMediaSourceId}/Attachments/{routeIndex}", observeCompat(deps.StreamTelemetry, http.MethodGet, "/Videos/{id}/{routeMediaSourceId}/Attachments/{routeIndex}", playbackHandler.HandleAttachment))
 		// Jellyfin subtitle routes encode the start position in ticks in this component.
 		r.Get("/Videos/{routeItemId}/{routeMediaSourceId}/Subtitles/{routeIndex}/{routeStartPositionTicks}/stream.{routeFormat}", observeCompat(deps.StreamTelemetry, http.MethodGet, "/Videos/{routeItemId}/{routeMediaSourceId}/Subtitles/{routeIndex}/{routeStartPositionTicks}/stream.{routeFormat}", playbackHandler.HandleSubtitleStream))
@@ -461,7 +480,7 @@ func NewRouter(deps Dependencies) chi.Router {
 
 	r.Method(http.MethodHead, "/System/Info/Public", http.HandlerFunc(systemHandler.HandlePublicInfo))
 	r.Method(http.MethodHead, "/System/Ping", http.HandlerFunc(systemHandler.HandlePing))
-	r.Head("/", systemHandler.HandlePing)
+	r.NotFound(handleCompatNotFound)
 
 	return r
 }
@@ -493,6 +512,18 @@ func skipCompatActivityLog(pattern string) bool {
 	return redactHLSPlaySessionID(pattern) != pattern
 }
 
+// compatCompressor encodes the shared compressor's default media types except
+// WebVTT and SVG. Infuse drops a subtitle sent without Content-Length (#4486),
+// and the compressor sends an encoded body over 8 MiB without one. Stored SVG
+// artwork carries its storage object's strong ETag, which an encoded body would
+// share with the identity one.
+func compatCompressor() func(http.Handler) http.Handler {
+	types := slices.DeleteFunc(httpstream.DefaultCompressibleTypes(), func(t string) bool {
+		return t == "text/vtt" || t == "image/svg+xml"
+	})
+	return httpstream.CompressExcept(skipCompatMediaCompression, types...)
+}
+
 func skipCompatMediaCompression(r *http.Request) bool {
 	const (
 		videosSegment = "Videos"
@@ -518,6 +549,12 @@ func skipCompatMediaCompression(r *http.Request) bool {
 	case len(p) == 3 && p[0] == "Items" && p[1] != "" && p[2] == "Download":
 		return true
 	case len(p) == 5 && p[0] == videosSegment && p[1] != "" && p[2] == "Trickplay" && strings.HasSuffix(p[4], ".jpg"):
+		return true
+	case p[0] == "web":
+		// Jellyfin Web is anonymous and outside the rate limit, and its
+		// bundles run to megabytes: encoding them per request would let
+		// anyone spend the server's CPU and hold an encoded copy per
+		// connection.
 		return true
 	default:
 		return false
@@ -604,6 +641,7 @@ func withDefaults(deps Dependencies) Dependencies {
 		)
 		svc.catalogUserState = deps.Config != nil && deps.Config.UserDB.Backend != sqliteUserStoreBackend
 		svc.libraryArtwork = deps.LibraryArtwork
+		svc.files = itemFilesOf(deps.FileResolver)
 		deps.ContentService = svc
 	}
 
@@ -628,6 +666,7 @@ func withDefaults(deps Dependencies) Dependencies {
 			deps.WatchCompletionObserver,
 		)
 		svc.events = deps.UserStateEvents
+		svc.files = itemFilesOf(deps.FileResolver)
 		deps.UserDataService = svc
 	}
 

@@ -54,6 +54,11 @@ const (
 	SectionGenreRoulette  SectionType = "genre_roulette"
 	SectionAnniversaries  SectionType = "anniversaries"
 	SectionShortWatches   SectionType = "short_watches"
+
+	// Rows of requested titles that are in the library: the viewing
+	// profile's own requests, and every account's.
+	SectionRequestedByYou    SectionType = "requested_by_you"
+	SectionRecentlyRequested SectionType = "recently_requested"
 )
 
 // ValidSectionTypes is the set of all valid section type values.
@@ -93,6 +98,8 @@ var ValidSectionTypes = map[SectionType]bool{
 	SectionGenreRoulette:       true,
 	SectionAnniversaries:       true,
 	SectionShortWatches:        true,
+	SectionRequestedByYou:      true,
+	SectionRecentlyRequested:   true,
 }
 
 // PageSection is an admin-defined section stored in PostgreSQL.
@@ -166,6 +173,10 @@ type ResolvedSection struct {
 	// bodies embed this struct.
 	WebOnly bool `json:"-"`
 
+	// heroBid records who asked for this row to be the page's hero banner,
+	// so PickHero can choose again after rows are filtered out.
+	heroBid heroBid
+
 	// TitleKey and TitleArgs name the catalog message Title is the English
 	// of, and are empty when Title is text an admin or profile typed. Not
 	// serialized: v1 bodies embed this struct.
@@ -190,31 +201,14 @@ type ResolvedSection struct {
 	// set this; admin/home rendering leaves it false to keep next-up cards.
 	SuppressNextUp bool `json:"-"`
 
+	// ResumeItemTypes narrows the in-progress items before the row fills.
+	// A movie-only Resume request must page past newer episodes.
+	ResumeItemTypes map[string]bool `json:"-"`
+
 	// DisableTVEventGrouping keeps compatibility callers that require a flat
 	// list of series on the generic recently-added query path. Native TV rails
 	// leave this false to use scan-event-aware episode/series grouping.
 	DisableTVEventGrouping bool `json:"-"`
-}
-
-// FilterConfig represents the rule-group filter structure.
-type FilterConfig struct {
-	Match  string        `json:"match"`
-	Groups []FilterGroup `json:"groups"`
-	Sort   string        `json:"sort,omitempty"`
-	Order  string        `json:"order,omitempty"`
-}
-
-// FilterGroup is a group of filter rules joined by AND or OR.
-type FilterGroup struct {
-	Match string       `json:"match"`
-	Rules []FilterRule `json:"rules"`
-}
-
-// FilterRule is a single filter condition.
-type FilterRule struct {
-	Field string `json:"field"`
-	Op    string `json:"op"`
-	Value any    `json:"value"`
 }
 
 // SectionConfigFilters holds the optional type and library filters from section config.

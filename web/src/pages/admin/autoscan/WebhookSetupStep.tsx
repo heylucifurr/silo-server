@@ -115,8 +115,8 @@ export function WebhookInstructions({
 
       <p className="text-muted-foreground text-xs">
         Save the connection in your download manager. You can use its
-        <span className="font-medium"> Test </span> button — {serverName} accepts test payloads and will
-        show the delivery on this source.
+        <span className="font-medium"> Test </span> button — {serverName} accepts test payloads and
+        will show the delivery on this source.
       </p>
     </div>
   );

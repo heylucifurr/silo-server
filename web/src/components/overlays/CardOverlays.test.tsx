@@ -42,12 +42,12 @@ function observePosterWidth(width: number) {
 }
 
 function badgeTexts(container: HTMLElement): (string | null)[] {
-  return Array.from(container.querySelectorAll("span.inline-flex")).map((n) => n.textContent);
+  return Array.from(container.querySelectorAll("[data-overlay-badge]")).map((n) => n.textContent);
 }
 
-/** The top badge row's inset, which the layer writes in the mode's own units. */
+/** The top badge column's inset, which the layer writes in the mode's own units. */
 function topEdgeInset(container: HTMLElement): string | undefined {
-  return container.querySelector<HTMLElement>('[data-overlay-edge="top"]')?.style.top;
+  return container.querySelector<HTMLElement>('[data-overlay-edge="top"] > div')?.style.paddingTop;
 }
 
 describe("CardOverlays", () => {
@@ -95,7 +95,7 @@ describe("CardOverlays", () => {
     const prefs = buildDefaultPrefs(); // resolution, hdr, audio all top-left
     prefs.order = ["audio", "hdr", "resolution"];
     const { container } = render(<CardOverlays data={SAMPLE_MOVIE_DATA} prefs={prefs} />);
-    const topLeftStack = container.querySelector("div.top-2 > div.items-start");
+    const topLeftStack = container.querySelector('[data-overlay-edge="top"] > div.items-start');
     const texts = Array.from(topLeftStack?.querySelectorAll("span.inline-flex") ?? []).map(
       (n) => n.textContent,
     );
@@ -194,7 +194,6 @@ describe("CardOverlays", () => {
 
     expect(layer?.style.getPropertyValue("--card-overlay-edge-inset")).toBe("4px");
     expect(layer?.style.getPropertyValue("--card-overlay-font-size")).toBe("4.5px");
-    expect(layer?.style.getPropertyValue("--card-overlay-border-radius")).toBe("4px");
     expect(layer?.style.getPropertyValue("--card-overlay-border-left-width")).toBe("1px");
 
     unmount();

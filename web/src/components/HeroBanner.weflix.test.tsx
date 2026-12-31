@@ -837,12 +837,12 @@ describe("an anticipated slide", () => {
       content_id: "ext:movie-1083381",
       tmdb_id: "1083381",
       anticipated_availability: "unreleased",
-      release_date: "2026-12-18",
+      release_date: "2099-12-18",
     });
     render(hero({ items: [item] }));
 
     expect(screen.getByText(/Coming soon/)).toBeVisible();
-    expect(screen.getByText(/2026/)).toBeVisible();
+    expect(screen.getByText(/2099/)).toBeVisible();
     expect(screen.queryByRole("link", { name: /play/i })).not.toBeInTheDocument();
   });
 

@@ -44,9 +44,7 @@ export default function MetadataBadges({
   return (
     <div className="flex flex-wrap items-center gap-2">
       {facts.length > 0 && (
-        <span className="text-foreground text-[0.9375rem] font-medium">
-          {facts.join(" · ")}
-        </span>
+        <span className="text-foreground text-[0.9375rem] font-medium">{facts.join(" · ")}</span>
       )}
       {contentRating && <span className="metadata-badge">{contentRating}</span>}
       {advisoryAge != null && advisoryAge > 0 && (

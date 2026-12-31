@@ -9,7 +9,7 @@
  */
 
 export const SETTINGS_API_VERSION = 1;
-export const SETTINGS_REVISION = 34;
+export const SETTINGS_REVISION = 40;
 
 export interface SettingSuggestedOption {
   value: string;
@@ -243,6 +243,8 @@ export const SETTING_KEYS = {
   PLAYBACK_INTRO_SKIP_MODE: "playback.intro_skip_mode",
   /** Maximum bitrate */
   PLAYBACK_MAX_BITRATE_KBPS: "playback.max_bitrate_kbps",
+  /** Show Next Up */
+  PLAYBACK_NEXT_UP_ENABLED: "playback.next_up_enabled",
   /** Next up prompt */
   PLAYBACK_NEXT_UP_PROMPT_SECONDS: "playback.next_up_prompt_seconds",
   /** Preferred quality */
@@ -303,6 +305,14 @@ export const SETTING_KEYS = {
   SEARCH_MEDIA_SCOPE: "search.media_scope",
   /** Match device caption settings */
   SUBTITLE_MATCHES_DEVICE: "subtitle.matches_device",
+  /** Last channel */
+  TV_LAST_CHANNEL: "tv.last_channel",
+  /** Live TV buffer */
+  TV_LIVE_BUFFER_SECONDS: "tv.live_buffer_seconds",
+  /** Channel logos on screen */
+  TV_ON_SCREEN_LOGOS: "tv.on_screen_logos",
+  /** TV time zone */
+  TV_TIMEZONE: "tv.timezone",
   /** App language */
   UI_APP_LANGUAGE: "ui.app_language",
   /** Poster badges */
@@ -315,6 +325,10 @@ export const SETTING_KEYS = {
   UI_CARD_QUICK_ACTIONS: "ui.card_quick_actions",
   /** Card quick actions enabled */
   UI_CARD_QUICK_ACTIONS_ENABLED: "ui.card_quick_actions_enabled",
+  /** Episode counts on unstarted shows */
+  UI_CARD_UNSTARTED_EPISODE_COUNTS: "ui.card_unstarted_episode_counts",
+  /** Custom poster badges */
+  UI_CUSTOM_CARD_OVERLAYS: "ui.custom_card_overlays",
   /** Custom CSS */
   UI_CUSTOM_CSS: "ui.custom_css",
   /** Custom theme variables */
@@ -383,6 +397,9 @@ export interface SettingDefinition {
   /** The server administrator may force one value on every viewer; the
    * effective answer then reports constrained_by.policy_input "admin_lock". */
   adminLock?: boolean;
+  /** The value names something on one server (a library, section,
+   * collection or uploaded image); never carry it to another server. */
+  serverLocal?: boolean;
   label: string;
   description: string;
   category: string;
@@ -426,8 +443,7 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     defaultValue: false,
     adminLock: true,
     label: "Blur unwatched episode images",
-    description:
-      "Blur an episode's thumbnail until you start watching it, so the image does not give away the story.",
+    description: "Blur an episode's thumbnail until you start watching it.",
     category: "catalog",
     control: "switch",
     platforms: ["web", "ios", "tvos", "macos", "android", "android_tv"],
@@ -460,7 +476,7 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     resolutionOrder: ["profile", "default"],
     defaultValue: null,
     label: "Metadata language",
-    description: "Fallback language Silo prefers for titles, descriptions, and artwork.",
+    description: "Preferred language for titles, descriptions, and artwork when available.",
     category: "catalog",
     control: "select",
     suggestedOptions: "catalog_metadata_languages",
@@ -492,8 +508,7 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     resolutionOrder: ["profile", "default"],
     defaultValue: false,
     label: "Show advisory age",
-    description:
-      "Show a recommended minimum viewer age from an advisory service, such as Common Sense Media, on item detail.",
+    description: "Show suggested viewer ages on title pages. Doesn't restrict playback.",
     category: "catalog",
     control: "switch",
   },
@@ -616,6 +631,7 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     scopeIntroducedIn: [5],
     resolutionOrder: ["profile", "default"],
     defaultValue: { items: [] },
+    serverLocal: true,
     label: "Navigation shortcuts",
     description: "Libraries, sections, and collections pinned for use across navigation surfaces.",
     category: "navigation",
@@ -629,9 +645,9 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     scopes: ["client_local"],
     scopeIntroducedIn: [1],
     resolutionOrder: ["client_local", "default"],
-    defaultValue: false,
+    defaultValue: true,
     label: "Show audiobooks",
-    description: "Show the Audiobooks section in navigation.",
+    description: "Show audiobook libraries in navigation.",
     category: "nav",
     control: "switch",
     platforms: ["ios", "tvos", "macos", "android", "android_tv"],
@@ -647,11 +663,12 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     resolutionOrder: ["profile_series", "profile_library", "profile_device", "profile", "default"],
     defaultValue: null,
     label: "Preferred audio language",
-    description: "Choose which spoken language Silo should prefer first.",
+    description:
+      "Choose which spoken language Silo plays first. Original language picks the language each title was made in.",
     category: "playback",
     control: "select",
     suggestedOptions: "playback_audio_languages",
-    unsetLabel: "No preference",
+    unsetLabel: "Original language",
   },
   "playback.auto_play_next": {
     key: "playback.auto_play_next",
@@ -808,7 +825,7 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     description: "Direct only still uses the local network connection when one is available.",
     category: "playback",
     control: "select",
-    platforms: ["ios", "macos", "android", "android_tv"],
+    platforms: ["ios", "tvos", "macos", "android", "android_tv"],
     values: [
       { value: "automatic", label: "Automatic", introducedIn: 31 },
       { value: "direct_only", label: "Direct only", introducedIn: 31 },
@@ -853,6 +870,21 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     unit: "kbps",
     minimum: 100,
     maximum: 200000,
+  },
+  "playback.next_up_enabled": {
+    key: "playback.next_up_enabled",
+    type: "boolean",
+    nullable: false,
+    persistence: "remote",
+    introducedIn: 33,
+    scopes: ["profile", "profile_device"],
+    scopeIntroducedIn: [33, 33],
+    resolutionOrder: ["profile_device", "profile", "default"],
+    defaultValue: true,
+    label: "Show Next Up",
+    description: "Show the Next Up card near the end of an episode.",
+    category: "playback",
+    control: "switch",
   },
   "playback.next_up_prompt_seconds": {
     key: "playback.next_up_prompt_seconds",
@@ -1435,6 +1467,73 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     control: "switch",
     platforms: ["ios", "tvos", "macos", "android", "android_tv"],
   },
+  "tv.last_channel": {
+    key: "tv.last_channel",
+    type: "string",
+    nullable: true,
+    persistence: "remote",
+    introducedIn: 39,
+    scopes: ["profile_device"],
+    scopeIntroducedIn: [39],
+    resolutionOrder: ["profile_device", "default"],
+    defaultValue: null,
+    label: "Last channel",
+    description: "The channel this device tuned last.",
+    category: "tv",
+  },
+  "tv.live_buffer_seconds": {
+    key: "tv.live_buffer_seconds",
+    type: "enum",
+    nullable: false,
+    persistence: "remote",
+    introducedIn: 39,
+    scopes: ["profile", "profile_device"],
+    scopeIntroducedIn: [39, 39],
+    resolutionOrder: ["profile_device", "profile", "default"],
+    defaultValue: 0,
+    adminDefault: true,
+    label: "Live TV buffer",
+    description:
+      "Add extra buffer so playback stalls less on unstable channels. Channels take longer to open and play further behind live.",
+    category: "tv",
+    control: "select",
+    values: [
+      { value: 0, label: "Automatic", introducedIn: 39 },
+      { value: 5, label: "5 seconds extra", introducedIn: 39 },
+      { value: 10, label: "10 seconds extra", introducedIn: 39 },
+    ],
+  },
+  "tv.on_screen_logos": {
+    key: "tv.on_screen_logos",
+    type: "boolean",
+    nullable: false,
+    persistence: "remote",
+    introducedIn: 39,
+    scopes: ["profile", "profile_device"],
+    scopeIntroducedIn: [39, 39],
+    resolutionOrder: ["profile_device", "profile", "default"],
+    defaultValue: true,
+    label: "Channel logos on screen",
+    description:
+      "Show a channel's logo in the corner of the picture. Turn it off if you are worried about screen burn-in.",
+    category: "tv",
+    control: "switch",
+  },
+  "tv.timezone": {
+    key: "tv.timezone",
+    type: "string",
+    nullable: false,
+    persistence: "remote",
+    introducedIn: 39,
+    scopes: ["profile"],
+    scopeIntroducedIn: [39],
+    resolutionOrder: ["profile", "default"],
+    defaultValue: "UTC",
+    label: "TV time zone",
+    description: "The time zone the guide shows times in.",
+    category: "tv",
+    control: "select",
+  },
   "ui.app_language": {
     key: "ui.app_language",
     type: "language_tag",
@@ -1463,6 +1562,7 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     scopeIntroducedIn: [1],
     resolutionOrder: ["profile", "default"],
     defaultValue: null,
+    serverLocal: true,
     label: "Poster badges",
     description: "Which badges appear on poster cards, and where.",
     category: "appearance",
@@ -1537,6 +1637,39 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     control: "switch",
     platforms: ["web"],
   },
+  "ui.card_unstarted_episode_counts": {
+    key: "ui.card_unstarted_episode_counts",
+    type: "boolean",
+    nullable: false,
+    persistence: "remote",
+    introducedIn: 34,
+    scopes: ["profile"],
+    scopeIntroducedIn: [34],
+    resolutionOrder: ["profile", "default"],
+    defaultValue: false,
+    label: "Episode counts on unstarted shows",
+    description:
+      "Show how many episodes a series or season has on its poster before you start watching it.",
+    category: "appearance",
+    control: "switch",
+    platforms: ["web"],
+  },
+  "ui.custom_card_overlays": {
+    key: "ui.custom_card_overlays",
+    type: "object",
+    nullable: true,
+    persistence: "remote",
+    introducedIn: 38,
+    scopes: ["profile"],
+    scopeIntroducedIn: [38],
+    resolutionOrder: ["profile", "default"],
+    defaultValue: null,
+    serverLocal: true,
+    label: "Custom poster badges",
+    description: "Per-profile overrides for server-defined custom poster badges.",
+    category: "appearance",
+    platforms: ["web", "ios", "tvos", "macos", "android", "android_tv"],
+  },
   "ui.custom_css": {
     key: "ui.custom_css",
     type: "string",
@@ -1602,6 +1735,7 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     scopeIntroducedIn: [1],
     resolutionOrder: ["profile", "default"],
     defaultValue: null,
+    serverLocal: true,
     label: "Hidden libraries",
     description: "Libraries you have hidden from your own browsing.",
     category: "navigation",
@@ -1632,6 +1766,7 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     scopeIntroducedIn: [1],
     resolutionOrder: ["profile", "default"],
     defaultValue: null,
+    serverLocal: true,
     label: "Library order",
     description: "The order your libraries appear in.",
     category: "navigation",
@@ -1714,6 +1849,7 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     scopeIntroducedIn: [1],
     resolutionOrder: ["profile", "default"],
     defaultValue: null,
+    serverLocal: true,
     label: "Pinned sidebar items",
     description: "Sections and collections pinned into the sidebar.",
     category: "navigation",

@@ -14,8 +14,10 @@ import (
 
 	"github.com/Silo-Server/silo-server/internal/adminjob"
 	"github.com/Silo-Server/silo-server/internal/api/handlers"
+	"github.com/Silo-Server/silo-server/internal/auth"
 	"github.com/Silo-Server/silo-server/internal/backup"
 	"github.com/Silo-Server/silo-server/internal/catalog"
+	evt "github.com/Silo-Server/silo-server/internal/events"
 	"github.com/Silo-Server/silo-server/internal/models"
 	"github.com/Silo-Server/silo-server/internal/notifications"
 	"github.com/Silo-Server/silo-server/internal/recommendations"
@@ -83,22 +85,24 @@ func wireBackupRestore(deps Dependencies, admin *handlers.AdminHandler, librarie
 	if pageSections != nil {
 		targets.CheckSection = pageSections.CheckRestoredSection
 	}
-	targets.ItemsChanged = importedChanges(deps.Notifications, deps.RecWorker)
+	targets.ItemsChanged = importedChanges(deps.Notifications, deps.RecWorker, deps.EventsHub)
 	deps.Backups.SetRestoreTargets(targets)
 }
 
 // importedChanges is what a profile's restored or imported data sets off
 // after it commits: one rebuild of the profile's notification interest,
 // coalesced with any already queued (notifications.InterestUpdater
-// .QueueProfileRebuild), rather than a recompute per item it names, and one
+// .QueueProfileRebuild), rather than a recompute per item it names, one
 // recommendations refresh, since its ratings, favorites, and history are
-// taste signals. Neither grows with the data imported.
-func importedChanges(system *notifications.System, rec *recommendations.Worker) backup.ItemsChanged {
+// taste signals, and one event for open pages. None grows with the data
+// imported.
+func importedChanges(system *notifications.System, rec *recommendations.Worker, hub *evt.Hub) backup.ItemsChanged {
 	return func(userID int, profileID string, _ []string) {
 		if system != nil && system.Interest != nil {
 			system.Interest.QueueProfileRebuild(userID, profileID)
 		}
 		rec.NotifySignalsChanged(context.Background(), userID, profileID)
+		evt.PublishProfileState(context.Background(), hub, userID, profileID)
 	}
 }
 
@@ -124,6 +128,12 @@ func applyRestoredSettings(ctx context.Context, tx pgx.Tx, admin *handlers.Admin
 			guard = func(s handlers.AdminSettingsSnapshot) error { return check(s.Stored) }
 		}
 		result, publish, err := admin.ApplyAdminSettingsInTx(ctx, tx, rest, guard)
+		if errors.Is(err, auth.ErrOwnershipChanging) {
+			// The settings page's "Save again" is not what someone restoring
+			// does.
+			return nil, nil, fmt.Errorf("the server's ownership was being moved while these settings were restored; "+
+				"restore them again once the move has finished: %w", auth.ErrOwnershipChanging)
+		}
 		if err != nil {
 			return nil, nil, err
 		}

@@ -13,6 +13,7 @@ import {
   type useNotifications,
 } from "@/hooks/queries/notifications";
 import { preferredDateLocale } from "@/lib/datetime";
+import { episodeOwnTitle } from "@/lib/episodeCardLabels";
 import { requestDetailHref } from "@/lib/mediaRequests";
 import {
   isIssueNotification,
@@ -95,7 +96,7 @@ function notificationTitle(t: Translate, notification: AppNotification): string 
 function notificationDescription(t: Translate, notification: AppNotification): string {
   if (notification.type === "episode.available") {
     const code = formatEpisodeCode(notification);
-    const title = notification.episode_title;
+    const title = episodeOwnTitle(notification.episode_number, notification.episode_title);
     if (code && title) return t("web.notifications.inbox.episodeLine", { code, title });
     return code || title || t("web.notifications.inbox.newEpisode");
   }
@@ -153,11 +154,12 @@ function episodeRange(t: Translate, notifications: AppNotification[]): string {
     const count = notifications.length;
     return t("web.notifications.inbox.episodeCount", { count, count_text: String(count) });
   }
-  return last.episode_title
+  const title = episodeOwnTitle(last.episode_number, last.episode_title);
+  return title
     ? t("web.notifications.inbox.episodeRangeLatest", {
         first,
         last: lastCode,
-        title: last.episode_title,
+        title,
       })
     : t("web.notifications.inbox.episodeRange", { first, last: lastCode });
 }
@@ -184,6 +186,18 @@ function notificationHref(notification: AppNotification): string | null {
     }
   }
   return null;
+}
+
+/** The type of the item `notificationHref` opens; a link to anything else ignores it. */
+function notificationItemType(notification: AppNotification) {
+  if (notification.episode_id) return "episode";
+  if (!notification.series_id) return undefined;
+  // These carry a movie's id in series_id too; media_type says which it is.
+  if (notification.type === "request.fulfilled" || notification.type === "watchlist.available") {
+    const mediaType = notification.reason_flags?.media_type;
+    return mediaType === "movie" || mediaType === "series" ? mediaType : undefined;
+  }
+  return "series";
 }
 
 function unreadIds(entry: InboxEntry) {
@@ -369,6 +383,7 @@ function InboxEntryRow({
     row = (
       <ViewTransitionLink
         to={href}
+        itemType={notificationItemType(newest)}
         onClick={() => unread.length > 0 && onMarkRead(unread)}
         className={rowClass}
       >
@@ -406,7 +421,8 @@ function InboxEntryRow({
                     lineUnread ? "font-semibold" : "text-muted-foreground",
                   )}
                 >
-                  {notification.episode_title || t("web.notifications.inbox.newEpisode")}
+                  {episodeOwnTitle(notification.episode_number, notification.episode_title) ??
+                    t("web.notifications.inbox.newEpisode")}
                 </span>
                 <span className="text-muted-foreground shrink-0 text-xs">
                   {formatNotificationTime(t, notification.created_at)}
@@ -421,6 +437,7 @@ function InboxEntryRow({
                 {lineHref ? (
                   <ViewTransitionLink
                     to={lineHref}
+                    itemType={notificationItemType(notification)}
                     onClick={() => lineUnread && onMarkRead([notification.id])}
                     className={lineClass}
                   >

@@ -1,5 +1,10 @@
 import ViewTransitionLink from "@/components/ViewTransitionLink";
-import { AIR_DATE_TITLE_SEPARATOR, episodeAirDateLabel } from "@/lib/episodeCardLabels";
+import {
+  AIR_DATE_TITLE_SEPARATOR,
+  episodeAirDateLabel,
+  episodeName,
+  episodeOwnTitle,
+} from "@/lib/episodeCardLabels";
 import { BookOpen, Play } from "lucide-react";
 import { Children, memo, useCallback, useRef, type ReactNode } from "react";
 import { useLocation } from "react-router";
@@ -155,7 +160,12 @@ function ContinueWatchingCardView({ spoilerPrefs, ...props }: ContinueWatchingCa
   // is an internal page that loops back into the reader.
   const isMangaChapter = card.type === "ebook" && !!card.seriesId && !!card.seriesTitle;
   const headingIsSeries = (hasEpisodeMeta && !!card.seriesTitle) || isMangaChapter;
-  const heading = headingIsSeries ? card.seriesTitle : card.title;
+  const ownTitle = episodeOwnTitle(card.episodeNumber, card.title);
+  const heading = headingIsSeries
+    ? card.seriesTitle
+    : hasEpisodeMeta
+      ? episodeName(t, card.episodeNumber, card.title)
+      : card.title;
   const playTitle = heading ?? card.title ?? t("web.home.continueWatching.fallbackTitle");
   // The heading shows the series title for episodes, so it should navigate to
   // the series page; everything else heads to the item's own page.
@@ -163,15 +173,18 @@ function ContinueWatchingCardView({ spoilerPrefs, ...props }: ContinueWatchingCa
     headingIsSeries && card.seriesId
       ? buildItemHref({ contentId: card.seriesId, libraryId: props.libraryId })
       : card.itemHref;
+  const seriesType = isMangaChapter ? "manga" : "series";
+  const headingType = headingHref === card.itemHref ? card.type : seriesType;
   // Detail-page link target for the card's image and meta lines: manga
   // chapters head to the series page like the heading does.
   const detailHref = isMangaChapter ? headingHref : card.itemHref;
+  const detailType = isMangaChapter ? seriesType : card.type;
   const episodeNumbers = { season: card.seasonNumber, episode: card.episodeNumber };
   // The episode or chapter title is cut in its own box, in its own direction,
   // so an English title after Arabic words keeps its start.
-  const episodeTitle = card.title ? (
+  const episodeTitle = ownTitle ? (
     <span dir="auto" className="bidi-text max-w-max grow basis-[2.5em] truncate">
-      {card.title}
+      {ownTitle}
     </span>
   ) : null;
   // Typed as ReactNode so Children.map below accepts the date-and-title array.
@@ -181,10 +194,10 @@ function ContinueWatchingCardView({ spoilerPrefs, ...props }: ContinueWatchingCa
         // synthetic season and episode numbers. The parts are an array, not a
         // fragment, because Children.map below doesn't look inside a fragment
         // and the date would lose its own non-shrinking box.
-        card.title && card.seriesTitle
+        ownTitle && card.seriesTitle
         ? [`${card.airDateLabel}${AIR_DATE_TITLE_SEPARATOR}`, episodeTitle]
         : card.airDateLabel
-      : card.seriesTitle && card.title
+      : card.seriesTitle && ownTitle
         ? t("web.home.continueWatching.episodeLabelWithTitle", {
             ...episodeNumbers,
             title: episodeTitle,
@@ -284,7 +297,12 @@ function ContinueWatchingCardView({ spoilerPrefs, ...props }: ContinueWatchingCa
   return (
     <div ref={cardRef} className={`media-card-longpress group/card ${containerWidth}`}>
       <div className="group/media relative">
-        <ViewTransitionLink to={detailHref} prefetchOn="intent" className="block">
+        <ViewTransitionLink
+          to={detailHref}
+          prefetchOn="intent"
+          itemType={detailType}
+          className="block"
+        >
           <div className={`media-card-image relative ${imageAspect} overflow-hidden rounded-xl`}>
             {imageSrc ? (
               <img
@@ -304,14 +322,21 @@ function ContinueWatchingCardView({ spoilerPrefs, ...props }: ContinueWatchingCa
               </div>
             )}
 
-            {"sectionItem" in props && props.sectionItem && props.overlayPrefs && (
-              <CardOverlays
-                data={overlayDataFromSectionItem(props.sectionItem)}
-                prefs={props.overlayPrefs}
-                variant={variant}
-                hasProgressBar={showProgressBar}
-              />
-            )}
+            <CardOverlays
+              data={
+                "sectionItem" in props && props.sectionItem && props.overlayPrefs
+                  ? overlayDataFromSectionItem(props.sectionItem)
+                  : null
+              }
+              prefs={props.overlayPrefs}
+              userState={
+                "sectionItem" in props && props.sectionItem
+                  ? props.sectionItem.user_state
+                  : props.detail.user_state
+              }
+              variant={variant}
+              hasProgressBar={showProgressBar}
+            />
 
             {/* Hover dim behind the play button */}
             <div className="media-card-hover-dim absolute inset-0 bg-black/0 transition-colors duration-150" />
@@ -377,6 +402,7 @@ function ContinueWatchingCardView({ spoilerPrefs, ...props }: ContinueWatchingCa
       <div className="px-0.5 pt-2.5">
         <ViewTransitionLink
           to={headingHref}
+          itemType={headingType}
           dir="auto"
           className="bidi-text block truncate text-[0.8125rem] font-semibold hover:underline"
         >
@@ -385,6 +411,7 @@ function ContinueWatchingCardView({ spoilerPrefs, ...props }: ContinueWatchingCa
         {episodeMeta && (
           <ViewTransitionLink
             to={isMangaChapter ? card.watchHref : card.itemHref}
+            itemType={card.type}
             className="text-muted-foreground flex flex-wrap overflow-hidden text-xs hover:underline"
           >
             {/* The words around the title keep their width and are cut only
@@ -410,6 +437,7 @@ function ContinueWatchingCardView({ spoilerPrefs, ...props }: ContinueWatchingCa
               ) : (
                 <ViewTransitionLink
                   to={isMangaChapter ? card.watchHref : card.itemHref}
+                  itemType={card.type}
                   className="text-muted-foreground block w-fit truncate text-xs hover:underline"
                 >
                   {timeLeftLabel}

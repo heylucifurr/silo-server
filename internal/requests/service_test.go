@@ -2,7 +2,6 @@ package requests
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"slices"
@@ -13,25 +12,10 @@ import (
 	"time"
 
 	pluginv1 "github.com/Silo-Server/silo-plugin-sdk/pkg/pluginproto/silo/plugin/v1"
-
 	"github.com/Silo-Server/silo-server/internal/access"
 	"github.com/Silo-Server/silo-server/internal/metadata/tmdb"
 	"github.com/Silo-Server/silo-server/internal/models"
 )
-
-func TestCreateRequestGroupPolicyCanForbidRequests(t *testing.T) {
-	store := newFakeStore()
-	service := newTestService(store)
-	service.SetGroupPolicyProvider(requestGroupProvider{group: &access.GroupPolicy{RequestsAllowed: false}})
-
-	_, err := service.CreateRequest(context.Background(), testViewer(1), fightClubInput)
-	if !errors.Is(err, ErrForbidden) {
-		t.Fatalf("error = %v, want ErrForbidden", err)
-	}
-	if len(store.created) != 0 {
-		t.Fatalf("created requests = %d, want 0", len(store.created))
-	}
-}
 
 func TestCreateRequestConcurrentSubmissionsRespectQuota(t *testing.T) {
 	const (
@@ -83,28 +67,6 @@ func TestCreateRequestConcurrentSubmissionsRespectQuota(t *testing.T) {
 	}
 }
 
-func TestCreateRequestActiveDuplicateBlocks(t *testing.T) {
-	store := newFakeStore()
-	store.settings.RequestsEnabled = true
-	store.count = 100
-	store.active[MediaTypeMovie][550] = &Request{
-		ID:        "req-existing",
-		MediaType: MediaTypeMovie,
-		TMDBID:    550,
-		Status:    StatusQueued,
-		Outcome:   OutcomeActive,
-	}
-	service := newTestService(store)
-
-	_, err := service.CreateRequest(context.Background(), testViewer(1), fightClubInput)
-	if !errors.Is(err, ErrAlreadyRequested) {
-		t.Fatalf("error = %v, want ErrAlreadyRequested", err)
-	}
-	if len(store.created) != 0 {
-		t.Fatalf("created requests = %d, want 0", len(store.created))
-	}
-}
-
 func TestCreateRequestAutoApprovalSubmitsMovie(t *testing.T) {
 	store := newFakeStore()
 	store.settings.RequestsEnabled = true
@@ -127,96 +89,6 @@ func TestCreateRequestAutoApprovalSubmitsMovie(t *testing.T) {
 	// The plaintext credential is resolved before dispatch and handed to the provider.
 	if len(router.gotConns) != 1 || router.gotConns[0].APIKey != "radarr-key" {
 		t.Fatalf("router connections = %+v, want resolved api key", router.gotConns)
-	}
-}
-
-type fakeTVDBResolver struct {
-	tvdbID    int
-	err       error
-	gotTMDBID int
-	gotIMDbID string
-	calls     int
-}
-
-func (f *fakeTVDBResolver) ResolveSeriesTVDBID(_ context.Context, tmdbID int, imdbID string) (int, error) {
-	f.calls++
-	f.gotTMDBID = tmdbID
-	f.gotIMDbID = imdbID
-	return f.tvdbID, f.err
-}
-
-func TestCreateRequestDoesNotTrustCallerIMDbIDForTVDBLookup(t *testing.T) {
-	store := newFakeStore()
-	// TMDB reports no IMDb ID, so the caller's cannot be corroborated.
-	service := newTestServiceWithTMDB(store, &fakeTMDBClient{externalIDs: &tmdb.ExternalIDs{}})
-	resolver := &fakeTVDBResolver{tvdbID: 456789}
-	service.SetTVDBIDResolver(resolver)
-
-	if _, err := service.CreateRequest(context.Background(), testViewer(1), CreateRequestInput{
-		MediaType: MediaTypeSeries, TMDBID: 240001, IMDbID: "tt0000001", Title: "Regional Series",
-	}); err != nil {
-		t.Fatalf("CreateRequest returned error: %v", err)
-	}
-	if resolver.gotIMDbID != "" || resolver.gotTMDBID != 240001 {
-		t.Fatalf("resolver got tmdb=%d imdb=%q, want the TMDB id only", resolver.gotTMDBID, resolver.gotIMDbID)
-	}
-	if store.created[0].Input.IMDbID != "tt0000001" {
-		t.Fatalf("stored imdb_id = %q, want the caller's value kept", store.created[0].Input.IMDbID)
-	}
-}
-
-func TestRetryKeepsFailedTargetWhenResolvedTVDBIDCannotBeSaved(t *testing.T) {
-	store := newFakeStore()
-	store.integrations = []Integration{routerInst("router-1")}
-	store.setExternalIDsErr = errors.New("db unavailable")
-	store.requests["req-1"] = &Request{
-		ID: "req-1", MediaType: MediaTypeSeries, TMDBID: 240001,
-		Status: StatusQueued, Outcome: OutcomeFailed,
-	}
-	store.targets = map[string][]Target{"req-1": {{
-		ID: 7, RequestID: "req-1", Quality: Quality1080p, Status: StatusFailed, LastError: "sonarr: tvdb_id is required",
-	}}}
-	service := newTestService(store)
-	router := &fakeRouterProvider{}
-	service.SetRouterProvider(router)
-	service.SetTVDBIDResolver(&fakeTVDBResolver{tvdbID: 456789})
-
-	// The reopened approval stands; the save error defers the submission.
-	got, err := service.Retry(context.Background(), Viewer{UserID: 1, IsAdmin: true}, "req-1")
-	if err != nil {
-		t.Fatalf("Retry returned error: %v", err)
-	}
-	if !strings.Contains(got.LastError, "db unavailable") {
-		t.Fatalf("last_error = %q, want the save error", got.LastError)
-	}
-	if router.fulfillCalls != 0 {
-		t.Fatalf("fulfill calls = %d, want none after failed ID persistence", router.fulfillCalls)
-	}
-	if got := store.targets["req-1"]; len(got) != 1 || got[0].ID != 7 {
-		t.Fatalf("targets = %+v, want the failed target kept", got)
-	}
-}
-
-func TestCreateRequestBlocksWhenHydratedTVDBIDIsAvailable(t *testing.T) {
-	store := newFakeStore()
-	store.settings.RequestsEnabled = true
-	tmdbClient := &fakeTMDBClient{externalIDs: &tmdb.ExternalIDs{TVDBID: 420105, IMDbID: "tt18076310"}}
-	presence := &fakePresence{byTVDB: map[MediaType]map[int]int{
-		MediaTypeSeries: {420105: 201992},
-	}}
-	service := NewService(store, tmdbClient, presence)
-	service.SetUserRepository(requestUserRepo{})
-
-	_, err := service.CreateRequest(context.Background(), testViewer(1), CreateRequestInput{
-		MediaType: MediaTypeSeries,
-		TMDBID:    201992,
-		Title:     "The Rookie: Feds",
-	})
-	if !errors.Is(err, ErrAlreadyAvailable) {
-		t.Fatalf("err = %v, want ErrAlreadyAvailable", err)
-	}
-	if len(store.created) != 0 {
-		t.Fatalf("created requests = %d, want 0", len(store.created))
 	}
 }
 
@@ -353,76 +225,6 @@ func TestDisabledRequestsBlockUserSurfaces(t *testing.T) {
 	}
 }
 
-// seedStalledPresenceRequest builds a presence-available request carrying one
-// live target whose last status transition was `age` ago.
-func seedStalledPresenceRequest(t *testing.T, status Status, age time.Duration) (*fakeStore, *Service, time.Time) {
-	t.Helper()
-	now := time.Date(2026, 7, 25, 12, 0, 0, 0, time.UTC)
-	store := newFakeStore()
-	req := &Request{ID: "req-1", MediaType: MediaTypeMovie, TMDBID: 550, Status: StatusQueued, Outcome: OutcomeActive}
-	store.candidates = []*Request{req}
-	store.requests["req-1"] = req
-	if _, err := store.CreateTarget(context.Background(), Target{
-		RequestID: "req-1", IntegrationID: "router-1", IntegrationKind: "radarr",
-		Quality: Quality1080p, Status: status, ExternalID: "123", ExternalStatus: "queued",
-		UpdatedAt: now.Add(-age),
-	}); err != nil {
-		t.Fatalf("seed target: %v", err)
-	}
-	service := NewService(store, &fakeTMDBClient{}, &fakePresence{available: map[MediaType]map[int]bool{
-		MediaTypeMovie: {550: true},
-	}})
-	service.Now = func() time.Time { return now }
-	return store, service, now
-}
-
-// Presence completes a request only through a target its router has stalled
-// on. A router that never reports completion would otherwise pin the request
-// open forever, because the presence shortcut stays disabled while a target
-// is live. Inside the horizon the router still owns the target: presence must
-// not short-circuit a submission that may simply be young. A downloading
-// target gets a longer horizon (see
-// TestReconcileRequestsPresenceRetiresStalledDownloadingTargets).
-func TestReconcileRequestsPresenceRetiresOnlyStalledTargets(t *testing.T) {
-	for _, tc := range []struct {
-		name          string
-		status        Status
-		age           time.Duration
-		wantCompleted int
-		wantStatus    Status
-	}{
-		{"stalled queued", StatusQueued, 48 * time.Hour, 1, StatusCompleted},
-		{"recent queued", StatusQueued, time.Hour, 0, StatusQueued},
-		{"stalled downloading", StatusDownloading, 30 * 24 * time.Hour, 1, StatusCompleted},
-		{"recent downloading", StatusDownloading, 48 * time.Hour, 0, StatusDownloading},
-	} {
-		t.Run(tc.name, func(t *testing.T) {
-			store, service, _ := seedStalledPresenceRequest(t, tc.status, tc.age)
-
-			result, err := service.ReconcileRequests(context.Background(), 100)
-			if err != nil {
-				t.Fatalf("ReconcileRequests returned error: %v", err)
-			}
-			if result.Completed != tc.wantCompleted {
-				t.Fatalf("result = %+v, want %d completed", result, tc.wantCompleted)
-			}
-			targets, _ := store.ListTargets(context.Background(), "req-1")
-			if len(targets) != 1 || targets[0].Status != tc.wantStatus {
-				t.Fatalf("targets = %+v, want one %s target", targets, tc.wantStatus)
-			}
-			if tc.wantCompleted == 0 {
-				return
-			}
-			if targets[0].ExternalStatus != ExternalStatusPresenceConfirmed {
-				t.Fatalf("external status = %q, want %s", targets[0].ExternalStatus, ExternalStatusPresenceConfirmed)
-			}
-			if store.requests["req-1"].Status != StatusCompleted {
-				t.Fatalf("request status = %q, want completed", store.requests["req-1"].Status)
-			}
-		})
-	}
-}
-
 // A router can report downloading for good: Seerr leaves a movie in
 // PROCESSING when its own availability check never runs, even once the file
 // is imported (#3478). Presence closes out such a target, but a downloading
@@ -518,44 +320,6 @@ func TestReconcileRequestsPresenceRetiresStalledDownloadingTargets(t *testing.T)
 	}
 }
 
-// TestValidateInstanceRequiresCapabilitySubID locks the capability_id contract:
-// the column carries the capability SUB-ID ("arr"/"seerr"), matching the value
-// the host passes to pluginhost.Client.RequestRouter -> requireCapability, which
-// keys on (type, id). The capability TYPE ("request_router.v1") must NOT be
-// accepted or defaulted in, since requireCapability("request_router.v1",
-// "request_router.v1") never matches a plugin whose capability id is "arr".
-func TestValidateInstanceRequiresCapabilitySubID(t *testing.T) {
-	install := 1
-	if err := validateInstance(&Integration{Name: "radarr", CapabilityID: "arr", InstallationID: &install}); err != nil {
-		t.Fatalf("validateInstance(sub-id \"arr\") = %v, want nil", err)
-	}
-	if err := validateInstance(&Integration{Name: "radarr", CapabilityID: "", InstallationID: &install}); !errors.Is(err, ErrInvalidInput) {
-		t.Fatalf("validateInstance(empty capability) = %v, want ErrInvalidInput", err)
-	}
-}
-
-// TestCreateIntegrationPassesCapabilitySubIDToPlugin guards that the sub-id the
-// admin selected reaches the router provider verbatim (it used to be rewritten to
-// the capability type, which the plugin runtime could never resolve).
-func TestCreateIntegrationPassesCapabilitySubIDToPlugin(t *testing.T) {
-	store := newFakeStore()
-	service, router := newRoutedService(store)
-
-	install := 1
-	if _, err := service.CreateIntegration(context.Background(), Viewer{UserID: 1, IsAdmin: true}, Integration{
-		Name:           "radarr",
-		CapabilityID:   "arr",
-		BaseURL:        "http://radarr.local",
-		APIKeyRef:      "key-radarr",
-		InstallationID: &install,
-	}); err != nil {
-		t.Fatalf("CreateIntegration err = %v, want nil", err)
-	}
-	if router.gotValidateCapability != "arr" {
-		t.Fatalf("plugin Validate capability = %q, want \"arr\"", router.gotValidateCapability)
-	}
-}
-
 // TestUpdateIntegrationRefusesStoredKeyReuseOnChangedBaseURL covers the security
 // hardening: when the caller leaves api_key_ref blank ("keep saved key") but
 // changes the base_url, the service must refuse rather than pair the stored,
@@ -588,35 +352,6 @@ func TestUpdateIntegrationRefusesStoredKeyReuseOnChangedBaseURL(t *testing.T) {
 	// Stored row must be unchanged (not persisted with the new URL).
 	if got := store.integrations[0].BaseURL; got != "http://router-1.local" {
 		t.Fatalf("stored base_url = %q, want unchanged http://router-1.local", got)
-	}
-}
-
-// TestUpdateIntegrationKeepsKeyWhenBaseURLUnchanged confirms the normal
-// edit-keeping-key flow still works: blank api_key_ref with an unchanged (or
-// blank) base_url backfills the stored key, calls the plugin Validate, and
-// persists.
-func TestUpdateIntegrationKeepsKeyWhenBaseURLUnchanged(t *testing.T) {
-	store := newFakeStore()
-	store.integrations = []Integration{routerInst("router-1")}
-	service, router := newRoutedService(store)
-
-	install := 1
-	updated, err := service.UpdateIntegration(context.Background(), Viewer{UserID: 1, IsAdmin: true}, Integration{
-		ID:             "router-1",
-		Name:           "router-1-renamed",
-		CapabilityID:   "arr",
-		BaseURL:        "http://router-1.local", // unchanged
-		APIKeyRef:      "",                      // blank -> keep saved key
-		InstallationID: &install,
-	})
-	if err != nil {
-		t.Fatalf("UpdateIntegration err = %v, want nil", err)
-	}
-	if router.validateCalls != 1 {
-		t.Fatalf("plugin Validate calls = %d, want 1", router.validateCalls)
-	}
-	if updated == nil || updated.Name != "router-1-renamed" {
-		t.Fatalf("updated = %+v, want persisted name router-1-renamed", updated)
 	}
 }
 
@@ -706,33 +441,6 @@ func TestRemoveFailedRequestAuthority(t *testing.T) {
 	}
 }
 
-func TestCancelRejectsRequestsAlreadyInFulfillment(t *testing.T) {
-	inFlight := time.Now().Add(time.Minute)
-	cases := []struct {
-		name string
-		req  Request
-	}{
-		{"approved and being submitted", Request{Status: StatusApproved, Outcome: OutcomeActive, SubmitLeaseUntil: &inFlight}},
-		{"queued", Request{Status: StatusQueued, Outcome: OutcomeActive, IntegrationKind: "radarr", ExternalID: "42"}},
-		{"downloading", Request{Status: StatusDownloading, Outcome: OutcomeActive, IntegrationKind: "radarr", ExternalID: "42"}},
-		{"completed", Request{Status: StatusCompleted, Outcome: OutcomeActive}},
-	}
-	for _, tc := range cases {
-		t.Run(tc.name, func(t *testing.T) {
-			store := newFakeStore()
-			tc.req.ID = "req-x"
-			tc.req.RequestedByUserID = 7
-			store.requests["req-x"] = &tc.req
-			service := newTestService(store)
-
-			_, err := service.Cancel(context.Background(), Viewer{UserID: 7, ProfileID: "profile-1"}, "req-x", "")
-			if !errors.Is(err, ErrInvalidState) {
-				t.Fatalf("err = %v, want ErrInvalidState for %s", err, tc.name)
-			}
-		})
-	}
-}
-
 func newTestService(store *fakeStore) *Service {
 	return newTestServiceWithTMDB(store, &fakeTMDBClient{})
 }
@@ -793,40 +501,35 @@ func testViewer(userID int) Viewer {
 	return Viewer{UserID: userID, ProfileID: "profile-1"}
 }
 
+// fakeStore implements the store methods these tests reach. The embedded nil
+// interfaces panic on any other.
 type fakeStore struct {
+	Store
+	GroupLimitStore
 	mu           sync.Mutex
 	adminFilters []ListFilter
-	// adminList seeds ListAdmin's page output, newest first. Tests that page
-	// through the admin list (the first-deploy sync sweep) fill it; leaving it
-	// empty keeps ListAdmin returning nothing as before.
-	adminList     []*Request
-	viewCounts    AdminViewCounts
-	events        map[string][]RequestEvent
-	settings      Settings
-	limit         *UserLimit
-	count         int
-	active        map[MediaType]map[int]*Request
-	created       []CreateRequestRecord
-	integrations  []Integration
-	candidates    []*Request
-	waiting       []*Request
-	mine          []*Request
-	statusUpdates []Status
-	requests      map[string]*Request
-	targets       map[string][]Target
-	targetSeq     int64
-	unnotified    []string
-	notified      []string
-	reconciled    []string
-	follows       map[string]Follower // key: media_type/tmdb_id/user_id/profile_id
-	followFor     map[string]string   // follow key -> the request it waits for
-	clearErr      error               // returned by ClearRequestFollowers when set
-	markErr       error               // returned by MarkFulfilledNotified when set
-	routes        []Route
-	factsSet      map[string]RoutingFacts
-	groupLimits   map[int64]*GroupLimit
-	// userLimitReads counts policy resolutions (each reads the account's limit once).
-	userLimitReads int
+	// adminList seeds ListAdmin's page output, newest first.
+	adminList    []*Request
+	events       map[string][]RequestEvent
+	settings     Settings
+	limit        *UserLimit
+	count        int
+	active       map[MediaType]map[int]*Request
+	created      []CreateRequestRecord
+	integrations []Integration
+	candidates   []*Request
+	waiting      []*Request
+	mine         []*Request
+	requests     map[string]*Request
+	targets      map[string][]Target
+	targetSeq    int64
+	unnotified   []string
+	notified     []string
+	follows      map[string]Follower // key: media_type/tmdb_id/user_id/profile_id
+	followFor    map[string]string   // follow key -> the request it waits for
+	markErr      error               // returned by MarkFulfilledNotified when set
+	routes       []Route
+	groupLimits  map[int64]*GroupLimit
 	// trackActive makes CreateRequest record the new request as the title's
 	// open one, the way ListActiveByTMDB reads the repository.
 	trackActive bool
@@ -844,14 +547,6 @@ type fakeStore struct {
 	// externalStatusWrites records the targets UpdateTargetExternalStatus
 	// wrote.
 	externalStatusWrites []int64
-
-	listIntegrationsCalls int
-	getSettingsCalls      int
-}
-
-type downloadWrite struct {
-	targetID int64
-	progress *DownloadProgress
 }
 
 type requestGroupProvider struct {
@@ -881,29 +576,13 @@ func newFakeStore() *fakeStore {
 func (f *fakeStore) GetSettings(context.Context) (Settings, error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	f.getSettingsCalls++
 	return f.settings, nil
-}
-
-func (f *fakeStore) UpdateSettings(_ context.Context, settings Settings) (Settings, error) {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	f.settings = settings
-	return settings, nil
 }
 
 func (f *fakeStore) GetUserLimit(context.Context, int) (*UserLimit, error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	f.userLimitReads++
 	return f.limit, nil
-}
-
-func (f *fakeStore) UpsertUserLimit(_ context.Context, limit UserLimit) (*UserLimit, error) {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	f.limit = &limit
-	return &limit, nil
 }
 
 func (f *fakeStore) CountUserRequestsSince(_ context.Context, userID int, since time.Time) (int, error) {
@@ -954,31 +633,6 @@ func (f *fakeStore) ListActiveQualitiesByTMDB(_ context.Context, mediaType Media
 			qualities = []Quality{Quality1080p}
 		}
 		out[id] = append(out[id], qualities...)
-	}
-	return out, nil
-}
-
-func (f *fakeStore) ListRequestedTMDB(_ context.Context, viewer Viewer, mediaType MediaType, ids []int) (map[int]bool, error) {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	out := map[int]bool{}
-	for _, req := range f.requests {
-		if req.MediaType == mediaType && slices.Contains(ids, req.TMDBID) && req.requestedBy(viewer) {
-			out[req.TMDBID] = true
-		}
-	}
-	return out, nil
-}
-
-func (f *fakeStore) ListProfileWatchlistRequests(_ context.Context, userID int, profileID string) ([]*Request, error) {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	var out []*Request
-	for _, req := range f.requests {
-		if req.RequestedByUserID == userID && req.RequestedByProfileID == profileID &&
-			req.Source == SourceWatchlist && req.Outcome == OutcomeActive && req.Status != StatusCompleted {
-			out = append(out, req)
-		}
 	}
 	return out, nil
 }
@@ -1050,57 +704,6 @@ func (f *fakeStore) ListLibraryWaitCandidates(context.Context, int) ([]*Request,
 	return f.waiting, nil
 }
 
-// ListDownloadingRequests mirrors the repository: active requests with a
-// downloading target that has progress, by the one asked about longest ago,
-// then id. A seeded target that was never asked about counts as asked when
-// its progress was reported.
-func (f *fakeStore) ListDownloadingRequests(_ context.Context, limit int) ([]*Request, error) {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	type candidate struct {
-		req     *Request
-		checked time.Time
-	}
-	var found []candidate
-	for id, targets := range f.targets {
-		req := f.requests[id]
-		if req == nil || req.Outcome != OutcomeActive {
-			continue
-		}
-		var checked *time.Time
-		for _, t := range targets {
-			if t.Status != StatusDownloading || t.Download == nil {
-				continue
-			}
-			at, ok := f.downloadChecked[t.ID]
-			if !ok {
-				at = t.Download.UpdatedAt
-			}
-			if checked == nil || at.Before(*checked) {
-				checked = &at
-			}
-		}
-		if checked != nil {
-			copy := *req
-			found = append(found, candidate{req: &copy, checked: *checked})
-		}
-	}
-	slices.SortFunc(found, func(a, b candidate) int {
-		if c := a.checked.Compare(b.checked); c != 0 {
-			return c
-		}
-		return strings.Compare(a.req.ID, b.req.ID)
-	})
-	out := make([]*Request, 0, len(found))
-	for _, c := range found {
-		if limit > 0 && len(out) == limit {
-			break
-		}
-		out = append(out, c.req)
-	}
-	return out, nil
-}
-
 func (f *fakeStore) ListFulfilledUnnotified(context.Context, int) ([]*Request, error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
@@ -1112,26 +715,6 @@ func (f *fakeStore) ListFulfilledUnnotified(context.Context, int) ([]*Request, e
 		}
 	}
 	return out, nil
-}
-
-func (f *fakeStore) SetExternalIDs(_ context.Context, id string, tvdbID int, imdbID string) (int, error) {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	if f.setExternalIDsErr != nil {
-		return 0, f.setExternalIDsErr
-	}
-	req := f.requests[id]
-	if req == nil {
-		return 0, ErrNotFound
-	}
-	if req.TVDBID == nil || *req.TVDBID <= 0 {
-		v := tvdbID
-		req.TVDBID = &v
-	}
-	if req.IMDbID == "" {
-		req.IMDbID = imdbID
-	}
-	return *req.TVDBID, nil
 }
 
 func (f *fakeStore) MarkFulfilledNotified(_ context.Context, id string) (bool, error) {
@@ -1206,40 +789,6 @@ func (f *fakeStore) GetGroupLimit(_ context.Context, groupID int64) (*GroupLimit
 	return nil, nil
 }
 
-func (f *fakeStore) GroupExists(_ context.Context, groupID int64) (bool, error) {
-	return groupID == 1, nil
-}
-
-func (f *fakeStore) UpsertGroupLimitConditional(_ context.Context, in GroupLimit, expected int64) (*GroupLimit, error) {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	current := f.groupLimits[in.GroupID]
-	var revision int64
-	if current != nil {
-		revision = current.Revision
-	}
-	if expected != -1 && expected != revision {
-		return nil, ErrStaleRevision
-	}
-	if f.groupLimits == nil {
-		f.groupLimits = map[int64]*GroupLimit{}
-	}
-	in.Revision = revision + 1
-	f.groupLimits[in.GroupID] = &in
-	out := in
-	return &out, nil
-}
-
-func (f *fakeStore) CountAdminViews(context.Context) (AdminViewCounts, error) {
-	return f.viewCounts, nil
-}
-
-func (f *fakeStore) ListEvents(_ context.Context, requestID string, _ int) ([]RequestEvent, error) {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	return append([]RequestEvent(nil), f.events[requestID]...), nil
-}
-
 // guardAccepts mirrors the repository's guarded UPDATE. Callers hold f.mu.
 func (f *fakeStore) guardAccepts(g StateGuard, req *Request) bool {
 	statusOK := len(g.Statuses) == 0 || slices.Contains(g.Statuses, req.Status)
@@ -1282,7 +831,6 @@ func (f *fakeStore) SetStatus(_ context.Context, id string, from StateGuard, sta
 	} else if !f.guardAccepts(from, req) {
 		return nil, ErrInvalidState
 	}
-	f.statusUpdates = append(f.statusUpdates, status)
 	req.Status = status
 	if status == StatusApproved {
 		req.SubmitAttempts = 0
@@ -1388,24 +936,6 @@ func (f *fakeStore) DeferSubmission(_ context.Context, id string, leaseUntil tim
 	return &copy, nil
 }
 
-func (f *fakeStore) FailSubmission(_ context.Context, id string, leaseUntil time.Time, _ Viewer, message string) (*Request, error) {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	req := f.lookupLocked(id)
-	if req == nil {
-		return nil, ErrNotFound
-	}
-	if req.Status != StatusApproved || req.Outcome != OutcomeActive ||
-		req.SubmitLeaseUntil == nil || !req.SubmitLeaseUntil.Equal(leaseUntil) {
-		return nil, ErrInvalidState
-	}
-	req.Outcome = OutcomeFailed
-	req.SubmitLeaseUntil = nil
-	req.LastError = message
-	copy := *req
-	return &copy, nil
-}
-
 func (f *fakeStore) MarkAvailable(_ context.Context, id string, _ Viewer) (*Request, error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
@@ -1427,7 +957,6 @@ func (f *fakeStore) MarkAvailable(_ context.Context, id string, _ Viewer) (*Requ
 	if !failedElsewhere && (req.Outcome != OutcomeActive || !open || submitting) {
 		return nil, ErrInvalidState
 	}
-	f.statusUpdates = append(f.statusUpdates, StatusCompleted)
 	req.Status = StatusCompleted
 	req.Outcome = OutcomeActive
 	req.LastError = ""
@@ -1438,7 +967,6 @@ func (f *fakeStore) MarkAvailable(_ context.Context, id string, _ Viewer) (*Requ
 func (f *fakeStore) MarkReconciled(_ context.Context, id string) error {
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	f.reconciled = append(f.reconciled, id)
 	return nil
 }
 
@@ -1460,7 +988,6 @@ func (f *fakeStore) RecomputeStatus(_ context.Context, id string, leaseUntil tim
 func (f *fakeStore) ListIntegrations(context.Context) ([]Integration, error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	f.listIntegrationsCalls++
 	return f.integrations, nil
 }
 
@@ -1476,70 +1003,13 @@ func (f *fakeStore) GetIntegration(_ context.Context, id string) (*Integration, 
 	return nil, ErrNotFound
 }
 
-func (f *fakeStore) CreateIntegration(_ context.Context, in Integration) (*Integration, error) {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	f.integrations = append(f.integrations, in)
-	cp := in
-	return &cp, nil
-}
-
-func (f *fakeStore) UpdateIntegration(_ context.Context, in Integration) (*Integration, error) {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	for i := range f.integrations {
-		if f.integrations[i].ID == in.ID {
-			f.integrations[i] = in
-			cp := in
-			return &cp, nil
-		}
-	}
-	return nil, ErrNotFound
-}
-
-func (f *fakeStore) SaveIntegrationWithDefaults(_ context.Context, in Integration, isCreate bool) (*Integration, error) {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	if isCreate {
-		f.integrations = append(f.integrations, in)
-		cp := in
-		return &cp, nil
-	}
-	for i := range f.integrations {
-		if f.integrations[i].ID == in.ID {
-			f.integrations[i] = in
-			cp := in
-			return &cp, nil
-		}
-	}
-	return nil, ErrNotFound
-}
-
-func (f *fakeStore) DeleteIntegration(_ context.Context, id string) error {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	for _, targets := range f.targets {
-		for _, target := range targets {
-			if target.IntegrationID == id && (target.Status == StatusQueued || target.Status == StatusDownloading) {
-				return ErrInvalidState
-			}
-		}
-	}
-	for i := range f.integrations {
-		if f.integrations[i].ID == id {
-			f.integrations = append(f.integrations[:i], f.integrations[i+1:]...)
-			return nil
-		}
-	}
-	return ErrNotFound
-}
-
 // followKey names one profile's follow of one request of a title.
 func followKey(mediaType MediaType, tmdbID int, userID int, profileID, requestID string) string {
 	return fmt.Sprintf("%s/%d/%d/%s/%s", mediaType, tmdbID, userID, profileID, requestID)
 }
 
-func (f *fakeStore) FollowTitle(_ context.Context, mediaType MediaType, tmdbID int, viewer Viewer) error {
+func (f *fakeStore) FollowTitle(_ context.Context, target FollowTarget, viewer Viewer) error {
+	mediaType, tmdbID := target.MediaType, target.TMDBID
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	if req := f.active[mediaType][tmdbID]; req == nil || req.Outcome != OutcomeActive || req.Status == StatusCompleted {
@@ -1547,14 +1017,6 @@ func (f *fakeStore) FollowTitle(_ context.Context, mediaType MediaType, tmdbID i
 	}
 	f.seedFollowLocked(mediaType, tmdbID, viewer)
 	return nil
-}
-
-// seedFollow records a follow directly, as one added before the request
-// completed. Tests use it for titles whose request is already closed.
-func (f *fakeStore) seedFollow(mediaType MediaType, tmdbID int, viewer Viewer) {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	f.seedFollowLocked(mediaType, tmdbID, viewer)
 }
 
 // seedFollowLocked records a follow for the title's open request, or else
@@ -1585,7 +1047,8 @@ func (f *fakeStore) seedFollowForLocked(mediaType MediaType, tmdbID int, viewer 
 	f.followFor[key] = requestID
 }
 
-func (f *fakeStore) UnfollowTitle(_ context.Context, mediaType MediaType, tmdbID int, viewer Viewer) error {
+func (f *fakeStore) UnfollowTitle(_ context.Context, target FollowTarget, viewer Viewer) error {
+	mediaType, tmdbID := target.MediaType, target.TMDBID
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	prefix := fmt.Sprintf("%s/%d/%d/%s/", mediaType, tmdbID, viewer.UserID, viewer.ProfileID)
@@ -1644,9 +1107,6 @@ func (f *fakeStore) titleFollowers(mediaType MediaType, tmdbID int) ([]Follower,
 func (f *fakeStore) ClearRequestFollowers(_ context.Context, req Request, followers []Follower) error {
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	if f.clearErr != nil {
-		return f.clearErr
-	}
 	for _, follower := range followers {
 		delete(f.follows, followKey(req.MediaType, req.TMDBID, follower.UserID, follower.ProfileID, req.ID))
 	}
@@ -1657,75 +1117,6 @@ func (f *fakeStore) ListRoutes(context.Context) ([]Route, error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	return slices.Clone(f.routes), nil
-}
-
-func (f *fakeStore) SetRoutingFacts(_ context.Context, id string, facts RoutingFacts, details []SeasonDetail) (*Request, error) {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	req := f.lookupLocked(id)
-	if req == nil {
-		return nil, ErrNotFound
-	}
-	if req.RoutingFacts.Captured() {
-		out := *req
-		return &out, nil
-	}
-	if f.factsSet == nil {
-		f.factsSet = map[string]RoutingFacts{}
-	}
-	f.factsSet[id] = facts
-	req.RoutingFacts = facts
-	req.IsAnime = facts.Anime
-	if len(req.SeasonDetails) == 0 {
-		req.SeasonDetails = details
-	}
-	copy := *req
-	return &copy, nil
-}
-
-func (f *fakeStore) UpdateRoutingFacts(_ context.Context, id string, facts RoutingFacts) (*Request, error) {
-	return f.mergeRoutingFacts(id, facts, false)
-}
-
-func (f *fakeStore) FillRoutingFacts(_ context.Context, id string, facts RoutingFacts) (*Request, error) {
-	return f.mergeRoutingFacts(id, facts, true)
-}
-
-// mergeRoutingFacts merges facts into the stored ones key by key, as the
-// repository's jsonb concatenation does; keepStored keeps a key both hold.
-func (f *fakeStore) mergeRoutingFacts(id string, facts RoutingFacts, keepStored bool) (*Request, error) {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	req := f.lookupLocked(id)
-	if req == nil {
-		return nil, ErrNotFound
-	}
-	stored, patch := map[string]json.RawMessage{}, map[string]json.RawMessage{}
-	for target, from := range map[*map[string]json.RawMessage]RoutingFacts{&stored: req.RoutingFacts, &patch: facts} {
-		raw, err := json.Marshal(from)
-		if err != nil {
-			return nil, err
-		}
-		if err := json.Unmarshal(raw, target); err != nil {
-			return nil, err
-		}
-	}
-	for key, value := range patch {
-		if _, held := stored[key]; !held || !keepStored {
-			stored[key] = value
-		}
-	}
-	raw, err := json.Marshal(stored)
-	if err != nil {
-		return nil, err
-	}
-	var merged RoutingFacts
-	if err := json.Unmarshal(raw, &merged); err != nil {
-		return nil, err
-	}
-	req.RoutingFacts = merged
-	out := *req
-	return &out, nil
 }
 
 func (f *fakeStore) ListTargets(_ context.Context, requestID string) ([]Target, error) {
@@ -1768,21 +1159,17 @@ func (f *fakeStore) holdsLeaseLocked(req *Request, leaseUntil time.Time) bool {
 	return req.SubmitLeaseUntil.Equal(leaseUntil)
 }
 
-func (f *fakeStore) DeleteTarget(_ context.Context, requestID string, id int64, leaseUntil time.Time) error {
+func (f *fakeStore) DeleteUnwantedTargets(_ context.Context, requestID string, ids []int64) error {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	req := f.lookupLocked(requestID)
-	if req == nil || req.Status != StatusApproved || req.Outcome != OutcomeActive || !f.holdsLeaseLocked(req, leaseUntil) {
-		return ErrInvalidState
+	if req == nil || req.Outcome != OutcomeActive || (req.Status != StatusQueued && req.Status != StatusDownloading) {
+		return nil
 	}
-	ts := f.targets[requestID]
-	for i := range ts {
-		if ts[i].ID == id {
-			f.targets[requestID] = append(ts[:i], ts[i+1:]...)
-			return nil
-		}
-	}
-	return ErrNotFound
+	f.targets[requestID] = slices.DeleteFunc(f.targets[requestID], func(t Target) bool {
+		return t.Status == StatusFailed && slices.Contains(ids, t.ID)
+	})
+	return nil
 }
 
 // RemoveTarget mirrors the repository: it drops the target and returns its
@@ -1901,91 +1288,6 @@ func (f *fakeStore) UpdateTargetStatus(_ context.Context, targetID int64, status
 	return f.updateTargetLocked(targetID, status, externalID, externalStatus, lastErr)
 }
 
-// UpdateTargetDownload mirrors the repository: it writes only while the
-// target is queued or downloading, and touches nothing but the progress.
-// Every write it applies is recorded in downloadWrites.
-func (f *fakeStore) UpdateTargetDownload(_ context.Context, targetID int64, progress *DownloadProgress) error {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	if f.downloadErr != nil {
-		return f.downloadErr
-	}
-	for rid, ts := range f.targets {
-		for i := range ts {
-			if ts[i].ID != targetID {
-				continue
-			}
-			if ts[i].Status != StatusQueued && ts[i].Status != StatusDownloading {
-				return nil
-			}
-			var stored *DownloadProgress
-			if f.downloadChecked == nil {
-				f.downloadChecked = map[int64]time.Time{}
-			}
-			delete(f.downloadChecked, targetID)
-			if progress != nil {
-				copy := *progress
-				copy.UpdatedAt = time.Now().UTC()
-				stored = &copy
-				f.downloadChecked[targetID] = copy.UpdatedAt
-			}
-			f.targets[rid][i].Download = stored
-			f.downloadWrites = append(f.downloadWrites, downloadWrite{targetID: targetID, progress: stored})
-			return nil
-		}
-	}
-	return nil
-}
-
-// MarkTargetDownloadChecked mirrors the repository: it stamps a queued or
-// downloading target that has progress as asked about now, leaving the
-// progress alone, and records the stamp in downloadChecks.
-func (f *fakeStore) MarkTargetDownloadChecked(_ context.Context, targetID int64) error {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	if f.downloadErr != nil {
-		return f.downloadErr
-	}
-	for _, ts := range f.targets {
-		for _, t := range ts {
-			if t.ID != targetID {
-				continue
-			}
-			if t.Download == nil || (t.Status != StatusQueued && t.Status != StatusDownloading) {
-				return nil
-			}
-			if f.downloadChecked == nil {
-				f.downloadChecked = map[int64]time.Time{}
-			}
-			f.downloadChecked[targetID] = time.Now().UTC()
-			f.downloadChecks = append(f.downloadChecks, targetID)
-			return nil
-		}
-	}
-	return nil
-}
-
-// UpdateTargetExternalStatus mirrors the repository: it writes only a changed
-// raw status on a queued or downloading target, and touches nothing else.
-func (f *fakeStore) UpdateTargetExternalStatus(_ context.Context, targetID int64, externalStatus string) error {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	for rid, ts := range f.targets {
-		for i := range ts {
-			if ts[i].ID != targetID {
-				continue
-			}
-			if (ts[i].Status != StatusQueued && ts[i].Status != StatusDownloading) || ts[i].ExternalStatus == externalStatus {
-				return nil
-			}
-			f.targets[rid][i].ExternalStatus = externalStatus
-			f.externalStatusWrites = append(f.externalStatusWrites, targetID)
-			return nil
-		}
-	}
-	return nil
-}
-
 // RecordSubmission mirrors the repository's lease fence and its replacement of
 // the failed targets of the qualities it records, then records each target the
 // way a create followed by a status update would.
@@ -2039,7 +1341,6 @@ func (f *fakeStore) updateTargetLocked(targetID int64, status Status, externalID
 				f.targets[rid][i].LastError = lastErr
 				if status == StatusCompleted || status == StatusFailed {
 					f.targets[rid][i].Download = nil
-					delete(f.downloadChecked, targetID)
 				}
 				requestID = rid
 			}
@@ -2048,7 +1349,6 @@ func (f *fakeStore) updateTargetLocked(targetID int64, status Status, externalID
 	if requestID == "" {
 		return nil, ErrNotFound
 	}
-	f.statusUpdates = append(f.statusUpdates, status)
 	st, outcome := aggregateStatus(f.targets[requestID])
 	req := f.requests[requestID]
 	if req == nil {
@@ -2157,6 +1457,9 @@ type fakeTMDBClient struct {
 	detail            *tmdb.MediaDetail
 	detailErr         error
 	detailCalls       int
+	seriesCast        []tmdb.MediaCastMember
+	seriesCastErr     error
+	seriesCastCalls   int
 	discoverPage      *tmdb.MediaPage
 	discoverErr       error
 	searchMediaType   string
@@ -2205,6 +1508,13 @@ func (f *fakeTMDBClient) GetMediaDetail(context.Context, string, int) (*tmdb.Med
 	return f.detail, f.detailErr
 }
 
+func (f *fakeTMDBClient) GetSeriesCast(context.Context, int) ([]tmdb.MediaCastMember, error) {
+	f.mu.Lock()
+	f.seriesCastCalls++
+	f.mu.Unlock()
+	return f.seriesCast, f.seriesCastErr
+}
+
 // certTMDBClient layers GetCertification onto fakeTMDBClient so a service
 // under a rating ceiling can hydrate certifications. Kept separate from
 // fakeTMDBClient so tests without certifications pin that the plain client
@@ -2226,13 +1536,6 @@ func (f *certTMDBClient) GetCertification(_ context.Context, _ string, id int) (
 
 type fixedCeiling struct{ q string }
 
-// failingCeiling is an entitlement resolver whose lookup always errors.
-type failingCeiling struct{}
-
-func (failingCeiling) MaxPlaybackQuality(context.Context, int, string) (string, error) {
-	return "", errors.New("entitlement lookup failed")
-}
-
 func (f fixedCeiling) MaxPlaybackQuality(context.Context, int, string) (string, error) {
 	return f.q, nil
 }
@@ -2250,6 +1553,253 @@ func (f ratedCeiling) MaxPlaybackQuality(context.Context, int, string) (string, 
 
 func (f ratedCeiling) MaxContentRating(context.Context, int, string) (string, error) {
 	return f.rating, f.ratingErr
+}
+
+func (f *fakeStore) SaveIntegrationWithDefaults(_ context.Context, in Integration, isCreate bool) (*Integration, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if isCreate {
+		f.integrations = append(f.integrations, in)
+		cp := in
+		return &cp, nil
+	}
+	for i := range f.integrations {
+		if f.integrations[i].ID == in.ID {
+			f.integrations[i] = in
+			cp := in
+			return &cp, nil
+		}
+	}
+	return nil, ErrNotFound
+}
+
+type downloadWrite struct {
+	targetID int64
+	progress *DownloadProgress
+}
+
+// ListDownloadingRequests mirrors the repository: active requests with a
+// downloading target that has progress, by the one asked about longest ago,
+// then id. A seeded target that was never asked about counts as asked when
+// its progress was reported.
+func (f *fakeStore) ListDownloadingRequests(_ context.Context, limit int) ([]*Request, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	type candidate struct {
+		req     *Request
+		checked time.Time
+	}
+	var found []candidate
+	for id, targets := range f.targets {
+		req := f.requests[id]
+		if req == nil || req.Outcome != OutcomeActive {
+			continue
+		}
+		var checked *time.Time
+		for _, t := range targets {
+			if t.Status != StatusDownloading || t.Download == nil {
+				continue
+			}
+			at, ok := f.downloadChecked[t.ID]
+			if !ok {
+				at = t.Download.UpdatedAt
+			}
+			if checked == nil || at.Before(*checked) {
+				checked = &at
+			}
+		}
+		if checked != nil {
+			copy := *req
+			found = append(found, candidate{req: &copy, checked: *checked})
+		}
+	}
+	slices.SortFunc(found, func(a, b candidate) int {
+		if c := a.checked.Compare(b.checked); c != 0 {
+			return c
+		}
+		return strings.Compare(a.req.ID, b.req.ID)
+	})
+	out := make([]*Request, 0, len(found))
+	for _, c := range found {
+		if limit > 0 && len(out) == limit {
+			break
+		}
+		out = append(out, c.req)
+	}
+	return out, nil
+}
+
+func (f *fakeStore) SetExternalIDs(_ context.Context, id string, tvdbID int, imdbID string) (int, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if f.setExternalIDsErr != nil {
+		return 0, f.setExternalIDsErr
+	}
+	req := f.requests[id]
+	if req == nil {
+		return 0, ErrNotFound
+	}
+	if req.TVDBID == nil || *req.TVDBID <= 0 {
+		v := tvdbID
+		req.TVDBID = &v
+	}
+	if req.IMDbID == "" {
+		req.IMDbID = imdbID
+	}
+	return *req.TVDBID, nil
+}
+
+func (f *fakeStore) ListEvents(_ context.Context, requestID string, _ int) ([]RequestEvent, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	return append([]RequestEvent(nil), f.events[requestID]...), nil
+}
+
+func (f *fakeStore) FailSubmission(_ context.Context, id string, leaseUntil time.Time, _ Viewer, message string) (*Request, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	req := f.lookupLocked(id)
+	if req == nil {
+		return nil, ErrNotFound
+	}
+	if req.Status != StatusApproved || req.Outcome != OutcomeActive ||
+		req.SubmitLeaseUntil == nil || !req.SubmitLeaseUntil.Equal(leaseUntil) {
+		return nil, ErrInvalidState
+	}
+	req.Outcome = OutcomeFailed
+	req.SubmitLeaseUntil = nil
+	req.LastError = message
+	copy := *req
+	return &copy, nil
+}
+
+func (f *fakeStore) CreateIntegration(_ context.Context, in Integration) (*Integration, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.integrations = append(f.integrations, in)
+	cp := in
+	return &cp, nil
+}
+
+func (f *fakeStore) DeleteIntegration(_ context.Context, id string) error {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	for _, targets := range f.targets {
+		for _, target := range targets {
+			if target.IntegrationID == id && (target.Status == StatusQueued || target.Status == StatusDownloading) {
+				return ErrInvalidState
+			}
+		}
+	}
+	for i := range f.integrations {
+		if f.integrations[i].ID == id {
+			f.integrations = append(f.integrations[:i], f.integrations[i+1:]...)
+			return nil
+		}
+	}
+	return ErrNotFound
+}
+
+func (f *fakeStore) DeleteTarget(_ context.Context, requestID string, id int64, leaseUntil time.Time) error {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	req := f.lookupLocked(requestID)
+	if req == nil || req.Status != StatusApproved || req.Outcome != OutcomeActive || !f.holdsLeaseLocked(req, leaseUntil) {
+		return ErrInvalidState
+	}
+	ts := f.targets[requestID]
+	for i := range ts {
+		if ts[i].ID == id {
+			f.targets[requestID] = append(ts[:i], ts[i+1:]...)
+			return nil
+		}
+	}
+	return ErrNotFound
+}
+
+// UpdateTargetDownload mirrors the repository: it writes only while the
+// target is queued or downloading, and touches nothing but the progress.
+// Every write it applies is recorded in downloadWrites.
+func (f *fakeStore) UpdateTargetDownload(_ context.Context, targetID int64, progress *DownloadProgress) error {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if f.downloadErr != nil {
+		return f.downloadErr
+	}
+	for rid, ts := range f.targets {
+		for i := range ts {
+			if ts[i].ID != targetID {
+				continue
+			}
+			if ts[i].Status != StatusQueued && ts[i].Status != StatusDownloading {
+				return nil
+			}
+			var stored *DownloadProgress
+			if f.downloadChecked == nil {
+				f.downloadChecked = map[int64]time.Time{}
+			}
+			delete(f.downloadChecked, targetID)
+			if progress != nil {
+				copy := *progress
+				copy.UpdatedAt = time.Now().UTC()
+				stored = &copy
+				f.downloadChecked[targetID] = copy.UpdatedAt
+			}
+			f.targets[rid][i].Download = stored
+			f.downloadWrites = append(f.downloadWrites, downloadWrite{targetID: targetID, progress: stored})
+			return nil
+		}
+	}
+	return nil
+}
+
+// MarkTargetDownloadChecked mirrors the repository: it stamps a queued or
+// downloading target that has progress as asked about now, leaving the
+// progress alone, and records the stamp in downloadChecks.
+func (f *fakeStore) MarkTargetDownloadChecked(_ context.Context, targetID int64) error {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if f.downloadErr != nil {
+		return f.downloadErr
+	}
+	for _, ts := range f.targets {
+		for _, t := range ts {
+			if t.ID != targetID {
+				continue
+			}
+			if t.Download == nil || (t.Status != StatusQueued && t.Status != StatusDownloading) {
+				return nil
+			}
+			if f.downloadChecked == nil {
+				f.downloadChecked = map[int64]time.Time{}
+			}
+			f.downloadChecked[targetID] = time.Now().UTC()
+			f.downloadChecks = append(f.downloadChecks, targetID)
+			return nil
+		}
+	}
+	return nil
+}
+
+// UpdateTargetExternalStatus mirrors the repository: it writes only a changed
+// raw status on a queued or downloading target, and touches nothing else.
+func (f *fakeStore) UpdateTargetExternalStatus(_ context.Context, targetID int64, externalStatus string) error {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	for rid, ts := range f.targets {
+		for i := range ts {
+			if ts[i].ID != targetID {
+				continue
+			}
+			if (ts[i].Status != StatusQueued && ts[i].Status != StatusDownloading) || ts[i].ExternalStatus == externalStatus {
+				return nil
+			}
+			f.targets[rid][i].ExternalStatus = externalStatus
+			f.externalStatusWrites = append(f.externalStatusWrites, targetID)
+			return nil
+		}
+	}
+	return nil
 }
 
 // fakeRouterProvider is a canned RequestRouterProvider standing in for a
@@ -2463,6 +2013,7 @@ func autoApproveRouterInst(id, apiKeyRef string) Integration {
 	in.APIKeyRef = apiKeyRef
 	return in
 }
+
 // seerrInst builds an enabled Seerr (request_router) connection for tests;
 // isDefault marks it the default connection of its service kind.
 func seerrInst(id string, isDefault bool) Integration {
@@ -2478,8 +2029,6 @@ func seerrInst(id string, isDefault bool) Integration {
 		PluginConfig:   map[string]any{"service_kind": seerrCapabilityID, "is_default": isDefault},
 	}
 }
-
-
 
 func TestUpdateIntegrationPassesSiblingsToValidate(t *testing.T) {
 	store := newFakeStore()
@@ -2632,70 +2181,34 @@ func TestSubmitApprovedIsIdempotentPerQuality(t *testing.T) {
 	}
 }
 
-func TestSubmitApprovedContainsToSingleInstallation(t *testing.T) {
-	store := newFakeStore()
-	// Two enabled router connections on DIFFERENT installations. Only the first
-	// installation's connections may be sent to that plugin.
-	store.integrations = []Integration{
-		routerInstOn("router-a", 1),
-		routerInstOn("router-b", 2),
-	}
-	svc, router := newRoutedService(store)
-
-	mustSubmitApprovedMovie(t, svc, store)
-	if router.gotInstallationID != 1 {
-		t.Fatalf("installation id = %d, want 1 (first eligible)", router.gotInstallationID)
-	}
-	if len(router.gotConns) != 1 || router.gotConns[0].ID != "router-a" {
-		t.Fatalf("connections = %+v, want only installation 1's router-a", router.gotConns)
-	}
-}
-
-// TestSubmitApprovedContainsToChosenCapability guards that when one installation
-// exposes connections for more than one request_router capability sub-id, the
-// host hands the plugin only the connections for the FIRST chosen capability —
-// never a connection belonging to a different capability of the same installation.
-func TestSubmitApprovedContainsToChosenCapability(t *testing.T) {
-	store := newFakeStore()
-	arrConn := routerInstOn("arr-conn", 1) // CapabilityID "arr"
-	seerrConn := routerInstOn("seerr-conn", 1)
-	seerrConn.CapabilityID = "seerr"
-	store.integrations = []Integration{arrConn, seerrConn}
-	service, router := newRoutedService(store)
-	service.SetEntitlementResolver(fixedCeiling{q: "1080p"}) // single quality, keep it simple
-
-	mustSubmitApprovedMovie(t, service, store)
-	if len(router.gotConns) != 1 {
-		t.Fatalf("fulfill conns = %d, want 1 (contained to the first chosen capability, not mixed across arr+seerr)", len(router.gotConns))
-	}
-	if router.gotConns[0].ID != "arr-conn" {
-		t.Fatalf("fulfilled conn = %q, want arr-conn (first chosen)", router.gotConns[0].ID)
+func TestGrantedAppCancelsOnlyItsOwnRequests(t *testing.T) {
+	for _, tc := range []struct {
+		account      int
+		profile, key string
+		want         error
+	}{
+		{7, "one", "first", nil}, {7, "one", "second", ErrForbidden}, {7, "one", "", ErrForbidden},
+		{7, "two", "first", ErrForbidden}, {8, "one", "first", ErrForbidden},
+	} {
+		store := newFakeStore()
+		store.requests["req"] = &Request{ID: "req", MediaType: MediaTypeMovie, TMDBID: 550, Status: StatusPending, Outcome: OutcomeActive,
+			RequestedByUserID: tc.account, RequestedByProfileID: tc.profile, GrantedAppKeyID: tc.key}
+		viewer := Viewer{UserID: 7, ProfileID: "one", GrantedAppKeyID: "first"}
+		_, err := newTestService(store).Cancel(t.Context(), viewer, "req", "")
+		if !errors.Is(err, tc.want) {
+			t.Errorf("owner %d/%s/%q: got %v, want %v", tc.account, tc.profile, tc.key, err, tc.want)
+		}
 	}
 }
-
-func TestSubmitApprovedDedupesDuplicateQualityTargets(t *testing.T) {
-	store := newFakeStore()
-	store.integrations = []Integration{routerInst("router-1")}
-	// Misbehaving plugin returns two targets for the same quality.
-	router := &fakeRouterProvider{targetsOverride: []RouterTarget{
-		{Quality: Quality1080p, ConnectionID: "router-1", ExternalID: "ext-1", Status: StatusQueued},
-		{Quality: Quality1080p, ConnectionID: "router-1", ExternalID: "ext-2", Status: StatusQueued},
-	}}
-	svc := newTestService(store)
-	svc.SetRouterProvider(router)
-	// Pin an HD ceiling: this test is about deduping a duplicate quality, not 4K
-	// entitlement, so keep it to a single requested quality (1080p).
-	svc.SetEntitlementResolver(fixedCeiling{q: "1080p"})
-
-	got, err := submitApprovedMovie(svc, store)
-	if err != nil {
-		t.Fatalf("submit returned error: %v", err)
+func (f *fakeStore) UpdateIntegration(_ context.Context, in Integration) (*Integration, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	for i := range f.integrations {
+		if f.integrations[i].ID == in.ID {
+			f.integrations[i] = in
+			cp := in
+			return &cp, nil
+		}
 	}
-	if got.Outcome == OutcomeFailed {
-		t.Fatalf("outcome = failed, want a clean queued aggregate")
-	}
-	targets, _ := store.ListTargets(context.Background(), "r1")
-	if len(targets) != 1 {
-		t.Fatalf("targets = %d, want 1 (duplicate quality deduped)", len(targets))
-	}
+	return nil, ErrNotFound
 }

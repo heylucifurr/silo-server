@@ -4,14 +4,17 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"log/slog"
 	"mime"
 	"net/http"
+	"strings"
 
 	"github.com/danielgtaylor/huma/v2"
 	"github.com/danielgtaylor/huma/v2/adapters/humachi"
 
 	"github.com/Silo-Server/silo-server/internal/access"
 	"github.com/Silo-Server/silo-server/internal/backup"
+	"github.com/Silo-Server/silo-server/internal/backup/userdata"
 )
 
 // ProfileTransferService exports and imports the signed-in profile's own
@@ -97,8 +100,8 @@ type ProfileImportResult struct {
 type ProfileImportOutput struct{ Body ProfileImportResult }
 
 func registerProfileTransfer(reg *Registry) {
-	Register(reg, viewerOperation(humaOp(http.MethodGet, Prefix+"/capabilities/profile-export", "getProfileExportCapability", "profiles",
-		"Discover profile export and import: the document format and version, the import size limit, and the data types carried.")),
+	Register(reg, withOrigins(viewerOperation(humaOp(http.MethodGet, Prefix+"/capabilities/profile-export", "getProfileExportCapability", "profiles",
+		"Discover profile export and import: the document format and version, the import size limit, and the data types carried.")), grantedCapability),
 		func(context.Context, *CapabilityInput) (*ProfileExportCapabilityOutput, error) {
 			doc := ProfileExportCapability{Capability: Capability{State: configuredCapabilityState(reg.deps.ProfileTransfer != nil)}, DataTypes: []string{}}
 			if svc := reg.deps.ProfileTransfer; svc != nil {
@@ -111,7 +114,7 @@ func registerProfileTransfer(reg *Registry) {
 	export := humaOp(http.MethodGet, Prefix+"/profile/export", "exportProfile", "profiles",
 		"Download the acting profile's own data as a silo-profile-export document: watch history and progress, ratings, favorites and watchlist, personal collections, dismissals, preferences, and notification preferences, leaving out titles the profile may not see now. It carries no account fields, password or PIN hashes, or access fields.")
 	export.Errors = []int{http.StatusForbidden, http.StatusConflict, http.StatusRequestEntityTooLarge}
-	Register(reg, viewerOperation(export), func(ctx context.Context, _ *struct{}) (*ProfileExportOutput, error) {
+	Register(reg, withOrigins(viewerOperation(export), grantedRefusedProfileExport), func(ctx context.Context, _ *struct{}) (*ProfileExportOutput, error) {
 		svc := reg.deps.ProfileTransfer
 		if svc == nil {
 			return nil, unavailable("profile export")
@@ -123,6 +126,13 @@ func registerProfileTransfer(reg *Registry) {
 		}
 		data, err := svc.Export(ctx, profileTransferScope(claimsFrom(ctx).UserID, scope))
 		if err != nil {
+			if invalid, ok := errors.AsType[*backup.InvalidProfileExportError](err); ok {
+				return nil, profileExportConflict(ctx, invalid.DataType)
+			}
+			// Only the preferences check can find access fields on export.
+			if errors.Is(err, backup.ErrProfileImportAccessFields) {
+				return nil, profileExportConflict(ctx, userdata.Preferences)
+			}
 			return nil, profileTransferProblem(err)
 		}
 		return &ProfileExportOutput{Body: ProfileExportDocument(data), ContentDisposition: mime.FormatMediaType("attachment", map[string]string{dispositionFilenameParam: "silo-profile.json"})}, nil
@@ -156,7 +166,7 @@ func registerProfileTransfer(reg *Registry) {
 		next(huma.WithContext(ctx, admitted))
 	}}
 	Register(reg, Operation{Operation: imp, Class: ClassProfileScoped, ServiceBacked: true, DemoRestricted: true,
-		RetrySafety: RetrySafetyNaturalIdempotent, MaxBodyBytes: backup.MaxProfileImportBytes},
+		RetrySafety: RetrySafetyNaturalIdempotent, MaxBodyBytes: backup.MaxProfileImportBytes, Origins: grantedRefusedHousehold},
 		func(ctx context.Context, in *ProfileImportInput) (*ProfileImportOutput, error) {
 			svc := reg.deps.ProfileTransfer
 			if svc == nil {
@@ -183,6 +193,16 @@ func registerProfileTransfer(reg *Registry) {
 		})
 }
 
+// Name the affected data without exposing the validator's private values
+// in the response or server logs.
+func profileExportConflict(ctx context.Context, dataType string) *Problem {
+	if dataType == "" {
+		dataType = "profile"
+	}
+	slog.WarnContext(ctx, "profile export failed validation", logComponentKey, "backup", "data_type", dataType)
+	return NewProblem(TypeConflict, "Saved "+strings.ReplaceAll(dataType, "_", " ")+" data would fail import. No file was created.")
+}
+
 func profileTransferProblem(err error) error {
 	switch {
 	case errors.Is(err, backup.ErrProfileNotFound):
@@ -205,9 +225,13 @@ func profileTransferProblem(err error) error {
 // profileTransferScope is the acting profile and what it may see, for an
 // export or an import of its own data.
 func profileTransferScope(userID int, scope access.Scope) backup.ProfileImportScope {
-	out := backup.ProfileImportScope{UserID: userID, ProfileID: scope.ProfileID, Maturity: scope.MaturityLimits}
+	out := backup.ProfileImportScope{
+		UserID: userID, ProfileID: scope.ProfileID,
+		Maturity: scope.MaturityLimits, DisabledLibraryIDs: scope.DisabledLibraryIDs,
+	}
 	if scope.LibrariesRestricted {
-		out.AllowedLibraryIDs = append(append([]int{}, scope.AllowedLibraryIDs...), scope.HiddenLibraryIDs...)
+		out.AllowedLibraryIDs = append([]int{}, scope.AllowedLibraryIDs...)
+		out.HiddenLibraryIDs = scope.HiddenLibraryIDs
 	}
 	return out
 }

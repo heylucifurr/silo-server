@@ -11,6 +11,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/Silo-Server/silo-server/internal/librarykind"
+	"github.com/Silo-Server/silo-server/internal/models"
 )
 
 const (
@@ -32,9 +33,12 @@ const (
 // rows.
 type RecentTVTarget struct {
 	ContentID string
-	EventID   string
-	Type      string
-	AddedAt   time.Time
+	// SeriesID is the show the event belongs to: ContentID itself on a series
+	// target.
+	SeriesID string
+	EventID  string
+	Type     string
+	AddedAt  time.Time
 	// PlayContentID is a profile-INDEPENDENT anchor hint: the episode this
 	// availability event is about. It ignores progress and other per-profile
 	// state. (Events form only from arrivals within the playback-quality
@@ -562,9 +566,8 @@ func (r *RecentTVRepository) List(ctx context.Context, q RecentTVQuery) ([]Recen
 // buildRecentTVNewestQuery). Every event whose newest arrival is at or after
 // the cutoff belongs to such a show, so those events are exact; older events
 // of other shows are not needed to rank them.
-// When the cutoff yields too few targets it moves back, and when the window
-// grows past recentTVNewestMaxWindow (typically just after a bulk import) it
-// falls back to the full List query.
+// When a window yields too few targets the cutoff moves back. If even the
+// largest window falls short, the full List query handles the remaining cases.
 func (r *RecentTVRepository) ListNewest(ctx context.Context, q RecentTVQuery) ([]RecentTVTarget, bool, error) {
 	if r == nil || r.pool == nil || len(q.LibraryIDs) == 0 {
 		return []RecentTVTarget{}, false, nil
@@ -614,10 +617,14 @@ const (
 // lookups far above their real cost, which can cross jit_above_cost; compiling
 // then costs several times more than executing the few-millisecond query.
 func (r *RecentTVRepository) listNewestBounded(ctx context.Context, q RecentTVQuery) (targets []RecentTVTarget, found bool, err error) {
-	for window := (q.Limit + 1) * recentTVNewestWindowGrowth; window <= recentTVNewestMaxWindow; window *= recentTVNewestWindowGrowth {
-		// One read finds the cutoff, the window-th newest arrival, and the
-		// lookback floor, the arrival recentTVNewestLookbackWindows windows
-		// further back (nil when the libraries hold fewer arrivals).
+	window := (q.Limit + 1) * recentTVNewestWindowGrowth
+	var before *time.Time
+	previous := 0
+	for window <= recentTVNewestMaxWindow {
+		// The last query included every arrival tied at its cutoff, even
+		// when a whole import shared one timestamp. Seek strictly past them
+		// for the additional rows and look back another window for the floor.
+		step := window - previous
 		var cutoff, floor *time.Time
 		err := queryWithoutJIT(ctx, r.pool, `
 			SELECT newest[$2], newest[$3]
@@ -630,6 +637,7 @@ func (r *RecentTVRepository) listNewestBounded(ctx context.Context, q RecentTVQu
 						SELECT el.first_seen_at
 						FROM episode_libraries el
 						WHERE el.media_folder_id = folder.id
+						  AND el.first_seen_at < COALESCE($4::timestamptz, 'infinity')
 						ORDER BY el.first_seen_at DESC
 						LIMIT $3
 					) recent
@@ -637,7 +645,7 @@ func (r *RecentTVRepository) listNewestBounded(ctx context.Context, q RecentTVQu
 					LIMIT $3
 				) top
 			) arrivals
-		`, []any{q.LibraryIDs, window, window * (1 + recentTVNewestLookbackWindows)}, func(rows pgx.Rows) error {
+		`, []any{q.LibraryIDs, step, step + window*recentTVNewestLookbackWindows, before}, func(rows pgx.Rows) error {
 			return rows.Scan(&cutoff, &floor)
 		})
 		if err != nil {
@@ -656,6 +664,14 @@ func (r *RecentTVRepository) listNewestBounded(ctx context.Context, q RecentTVQu
 		if len(page.targets) > q.Limit {
 			return page.targets, true, nil
 		}
+		// A bulk import can fill a window with just a few shows. Use the
+		// remaining budget before falling back to grouping the entire library.
+		if window == recentTVNewestMaxWindow {
+			break
+		}
+		before = cutoff
+		previous = window
+		window = min(window*recentTVNewestWindowGrowth, recentTVNewestMaxWindow)
 	}
 	return nil, false, nil
 }
@@ -814,16 +830,12 @@ func buildRecentTVConditions(q RecentTVQuery) recentTVConditions {
 	appendAllowedContentCondition("mi.content_id", access.AllowedContentIDs, &seriesConditions, &args, &argIdx)
 
 	if prefix := strings.TrimSpace(q.NamePrefix); prefix != "" {
-		pattern := likePrefixPattern(strings.ToLower(prefix))
-		eventConditions = append(eventConditions, fmt.Sprintf(
-			"(LOWER(COALESCE(NULLIF(BTRIM(si.sort_title), ''), si.title)) LIKE $%d ESCAPE '\\' OR LOWER(aer.episode_title) LIKE $%d ESCAPE '\\')",
-			argIdx, argIdx,
-		))
-		seriesConditions = append(seriesConditions, fmt.Sprintf(
-			"LOWER(COALESCE(NULLIF(BTRIM(mi.sort_title), ''), mi.title)) LIKE $%d ESCAPE '\\'",
-			argIdx,
-		))
-		args = append(args, pattern)
+		eventSeries, arg := namePrefixCondition(strings.ReplaceAll(sortTitleKeyExpr, "mi.", "si."), prefix, argIdx)
+		eventEpisode, _ := namePrefixCondition(episodeTitleKey("aer.episode_title"), prefix, argIdx)
+		eventConditions = append(eventConditions, "("+eventSeries+" OR "+eventEpisode+")")
+		seriesCondition, _ := sortTitlePrefixCondition(prefix, argIdx)
+		seriesConditions = append(seriesConditions, seriesCondition)
+		args = append(args, arg)
 		argIdx++
 	}
 	c := recentTVConditions{
@@ -896,9 +908,9 @@ type recentTVTargetRows struct {
 }
 
 func (p *recentTVTargetRows) scan(rows pgx.Rows) error {
-	var contentID, targetType, playContentID, eventID *string
+	var contentID, targetType, seriesID, playContentID, eventID *string
 	var addedAt *time.Time
-	scanArgs := []any{&contentID, &targetType, &addedAt, &playContentID, &eventID}
+	scanArgs := []any{&contentID, &targetType, &addedAt, &seriesID, &playContentID, &eventID}
 	if p.withTotal {
 		scanArgs = append(scanArgs, &p.total)
 	}
@@ -907,6 +919,9 @@ func (p *recentTVTargetRows) scan(rows pgx.Rows) error {
 	}
 	if contentID != nil && targetType != nil && addedAt != nil {
 		target := RecentTVTarget{ContentID: *contentID, Type: *targetType, AddedAt: *addedAt}
+		if seriesID != nil {
+			target.SeriesID = *seriesID
+		}
 		if eventID != nil {
 			target.EventID = *eventID
 		}
@@ -1073,7 +1088,7 @@ func recentTVEventIDSQL(eventStart string) string {
 // query shape has produced the same page columns.
 func buildRecentTVResultQuery(totalColumn, fromClause string) string {
 	return fmt.Sprintf(`
-	SELECT page.target_id, page.target_type, page.added_at,
+	SELECT page.target_id, page.target_type, page.added_at, page.series_id,
 	       COALESCE(page.single_episode_id, play_target.content_id) AS play_content_id, %[3]s AS event_id%[1]s
 	%[2]s
 	-- Anchor hint only: profile-independent by design, so this page can be
@@ -1103,6 +1118,18 @@ func buildRecentTVResultQuery(totalColumn, fromClause string) string {
 	) play_target ON true
 	ORDER BY page.added_at DESC, page.target_type ASC, page.target_id ASC, page.event_start ASC NULLS FIRST
 	`, totalColumn, fromClause, recentTVEventIDSQL("page.event_start"))
+}
+
+// UseSeriesPoster puts the series poster on the card of a single-episode
+// arrival, so it matches the series cards beside it in an arrival-grouped
+// Recently Added list. An episode card's own poster is its season's first; it
+// stays when the series has none. Episode-scoped rows are not grouped and keep
+// it too. The thumbhash moves with the path so the placeholder matches the image.
+func UseSeriesPoster(item *models.MediaItem, path, thumbhash string) {
+	if path == "" {
+		return
+	}
+	item.PosterPath, item.PosterThumbhash = path, thumbhash
 }
 
 func appendAllowedContentCondition(column string, allowed []string, conditions *[]string, args *[]any, argIdx *int) {

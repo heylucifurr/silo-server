@@ -1,7 +1,7 @@
-// The Metadata Manager's editor for one movie or series, over the title's own
-// page: what the item page's Edit Metadata opens. A season or episode page
-// opens its series' Seasons & episodes tab on that season, and on an episode,
-// that episode's editor too.
+// The Metadata Manager's editor for one movie or series, over the current page:
+// what Edit Metadata opens on the item page and in a movie or series card's
+// menu. A season or episode page opens its series' Seasons & episodes tab on
+// that season, and on an episode, that episode's editor too.
 import { useState } from "react";
 import { XIcon } from "lucide-react";
 import type { ItemDetail } from "@/api/types";
@@ -23,10 +23,11 @@ import { ItemWorkspace } from "./ItemWorkspace";
 export interface ItemMetadataDialogProps {
   /** A movie, series, season or episode. */
   item: ItemDetail;
+  libraryId?: number;
   onClose: () => void;
 }
 
-export default function ItemMetadataDialog({ item, onClose }: ItemMetadataDialogProps) {
+export default function ItemMetadataDialog({ item, libraryId, onClose }: ItemMetadataDialogProps) {
   const nested = item.type === "season" || item.type === "episode";
   const seriesId = nested ? item.series_id : item.content_id;
   const t = useT();
@@ -70,6 +71,7 @@ export default function ItemMetadataDialog({ item, onClose }: ItemMetadataDialog
             {seriesId && (
               <ItemWorkspace
                 id={seriesId}
+                libraryId={libraryId}
                 closeButton={
                   <DialogClose asChild>
                     <Button

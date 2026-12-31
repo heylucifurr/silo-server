@@ -145,7 +145,8 @@ expired signature, `503` for a storage failure, support `HEAD`, `Range`, and
 `ETag`, and enqueue repair for a missing revisioned cache object.
 
 Clients can cache image bytes by URL. A revisioned artwork URL, whose filename
-carries a content revision such as `w500.<revision>.webp`, stays the same for a
+carries a content revision such as `w500.<revision>.webp`, or a versioned avatar
+URL, whose directory carries one (`profile-avatars/<user>/<profile>/<revision>/w256.webp`), stays the same for a
 72-hour window on every server and works for the artwork lifetime past the
 window, which is 4 hours at the default of `s3.metadata_presign_expiry` and
 never more than 4 hours for a link held for the window. A freshly signed link
@@ -165,11 +166,12 @@ file without a revision, and a legacy chapter thumbnail. A library
 poster uploaded before posters were versioned is replaced in place at one key, so
 on S3 and token links each read at least one second after the last gets a new URL,
 and a local link changes every 15 minutes and revalidates with its `ETag`. A link
-requested for less than the default lifetime, such as a profile avatar (15 minutes)
+requested for less than the default lifetime, such as a legacy profile avatar (15 minutes)
 or a chapter thumbnail pushed in a playback event, takes no window: a local link
 works for that lifetime plus up to one 15-minute
 bucket, an S3 link for exactly that lifetime, and a token link for the token
-lifetime. A profile avatar is never a token link.
+lifetime. A profile avatar is never a token link. How a replaced or removed
+avatar is kept and deleted is in [blob storage](architecture/blob-storage.md#delivery).
 
 A link's `exp` limits cold reads at the origin. It does not recall bytes a
 client or a shared cache already holds, so each response carries its own
@@ -179,17 +181,80 @@ client or a shared cache already holds, so each response carries its own
   collection uploads, versioned library posters, chapter and marker thumbnails
   named by a digest, and seek-preview sheets, which a shared cache may keep for 30
   days;
-- `private, max-age=604800, immutable` for new personal collection uploads,
-  which only the requesting client keeps, for 7 days;
+- `private, max-age=604800, immutable` for new personal collection uploads and
+  versioned avatars, which only the requesting client keeps, for 7 days;
 - no long lifetime for any other key. The local route answers
   `private, max-age=<remaining>, immutable` for a key with a revision and
-  `private, no-cache` otherwise; an S3 object answers with the header it was
-  stored with and has none if it was stored without one.
+  `private, no-cache` otherwise (a key under `profile-avatars/` that is not a
+  versioned avatar always answers `private, no-cache`); an S3 object answers
+  with the header it was stored with and has none if it was stored without one.
 
 S3 objects carry the header from the upload that stores them; objects stored
 before the header was added keep none, and a header-less object limits only how
 long a URL is reused. Offline-download artwork answers the private 7-day value,
 and branding and overlay images the public 30-day value.
+
+## Profile avatars
+
+`GET /api/v2/profiles` returns `farm_avatars_supported: true` when the client
+can offer these presets. Hide the picker when the flag is absent. The upload
+capability, `avatar_upload_enabled`, is independent.
+
+Before or after profile selection, a signed-in client can discover the picker
+with `GET /api/v2/profiles/avatar-catalog?locale=fr-CA`. The optional BCP 47
+tag selects localized labels, with English as the default and fallback.
+For example, the first preset in a French response looks like this (abridged):
+
+```json
+{
+  "categories": [
+    {
+      "id": "animals",
+      "label": "Animaux",
+      "presets": [
+        {
+          "id": "farm-cow",
+          "label": "Vache",
+          "url": "/profile-avatars/farm-cow.png",
+          "image_url": "/api/v2/profile-avatars/farm-cow.<revision>.png?exp=…&sig=…"
+        }
+      ]
+    }
+  ]
+}
+```
+
+Display categories and presets in response order. Treat IDs as stable across
+languages and releases. Load `image_url`, resolved against the configured
+server, including its base path. Each PNG is 256 by 256 pixels. A server that advertises
+farm avatars but returns 404 for the catalog supports the original 40 presets.
+Use that bundled list as a fallback. Preserve saved avatars outside that list.
+
+`image_url` and a preset's `avatar_url` are signed links to
+`GET /api/v2/profile-avatars/{id}.{revision}.png`. Only a signed-in caller is
+given one. The image request itself takes no credentials, because browsers and
+native image loaders send none, so anyone holding a link can open it until it
+expires. A link stays the same for up to 72 hours and its picture never changes,
+so cache the image under the path without its query. An invalid or expired link,
+or a picture this server's build does not hold, is `404` with
+`Cache-Control: no-store`; read the profile or the catalog again for a new link.
+A server without `image_url` has only the public path below.
+
+`url` and the public `/profile-avatars/{id}.png` files are deprecated. They need
+no sign-in, answer with a `Deprecation` header, and stay for released apps that
+build that path themselves. Jellyfin clients read avatars through the
+[Jellyfin user image route](jellycompat-api.md), which stays public as those
+clients require.
+
+Send `avatar` as `preset:<id>` on profile creation or update. Profile and
+admin responses return the same reference (for example, `preset:farm-cow`),
+`avatar_source` set to `preset`, and a signed, server-relative `avatar_url`.
+
+The server maps old numbered and DiceBear presets to an animal by profile ID
+on reads and writes. Renaming a profile keeps its animal. A user can replace
+it with any preset or upload. Omit `avatar` on unrelated edits, send
+`null` to clear it, and use the avatar upload operation for custom images.
+An empty profile picture leaves clients free to show initials.
 
 ## Capability endpoint
 
@@ -298,6 +363,9 @@ when the server applies this rule.
   matching `If-None-Match`, and `206` or `416` to a `Range`; art that is
   still remote is downloaded through the server and answered `200` with its
   bytes, and the item's image-cache job is queued.
+
+`channel_logo_url` on `viewers` in `GET /api/v2/admin/tv/streams` is likewise
+always a path on this server, whichever storage backend holds the logo.
 
 URLs may be root-relative; resolve them against the server's base URL. The link
 needs no credentials. A link to cached art follows the artwork rules above

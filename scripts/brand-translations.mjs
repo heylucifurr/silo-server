@@ -27,6 +27,13 @@ const LOCALES = join("web", "src", "locales");
 const BRAND_FROM = "Silo";
 const BRAND_TO = "WeFlix";
 
+// Messages where the word means the farm building, not the product: the label of
+// the "Grain silo" profile picture.
+const NOT_THE_PRODUCT = new Set(["profiles.farm.silo"]);
+
+// A message's own line, `  "some.key": [`, two spaces deep.
+const KEY_LINE = /^  "([^"]+)": /;
+
 // Every message part is written as `"value": "…"` on its own line, so the
 // rewrite can stay textual and leave the rest of the file untouched.
 const VALUE_LINE = /^(\s*)"value": "(.*)"(,?)\r?$/;
@@ -35,6 +42,7 @@ const checkOnly = process.argv.includes("--check");
 
 /** Every string held in a `value` field, wherever the message nests it. */
 function unbrandedValues(node, key, out) {
+  if (NOT_THE_PRODUCT.has(key)) return out;
   if (Array.isArray(node)) {
     for (const child of node) unbrandedValues(child, key, out);
     return out;
@@ -42,7 +50,8 @@ function unbrandedValues(node, key, out) {
   if (node && typeof node === "object") {
     for (const [name, child] of Object.entries(node)) {
       if (name === "value" && typeof child === "string") {
-        if (child.includes(BRAND_FROM)) out.push(`${key}: ${child.slice(0, 100)}`);
+        if (child.includes(BRAND_FROM))
+          out.push(`${key}: ${child.slice(0, 100)}`);
       } else {
         unbrandedValues(child, key, out);
       }
@@ -57,6 +66,13 @@ let replacements = 0;
 const unbranded = [];
 const compounds = [];
 
+function collectUnbranded(text, name) {
+  for (const [key, message] of Object.entries(JSON.parse(text))) {
+    const found = unbrandedValues(message, key, []);
+    unbranded.push(...found.map((item) => `${name} ${item}`));
+  }
+}
+
 for (const name of readdirSync(LOCALES).sort()) {
   if (!name.endsWith(".json")) continue;
   files += 1;
@@ -65,16 +81,18 @@ for (const name of readdirSync(LOCALES).sort()) {
   const before = readFileSync(path, "utf8");
 
   if (checkOnly) {
-    unbrandedValues(JSON.parse(before), name, unbranded);
+    collectUnbranded(before, name);
     continue;
   }
 
   let hits = 0;
+  let messageKey = "";
   const after = before
     .split("\n")
     .map((line) => {
+      messageKey = KEY_LINE.exec(line)?.[1] ?? messageKey;
       const match = VALUE_LINE.exec(line);
-      if (!match) return line;
+      if (!match || NOT_THE_PRODUCT.has(messageKey)) return line;
       const [, indent, value, comma] = match;
       const branded = value.split(BRAND_FROM).join(BRAND_TO);
       if (branded === value) return line;
@@ -96,7 +114,7 @@ for (const name of readdirSync(LOCALES).sort()) {
   }
 
   // The rewrite is textual, so confirm by parsing that no value kept the name.
-  unbrandedValues(JSON.parse(readFileSync(path, "utf8")), name, unbranded);
+  collectUnbranded(readFileSync(path, "utf8"), name);
 }
 
 if (unbranded.length > 0) {
@@ -114,7 +132,9 @@ if (unbranded.length > 0) {
 }
 
 if (checkOnly) {
-  console.log(`brand-translations: ok (${files} catalogs, every value branded "${BRAND_TO}")`);
+  console.log(
+    `brand-translations: ok (${files} catalogs, every value branded "${BRAND_TO}")`,
+  );
   process.exit(0);
 }
 
@@ -122,6 +142,8 @@ console.log(
   `brand-translations: ${replacements} value(s) branded "${BRAND_TO}" in ${changedFiles} of ${files} catalogs`,
 );
 if (compounds.length > 0) {
-  console.log("sample of values where the brand compounds with another word (prose):");
+  console.log(
+    "sample of values where the brand compounds with another word (prose):",
+  );
   for (const sample of compounds) console.log(`  ${sample}`);
 }

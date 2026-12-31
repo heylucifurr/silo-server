@@ -32,17 +32,17 @@ type libraryMembershipChecker interface {
 // itemRepoForBatchLoader is the subset of *catalog.ItemRepository used by
 // ItemsHandler. Defined as an interface so tests can substitute a counting
 // fake without standing up a Postgres pool. The compatPool() == nil fallback
-// uses GetByIDsWithAccess to push library/rating gating into a single SQL
+// uses GetListedByIDsWithAccess to push library/rating gating into a single SQL
 // statement instead of a per-item EnsureAccessible loop (audit 2026-05-01 §3.3).
 type itemRepoForBatchLoader interface {
 	GetByIDs(ctx context.Context, contentIDs []string) ([]*models.MediaItem, error)
-	GetByIDsWithAccess(ctx context.Context, contentIDs []string, access catalog.AccessFilter) ([]*models.MediaItem, error)
+	GetListedByIDsWithAccess(ctx context.Context, contentIDs []string, access catalog.AccessFilter) ([]*models.MediaItem, error)
 	GetItemsInLibrary(ctx context.Context, contentIDs []string, libraryID int) (map[string]bool, error)
 }
 
 // episodeRepoForBatchLoader is the subset of *catalog.EpisodeRepository used
 // by ItemsHandler. Episode access in the compatPool() == nil fallback is
-// gated through the parent series item via GetByIDsWithAccess on media_items.
+// gated through the parent series item via GetListedByIDsWithAccess on media_items.
 type episodeRepoForBatchLoader interface {
 	GetByIDs(ctx context.Context, contentIDs []string) ([]*models.Episode, error)
 	HasFilesByIDs(ctx context.Context, contentIDs []string) (map[string]bool, error)
@@ -87,10 +87,9 @@ func (h *ItemsHandler) loadCompatItemsByContentIDs(ctx context.Context, session 
 	conditions := []string{"mi.content_id = ANY($1)"}
 	args := []any{normalized}
 	argIdx := 2
-	if !applyCompatLibraryAccess(&access, libraryID, "mi.content_id", &conditions, &args, &argIdx) {
+	if !applyCompatItemAccess(access, libraryID, "mi", &conditions, &args, &argIdx) {
 		return nil, nil
 	}
-	catalog.ApplySectionAccessFilter("mi", access, &conditions, &args, &argIdx)
 
 	query := fmt.Sprintf(
 		`SELECT %s FROM %s WHERE %s`,
@@ -127,7 +126,7 @@ func (h *ItemsHandler) loadCompatItemsByContentIDsFallback(ctx context.Context, 
 		}
 	}
 
-	items, err := h.itemRepo.GetByIDsWithAccess(ctx, contentIDs, access)
+	items, err := h.itemRepo.GetListedByIDsWithAccess(ctx, contentIDs, access)
 	if err != nil {
 		return nil, err
 	}
@@ -165,7 +164,21 @@ func applyCompatLibraryAccess(
 	if access.AllowedLibraryIDs != nil && len(access.AllowedLibraryIDs) == 0 {
 		return false
 	}
-	catalog.ApplyLibraryAccessFilter(keyColumn, *access, conditions, args, argIdx)
+	catalog.ApplyListedLibraryAccessFilter(keyColumn, *access, conditions, args, argIdx)
+	return true
+}
+
+// applyCompatItemAccess appends the conditions under which the viewer sees the
+// media_items row alias, narrowed to libraryID when it is set: library access,
+// then the maturity and media type limits. An episode is seen through its
+// series' row. It returns false when the viewer can see nothing, and the caller
+// returns an empty result. The batch loaders and visiblePlayedIDs share it, so
+// the watched list pages over exactly the rows hydration keeps.
+func applyCompatItemAccess(access catalog.AccessFilter, libraryID *int, alias string, conditions *[]string, args *[]any, argIdx *int) bool {
+	if !applyCompatLibraryAccess(&access, libraryID, alias+".content_id", conditions, args, argIdx) {
+		return false
+	}
+	catalog.ApplySectionAccessFilter(alias, access, conditions, args, argIdx)
 	return true
 }
 
@@ -189,10 +202,9 @@ func (h *ItemsHandler) fetchCompatEpisodeTargetsByContentIDs(ctx context.Context
 	conditions := []string{"e.content_id = ANY($1)"}
 	args := []any{normalized}
 	argIdx := 2
-	if !applyCompatLibraryAccess(&access, libraryID, "si.content_id", &conditions, &args, &argIdx) {
+	if !applyCompatItemAccess(access, libraryID, "si", &conditions, &args, &argIdx) {
 		return map[string]compatEpisodeTarget{}, nil
 	}
-	catalog.ApplySectionAccessFilter("si", access, &conditions, &args, &argIdx)
 
 	query := fmt.Sprintf(`
 		SELECT
@@ -233,7 +245,7 @@ func (h *ItemsHandler) fetchCompatEpisodeTargetsByContentIDs(ctx context.Context
 	}
 	defer rows.Close()
 
-	result := make(map[string]compatEpisodeTarget, len(normalized))
+	scanned := make([]compatEpisodeTarget, 0, len(normalized))
 	for rows.Next() {
 		var (
 			contentID        string
@@ -306,10 +318,6 @@ func (h *ItemsHandler) fetchCompatEpisodeTargetsByContentIDs(ctx context.Context
 			RatingIMDB:    ratingIMDB,
 			RatingTMDB:    ratingTMDB,
 			Overview:      overview,
-			PosterURL:     compatPresignImage(h.detailSvc, ctx, stillPath, "still", compatCardImageSize),
-			BackdropURL:   compatPresignImage(h.detailSvc, ctx, seriesBackdrop, "backdrop", compatCardImageSize),
-			LogoURL:       compatPresignImage(h.detailSvc, ctx, seriesLogoPath, "logo", compatCardImageSize),
-			StillURL:      compatPresignImage(h.detailSvc, ctx, stillPath, "still", compatCardImageSize),
 			PosterPath:    stillPath,
 			BackdropPath:  seriesBackdrop,
 			LogoPath:      seriesLogoPath,
@@ -329,15 +337,12 @@ func (h *ItemsHandler) fetchCompatEpisodeTargetsByContentIDs(ctx context.Context
 			listItem.AirDate = airDate.Format(time.DateOnly)
 		}
 
-		result[contentID] = compatEpisodeTarget{
+		target := compatEpisodeTarget{
 			Item: listItem,
 			SeriesImages: seriesImageSet{
 				ContentID:    seriesID,
-				PosterURL:    compatPresignImage(h.detailSvc, ctx, seriesPosterPath, "poster", compatCardImageSize),
 				PosterPath:   seriesPosterPath,
-				BackdropURL:  compatPresignImage(h.detailSvc, ctx, seriesBackdrop, "backdrop", compatCardImageSize),
 				BackdropPath: seriesBackdrop,
-				LogoURL:      listItem.LogoURL,
 				LogoPath:     seriesLogoPath,
 				ThumbPath:    seriesThumbPath,
 			},
@@ -345,20 +350,79 @@ func (h *ItemsHandler) fetchCompatEpisodeTargetsByContentIDs(ctx context.Context
 			SeasonName: seasonName,
 		}
 		if seasonID != "" && seasonPoster != "" {
-			target := result[contentID]
 			target.SeasonImages = seriesImageSet{
 				ContentID:  seasonID,
-				PosterURL:  compatPresignImage(h.detailSvc, ctx, seasonPoster, "poster", compatCardImageSize),
 				PosterPath: seasonPoster,
 			}
-			result[contentID] = target
 		}
+		scanned = append(scanned, target)
 	}
 	if err := rows.Err(); err != nil {
 		return nil, fmt.Errorf("iterating compat episode targets: %w", err)
 	}
+	// Release the pool connection before resolving images: plugin-prefixed
+	// paths cost a plugin RPC, and Postgres would otherwise sit in ClientWrite
+	// waiting for this process to read the next row.
+	rows.Close()
 
-	return result, nil
+	return presignCompatEpisodeTargets(ctx, h.detailSvc, scanned), nil
+}
+
+// presignCompatEpisodeTargets fills the image URLs of scanned episode targets
+// from their *Path fields and returns them keyed by episode content ID. Like
+// presignCompatListItems it makes one batched PresignImageURLsWithExpiry call
+// per image type (still, backdrop, logo, poster) for the whole page, however
+// many targets there are; do not reintroduce a per-target presign body.
+//
+// Every target carries its series' paths and, when set, its season poster. An
+// episode's Primary and Thumb both show its still, and its backdrop and logo
+// are the series'. With a nil detailSvc each URL is its path, as
+// compatPresignImage does.
+func presignCompatEpisodeTargets(ctx context.Context, detailSvc *catalog.DetailService, targets []compatEpisodeTarget) map[string]compatEpisodeTarget {
+	result := make(map[string]compatEpisodeTarget, len(targets))
+	if len(targets) == 0 {
+		return result
+	}
+
+	var stillURLs, backdropURLs, logoURLs, posterURLs map[string]catalog.ResolvedImageURL
+	if detailSvc != nil {
+		// The paths are deduplicated here and again inside the presign call,
+		// so a series repeated across the page resolves once per type.
+		stillURLs = detailSvc.PresignImageURLsWithExpiry(ctx,
+			collectImagePaths(targets, func(t compatEpisodeTarget) string { return t.Item.StillPath }),
+			"still", compatCardImageSize)
+		backdropURLs = detailSvc.PresignImageURLsWithExpiry(ctx,
+			collectImagePaths(targets, func(t compatEpisodeTarget) string { return t.Item.BackdropPath }),
+			"backdrop", compatCardImageSize)
+		logoURLs = detailSvc.PresignImageURLsWithExpiry(ctx,
+			collectImagePaths(targets, func(t compatEpisodeTarget) string { return t.Item.LogoPath }),
+			"logo", compatCardImageSize)
+		posterURLs = detailSvc.PresignImageURLsWithExpiry(ctx, append(
+			collectImagePaths(targets, func(t compatEpisodeTarget) string { return t.SeriesImages.PosterPath }),
+			collectImagePaths(targets, func(t compatEpisodeTarget) string { return t.SeasonImages.PosterPath })...),
+			"poster", compatCardImageSize)
+	}
+	resolve := func(resolved map[string]catalog.ResolvedImageURL, path string) string {
+		if detailSvc == nil {
+			return path
+		}
+		return resolvedListImageURL(resolved, path)
+	}
+
+	for _, target := range targets {
+		target.Item.StillURL = resolve(stillURLs, target.Item.StillPath)
+		target.Item.PosterURL = target.Item.StillURL
+		target.Item.BackdropURL = resolve(backdropURLs, target.Item.BackdropPath)
+		target.Item.LogoURL = resolve(logoURLs, target.Item.LogoPath)
+		target.SeriesImages.PosterURL = resolve(posterURLs, target.SeriesImages.PosterPath)
+		target.SeriesImages.BackdropURL = target.Item.BackdropURL
+		target.SeriesImages.LogoURL = target.Item.LogoURL
+		if target.SeasonImages.PosterPath != "" {
+			target.SeasonImages.PosterURL = resolve(posterURLs, target.SeasonImages.PosterPath)
+		}
+		result[target.Item.ContentID] = target
+	}
+	return result
 }
 
 // fetchCompatEpisodeTargetsByContentIDsWithDurations is for paths that build
@@ -374,9 +438,8 @@ func (h *ItemsHandler) fetchCompatEpisodeTargetsByContentIDsWithDurations(ctx co
 }
 
 func (h *ItemsHandler) fetchCompatEpisodeTargetsByContentIDsFallback(ctx context.Context, session *Session, contentIDs []string, libraryID *int) (map[string]compatEpisodeTarget, error) {
-	result := make(map[string]compatEpisodeTarget, len(contentIDs))
 	if h.episodeRepo == nil || h.itemRepo == nil {
-		return result, nil
+		return map[string]compatEpisodeTarget{}, nil
 	}
 
 	// Library filter for the episode IDs themselves (uses episode_libraries
@@ -387,7 +450,7 @@ func (h *ItemsHandler) fetchCompatEpisodeTargetsByContentIDsFallback(ctx context
 		return nil, err
 	}
 	if len(filteredContentIDs) == 0 {
-		return result, nil
+		return map[string]compatEpisodeTarget{}, nil
 	}
 
 	episodes, err := h.episodeRepo.GetByIDs(ctx, filteredContentIDs)
@@ -412,13 +475,13 @@ func (h *ItemsHandler) fetchCompatEpisodeTargetsByContentIDsFallback(ctx context
 	access := h.resolveAccessFilter(ctx, session)
 	if libraryID != nil && *libraryID > 0 {
 		if !narrowAccessToLibrary(&access, *libraryID) {
-			return result, nil
+			return map[string]compatEpisodeTarget{}, nil
 		}
 	}
 
 	// Single query that gates series-level access (libraries + rating) instead
 	// of a per-series EnsureAccessible loop (audit 2026-05-01 §3.3).
-	seriesItems, err := h.itemRepo.GetByIDsWithAccess(ctx, seriesIDs, access)
+	seriesItems, err := h.itemRepo.GetListedByIDsWithAccess(ctx, seriesIDs, access)
 	if err != nil {
 		return nil, err
 	}
@@ -427,6 +490,7 @@ func (h *ItemsHandler) fetchCompatEpisodeTargetsByContentIDsFallback(ctx context
 		seriesByID[item.ContentID] = item
 	}
 
+	targets := make([]compatEpisodeTarget, 0, len(episodes))
 	for _, episode := range episodes {
 		series, ok := seriesByID[episode.SeriesID]
 		if !ok {
@@ -442,10 +506,6 @@ func (h *ItemsHandler) fetchCompatEpisodeTargetsByContentIDsFallback(ctx context
 			RatingIMDB:    episode.RatingIMDB,
 			RatingTMDB:    episode.RatingTMDB,
 			Overview:      episode.Overview,
-			PosterURL:     compatPresignImage(h.detailSvc, ctx, episode.StillPath, "still", compatCardImageSize),
-			BackdropURL:   compatPresignImage(h.detailSvc, ctx, series.BackdropPath, "backdrop", compatCardImageSize),
-			LogoURL:       compatPresignImage(h.detailSvc, ctx, series.LogoPath, "logo", compatCardImageSize),
-			StillURL:      compatPresignImage(h.detailSvc, ctx, episode.StillPath, "still", compatCardImageSize),
 			PosterPath:    episode.StillPath,
 			BackdropPath:  series.BackdropPath,
 			LogoPath:      series.LogoPath,
@@ -464,23 +524,20 @@ func (h *ItemsHandler) fetchCompatEpisodeTargetsByContentIDsFallback(ctx context
 		if episode.AirDate != nil {
 			listItem.AirDate = episode.AirDate.Format(time.DateOnly)
 		}
-		result[episode.ContentID] = compatEpisodeTarget{
+		targets = append(targets, compatEpisodeTarget{
 			Item: listItem,
 			SeriesImages: seriesImageSet{
 				ContentID:    series.ContentID,
-				PosterURL:    compatPresignImage(h.detailSvc, ctx, series.PosterPath, "poster", compatCardImageSize),
 				PosterPath:   series.PosterPath,
-				BackdropURL:  compatPresignImage(h.detailSvc, ctx, series.BackdropPath, "backdrop", compatCardImageSize),
 				BackdropPath: series.BackdropPath,
-				LogoURL:      listItem.LogoURL,
 				LogoPath:     series.LogoPath,
 				ThumbPath:    series.ThumbPath,
 			},
 			SeasonID: episode.SeasonID,
-		}
+		})
 	}
 
-	return result, nil
+	return presignCompatEpisodeTargets(ctx, h.detailSvc, targets), nil
 }
 
 func (h *ItemsHandler) compatPool() *pgxpool.Pool {
@@ -572,9 +629,8 @@ const listPrimaryVideoWidthSQL = "CASE WHEN jsonb_typeof(mf.video_tracks->0->'wi
 // of accessible, present versions. Width, Height, and IsHD (quality badges and
 // sorting in clients that sync a whole library) come from the first video
 // track of the version the detail path lists first, so list and detail agree.
-// It reads the same files the detail path lists as versions: a movie's files
-// by content_id, an episode's by episode_id. One query per kind covers the
-// whole page; any failure keeps the list default.
+// A multi-episode file serves each episode it spans. One query per kind
+// covers the whole page. A failed query leaves the list defaults in place.
 func (h *ItemsHandler) applyListFileFields(ctx context.Context, session *Session, items []baseItemDTO, query itemsQuery) {
 	fields := query.requestedFields
 	wantCount := fields["mediasourcecount"]
@@ -589,35 +645,38 @@ func (h *ItemsHandler) applyListFileFields(ctx context.Context, session *Session
 	byKind := map[string][]string{}
 	indexes := map[string][]int{}
 	for i, dto := range items {
-		var column string
-		switch dto.Type {
-		case compatDTOTypeMovie:
-			column = "content_id"
-		case compatDTOTypeEpisode:
-			column = "episode_id"
-		default:
+		if dto.Type != compatDTOTypeMovie && dto.Type != compatDTOTypeEpisode {
 			continue
 		}
 		contentID, err := decodeItemID(h.codec, dto.ID)
 		if err != nil || contentID == "" {
 			continue
 		}
-		byKind[column] = append(byKind[column], contentID)
-		indexes[column+"\x00"+contentID] = append(indexes[column+"\x00"+contentID], i)
+		byKind[dto.Type] = append(byKind[dto.Type], contentID)
+		indexes[dto.Type+"\x00"+contentID] = append(indexes[dto.Type+"\x00"+contentID], i)
 	}
 	access := h.resolveAccessFilter(ctx, session)
-	for column, ids := range byKind {
+	for kind, ids := range byKind {
 		args := []any{ids}
 		conditions, args := catalog.MediaFileAccessSQL("mf", access, args)
-		conditions = append([]string{"mf." + column + " = ANY($1)", "mf.missing_since IS NULL"}, conditions...)
-		where := " FROM media_files mf WHERE " + strings.Join(conditions, " AND ")
-		sql := "SELECT mf." + column + ", COUNT(*), NULL::jsonb" + where + " GROUP BY mf." + column
+		itemID := "mf.content_id"
+		from := " FROM media_files mf"
+		if kind == compatDTOTypeEpisode {
+			itemID = "served.episode_id"
+			from = " FROM (" + catalog.ServedEpisodeFilesSQL + ") served(episode_id, file_id) JOIN media_files mf ON mf.id = served.file_id"
+		} else {
+			conditions = append(conditions, "mf.content_id = ANY($1)", "mf.missing_since IS NULL")
+		}
+		if len(conditions) > 0 {
+			from += " WHERE " + strings.Join(conditions, " AND ")
+		}
+		sql := "SELECT " + itemID + ", COUNT(*), NULL::jsonb" + from + " GROUP BY " + itemID
 		if wantVideo {
-			// DISTINCT ON keeps the version itemDetailToUpstream lists first:
+			// DISTINCT ON keeps the version itemDetailToUpstream puts first:
 			// widest first track, ties in file id order. The window count is
 			// taken over every matching file before that.
-			sql = "SELECT DISTINCT ON (mf." + column + ") mf." + column + ", COUNT(*) OVER (PARTITION BY mf." + column + "), mf.video_tracks->0" +
-				where + " ORDER BY mf." + column + ", " + listPrimaryVideoWidthSQL + " DESC, mf.id"
+			sql = "SELECT DISTINCT ON (" + itemID + ") " + itemID + ", COUNT(*) OVER (PARTITION BY " + itemID + "), mf.video_tracks->0" +
+				from + " ORDER BY " + itemID + ", " + listPrimaryVideoWidthSQL + " DESC, mf.id"
 		}
 		rows, err := pool.Query(ctx, sql, args...)
 		if err != nil {
@@ -644,7 +703,7 @@ func (h *ItemsHandler) applyListFileFields(ctx context.Context, session *Session
 		// rather than keeping the mapper's single-source assumption.
 		for _, contentID := range ids {
 			row := found[contentID]
-			for _, i := range indexes[column+"\x00"+contentID] {
+			for _, i := range indexes[kind+"\x00"+contentID] {
 				if wantCount {
 					items[i].MediaSourceCount = row.count
 				}

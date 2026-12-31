@@ -380,6 +380,10 @@ function LibrariesPage() {
                   ? libraryCapabilities.trickplay_supported
                   : undefined)
               }
+              trickplaySidecarsSupported={
+                libraryCapabilities?.trickplay_sidecars === true ||
+                editingLib?.trickplay_generate !== undefined
+              }
             />
             <LibraryRefreshDialog
               libraryName={refreshLib?.name ?? null}
@@ -513,6 +517,11 @@ function LibrariesPage() {
         <TabsContent value="health" className="pt-4">
           <LibraryCatalogHealthPanel
             libraries={libraries}
+            supportsUnlinkedFiles={
+              libraryCapabilities?.state === "available" &&
+              libraryCapabilities.allowed &&
+              libraryCapabilities.unlinked_episode_files === true
+            }
             unmatchedCount={unmatchedTotal}
             unmatchedError={unmatchedQuery.isError && unmatchedQuery.data === undefined}
             matcherCount={matcherTotal}

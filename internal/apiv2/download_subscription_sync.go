@@ -36,7 +36,7 @@ func registerDownloadSubscriptionSync(reg *Registry) {
 	op := Operation{Operation: humaOp(http.MethodPost, Prefix+"/downloads/subscriptions/sync", "syncDownloadSubscription", "downloads", "Register one bounded episode page for a current device monitor. Continue every page, even if no episodes were registered."), Class: ClassProfileScoped, ServiceBacked: true, DemoRestricted: true, RetrySafety: RetrySafetyNaturalIdempotent}
 	op.MaxBodyBytes = 4096
 	op.Errors = []int{409}
-	Register(reg, op, func(ctx context.Context, in *DownloadSubscriptionSyncInput) (*DownloadSubscriptionSyncOutput, error) {
+	Register(reg, withOrigins(op, grantedOwnDownload), func(ctx context.Context, in *DownloadSubscriptionSyncInput) (*DownloadSubscriptionSyncOutput, error) {
 		return reg.syncDownloadSubscription(ctx, cursors, in)
 	})
 }
@@ -58,10 +58,20 @@ func (reg *Registry) syncDownloadSubscription(ctx context.Context, cursors *Curs
 		}
 	}
 	page, err := reg.deps.DownloadSubscriptionSync.SyncSubscriptionPage(ctx, user, profile, in.DeviceID, in.Body.SubscriptionID, after, in.Limit, handlers.AccessFilterFromContext(ctx, ""), func(row *downloads.Subscription) error {
-		if downloadSubscriptionOf(row).ETag != in.Body.ETag {
-			return NewProblem(TypeConflict, "The monitor changed; reload it before starting a new sync.")
+		if downloadSubscriptionOf(row).ETag == in.Body.ETag {
+			return nil
 		}
-		return nil
+		// A first page can fill in the season of an initially empty
+		// series. Allow its original validator for sync retries and later
+		// pages only. A user edit always changes UpdatedAt.
+		if row.Mode == downloads.SubModeLatestSeason && row.TargetSeason != nil {
+			before := *row
+			before.TargetSeason = nil
+			if downloadSubscriptionOf(&before).ETag == in.Body.ETag {
+				return nil
+			}
+		}
+		return NewProblem(TypeConflict, "The monitor changed; reload it before starting a new sync.")
 	})
 	if err != nil {
 		return nil, subscriptionMutationProblem(err)

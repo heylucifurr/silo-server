@@ -13,7 +13,7 @@ type Appearance = components["schemas"]["SectionAppearance"];
 /**
  * The row is another component's, and tested there. What matters here is that
  * the band asks for the Featured card treatment, drops the row header, and
- * hands its text to the row as the lead slide â€” so the tests play the info card
+ * hands its text to the row as the lead slide — so the tests play the info card
  * where the carousel would put it.
  */
 let latestRow: { presentation?: string; hideHeader?: boolean; lead?: ReactNode } | undefined;

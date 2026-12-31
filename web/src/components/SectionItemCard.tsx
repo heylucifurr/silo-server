@@ -9,10 +9,9 @@ import MediaCardArtwork, {
 } from "@/components/MediaCardArtwork";
 import MediaItemMenu from "@/components/MediaItemMenu";
 import CardOverlays from "@/components/overlays/CardOverlays";
-import CardWatchStatus from "@/components/overlays/CardWatchStatus";
 import { overlayDataFromSectionItem, type CardOverlayPrefs } from "@/lib/overlays";
 import type { CardQuickActionMode } from "@/lib/cardQuickActions";
-import { buildEpisodeCardLabels } from "@/lib/episodeCardLabels";
+import { buildEpisodeCardLabels, episodeName } from "@/lib/episodeCardLabels";
 import {
   formatUpcomingDate,
   formatUpcomingSubtitle,
@@ -167,6 +166,7 @@ export default memo(function SectionItemCard({
     item.type === "episode" && item.series_id
       ? buildItemHref({ contentId: item.series_id, libraryId })
       : itemHref;
+  const headingType = headingHref === itemHref ? item.type : "series";
   const cardRef = useRef<HTMLDivElement>(null);
   const displayTitle = episodeLabels ? episodeLabels.seriesTitle : item.title;
 
@@ -263,6 +263,7 @@ export default memo(function SectionItemCard({
         <ViewTransitionLink
           to={itemHref}
           prefetchOn="intent"
+          itemType={item.type}
           aria-label={displayTitle}
           /*
            * Pinned whenever this row's cards can open, not only while this one is
@@ -276,7 +277,9 @@ export default memo(function SectionItemCard({
         >
           <MediaCardArtwork
             src={item.poster_url}
-            alt={item.title}
+            alt={
+              item.type === "episode" ? episodeName(t, item.episode_number, item.title) : item.title
+            }
             mediaType={item.type}
             thumbhash={item.poster_thumbhash}
             square={item.type === "audiobook"}
@@ -289,15 +292,13 @@ export default memo(function SectionItemCard({
                 {t("web.home.sectionRow.ambiguous")}
               </span>
             )}
-            {item.status === "matched" && overlayPrefs && (
+            {item.status === "matched" && (
               <CardOverlays
-                data={overlayDataFromSectionItem(item)}
+                data={overlayPrefs ? overlayDataFromSectionItem(item) : null}
                 prefs={overlayPrefs}
+                userState={!upcomingEvent ? item.user_state : undefined}
                 scaleWithCard={overlayScale !== "reference"}
               />
-            )}
-            {item.status === "matched" && !upcomingEvent && (
-              <CardWatchStatus userState={item.user_state} overlayPrefs={overlayPrefs} />
             )}
             {upcomingEvent && upcomingEvent.badges.length > 0 && (
               // eslint-disable-next-line silo/no-physical-direction -- on the poster artwork, which doesn't mirror; matches CardOverlays and CardWatchStatus
@@ -336,11 +337,16 @@ export default memo(function SectionItemCard({
         />
       </div>
       <div className={`${MEDIA_CARD_CAPTION_CLASS}${expanded ? "invisible" : ""}`}>
-        <ViewTransitionLink to={headingHref} dir="auto" className={MEDIA_CARD_TITLE_CLASS}>
+        <ViewTransitionLink
+          to={headingHref}
+          itemType={headingType}
+          dir="auto"
+          className={MEDIA_CARD_TITLE_CLASS}
+        >
           {displayTitle}
         </ViewTransitionLink>
         {upcomingEvent ? (
-          <ViewTransitionLink to={itemHref} className="block hover:underline">
+          <ViewTransitionLink to={itemHref} itemType={item.type} className="block hover:underline">
             {subtitle && (
               <div className="text-muted-foreground mt-1 flex flex-wrap overflow-hidden text-[0.6875rem] font-medium tracking-[0.14em] uppercase">
                 <TitleLineParts>{subtitle}</TitleLineParts>
@@ -354,7 +360,7 @@ export default memo(function SectionItemCard({
             </div>
           </ViewTransitionLink>
         ) : episodeLabels ? (
-          <ViewTransitionLink to={itemHref} className="block hover:underline">
+          <ViewTransitionLink to={itemHref} itemType={item.type} className="block hover:underline">
             {episodeLabels.episodeTitle ? (
               <div
                 dir="auto"
@@ -370,6 +376,7 @@ export default memo(function SectionItemCard({
         ) : item.item_source === "next_in_series" && item.series_title ? (
           <ViewTransitionLink
             to={itemHref}
+            itemType={item.type}
             className={cn(MEDIA_CARD_META_CLASS, "flex flex-wrap overflow-hidden")}
             data-cursive={hasArabicScript(item.series_title) || undefined}
           >
@@ -381,7 +388,7 @@ export default memo(function SectionItemCard({
             </TitleLineParts>
           </ViewTransitionLink>
         ) : (
-          <ViewTransitionLink to={itemHref} className={MEDIA_CARD_META_CLASS}>
+          <ViewTransitionLink to={itemHref} itemType={item.type} className={MEDIA_CARD_META_CLASS}>
             {/* eslint-disable-next-line formatjs/no-literal-string-in-jsx -- a space, not text */}
             {item.year ? numberText(item.year) : null}{" "}
             {item.type === "series" ? t("web.home.sectionRow.seriesType") : null}

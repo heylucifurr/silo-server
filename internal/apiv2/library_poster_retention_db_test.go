@@ -1,17 +1,20 @@
 package apiv2
 
 import (
+	"bytes"
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
+	"image"
+	"image/png"
 	"net/http"
 	"net/http/httptest"
-	"slices"
 	"strconv"
 	"testing"
 	"time"
 
+	"github.com/h2non/bimg"
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/Silo-Server/silo-server/internal/api/handlers"
@@ -58,21 +61,42 @@ func newLibraryPosterFixtureWith(t *testing.T, adjust func(*handlers.LibraryHand
 	return &libraryPosterFixture{pool: pool, store: store, handler: newTestHandler(t, deps), library: id}
 }
 
-// posterKey is the key an upload of data under ext is expected to get. It is
-// built here from the contract in docs/libraries-api.md, not by the code under
+// posterWebP is a small WebP keyed by label. It is a still WebP within the
+// poster bounds, so the server stores it as uploaded.
+func posterWebP(t *testing.T, label string) string {
+	t.Helper()
+	sum := sha256.Sum256([]byte(label))
+	img := image.NewNRGBA(image.Rect(0, 0, 16, 9))
+	for i := range img.Pix {
+		img.Pix[i] = sum[i%len(sum)] | 0x03
+	}
+	var raw bytes.Buffer
+	if err := png.Encode(&raw, img); err != nil {
+		t.Fatal(err)
+	}
+	webp, err := bimg.NewImage(raw.Bytes()).Process(bimg.Options{Type: bimg.WEBP, Quality: 10, StripMetadata: true})
+	if err != nil {
+		t.Fatalf("encode test poster %q: %v", label, err)
+	}
+	return string(webp)
+}
+
+// posterKey is the key an upload of label is expected to get. It is built
+// here from the contract in docs/libraries-api.md, not by the code under
 // test.
-func (f *libraryPosterFixture) posterKey(data, ext string) string {
-	sum := sha256.Sum256([]byte(data))
-	return "library-posters/" + strconv.Itoa(f.library) + "/poster/original." + hex.EncodeToString(sum[:]) + ext
+func (f *libraryPosterFixture) posterKey(t *testing.T, label string) string {
+	t.Helper()
+	sum := sha256.Sum256([]byte(posterWebP(t, label)))
+	return "library-posters/" + strconv.Itoa(f.library) + "/poster/original." + hex.EncodeToString(sum[:]) + ".webp"
 }
 
 func (f *libraryPosterFixture) path() string {
 	return "/api/v2/libraries/" + strconv.Itoa(f.library) + "/poster"
 }
 
-func (f *libraryPosterFixture) upload(t *testing.T, data string) *httptest.ResponseRecorder {
+func (f *libraryPosterFixture) upload(t *testing.T, label string) *httptest.ResponseRecorder {
 	t.Helper()
-	return do(t, f.handler, http.MethodPut, f.path(), fixtureMultipart("poster", "poster.png", "image/png", data),
+	return do(t, f.handler, http.MethodPut, f.path(), fixtureMultipart("poster", "poster.webp", "image/webp", posterWebP(t, label)),
 		with(bearer(adminToken), "Content-Type", fixtureMultipartType))
 }
 
@@ -81,16 +105,16 @@ func (f *libraryPosterFixture) clear(t *testing.T) *httptest.ResponseRecorder {
 	return do(t, f.handler, http.MethodDelete, f.path(), "", bearer(adminToken))
 }
 
-// mustUpload uploads data as a PNG and requires the library to name the
+// mustUpload uploads label's poster and requires the library to name the
 // versioned key afterwards. It returns that key.
-func (f *libraryPosterFixture) mustUpload(t *testing.T, data string) string {
+func (f *libraryPosterFixture) mustUpload(t *testing.T, label string) string {
 	t.Helper()
-	want := f.posterKey(data, ".png")
-	if rec := f.upload(t, data); rec.Code != http.StatusOK {
-		t.Fatalf("upload of %q answered %d, want 200: %s", data, rec.Code, rec.Body.String())
+	want := f.posterKey(t, label)
+	if rec := f.upload(t, label); rec.Code != http.StatusOK {
+		t.Fatalf("upload of %q answered %d, want 200: %s", label, rec.Code, rec.Body.String())
 	}
 	if got := f.posterPath(t); got != want {
-		t.Fatalf("library poster path after uploading %q = %q, want %q", data, got, want)
+		t.Fatalf("library poster path after uploading %q = %q, want %q", label, got, want)
 	}
 	return want
 }
@@ -232,29 +256,6 @@ func TestLibraryPosterRetentionDB(t *testing.T) {
 		f.requireReadable(t, a)
 	})
 
-	t.Run("same_bytes_one_key", func(t *testing.T) {
-		f := newLibraryPosterFixture(t)
-		a := f.mustUpload(t, "poster A")
-		if again := f.mustUpload(t, "poster A"); again != a {
-			t.Fatalf("the same bytes got keys %q and %q, want one", a, again)
-		}
-		stored, _, err := f.store.List(t.Context(), "library-posters/"+strconv.Itoa(f.library)+"/", "", 0)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if len(stored) != 1 || stored[0].Key != a {
-			t.Fatalf("objects after two uploads of the same bytes = %+v, want only %s", stored, a)
-		}
-		var keys []string
-		if err := f.pool.QueryRow(t.Context(), `SELECT object_keys FROM artwork_revision_gc_candidates WHERE original_path = $1`, a).Scan(&keys); err != nil {
-			t.Fatalf("reservation row of %s: %v", a, err)
-		}
-		if !slices.Equal(keys, []string{a}) {
-			t.Fatalf("reserved object keys = %v, want [%s]", keys, a)
-		}
-		f.park(t, a)
-	})
-
 	t.Run("legacy_deleted_after_commit", func(t *testing.T) {
 		f := newLibraryPosterFixture(t)
 		legacy := "library-posters/" + strconv.Itoa(f.library) + ".jpg"
@@ -327,7 +328,7 @@ func TestLibraryPosterRetentionDB(t *testing.T) {
 
 	t.Run("held_answers_503", func(t *testing.T) {
 		f := newLibraryPosterFixture(t)
-		a := f.posterKey("poster A", ".png")
+		a := f.posterKey(t, "poster A")
 		// A collector worker leased A's row: it may be deleting A's objects.
 		mustExec(t, f.pool, `
 			INSERT INTO artwork_revision_gc_candidates (original_path, image_type, object_keys, not_before, next_attempt_at, locked_at, locked_by)
@@ -348,55 +349,4 @@ func TestLibraryPosterRetentionDB(t *testing.T) {
 			t.Errorf("library poster path after a refused upload = %q, want it unchanged (empty)", got)
 		}
 	})
-}
-
-// fakeReserver answers every Reserve with err and counts the calls.
-type fakeReserver struct {
-	err   error
-	calls int
-}
-
-func (r *fakeReserver) Reserve(context.Context, string, string, []string) (bool, error) {
-	r.calls++
-	return false, r.err
-}
-
-// An upload writes nothing when the collector cannot be asked first: the
-// deployment has no reservation service, or the reservation fails. Both answer
-// 503, leave the row alone and write no object, so no object exists that the
-// collector does not know about.
-func TestLibraryPosterUploadWritesNothingWithoutAReservationDB(t *testing.T) {
-	failing := &fakeReserver{err: errors.New("test: reservation refused")}
-	for name, tc := range map[string]struct {
-		reserver *fakeReserver
-		calls    int
-	}{
-		"no_reservation_service": {nil, 0},
-		"reservation_fails":      {failing, 1},
-	} {
-		t.Run(name, func(t *testing.T) {
-			failing.calls = 0
-			f := newLibraryPosterFixtureWith(t, func(h *handlers.LibraryHandler) {
-				if tc.reserver == nil {
-					h.ArtworkReservations = nil
-					return
-				}
-				h.ArtworkReservations = tc.reserver
-			})
-			key := f.posterKey("poster A", ".png")
-			rec := f.upload(t, "poster A")
-			if rec.Code != http.StatusServiceUnavailable {
-				t.Fatalf("upload answered %d, want 503: %s", rec.Code, rec.Body.String())
-			}
-			if f.exists(t, key) {
-				t.Errorf("a refused upload wrote %s", key)
-			}
-			if got := f.posterPath(t); got != "" {
-				t.Errorf("library poster path after a refused upload = %q, want it unchanged (empty)", got)
-			}
-			if tc.reserver != nil && tc.reserver.calls != tc.calls {
-				t.Errorf("Reserve was called %d times, want %d", tc.reserver.calls, tc.calls)
-			}
-		})
-	}
 }

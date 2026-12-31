@@ -43,8 +43,9 @@ root, where the key prefixes each caller already uses keep the namespaces apart:
 | `subtitles/embedded/…` | kept embedded subtitle tracks (`internal/keptsub`): `{file_id}/{stream_index}-{sha256}.{mks,mp4}`, in the operational store (see below) |
 | `diagnostics/…` | diagnostic bundles |
 | `catalog-seeds/…` | admin job artifacts |
-| `profile-avatars/…` | profile avatars |
+| `profile-avatars/…` | profile avatars: a version `{user}/{profile}/{revision}/original.webp` and `w256.webp` (`revision` is 64 lowercase hex), the flat pair `{user}/{profile}/original.webp` and `w256.webp` of an older build, and the retirement markers `{user}/{profile}/retired/{revision}` or `retired/legacy` |
 | `backups/…` | server backups and full-restore journals ([backups.md](backups.md)) |
+| `tv-images/…` | live TV channel logos and program images, on an S3 assets store only: one object per image, `<logos\|programs>/<digest>/<content>/<logo\|still>/original.<sha256>.webp` (`internal/livetv/channellogo`, `Shared`) |
 
 Kept embedded subtitle tracks come from users' media and are never delivered to
 browsers, so they are kept in the operational store, never in a bucket whose
@@ -106,9 +107,21 @@ backfill and repair queries (`imageCacheDiscoverySourceQuery` and
 `enqueueArtworkRepair` in `internal/metadata/image_cache_job_repo.go`):
 reconcile resets a missing copy to that URL and relies on them to cache it
 again.
-Diagnostics orphan cleanup deletes only keys shaped exactly like a bundle,
-`diagnostics/<user id>/<report id>.tar.gz`, so artwork from a provider slugged
-`diagnostics` is never swept.
+Live TV images (`tv-images/`) are derived data, as provider artwork is.
+`channellogo` writes one object per image, its largest size, without
+`imagecache`: a row of `tv_image_objects` names each image's current content,
+and the image is fetched again if it goes. A trigger queues the content prefix
+an image is let go from, or replaced by another content in, two days out (a
+prefix already queued keeps the later time), and an upload schedules its prefix
+before it writes, as chapter thumbnails do. The media image collector and sweep
+(`channellogo.BlobNamespace`) delete it once no row names it. Backups and
+`preserve_uploads` moves leave the namespace out; a deployment that moves its
+artwork off object storage lets the rows go, and the collector removes any
+copies a `migrate_all` brought. The artwork reconcile verifies
+`tv_image_objects` like the posters' columns and clears a row whose object is
+gone, which is then fetched again. Diagnostics orphan cleanup deletes only keys
+shaped exactly like a bundle, `diagnostics/<user id>/<report id>.tar.gz`, so
+artwork from a provider slugged `diagnostics` is never swept.
 
 Images generated from a media file (chapter thumbnails, under
 `chapter-images/<media_files.id>/`) are deleted with their file
@@ -300,11 +313,18 @@ sweep scopes its cursor to it. Once recorded, the admin settings API rejects
 any write that would resolve to a different identity with `409 conflict`: a
 different backend, `artwork.local_path` for a
 local store, or the public endpoint, bucket, or key prefix for an S3 store. The
-saved settings can already name another location than the recorded one, when a
-location was saved without a restart and the running store then made the first
-write. A write that leaves those settings as they are still saves, and a write
-that changes them is accepted only when it names the recorded location, so the
-pending change can be put back before a restart. When
+first write itself waits while the saved settings name another location than the
+one the process opened: recording the old location then would make the next start
+refuse the saved one. Until the restart, or until the change is put back, writes
+through Assets fail with `ErrLocationPending`. Artwork jobs stay queued and the
+next start copies them. The check runs before the write and again when the row is
+recorded, under the settings lock, so a location saved during the first write is
+seen too. A server still running on the old location after another one restarted
+and recorded the new location waits the same way (`ErrLocationMoved`). Settings
+saved before this check existed can still name another
+location than the recorded one. A write that leaves those settings as they are
+still saves, and a write that changes them is accepted only when it names the
+recorded location, so the pending change can be put back before a restart. When
 only `storage.operational_identity` is recorded, the private location locks and
 the assets location stays free until the first write through Assets. The
 private bucket is locked on either backend, because it owns the operational
@@ -319,7 +339,9 @@ for the operational location. Endpoint scheme and host and bucket names compare
 case-insensitively, and prefixes ignore slashes, so an edit that only restyles
 a value saves directly. For a locked location, the admin settings page opens a
 managed transition when the backend, local path, public S3 location, or private
-S3 location changes. The setup wizard keeps locked location fields read-only.
+S3 location changes. First-run setup has no storage fields: it links to that page
+until the location locks, and holds its Add button while a saved change waits for
+a restart or the lock state is unknown.
 Independently of the lock, an explicit `s3` backend without a public bucket is
 rejected as invalid, since the store could not open on restart.
 
@@ -329,10 +351,15 @@ Administrators change a recorded local or S3 location through the managed
 storage-transition API. `start_fresh` does not read the source;
 `preserve_uploads` copies personal artwork uploads, card overlay images, and
 downloaded subtitles when the assets location changes, and profile avatars when
-the operational location changes. When the assets location changes, provider
-artwork returns to its saved provider URL under `start_fresh` and
-`preserve_uploads`. Cached NFO/sidecar
-artwork is not copied by either policy; refresh metadata for affected libraries
+the operational location changes. Artwork uploaded for an item, season, episode,
+or person is cached beside sidecar copies under `local/`, so the copy lists those
+uploads from the database (`metadata.UploadedArtworkKeyQueries`, which backups
+use too) and copies each one's image directory with every size in it. When the
+assets location changes, provider artwork returns to its saved provider URL
+under `start_fresh` and `preserve_uploads`. Cached NFO/sidecar
+artwork is not copied by either policy, apart from recent `local/` copies no row
+names, which `preserve_uploads` cannot tell from an upload still being saved (see
+the passes below); refresh metadata for affected libraries
 after restart and artwork reconciliation. Backfill Metadata Images does not
 process local sidecar sources. `migrate_all` copies all data from each source
 location that changes. PostgreSQL catalog metadata is retained and the old
@@ -376,14 +403,27 @@ after an admission-session failure.
 
 Copy policies run an unfenced bulk pass followed by a full delta pass while
 public and private source mutations are fenced. The delta pass re-enumerates
-from the beginning. PostgreSQL checkpoint rows record each bulk-pass listing
+from the beginning and reads the uploads above from the database again. Both
+passes also include `local/` artwork recorded with the revision collector in the
+last hour and not named by any row (`metadata.UnsavedLocalArtwork`), which
+covers an upload whose files are stored but whose row is not saved yet. The
+exception is an upload with the same bytes as the sidecar copy its row still
+names: they have the same key, so it counts as saved. A sidecar copy no row
+names yet, or an image a row stopped naming in that hour, is copied as well and
+collected later if nothing names it. Each adds a listing to the fenced pass, so
+a move soon after deleting a large library pauses writes for longer. The image
+cache's check for an object it can reuse waits on the fence like a write, so an
+upload cannot reuse source files and save its row after that read.
+PostgreSQL checkpoint rows record each bulk-pass listing
 fingerprint and its execution ID, then mark rows seen by the fenced pass. Receipt
 writes are batched once per listed page and also flush after 256 MiB or ten
 seconds. Every error and cancellation path makes a final bounded write with a
 detached context, so verified work survives even when the job context has been
 canceled. An incomplete fenced listing never runs orphan cleanup. The transition
-does not retain a key-sized set in application memory or issue a database round
-trip per object. During the fenced pass of the same execution, Silo can compare
+does not issue a database round trip per object or retain a key-sized set in
+application memory, apart from the directories of uploaded title and person
+artwork and the `local/` keys recorded in the last hour.
+During the fenced pass of the same execution, Silo can compare
 reliable listed size, ETag, and modification-time values against those rows,
 avoiding a second object read when all three are unchanged. Bulk passes never
 take this shortcut. Local filesystem listings are deliberately excluded
@@ -522,7 +562,8 @@ setting `s3.metadata_presign_expiry`, 4 hours by default), the Short bucket
 depends on the Grace is for 4 hours.
 
 A key whose bytes never change at that name (a content revision in its file
-name, or a chapter or marker thumbnail directory named by its digest) keeps one
+name, an avatar version directory named by the hash of its two files, or a
+chapter or marker thumbnail directory named by its digest) keeps one
 URL for the Window on every replica, valid until the Grace after the Window
 ends. A freshly signed link works for between the Grace and Window + Grace
 (3 days 4 hours) after hand-out, and a copied link for at most Window + Grace;
@@ -537,7 +578,7 @@ Short bucket and revalidates with the ETag. Every other key (a catalog file
 without a revision, a legacy chapter key) is stable within a Short bucket at the
 default lifetime. Its S3 or local link is valid for at least the Grace and at
 most one bucket longer; a token link works for the token lifetime from the
-start of its bucket, so up to one bucket less. A capability requested for less than the default, such as an avatar or
+start of its bucket, so up to one bucket less. A capability requested for less than the default, such as a legacy avatar or
 a pushed chapter thumbnail, takes no Window and keeps its extra lifetime within
 its own TTL: a local link works between its TTL and one bucket past it, an S3
 link for exactly its TTL, a token link for the token lifetime. An avatar is
@@ -563,9 +604,54 @@ collector worker is processing is refused, which answers the upload
 `503 dependency_unavailable` with `Retry-After: 30`. Deleting a collection removes its uploaded
 poster and backdrop at once and leaves its collages to the collector.
 
-A library poster upload is stored as
+**Replaced avatars follow their own rule.** An avatar upload names its two
+files by the hash of their bytes
+(`profile-avatars/{user}/{profile}/{revision}/original.webp` and `w256.webp`),
+so the same picture gives the same keys, a new picture gets a new directory, and
+the upload does not delete the version it replaces. Every avatar write on an
+account (upload, clear, preset switch, profile delete, and account delete) takes
+one Postgres advisory lock for that account, whatever the user store, and waits
+at most 30 seconds for it; a profile save that leaves the avatar as it is takes
+no lock. A write that cannot take it answers
+`503 dependency_unavailable` with `Retry-After: 30` and changes nothing. A write
+holds the lock for at most 60 seconds. A profile or account delete holds it
+until its row delete ends, however long the cascade takes, and the file removal
+after it gets the 60 seconds. On a
+Postgres user store the lock's own connection carries the write's profile and
+account SQL, so a write cannot commit after the lock is lost; a file write, a
+marker write, and a delete each stop at a lock check that runs after the
+store's own wait (its mutation fence) and just before the
+request is sent.
+
+An upload marks the version it replaced: it writes
+`profile-avatars/{user}/{profile}/retired/{revision}` (`retired/legacy` for the
+flat pair of an older build), whose body is the time on the database clock, so
+no server's clock enters retention. A later upload deletes a version whose
+marker is at least 80 hours old (the 76-hour retention plus a 4-hour margin for
+the clock difference between the server that signs a link and the one that
+checks it): its files first, then its marker. Only an upload runs this pass,
+for at most 15 seconds, and what it finished stays done when the time runs out.
+Versions replaced within 80 hours of a profile's last upload therefore stay
+until its next upload, clear, or delete, however many there are. A clear, a
+preset switch, a profile delete, and an account delete instead remove every
+uploaded version and marker of the profile (for an account delete, the whole
+`profile-avatars/{user}/` prefix) at once, after the change that stops naming
+them has committed. That removal is best effort: a failure is logged and leaves
+the files, for good when the profile or account is gone. A client or cache that
+already holds a removed avatar can show it until its own entry expires. A write
+or delete already sent to storage when the lock was lost can still land: it can
+delete the files of a later upload of the same picture, or leave files under
+the prefix of a deleted account. A server with no avatar store takes no lock and
+removes nothing.
+
+A library poster upload that is a still JPEG, PNG or WebP within 1920×1080,
+after EXIF rotation, is stored as uploaded once its pixel data decodes. A
+larger or animated one, or a GIF, is re-encoded to a WebP within that box,
+turned upright, converted to sRGB and without metadata; other formats are
+refused. The key is
 `library-posters/{id}/poster/original.{sha256}{ext}`, where `sha256` is the
-digest of the uploaded bytes, so the same bytes always give the same key.
+digest of the stored bytes and `ext` is `.jpg`, `.png` or `.webp` for their
+format, so the same upload always gives the same key.
 Replacing or clearing a poster with such a key leaves the old object to the
 collector for the retention period. A poster made before uploads were versioned
 (`library-posters/{id}{ext}`) is deleted directly, after the row update
@@ -584,10 +670,11 @@ the bytes:
 - Month, `public, max-age=2592000, immutable`: catalog art, including `local/`
   and `nfo/` copies, new admin collection uploads, versioned library posters,
   chapter and marker thumbnails named by a digest, and seek-preview sheets.
-- Week, `private, max-age=604800, immutable`: new personal collection uploads.
-  Week responses never go to a shared cache.
+- Week, `private, max-age=604800, immutable`: new personal collection uploads
+  and versioned avatars. Week responses never go to a shared cache.
 - No long header for any other key (collages, legacy collection uploads,
-  avatars, legacy catalog files, legacy chapter keys, legacy library posters).
+  legacy avatars, legacy catalog files, legacy chapter keys, legacy library
+  posters).
   `artworkkey.CacheControl` returns `""` for a key in a private namespace that
   is not exactly a Week shape, so a malformed key under `profile-avatars/` or
   `user-collection-images/` never gets the public value.
@@ -600,7 +687,9 @@ before this header existed keep none; a header-less object bounds only how long
 a URL is reused, not what a client revalidates. The local artwork route sends
 the same value for a classified key, on 200 and on 304, and otherwise keeps
 `private, max-age=<remaining>, immutable` for a revisioned key and
-`private, no-cache` for the rest. Offline-download artwork sends the Week value.
+`private, no-cache` for the rest; a key under `profile-avatars/` that is not a
+versioned avatar always gets `private, no-cache`, whatever its name.
+Offline-download artwork sends the Week value.
 Branding assets send the Month value on an exact content-version request, and
 overlay images, whose keys name their content digest, send it on every request.
 
@@ -674,4 +763,12 @@ uploads and their presigned delivery even when artwork is local, and a local
 backend serves them from the shared root with signed delivery. A public artwork
 bucket alone does not enable avatar uploads: an S3 deployment without a private
 bucket has no operational store, and uploads stay unavailable. Avatar URL
-generation does not probe storage.
+generation does not probe storage. An avatar link comes from a resolver over the
+operational store, not the assets store: a presigned link on the private bucket,
+or the signed local route on a local backend. A versioned avatar takes the
+Window and the Week header on both, and its presigned link the Grace from
+`s3.metadata_presign_expiry`. A legacy avatar's link lasts 15 minutes on S3,
+where every read signs a fresh one, and 15 to 30 minutes on the local route,
+which keeps the Short bucket and revalidates.
+
+Rejected: a session lock held outside the pool (the fix #5256 takes for startup tasks) -- it needs spare database connections on every server for each waiter; the pooled, polled lock with a narrow section uses one connection per write.

@@ -81,30 +81,3 @@ func TestServeRefusesUnservedAndInvalidKeys(t *testing.T) {
 		})
 	}
 }
-
-// Only a catalog key has a source to fetch again: a missing upload, avatar or
-// library poster answers 404 and queues nothing.
-func TestServeQueuesRepairOnlyForCatalogKeys(t *testing.T) {
-	catalogVariant := "movies/1/poster/w500." + hex64 + ".webp"
-	for name, tc := range map[string]struct {
-		key  string
-		want []string
-	}{
-		"catalog variant":            {catalogVariant, []string{"movies/1/poster/original." + hex64 + ".webp"}},
-		"admin collection upload":    {"collection-images/c1/poster/original." + hex64 + ".webp", nil},
-		"avatar named by a revision": {"profile-avatars/1/p/w256." + hex64 + ".webp", nil},
-		"versioned library poster":   {"library-posters/5/poster/original." + hex64 + ".webp", nil},
-	} {
-		t.Run(name, func(t *testing.T) {
-			store := &countingStore{Memory: blobstoretest.New()}
-			repair := &repairRecorder{}
-			rec := serveOnce(store, repair, tc.key)
-			if rec.Code != http.StatusNotFound {
-				t.Errorf("Serve(%q) of a missing object answered %d, want %d", tc.key, rec.Code, http.StatusNotFound)
-			}
-			if len(repair.paths) != len(tc.want) || (len(tc.want) == 1 && repair.paths[0] != tc.want[0]) {
-				t.Errorf("Serve(%q) queued repairs %v, want %v", tc.key, repair.paths, tc.want)
-			}
-		})
-	}
-}

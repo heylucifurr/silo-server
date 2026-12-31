@@ -35,6 +35,8 @@ import {
   type AdminUserIdentity,
 } from "@/hooks/queries/admin/externalSignIn";
 import { useAdminPluginInstallations } from "@/hooks/queries/admin/plugins";
+import { useAdminAppKeys } from "@/hooks/queries/admin/appKeys";
+import { useAdminUserCapabilities } from "@/hooks/queries/admin/users";
 import { useAdminSettingValue } from "@/hooks/queries/admin/settings";
 import { formatDateTime } from "@/lib/datetime";
 import {
@@ -358,9 +360,10 @@ function LinkIdentityDialog({
               placeholder={t("web.admin.common.adminUserSignIn.link.subjectPlaceholder")}
             />
             <p id={subjectHintId} className="text-muted-foreground text-xs">
-              The provider's exact ID for the person, as {serverName} stores it. OpenID Connect: the issuer
-              and subject joined by | (Entra ID: tenant ID and object ID). LDAP: the directory's
-              unique ID, such as entryUUID or objectGUID. {serverName} never matches on a name or email.
+              The provider's exact ID for the person, as {serverName} stores it. OpenID Connect: the
+              issuer and subject joined by | (Entra ID: tenant ID and object ID). LDAP: the
+              directory's unique ID, such as entryUUID or objectGUID. {serverName} never matches on
+              a name or email.
             </p>
           </div>
           <div className="grid gap-3 sm:grid-cols-3">
@@ -421,6 +424,7 @@ export function AdminUserSignIn({
   user,
   manageable,
   viewerIsOwner,
+  canManagePassword,
   passwordOpen: passwordOpenProp,
   onPasswordOpenChange,
 }: {
@@ -428,6 +432,7 @@ export function AdminUserSignIn({
   /** The viewer may change this account (the Owner rule for admins). */
   manageable: boolean;
   viewerIsOwner: boolean;
+  canManagePassword: boolean;
   /**
    * Controls the Set password dialog, so the page header's Set password
    * can open it; the tab owns it when left out.
@@ -441,6 +446,17 @@ export function AdminUserSignIn({
   const identitiesServed = caps?.admin_identities === true;
   const identities = useAdminUserIdentities(user.id, identitiesServed);
   const unlink = useUnlinkAdminUserIdentity();
+  const accountCaps = useAdminUserCapabilities();
+  const appKeysRead = accountCaps.data?.app_keys === true && identitiesServed;
+  const appKeys = useAdminAppKeys(user.id, appKeysRead).keys;
+  // Unlinking revokes only the keys bound to that provider account. Unlink
+  // waits until the capability and the key list have each answered; a list
+  // that failed gets a sentence that holds whether or not keys exist.
+  const keysSettling = accountCaps.isPending || (appKeysRead && appKeys.isPending);
+  const keysBoundTo = (identityId: string) =>
+    [appKeys.data?.person_key, ...(appKeys.data?.devices ?? [])].some(
+      (key) => key?.identity_id === identityId && !key.identity_gone,
+    );
   const updateSignIn = useUpdateAdminUserSignIn();
   const [feedback, setFeedback] = useState<Feedback>(null);
   const [linkOpen, setLinkOpen] = useState(false);
@@ -559,9 +575,11 @@ export function AdminUserSignIn({
           ) : (
             <>
               <p className="text-muted-foreground text-xs">
-                {t("web.admin.common.adminUserSignIn.password.settingTurnsOn")}
+                {manageable && !canManagePassword
+                  ? t("web.admin.common.adminUserSignIn.password.ownerOnly")
+                  : t("web.admin.common.adminUserSignIn.password.settingTurnsOn")}
               </p>
-              {manageable ? (
+              {canManagePassword ? (
                 <Button
                   type="button"
                   size="sm"
@@ -677,10 +695,17 @@ export function AdminUserSignIn({
               })
             : t("web.admin.common.adminUserSignIn.unlinkConfirm.titleUnknownProvider")
         }
-        description={t("web.admin.common.adminUserSignIn.unlinkConfirm.description", {
+        description={t("web.admin.common.adminUserSignIn.unlinkConfirm.text", {
           username: user.username,
           last_way: lastWay ? "yes" : "no",
+          keys:
+            appKeysRead && appKeys.isError
+              ? "unknown"
+              : unlinking && keysBoundTo(String(unlinking.id))
+                ? "yes"
+                : "no",
         })}
+        confirmDisabled={keysSettling}
         confirmLabel={t("web.admin.common.adminUserSignIn.unlink")}
         className={TOUCH_TARGETS}
         variant="destructive"

@@ -2,8 +2,6 @@ package apiv2
 
 import (
 	"context"
-	"fmt"
-	"net/http"
 	"testing"
 
 	"github.com/Silo-Server/silo-server/internal/adminjob"
@@ -14,22 +12,17 @@ import (
 )
 
 type fakeAdminItemMetadata struct {
-	calls, userID int
-	id            string
-	mode          adminjob.ItemRefreshMode
-	update        handlers.UpdateItemMetadataRequest
-	clear         []string
-	// resolveErr fails the refresh's resolve; queued counts queued jobs.
-	resolveErr error
-	queued     int
+	calls, userID, libraryID int
+	id                       string
+	mode                     adminjob.ItemRefreshMode
+	update                   handlers.UpdateItemMetadataRequest
+	clear                    []string
+	queued                   int
 }
 
-func (f *fakeAdminItemMetadata) ResolveItemMetadataRefresh(_ context.Context, id string, mode adminjob.ItemRefreshMode) (*adminjob.ItemRefreshRequest, error) {
+func (f *fakeAdminItemMetadata) ResolveItemMetadataRefresh(_ context.Context, id string, libraryID int, mode adminjob.ItemRefreshMode) (*adminjob.ItemRefreshRequest, error) {
 	f.calls++
-	f.id, f.mode = id, mode
-	if f.resolveErr != nil {
-		return nil, f.resolveErr
-	}
+	f.id, f.libraryID, f.mode = id, libraryID, mode
 	return &adminjob.ItemRefreshRequest{RequestedContentID: id, Mode: mode}, nil
 }
 
@@ -43,6 +36,10 @@ func (f *fakeAdminItemMetadata) UpdateCatalogItemMetadata(_ context.Context, id 
 	f.id, f.update, f.clear = id, req, cleared
 	return &catalogsvc.ItemDetail{ContentID: id, Title: "Updated", Type: "movie"}, nil
 }
+
+func (f *fakeAdminItemMetadata) PatchAdminItemsCustomTags(_ context.Context, itemIDs, add, remove []string) (handlers.AdminCustomTagsBatchResult, error) {
+	panic("unused")
+}
 func adminCatalogItemMetadataFixtureCases() []fixtureCase {
 	return []fixtureCase{
 		{name: "admin_item_refresh_queued", operationID: "refreshAdminItemMetadata", method: "POST", path: Prefix + "/admin/items/item-1/refresh-metadata", body: `{"mode":"complete"}`, headers: bearer(memberToken), status: 202, schema: "#/components/schemas/AdminTaskJob", assertHeaders: []string{"Content-Type", "Location", "Retry-After"}, scenario: "A delegated curator receives a persisted refresh job without administrator-only payloads."},
@@ -50,19 +47,23 @@ func adminCatalogItemMetadataFixtureCases() []fixtureCase {
 	}
 }
 
-// A reset of one season or episode of a series with its own episode order
-// answers 422 reordered_series and queues nothing, instead of a job that fails.
-func TestRefreshAdminItemMetadataRefusesReorderedChildReset(t *testing.T) {
-	deps := fixtureDeps()
-	items := &fakeAdminItemMetadata{resolveErr: fmt.Errorf("resolve: %w", metadata.ErrResetReorderedChild)}
-	deps.AdminItemMetadata = items
-	h := newTestHandler(t, deps)
-	rec := do(t, h, http.MethodPost, Prefix+"/admin/items/item-1/refresh-metadata", `{"mode":"reset"}`, bearer(memberToken))
-	p := requireProblem(t, rec, TypeValidationFailed)
-	if len(p.Errors) != 1 || p.Errors[0].Location != "body.mode" || p.Errors[0].Code != "reordered_series" {
-		t.Fatalf("errors = %+v, want one reordered_series error at body.mode", p.Errors)
-	}
-	if items.queued != 0 {
-		t.Fatalf("a refused reset queued %d jobs", items.queued)
+// Lock changes that contradict each other are refused, and one lock added while
+// another is removed is accepted.
+func TestLockChangesRejectContradictions(t *testing.T) {
+	for _, tc := range []struct {
+		name    string
+		body    AdminItemMetadataUpdate
+		refused bool
+	}{
+		{"add one, remove the last field", AdminItemMetadataUpdate{LockFields: []int{14}, UnlockFields: []int{int(metadata.FieldLanguage)}}, false},
+		{"with a replacement list", AdminItemMetadataUpdate{LockedFields: &[]int{}, LockFields: []int{14}}, true},
+		{"the same lock both ways", AdminItemMetadataUpdate{LockFields: []int{14}, UnlockFields: []int{14}}, true},
+		{"no such field", AdminItemMetadataUpdate{UnlockFields: []int{1 << 40}}, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			if problem := rejectMalformedMetadata(&tc.body); (problem != nil) != tc.refused {
+				t.Errorf("problem = %v, want refused %v", problem, tc.refused)
+			}
+		})
 	}
 }

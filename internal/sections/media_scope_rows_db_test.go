@@ -126,114 +126,75 @@ func TestMediaScopeRowsMatchSeeAllPostgres(t *testing.T) {
 	}
 }
 
-// An episode row longer than one catalog cursor page reads several pages.
-func TestEpisodeScopeRowReadsPastOneCursorPagePostgres(t *testing.T) {
+func TestHomeRankingsCountCompletedPlaysPostgres(t *testing.T) {
+	ctx := t.Context()
 	pool, prefix := mediaScopeTestPool(t)
-	library := seedScopeLibrary(t, pool, prefix, "series")
+	movies := seedScopeLibrary(t, pool, prefix, "movies")
+	shows := seedScopeLibrary(t, pool, prefix, "series")
+	var userID int
+	if err := pool.QueryRow(ctx, `INSERT INTO users (username, role) VALUES ($1, 'user') RETURNING id`, prefix).Scan(&userID); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _, _ = pool.Exec(context.Background(), `DELETE FROM users WHERE id = $1`, userID) })
+
 	exec := seedExec(t, pool)
-	exec(`INSERT INTO media_items (content_id, type, title, status, genres) VALUES ($1, 'series', $1, 'matched', '{}'::text[])`, prefix+"series")
-	exec(scopeMembershipSQL, prefix+"series", library)
-	episodes := make([]string, 202)
-	for i := range episodes {
-		episodes[i] = fmt.Sprintf("%sepisode-%03d", prefix, i)
+	title := func(name, kind string, library int) string {
+		id := prefix + name
+		exec(`INSERT INTO media_items (content_id, type, title) VALUES ($1, $2, $1)`, id, kind)
+		exec(scopeMembershipSQL, id, library)
+		return id
 	}
-	seedScopeEpisodes(t, pool, prefix+"series", library, 1, episodes...)
-
-	section := ResolvedSection{ID: "long", SectionType: SectionRecentlyReleased, Title: "Row", ItemLimit: 201, Config: defaultMediaScopeConfig("episode")}
-	row, err := NewFetcher(pool).FetchOne(context.Background(), section, &library, nil, 0, "", catalog.AccessFilter{})
-	if err != nil {
-		t.Fatalf("FetchOne: %v", err)
-	}
-	distinct := slices.Compact(sortedContentIDs(row.Items))
-	if len(row.Items) != 201 || len(distinct) != 201 || row.TotalCount <= 201 {
-		t.Fatalf("row = %d distinct of %d items, total %d; want 201 distinct episodes and more beyond", len(distinct), len(row.Items), row.TotalCount)
-	}
-}
-
-// A custom filter row whose query sorts by a rating the administrator hides
-// lists the titles its own sort and limit select, newest first, on the row
-// and on its See All page alike. The row's size is below the query's limit, so
-// a row that took its members from its size would show the top title by the
-// hidden score instead of the first card of See All.
-func TestCustomRowHiddenRatingSortMatchesSeeAllPostgres(t *testing.T) {
-	pool, prefix := mediaScopeTestPool(t)
-	ctx := context.Background()
-	library := seedScopeLibrary(t, pool, prefix, "movies")
-	x, y, _ := seedHiddenRatingTitles(t, pool, prefix, library)
-
-	config := json.RawMessage(`{"media_scope":"movie","sort":{"field":"rating_rt_critic","order":"desc"},"limit":2}`)
-	section := ResolvedSection{ID: "hidden-rating", SectionType: SectionCustomFilter, Title: "Row", ItemLimit: 1, Config: config}
-	row, err := NewFetcher(pool).FetchOne(ctx, section, &library, nil, 0, "", catalog.AccessFilter{})
-	if err != nil {
-		t.Fatalf("FetchOne: %v", err)
-	}
-	if got := contentIDs(row.Items); !slices.Equal(got, []string{y}) {
-		t.Errorf("row = %v, want the first card of See All %v", got, []string{y})
-	}
-	// The row holds one card of the two titles its query selects, so it reports
-	// one more than it lists.
-	if row.TotalCount != 2 {
-		t.Errorf("row total = %d, want 2", row.TotalCount)
+	history := func(profile, id string, source userstore.WatchHistorySource, completed bool, hoursAgo int) {
+		exec(`INSERT INTO user_watch_history (id, user_id, profile_id, media_item_id, source, completed, watched_at)
+			VALUES ($1, $2, $3, $4, $5, $6, NOW() - make_interval(hours => $7))`,
+			uuid.NewString(), userID, profile, id, source, completed, hoursAgo)
 	}
 
-	resolver := catalog.NewCatalogResolver(catalog.NewBrowseRepository(pool), catalog.NewItemRepository(pool)).
-		WithSectionResolver(seeAllSection{sectionType: SectionCustomFilter, config: config})
-	page, err := resolver.Resolve(ctx, catalog.CatalogRequest{
-		Source: catalog.CatalogSourceSection, Scope: "library", LibraryID: library, SectionID: "hidden-rating", Limit: 100, CursorPaging: true,
-	}, catalog.AccessFilter{})
-	if err != nil {
-		t.Fatalf("resolve See All: %v", err)
+	// Two viewers put the movie first in Trending. Three episodes watched
+	// by one viewer put the series first in Most Watched.
+	movie := title("movie", "movie", movies)
+	history("viewer", movie, "playback", true, 8)
+	history("other", movie, "playback", true, 7)
+	series := title("series", "series", shows)
+	episodes := []string{series + "-1", series + "-2", series + "-3"}
+	seedScopeEpisodes(t, pool, series, shows, 1, episodes...)
+	for i, episode := range episodes {
+		history("viewer", episode, "playback", true, 6-i)
 	}
-	if got := contentIDs(page.Items); !slices.Equal(got, []string{y, x}) {
-		t.Errorf("See All = %v, want %v", got, []string{y, x})
-	}
-	if page.Total != 2 {
-		t.Errorf("See All total = %d, want 2", page.Total)
-	}
-}
+	legacy := title("legacy", "movie", movies)
+	history("viewer", legacy, "legacy", true, 3)
 
-// A custom filter row with a query limit and a hidden rating sort lists its
-// titles by the date each entered the row's library, as a row with no sort
-// does, even when the catalog dates them the other way round. The titles are
-// imported ones: X is older in the library and newer in the catalog.
-func TestCustomRowHiddenRatingSortKeepsLibraryDateAddedPostgres(t *testing.T) {
-	pool, prefix := mediaScopeTestPool(t)
-	ctx := context.Background()
-	library := seedScopeLibrary(t, pool, prefix, "movies")
-	x, y, _ := seedHiddenRatingTitles(t, pool, prefix, library)
-	// The library dates are X 2024-01-01 and Y 2024-02-01; the catalog dates
-	// reverse them.
-	exec := seedExec(t, pool)
-	exec(`UPDATE media_items
-		SET created_at = CASE WHEN content_id = $1 THEN '2024-04-01'::timestamptz ELSE '2024-01-01'::timestamptz END
-		WHERE content_id IN ($1, $2)`, x, y)
+	// Marking a whole series watched records one completed entry per episode.
+	marked := title("marked", "series", shows)
+	marks := []string{marked + "-1", marked + "-2", marked + "-3", marked + "-4"}
+	seedScopeEpisodes(t, pool, marked, shows, 1, marks...)
+	for _, episode := range marks {
+		history("other", episode, "manual", true, 2)
+	}
+	history("viewer", title("jellycompat", "movie", movies), "jellycompat", true, 2)
+	history("viewer", title("import", "movie", movies), "import", true, 2)
+	history("viewer", title("plugin", "movie", movies), userstore.PluginWatchSource(1, "trakt"), true, 2)
+	unfinished := title("unfinished", "movie", movies)
+	history("other", unfinished, "playback", false, 1)
+	history("viewer", unfinished, "legacy", false, 1)
 
-	config := json.RawMessage(`{"media_scope":"movie","sort":{"field":"rating_rt_critic","order":"desc"},"limit":2}`)
-	section := ResolvedSection{ID: "hidden-rating", SectionType: SectionCustomFilter, Title: "Row", ItemLimit: 1, Config: config}
-	row, err := NewFetcher(pool).FetchOne(ctx, section, &library, nil, 0, "", catalog.AccessFilter{})
-	if err != nil {
-		t.Fatalf("FetchOne: %v", err)
-	}
-	if got := contentIDs(row.Items); !slices.Equal(got, []string{y}) {
-		t.Errorf("row = %v, want the library's newest title %v", got, []string{y})
-	}
-	if row.TotalCount != 2 {
-		t.Errorf("row total = %d, want 2", row.TotalCount)
-	}
-
-	resolver := catalog.NewCatalogResolver(catalog.NewBrowseRepository(pool), catalog.NewItemRepository(pool)).
-		WithSectionResolver(seeAllSection{sectionType: SectionCustomFilter, config: config})
-	page, err := resolver.Resolve(ctx, catalog.CatalogRequest{
-		Source: catalog.CatalogSourceSection, Scope: "library", LibraryID: library, SectionID: "hidden-rating", Limit: 100, CursorPaging: true,
-	}, catalog.AccessFilter{})
-	if err != nil {
-		t.Fatalf("resolve See All: %v", err)
-	}
-	if got := contentIDs(page.Items); !slices.Equal(got, []string{y, x}) {
-		t.Errorf("See All = %v, want library date-added order %v", got, []string{y, x})
-	}
-	if page.Total != 2 {
-		t.Errorf("See All total = %d, want 2", page.Total)
+	fetcher := NewFetcher(pool)
+	for _, tc := range []struct {
+		section SectionType
+		want    []string
+	}{
+		{SectionTrendingOnServer, []string{movie, series, legacy}},
+		{SectionMostWatched, []string{series, movie, legacy}},
+		// The activity feed still shows the other profile's latest history.
+		{SectionProfileActivityFeed, []string{unfinished, marked, movie}},
+	} {
+		row, err := fetcher.FetchOne(ctx, ResolvedSection{SectionType: tc.section, ItemLimit: 20}, nil, []int{movies, shows}, userID, "viewer", catalog.AccessFilter{})
+		if err != nil {
+			t.Fatalf("%s: %v", tc.section, err)
+		}
+		if got := contentIDs(row.Items); !slices.Equal(got, tc.want) {
+			t.Errorf("%s = %v, want %v", tc.section, got, tc.want)
+		}
 	}
 }
 

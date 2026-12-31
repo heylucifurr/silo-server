@@ -1,66 +1,59 @@
-# Checkpoint — beta-sync (upstream Silo sync)
+# Checkpoint: upstream Silo sync, 31 Dec 2026
 
-Branch: `beta-sync`, cut from `Beta` and merged with `upstream/main` (`76be4b251`, 1300
-commits since the 2026-11-12 merge base). Every custom commit is kept; the merge is a
-`git merge`, never a rebase.
+`upstream/main` at `e97518e28` (770 commits since merge base `76be4b251`) merged into Beta's
+`f8975de6` with one merge commit. All 109 custom commits stay in the history; nothing was
+rebased or squashed. `git show f8975de6:checkpoints/CURRENT.md` has the previous sync's notes.
 
-## What was merged
+## How it was merged
 
-- All 86 conflicts resolved; `git diff --diff-filter=U` is empty.
-- **Generated artifacts** taken from upstream and regenerated with the repo's own tools:
-  `contracts/api/v2/openapi.json` (`make apiv2-openapi`), `route-inventory.json`
-  (`make route-inventory`), the v2 fixtures, `internal/api/testdata/media_routes.txt`,
-  `web/src/api/v2/{schema,operations}.ts`, `internal/settingskeys/keys.go`,
-  `web/src/lib/settingsContract.ts`, `web/src/lib/settingsConformance.json`.
-- **Settings contract**: upstream’s manifest/conformance kept, the fork’s two settings
-  re-added. Final revision **34**, 80 definitions (`hero.trailers_enabled`, `admin_lock`
-  on the two episode-spoiler settings, `admin_default` on `nav.primary_menu`).
-- **Feature merges** (upstream structure + fork layer): HeroBanner (upstream’s
-  holds/choice/advancing machine, plus the trailer/clip layer and the anticipated
-  “Coming Soon” slide), SectionRow, SectionItemCard, MediaCarousel, AppSidebar, Layout,
-  ActionBar, uiCustomization, userSettingsNav.
-- **Copy**: upstream’s `t(...)` keys restored on the files the merge touched; the fork’s
-  brand-in-the-component substitutions were reverted where they broke tests.
+- 123 conflicts. Generated files were taken from upstream and regenerated:
+  `make route-inventory apiv2-openapi apiv2-web-types apiv2-fixtures`, and `cmd/settingsgen`
+  for `keys.go` and `settingsContract.ts`.
+- `make settings-bindings` also writes into sibling Android and Apple checkouts. Set
+  `SILO_ANDROID_DIR` and `SILO_APPLE_DIR` to a missing path when syncing only the server.
+- Locale catalogs: take upstream's, then `make brand-translations`.
+- Settings contract is revision **40** (upstream 39 plus the fork's `hero.trailers_enabled`,
+  `admin_lock` and `admin_default`).
 
-## Resolutions worth remembering
+## Fork layers to keep next time
 
-- Upstream added `Availability` (an object) on the handler section item and the v2
-  `CatalogItem`, colliding with the fork’s anticipated-availability **string**. The fork’s
-  field is now `AnticipatedAvailability` / `anticipated_availability` (Go and web).
-- `available` (upstream) stays the series/season `{have,total}` object.
-- Carousel width lookup falls back to the standard table for an unknown poster size.
-- The WeFlix theme gained `--destructive-base` and upstream’s `--input-base` value so the
-  high-contrast check measures it like the built-in theme.
+- **Card badges**: upstream reserves the top-right corner for watch status. The fork keeps
+  badges there, and the status steps aside on a card that has one. Custom overlays convert
+  between the server's `right-edge` and the shown `top-right`.
+- **SectionRow**: upstream's `sectionRowShape` sizes rows; the fork's ranked, featured and
+  expanding widths sit on top. `--carousel-featured-card-w-*` in `app.css` must match
+  `featuredCarouselCardWidthClasses`.
+- **Title pages**: seasons and episodes now open inside the series page. Media locations stay
+  last there, and the hero poster is hidden from `lg` up.
+- **Brand script**: `profiles.farm.silo` is a picture of a grain silo and stays unbranded.
+- **Settings text**: `lib/settingsText.ts` changes "Silo" to "WeFlix" in the manifest's English.
+- **Requests**: `can_request_4k` has a row in `capabilityMembers`; `requested_qualities` is
+  stored beside upstream's app-grant columns.
+- **Hero clips** launch FFmpeg through `fspath.CommandContext`, which upstream now requires.
+
+## What an upgrade does
+
+- 155 migrations on top of Beta's schema. Startup first dumps the database and stops if the
+  dump fails. Before going back to an older image, restore that dump or the Coolify backup.
+- Live TV is off until an admin turns it on. Silo Direct is on unless an admin saved it off.
+- Update proxy nodes with the server. Existing transcode nodes still connect; rebuild them
+  from the same commit.
 
 ## Verification
 
-- `go build ./...`, `go vet` on the touched packages: pass (Linux, cgo, libvips).
-- `go test` on the touched packages: pass, including the regenerated apiv2 artifact tests.
-- Web `tsc`: pass. Web `vitest`: the merge-introduced failures are fixed; the two
-  remaining failures (`bookContentSecurity`, `rangeReader`) also fail on plain upstream.
-- Real migration runner on a throwaway `pgvector:pg18`: Beta’s schema (673 migrations),
-  then `beta-sync` on top (119 applied) — clean. The runner sets
-  `goose.WithAllowOutofOrder(true)`, so the fork’s older-timestamped migrations still
-  apply; no name clashes with upstream.
-- `eslint` (whole tree): 327 inherited errors (the fork’s `Beta` has 441; upstream `main`
-  is clean). Not merge-introduced; `make lint-changed` is the CI gate.
-
-## Top-bar shell fix (after the merge)
-
-The merge carried upstream's sidebar offset onto `<main>` as an unconditional
-`lg:ms-[260px]` class, so the WeFlix top-bar shell kept a 260px empty column at the start of
-every page even though that shell hides the sidebar. `Layout.tsx` now derives
-`mainOffsetClass` and applies the offset only while the sidebar is the shell; under the top
-bar main is flush at the start edge. `Layout.test.tsx` switches its mocked theme to `weflix`
-and asserts main carries no sidebar margin, and that the rail shell still reserves one.
-
-Committed as `9a1391aeb` and pushed to `origin/beta-sync`; the push triggers Coolify's
-redeploy of `beta.weflix.me`.
+- Web: type check clean, all 3,836 tests pass, production build within budget.
+- Server: build and `go vet` clean. All package tests pass except
+  `TestRealFFmpegKeepsTheCaptionsOfHEVC/common` in `internal/livetv/hls`. That package has no
+  fork changes. The test ran on FFmpeg 6.1; the FFmpeg in the image skips it because it has no
+  H.265 software encoder. Live TV captions from H.265 channels are therefore unconfirmed.
+- The database contract suite (`make test-db-pins`) was not run in full; `heroclips`,
+  `requests`, `anticipated` and `sections` ran against a migrated PostgreSQL 18.
+- Generated contracts, fixtures and migrations verify as current. The size ratchet reports
+  files over 800 lines, which arrive with the merge.
+- Trial upgrade: Beta's schema, then the merged build. 155 migrations, no errors.
+- Rendered check on a trial server: login, Home, movie, series, settings, admin, phone Home.
 
 ## Still open
 
-- The two post-merge commits (`9a1391aeb` fix, `24101e4cf` gitignore) carry no AI-disclosure
-  trailer, unlike the branch's earlier agent commits. Add one on request.
-- The whole-tree eslint debt above (inherited from the fork).
-- A Mac build/test for the two client repos is still pending (this host is Windows).
-- `silo-android` and `silo-apple` syncs are not started.
+- Phones show the top bar and the old mobile header together. Beta did this before the merge.
+- `silo-android` and `silo-apple` have not been synced with upstream since 8 Dec.

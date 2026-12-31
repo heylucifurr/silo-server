@@ -348,8 +348,8 @@ export default function AdminCatalogMaintenance() {
                       </SelectContent>
                     </Select>
                     <p className="text-muted-foreground text-xs">
-                      {serverName} will load the selected seed directly from the configured operational S3
-                      bucket.
+                      {serverName} will load the selected seed directly from the configured
+                      operational S3 bucket.
                     </p>
                   </div>
                 ) : importSource === "bucket_artifact" ? (

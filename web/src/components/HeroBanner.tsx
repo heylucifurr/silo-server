@@ -38,6 +38,7 @@ import {
   heroTrailerStage,
 } from "./heroTrailer";
 import { LocalErrorBoundary } from "./LocalErrorBoundary";
+import { joinList } from "@/lib/appLocale";
 import { hasArabicScript } from "@/lib/direction";
 import { cn } from "@/lib/utils";
 import type { SectionItem } from "@/api/types";
@@ -48,6 +49,7 @@ import { markPlaybackIntent } from "@/player/first-frame";
 import ViewTransitionLink from "@/components/ViewTransitionLink";
 import { useEpisodeSpoilerPrefs } from "@/hooks/useEpisodeSpoilerPrefs";
 import { useTitleLogo } from "@/hooks/useTitleArt";
+import { episodeName, episodeOwnTitle } from "@/lib/episodeCardLabels";
 import { isEpisodeStill, isEpisodeUnwatched } from "@/lib/episodeSpoilers";
 import { RatingEntry } from "@/components/ratings/RatingEntry";
 import MachineTranslatedLabel from "@/pages/ItemDetail/components/MachineTranslatedLabel";
@@ -106,7 +108,6 @@ interface HeroBannerProps {
    */
   onRefreshItems?: () => void;
 }
-
 
 const HeroBackdropSlide = memo(function HeroBackdropSlide({
   slide,
@@ -180,6 +181,10 @@ function formatHeroReleaseDate(value: string | undefined): string {
   if (Number.isNaN(parsed.getTime())) return "";
   if (parsed.getTime() <= Date.now()) return "";
   return parsed.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+}
+
+function seriesHeading(slide: SectionItem | undefined) {
+  return slide?.type === "episode" ? slide.series_title?.trim() : undefined;
 }
 
 export default function HeroBanner({
@@ -367,7 +372,8 @@ export default function HeroBanner({
     faded: clipFadeDone,
   });
   // The pause control stops the clip too; a pointer hovering the hero does not.
-  const clipPlaying = clipEnabled && clipStage === "video" && heroOnScreen && tabVisible && advancing;
+  const clipPlaying =
+    clipEnabled && clipStage === "video" && heroOnScreen && tabVisible && advancing;
 
   /*
    * A new slide starts over — the still again, nothing carried in from the last
@@ -390,7 +396,7 @@ export default function HeroBanner({
 
   /* Read once on the client, and again whenever the media query changes. */
   useEffect(() => {
-    // Older browsers â€” and jsdom â€” may not provide matchMedia; the defaults
+    // Older browsers — and jsdom — may not provide matchMedia; the defaults
     // (reduced motion, save-data) keep clips off there.
     if (typeof window.matchMedia !== "function") return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -533,11 +539,12 @@ export default function HeroBanner({
   }, [slides.length]);
 
   useAmbientColor(current?.backdrop_thumbhash);
-  // A slide's logo, unless it already failed to load. An episode's logo_url
-  // is its series' logo, so an episode keeps its own title in text, as its
-  // item page does.
+  // An episode's logo names the series. Use it only when the same name
+  // is available as text for screen readers and failed artwork.
   const usableLogo = (slide: SectionItem | undefined) =>
-    slide?.logo_url && slide.type !== "episode" && !failedLogos.has(slide.logo_url)
+    slide?.logo_url &&
+    (slide.type !== "episode" || seriesHeading(slide)) &&
+    !failedLogos.has(slide.logo_url)
       ? slide.logo_url
       : undefined;
   // The slide is named by its logo, as on the item page.
@@ -577,6 +584,12 @@ export default function HeroBanner({
     </div>
   ) : null;
 
+  const series = seriesHeading(current);
+  const heading = series || episodeName(t, current.episode_number, current.title);
+  const underSeries = Boolean(series) && series !== current.title.trim();
+  const episodeTitle = underSeries
+    ? episodeOwnTitle(current.episode_number, current.title)
+    : undefined;
   const metadata = formatHeroMetadata(current);
 
   const slideCount = slides.length;
@@ -603,7 +616,7 @@ export default function HeroBanner({
   const unowned = availability !== undefined && availability !== "in_library";
   const releasedUnowned = availability === "released_unowned";
   const comingSoonDate = formatHeroReleaseDate(current?.release_date ?? undefined);
-  const comingSoonLabel = comingSoonDate ? `Coming soon Â· ${comingSoonDate}` : "Coming soon";
+  const comingSoonLabel = comingSoonDate ? `Coming soon · ${comingSoonDate}` : "Coming soon";
   // Every card now carries its TMDB ID, so only a slide the library does not
   // own opens the external title page; the rest open their item page.
   const titleHref =
@@ -743,16 +756,19 @@ export default function HeroBanner({
           <div className="max-w-3xl">
             <p className="hero-eyebrow mb-4 hidden sm:block">
               <span className="hero-eyebrow-strong">Featured</span>
-              <span className="hero-eyebrow-divider">â€”</span>
+              <span className="hero-eyebrow-divider">—</span>
               <span>No. {padded(activeIndex + 1)}</span>
             </p>
             {titleLogoUrl || holdTitle ? (
               // A fixed box, so the details below do not move while the logo loads.
               <div
                 key={current.content_id}
-                className="mb-5 h-20 w-full max-w-[420px] sm:h-24 lg:h-28 lg:max-w-[480px]"
+                className={cn(
+                  "h-20 w-full max-w-[420px] sm:h-24 lg:h-28 lg:max-w-[480px]",
+                  episodeTitle ? "mb-2" : "mb-5",
+                )}
               >
-                <h1 className="sr-only">{current.title}</h1>
+                <h1 className="sr-only">{heading}</h1>
                 {titleLogoUrl && (
                   <img
                     src={titleLogoUrl}
@@ -766,12 +782,24 @@ export default function HeroBanner({
             ) : (
               <h1
                 key={current.content_id}
-                className="bidi-text font-display mb-4 max-w-4xl text-4xl font-extrabold tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl xl:text-7xl"
-                data-cursive={hasArabicScript(current.title) || undefined}
+                className={cn(
+                  "bidi-text font-display max-w-4xl text-4xl font-extrabold tracking-[-0.04em] text-balance wrap-anywhere sm:text-5xl lg:text-6xl xl:text-7xl",
+                  episodeTitle ? "mb-2" : "mb-4",
+                )}
+                data-cursive={hasArabicScript(heading) || undefined}
                 style={{ textShadow: "var(--hero-text-shadow, none)" }}
               >
-                {current.title}
+                {heading}
               </h1>
+            )}
+            {episodeTitle && (
+              <p
+                className="bidi-text mb-4 text-lg font-semibold text-balance wrap-anywhere text-white/90 sm:text-xl lg:text-2xl"
+                data-cursive={hasArabicScript(episodeTitle) || undefined}
+                style={{ textShadow: "var(--hero-text-shadow, none)" }}
+              >
+                {episodeTitle}
+              </p>
             )}
             {metadata.length > 0 && (
               <div className="hero-meta-track mb-5 text-white/85">
@@ -829,6 +857,7 @@ export default function HeroBanner({
               )}
               <ViewTransitionLink
                 to={titleHref}
+                itemType={current.type}
                 className="pill pill-glass transition-colors duration-(--duration-fast)"
               >
                 <Info className="h-4 w-4" />
@@ -840,8 +869,10 @@ export default function HeroBanner({
       </div>
 
       {/* Live region for screen readers */}
-      <div aria-live="polite" className="sr-only">
-        {slides[activeIndex]?.title}
+      <div aria-live="polite" aria-atomic="true" className="sr-only">
+        {underSeries
+          ? joinList([heading, episodeName(t, current.episode_number, current.title)])
+          : heading}
       </div>
 
       {/* Slide controls. They sit in a band the content's padding keeps

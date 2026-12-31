@@ -28,8 +28,8 @@ describe("heroTrailerStage", () => {
   });
 
   it("never leaves the still for a clip it cannot play", () => {
-    expect(
-      heroTrailerStage({ enabled: false, held: true, ready: true, faded: true }),
-    ).toBe("still");
+    expect(heroTrailerStage({ enabled: false, held: true, ready: true, faded: true })).toBe(
+      "still",
+    );
   });
 });

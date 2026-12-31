@@ -9,6 +9,15 @@ const SKIP_INTERVAL_KEYS: ReadonlySet<string> = new Set([
   SETTING_KEYS.PLAYER_AUDIOBOOK_SKIP_FORWARD_SECONDS,
 ]);
 
+/**
+ * The settings manifest is upstream's file and names the product "Silo". The
+ * catalogs are branded by scripts/brand-translations.mjs; this does the same
+ * for the manifest English the interface falls back to.
+ */
+function branded(text: string): string {
+  return text.replace(/\bSilo\b/g, "WeFlix");
+}
+
 /** A manifest text's catalog key: `settingsManifest.<key>.<field>`, with "-" as "_" in segments. */
 function manifestKey(definition: Pick<SettingDefinition, "key">, field: string): string {
   return `settingsManifest.${definition.key.replace(/-/g, "_")}.${field}`;
@@ -22,14 +31,18 @@ function manifestKey(definition: Pick<SettingDefinition, "key">, field: string):
  * `useAppLanguage()` (or `useT()`) so it re-renders on a language change.
  */
 export function settingLabel(definition: Pick<SettingDefinition, "key" | "label">): string {
-  return serverText(manifestKey(definition, "label"), undefined, definition.label);
+  return serverText(manifestKey(definition, "label"), undefined, branded(definition.label));
 }
 
 /** The manifest description in the interface language (see `settingLabel`). */
 export function settingDescription(
   definition: Pick<SettingDefinition, "key" | "description">,
 ): string {
-  return serverText(manifestKey(definition, "description"), undefined, definition.description);
+  return serverText(
+    manifestKey(definition, "description"),
+    undefined,
+    branded(definition.description),
+  );
 }
 
 /** The manifest's unset label in the interface language, or `fallback` when it has none. */
@@ -38,7 +51,11 @@ export function settingUnsetLabel(
   fallback = t("web.settings.value.unset"),
 ): string {
   if (!definition.unsetLabel) return fallback;
-  return serverText(manifestKey(definition, "unsetLabel"), undefined, definition.unsetLabel);
+  return serverText(
+    manifestKey(definition, "unsetLabel"),
+    undefined,
+    branded(definition.unsetLabel),
+  );
 }
 
 /**
@@ -60,6 +77,6 @@ export function settingOptionLabel(
   return serverText(
     manifestKey(definition, `option.${value.replace(/-/g, "_")}`),
     undefined,
-    member.label,
+    branded(member.label),
   );
 }

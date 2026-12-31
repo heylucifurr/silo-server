@@ -1,5 +1,4 @@
 import CardOverlays from "./CardOverlays";
-import CardWatchStatus from "./CardWatchStatus";
 import { RequestDownloadBar } from "./RequestDownloadBar";
 import {
   OVERLAY_PREVIEW_SAMPLES,
@@ -52,12 +51,11 @@ export function OverlayPreviewCard({
           {t(PLACEHOLDER_LABEL[variant])}
         </div>
         {downloadPercent !== null ? <RequestDownloadBar percent={downloadPercent} /> : null}
-        {showPosterOverlays ? (
-          <CardOverlays data={data} prefs={prefs} hasProgressBar={downloadPercent !== null} />
-        ) : null}
-        <CardWatchStatus
+        <CardOverlays
+          data={showPosterOverlays ? data : null}
+          prefs={showPosterOverlays ? prefs : null}
           userState={OVERLAY_PREVIEW_WATCH_STATES[variant]}
-          overlayPrefs={showPosterOverlays ? prefs : null}
+          hasProgressBar={downloadPercent !== null}
         />
       </div>
     </div>

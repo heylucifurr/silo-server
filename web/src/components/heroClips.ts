@@ -11,4 +11,3 @@ export function heroClipUrl(item: Pick<SectionItem, "hero_video_url">): string |
   const url = item.hero_video_url?.trim();
   return url ? url : undefined;
 }
-

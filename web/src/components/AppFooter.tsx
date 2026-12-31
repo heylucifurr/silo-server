@@ -70,7 +70,9 @@ export function AppFooter() {
         <SiloBrand className="h-10 w-[94px] max-md:h-8 max-md:w-[75px]" />
         <PopcornMark />
         <div className="pt-2.5 text-center text-[0.8rem]">
-          <p>© {year} {serverName}.</p>
+          <p>
+            © {year} {serverName}.
+          </p>
           {footerTagline ? <p>{footerTagline}</p> : null}
         </div>
       </div>

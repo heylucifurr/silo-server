@@ -2,7 +2,7 @@
  * People search, kept apart from the rest of the people hooks because the
  * global search dialog loads with every page.
  */
-import { type QueryClient, useQuery, useQueryClient } from "@tanstack/react-query";
+import { type QueryClient, queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import {
   getPeopleSearchCapabilities,
@@ -12,12 +12,16 @@ import {
 
 import { personKeys } from "./keys";
 
-export function fetchPeopleSearchCapabilities(queryClient: QueryClient) {
-  return queryClient.fetchQuery({
+export function catalogSearchCapabilitiesQuery() {
+  return queryOptions({
     queryKey: personKeys.searchCapabilities(),
     queryFn: ({ signal }) => getPeopleSearchCapabilities({ signal }),
     staleTime: 5 * 60 * 1000,
   });
+}
+
+export function fetchPeopleSearchCapabilities(queryClient: QueryClient) {
+  return queryClient.fetchQuery(catalogSearchCapabilitiesQuery());
 }
 
 /**
@@ -25,14 +29,11 @@ export function fetchPeopleSearchCapabilities(queryClient: QueryClient) {
  * answers, so rules an older server would refuse are not offered meanwhile.
  */
 export function useQueryRuleCapabilities() {
-  const { data } = useQuery({
-    queryKey: personKeys.searchCapabilities(),
-    queryFn: ({ signal }) => getPeopleSearchCapabilities({ signal }),
-    staleTime: 5 * 60 * 1000,
-  });
+  const { data } = useQuery(catalogSearchCapabilitiesQuery());
   return {
     extendedRules: data?.extended_query_rules === true,
     showTitleRules: data?.show_title_rules === true,
+    keywordRules: data?.keyword_rules === true,
   };
 }
 

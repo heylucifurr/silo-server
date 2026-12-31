@@ -341,6 +341,11 @@
           "description": "The server administrator may force one value on every viewer. While forced, the effective value is the administrator's, reported with constrained_by {policy_input: \"admin_lock\", constraint: \"locked\"}; the viewer's own value is kept and applies again when the lock is lifted. Remote settings only; exclusive with constrained_by.",
           "type": "boolean"
         },
+        "server_local": {
+          "description": "The value names something on one server (a library, section, collection or uploaded image). It stays on that server: a client never carries it to another server. Remote settings with the profile scope only.",
+          "type": "boolean",
+          "default": false
+        },
         "deprecated": { "type": "boolean", "default": false },
         "notes": {
           "description": "Maintainer commentary. Not served in the public manifest.",

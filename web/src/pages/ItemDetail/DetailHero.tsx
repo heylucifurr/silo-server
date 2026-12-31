@@ -1,4 +1,4 @@
-import { type ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import { decodeThumbhash } from "@/lib/thumbhash";
 import { imageIdentity, useImageLoaded } from "@/hooks/useImageLoaded";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
@@ -15,7 +15,7 @@ import MachineTranslatedLabel from "./components/MachineTranslatedLabel";
 interface DetailHeroProps {
   title: string;
   subtitle?: ReactNode;
-  context?: ReactNode;
+  context?: string;
   backdropUrl?: string;
   backdropThumbhash?: string;
   posterUrl?: string;
@@ -53,7 +53,7 @@ interface DetailHeroProps {
   crewLine?: ReactNode;
   /** Shown where the overview goes, such as the episodes a multi-episode video plays. */
   parts?: ReactNode;
-  variant?: "full" | "compact" | "episode" | "series" | "season";
+  variant?: "full" | "compact" | "episode" | "series";
   /**
    * Shortens the full hero so the first row of the content below it starts
    * inside the viewport, for pages whose hero leads into a grid of titles.
@@ -101,13 +101,13 @@ export default function DetailHero({
     onLoad: onPosterLoad,
     onError: onPosterError,
   } = useImageLoaded(posterUrl);
-  const { titleLogoUrl, holdTitle } = useTitleLogo(logoUrl);
-  // A plain-text context is the title's type; it shares one eyebrow line with
-  // the studio or network. Richer context (an episode breadcrumb) keeps its own row.
-  const eyebrowType = typeof context === "string" ? context : undefined;
+  // A logo that failed to load; the title then falls back to text, as on the
+  // home hero.
+  const [failedLogoUrl, setFailedLogoUrl] = useState<string>();
+  const { titleLogoUrl, holdTitle } = useTitleLogo(logoUrl !== failedLogoUrl ? logoUrl : undefined);
   const posterPlaceholder = posterThumbhash ? decodeThumbhash(posterThumbhash) : "";
   const isCompact = variant === "compact";
-  const isViewportBounded = variant === "episode" || variant === "series" || variant === "season";
+  const isViewportBounded = variant === "episode" || variant === "series";
   // Where the poster is hidden it is not rendered either, so its image is never
   // downloaded. Every hero leads with its copy from lg up and draws its poster
   // below lg only, where the copy has room beneath it; an episode passes
@@ -239,16 +239,10 @@ export default function DetailHero({
                 role={isViewportBounded ? "region" : undefined}
                 aria-label={isViewportBounded ? t("web.detail.hero.mediaDetailsRegion") : undefined}
               >
-                {context && !eyebrowType && (
-                  <div className="detail-hero-context text-muted-foreground mb-4 text-sm font-medium">
-                    {context}
-                  </div>
-                )}
-
-                {(eyebrowType || studioLabel) && (
+                {(context || studioLabel) && (
                   <p className="detail-hero-context text-muted-foreground mb-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold tracking-[0.16em] uppercase">
-                    {eyebrowType && <span>{eyebrowType}</span>}
-                    {eyebrowType && studioLabel && (
+                    {context && <span>{context}</span>}
+                    {context && studioLabel && (
                       <span aria-hidden="true" className="size-[3px] rounded-full bg-current" />
                     )}
                     {studioLabel &&
@@ -265,7 +259,24 @@ export default function DetailHero({
                   </p>
                 )}
 
-                {titleLogoUrl ? (
+                {variant === "episode" ? (
+                  <>
+                    {titleLogoUrl && (
+                      <img
+                        src={titleLogoUrl}
+                        alt=""
+                        decoding="async"
+                        className="mb-3 h-14 max-w-[65%] object-contain object-left"
+                        onError={() => setFailedLogoUrl(titleLogoUrl)}
+                      />
+                    )}
+                    <DetailTitle
+                      title={title}
+                      bounded
+                      className="font-display text-foreground mb-3 text-2xl font-bold tracking-tight lg:text-4xl"
+                    />
+                  </>
+                ) : titleLogoUrl ? (
                   <>
                     <h1 className="sr-only">{title}</h1>
                     <img
@@ -273,6 +284,7 @@ export default function DetailHero({
                       alt=""
                       decoding="async"
                       className="mb-4 h-20 w-full max-w-[420px] object-contain object-left lg:h-28 lg:max-w-[480px]"
+                      onError={() => setFailedLogoUrl(titleLogoUrl)}
                     />
                   </>
                 ) : holdTitle ? (
@@ -300,7 +312,7 @@ export default function DetailHero({
                     have one: an audiobook's author and narrator, a season's
                     label. It names the work, so it stays with the title. */}
                 {!tagline && subtitle && (
-                  <div className="text-muted-foreground mb-4 text-base font-medium">
+                  <div className="bidi-text text-muted-foreground mb-4 text-base font-medium">
                     {subtitle}
                   </div>
                 )}
@@ -317,10 +329,10 @@ export default function DetailHero({
                 {/* The tagline is a logline for the synopsis below it, so it sits
                     with the overview rather than under the title. */}
                 {tagline && (
-                  <div className="text-foreground mb-3 text-lg leading-snug font-bold">
+                  <div className="bidi-text text-foreground mb-3 text-lg leading-snug font-bold">
                     {tagline}
                     {taglineMachineTranslated && (
-                      <MachineTranslatedLabel compact className="ml-1.5 align-middle" />
+                      <MachineTranslatedLabel compact className="ms-1.5 align-middle" />
                     )}
                   </div>
                 )}

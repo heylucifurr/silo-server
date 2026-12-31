@@ -154,7 +154,7 @@ export function ProviderPanelActions({
     // Buttons sit at the right edge — the same corner as the collapsed tile's
     // Manage button — so the eye finds the actions in one place in both
     // states. The test status takes the leftover left side.
-    <div className="mt-3.5 flex flex-wrap items-center justify-end gap-2">
+    <div data-slot="panel-actions" className="mt-3.5 flex flex-wrap items-center justify-end gap-2">
       {test ? (
         <span
           role="status"
@@ -216,7 +216,7 @@ export function ProviderTile({
         >
           {mark}
         </span>
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-[1_1_6rem]">
           <div className="flex flex-wrap items-center gap-2">
             <h3 id={headingId} className="truncate text-sm font-medium">
               {name}

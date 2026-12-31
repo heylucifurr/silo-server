@@ -5,6 +5,14 @@
 export type {
   AccentStrategy,
   CardOverlayPrefs,
+  CustomCardOverlayPrefs,
+  CustomOverlayCardEntry,
+  CustomOverlayDefinition,
+  CustomOverlayId,
+  CustomOverlayItemOverride,
+  CustomOverlayLabelMode,
+  CustomOverlayRuntimeState,
+  CustomOverlaySource,
   OverlayCategory,
   OverlayData,
   OverlayDef,
@@ -12,6 +20,7 @@ export type {
   OverlayItemConfig,
   OverlayPosition,
   OverlayPreset,
+  ServerCustomOverlayPosition,
   OverlayShadow,
   OverlayId,
   OverlayFontWeight,
@@ -20,6 +29,18 @@ export type {
   OverlayStyle,
   PresetId,
 } from "./types";
+
+export {
+  customOverlayPrefsForServer,
+  orderedCustomOverlaysForPosition,
+  parseCustomOverlayPrefs,
+  pruneCustomOverlayPrefs,
+  resolveCustomOverlayConfig,
+  serverCustomOverlayPosition,
+  shownCustomOverlayPosition,
+  withoutUnlistedCustomImages,
+} from "./custom";
+export type { RenderableOverlay } from "./custom";
 
 export { OVERLAY_REGISTRY, OVERLAY_MAP, getOverlayDef, isOverlayOffered } from "./registry";
 export { OVERLAY_POSITIONS, OVERLAY_CATEGORIES, WORDMARK_TEXT } from "./types";
@@ -64,3 +85,4 @@ export {
 } from "./sample-data";
 export type { OverlayPreviewVariant } from "./sample-data";
 export { ATTENTION_ACCENT } from "./registry/ribbons";
+export { formatOverlayLines } from "./registry/tech";

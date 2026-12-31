@@ -432,7 +432,10 @@ export default function TopNav() {
           ) : (
             <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
               <SheetTrigger asChild>{avatarButton}</SheetTrigger>
-              <SheetContent side="top" className="weflix-account-menu bg-popover border-border/60 p-0">
+              <SheetContent
+                side="top"
+                className="weflix-account-menu bg-popover border-border/60 p-0"
+              >
                 <SheetHeader className="sr-only">
                   <SheetTitle>Account menu</SheetTitle>
                 </SheetHeader>

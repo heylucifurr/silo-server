@@ -1,8 +1,4 @@
-import {
-  formatOutOfTen,
-  formatPercent,
-  RATING_SOURCE_ACCENTS,
-} from "@/components/ratings/ratings";
+import { formatOutOfTen, formatPercent, RATING_SOURCE_ACCENTS } from "@/components/ratings/ratings";
 
 import { t } from "@/i18n";
 import type { OverlayDef } from "../types";

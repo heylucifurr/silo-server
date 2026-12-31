@@ -398,7 +398,7 @@ function MenuSettings() {
 
   /**
    * Clears this profile's own menu row. A row wins over the default, so a
-   * profile that has one keeps its own menu however the default is set â€” the
+   * profile that has one keeps its own menu however the default is set — the
    * administrator's own profile included, which is what makes a save here look
    * like it did nothing.
    */

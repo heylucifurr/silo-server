@@ -2,7 +2,6 @@ import { Eye, Heart } from "lucide-react";
 import type { CSSProperties } from "react";
 
 import CardOverlays from "@/components/overlays/CardOverlays";
-import CardWatchStatus from "@/components/overlays/CardWatchStatus";
 import { RequestDownloadBar } from "@/components/overlays/RequestDownloadBar";
 import { useOverlayPrefs } from "@/hooks/useOverlayPrefs";
 import { useT, type MessageKey } from "@/i18n";
@@ -128,16 +127,11 @@ export function PosterCardPreviewView({
                 )}
               >
                 {downloadPercent !== null ? <RequestDownloadBar percent={downloadPercent} /> : null}
-                {overlayPrefs ? (
-                  <CardOverlays
-                    data={data}
-                    prefs={overlayPrefs}
-                    hasProgressBar={downloadPercent !== null}
-                  />
-                ) : null}
-                <CardWatchStatus
+                <CardOverlays
+                  data={overlayPrefs ? data : null}
+                  prefs={overlayPrefs}
                   userState={OVERLAY_PREVIEW_WATCH_STATES[variant]}
-                  overlayPrefs={overlayPrefs}
+                  hasProgressBar={downloadPercent !== null}
                 />
                 {hasShortcuts ? (
                   <div

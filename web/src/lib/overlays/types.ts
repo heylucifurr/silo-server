@@ -15,6 +15,11 @@ export const OVERLAY_POSITIONS = [
 ] as const;
 export type OverlayPosition = (typeof OVERLAY_POSITIONS)[number];
 
+// Server-defined custom badges store upstream's positions, which name the
+// right side "right-edge" and have no "top-right". WeFlix shows those badges in
+// the top-right corner and converts at the boundary (see custom.ts).
+export type ServerCustomOverlayPosition = Exclude<OverlayPosition, "top-right"> | "right-edge";
+
 // Logical groupings used by the settings UI to organize controls.
 export const OVERLAY_CATEGORIES = ["tech", "ratings", "metadata", "ribbons"] as const;
 export type OverlayCategory = (typeof OVERLAY_CATEGORIES)[number];
@@ -55,6 +60,58 @@ export type OverlayId =
   | "imdb_top_250"
   | "rt_certified_fresh";
 
+export type CustomOverlayId = `custom:${string}`;
+export type CustomOverlaySource = "items" | "collection";
+export type CustomOverlayLabelMode = "static" | "rank";
+
+export interface CustomOverlayCardEntry {
+  id: string;
+  value?: string;
+  rank?: number;
+}
+
+export interface CustomOverlayDefinition {
+  id: string;
+  slug: string;
+  name: string;
+  description?: string;
+  label?: string;
+  source: CustomOverlaySource;
+  label_mode: CustomOverlayLabelMode;
+  default_enabled: boolean;
+  /** The server's value; it knows no "top-right" (see custom.ts). */
+  default_position: ServerCustomOverlayPosition;
+  default_accent?: string;
+  image?: string;
+  value_images?: Record<string, string>;
+  sort_order: number;
+}
+
+// Sparse per-profile override stored under ui.custom_card_overlays.
+// Omitted fields inherit live from the server's CustomOverlayDefinition;
+// null clears an inherited accentColor or hides an inherited image, and {}
+// clears inherited valueImages.
+export interface CustomOverlayItemOverride {
+  enabled?: boolean;
+  position?: OverlayPosition;
+  accentColor?: string | null;
+  image?: string | null;
+  valueImages?: Record<string, string>;
+}
+
+export interface CustomCardOverlayPrefs {
+  version: 1;
+  order?: CustomOverlayId[];
+  items: Record<string, CustomOverlayItemOverride>;
+}
+
+// Runtime-only attachment carried onto renderPrefs so every CardOverlays host
+// renders server custom overlays without mutating ui.card_overlays storage.
+export interface CustomOverlayRuntimeState {
+  definitions: readonly CustomOverlayDefinition[];
+  overrides: CustomCardOverlayPrefs;
+}
+
 // Flat data bag passed to overlay renderers. Each field is optional —
 // extractors fill what's available and getValue() returns null when missing.
 export interface OverlayData {
@@ -90,6 +147,8 @@ export interface OverlayData {
   availability_total?: number | null;
   imdb_top_250?: number | null;
   rt_certified_fresh?: boolean | null;
+  // server-defined custom overlays attached to this card
+  custom_overlays?: readonly CustomOverlayCardEntry[];
   // request status: only titles outside the library carry these, so library
   // cards never show the badge.
   request_status?: string; // badge label: "Downloading 43%", "Out Dec 18"
@@ -137,6 +196,8 @@ export interface CardOverlayPrefs {
   style?: OverlayStyle;
   order: OverlayId[]; // empty = use registry order
   items: Record<OverlayId, OverlayItemConfig>;
+  /** Runtime-only custom overlay state; never serialized into ui.card_overlays. */
+  custom?: CustomOverlayRuntimeState;
 }
 
 // An image an administrator uploaded for badges, as getOverlayConfig lists it.

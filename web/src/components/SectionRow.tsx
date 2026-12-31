@@ -11,6 +11,7 @@ import type { ResolvedSection } from "@/api/types";
 import { Pin, PinOff } from "lucide-react";
 import { useUICustomization } from "@/hooks/useUICustomization";
 import { useEpisodeSpoilerPrefs } from "@/hooks/useEpisodeSpoilerPrefs";
+import { sectionRowHeight, sectionRowShape } from "@/lib/sectionRowShape";
 import {
   carouselCardWidthClasses,
   featuredCarouselCardWidthClasses,
@@ -25,7 +26,7 @@ import {
 } from "@/lib/uiCustomization";
 import { useSectionTitle } from "@/lib/sectionTitle";
 import { useT } from "@/i18n";
-import { shortcutLabel, squarePosterSize } from "@/lib/uiCustomization";
+import { shortcutLabel } from "@/lib/uiCustomization";
 import { initialCarouselSlideCount, visibleCarouselSlideCount } from "@/lib/carouselWindow";
 import { MAX_RANKED_CARDS } from "@/lib/rankNumerals";
 import {
@@ -146,11 +147,12 @@ export default memo(function SectionRow({
   );
   const { prefs: overlayPrefs, quickActionMode } = useOverlayPrefs();
   const { cardPresentation } = useUICustomization();
-  // A row of audiobooks draws its square covers a size down (squarePosterSize).
-  const posterSize =
-    section.items.length > 0 && section.items.every((it) => it.type === "audiobook")
-      ? squarePosterSize(cardPresentation.poster_size)
-      : cardPresentation.poster_size;
+  const shape = useMemo(
+    () => sectionRowShape(section, cardPresentation.poster_size),
+    [section, cardPresentation.poster_size],
+  );
+  const slideSize = shape.cardSize;
+  const posterSize = slideSize === "wide" ? cardPresentation.poster_size : slideSize;
   /*
    * Which card is open, and the only state an opening row keeps. The row owns it
    * rather than each card, so two tiles can never be open at the same time.
@@ -160,7 +162,7 @@ export default memo(function SectionRow({
   const isExpanding = EXPANDING_SECTION_TYPES.has(section.section_type);
   /*
    * The Featured row lays its cards out wider than an ordinary row does, so this
-   * is the width its slides take â€” the same width carouselWindow measures its
+   * is the width its slides take — the same width carouselWindow measures its
    * first commit against, or the row mounts too few of them. A row asked for
    * presentation="featured" takes the same width without the opening tile.
    */
@@ -175,7 +177,7 @@ export default memo(function SectionRow({
   // Rank 1's card is narrower than its neighbours': the "1" is the one digit the
   // shared gutter would leave floating beside the poster instead of cropped by
   // it. The other nine keep the shared gutter, and the row's windowed first
-  // commit is still measured with the shared width â€” one narrower slide only
+  // commit is still measured with the shared width — one narrower slide only
   // ever leans toward mounting one card more than fits.
   const rankedOneWidthClasses = isRanked ? rankedCarouselOneCardWidthClasses(posterSize) : "";
   const rankedOneGutterClasses = isRanked ? rankedCarouselOneGutterClasses(posterSize) : "";
@@ -188,18 +190,6 @@ export default memo(function SectionRow({
   // One spoiler lookup per row rather than one per card.
   const { hideImages, hideOverviews } = useEpisodeSpoilerPrefs({ enabled: isProgressRow });
   const spoilerPrefs = useMemo(() => ({ hideImages, hideOverviews }), [hideImages, hideOverviews]);
-  // Progress rows stay wide (16:9) whenever they hold any video, matching the
-  // native apps, so Continue Watching keeps its shape as movies and episodes
-  // come and go. Only a Continue Watching row made up entirely of books uses
-  // the poster variant, where audiobook covers render square and ebook covers
-  // upright 2:3.
-  const progressCardVariant: "wide" | "poster" =
-    section.section_type === "continue_watching" &&
-    section.items.length > 0 &&
-    section.items.every((it) => it.type === "audiobook" || it.type === "ebook")
-      ? "poster"
-      : "wide";
-  const slideSize = isProgressRow && progressCardVariant === "wide" ? "wide" : posterSize;
   // Which width table this row's slides are measured against.
   const slideWidth: CarouselSlideWidth = isRanked
     ? "ranked"
@@ -246,6 +236,7 @@ export default memo(function SectionRow({
       windowing={windowing}
       reflowKey={expandedKey}
       onNearEnd={onNearEnd ? handleNearEnd : undefined}
+      intrinsicHeight={sectionRowHeight({ ...shape, featured: usesFeaturedWidth })}
     >
       {/* The band's info card rides the row as its first slide. */}
       {lead}
@@ -257,7 +248,7 @@ export default memo(function SectionRow({
               libraryId={cardLibraryId}
               overlayPrefs={overlayPrefs}
               quickActionMode={quickActionMode}
-              variant={progressCardVariant}
+              variant={slideSize === "wide" ? "wide" : "poster"}
               spoilerPrefs={spoilerPrefs}
               priority={index < priorityCount}
             />
